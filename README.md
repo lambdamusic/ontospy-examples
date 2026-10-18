@@ -18,7 +18,7 @@ The files added in October 2026, and where they come from (all published under o
 |---|---|---|
 | `bfo-2020-core.ttl` | Basic Formal Ontology 2020 (ISO/IEC 21838-2) | [BFO-ontology/BFO-2020](https://github.com/BFO-ontology/BFO-2020) |
 | `coar-resource-types.nt` | COAR Resource Types 3.2 (SKOS) | [coar-repositories/coar-vocabularies-website](https://github.com/coar-repositories/coar-vocabularies-website) |
-| `dcat-ap-shacl.ttl` | DCAT-AP 3.0 SHACL shapes | [SEMICeu/DCAT-AP](https://semiceu.github.io/DCAT-AP/releases/3.0.0/) |
+| `dcat-ap-shacl.ttl` | DCAT-AP 3.0 SHACL shapes, with a `dcat-ap:` prefix added for the shapes' namespace | [SEMICeu/DCAT-AP](https://semiceu.github.io/DCAT-AP/releases/3.0.0/) |
 | `dcat3.ttl` | Data Catalog Vocabulary (DCAT) 3 | [W3C](https://www.w3.org/ns/dcat3.ttl) |
 | `dcterms.ttl` | DCMI Metadata Terms | [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) |
 | `fibo-be.ttl` | FIBO Business Entities, merged into one file (without the regional `AllBE-*` aggregators) | [edmcouncil/fibo](https://github.com/edmcouncil/fibo/tree/master/BE) |
@@ -26,11 +26,17 @@ The files added in October 2026, and where they come from (all published under o
 | `odrl.ttl` | ODRL Information Model 2.2 | [W3C](https://www.w3.org/ns/odrl/2/) |
 | `org.ttl` | The Organization Ontology | [W3C](https://www.w3.org/ns/org) |
 | `prov-o.ttl` | PROV-O | [W3C](https://www.w3.org/ns/prov-o) |
+| `qudt-shacl-3.5.2.ttl` | QUDT 3.5.2 schema, SHACL version: classes that are also node shapes, with named property shapes | [QUDT](https://qudt.org/3.5.2/schema/shacl/qudt) |
 | `skos.rdf` | SKOS | [W3C](http://www.w3.org/2004/02/skos/core) |
 | `sosa.ttl`, `ssn.ttl` | SOSA and SSN | [W3C/OGC](https://www.w3.org/ns/ssn/) |
+| `spdx-3.0.1.ttl` | SPDX 3.0.1 model (ISO/IEC 5962), OWL classes and SHACL shapes in one file, with prefixes named after the profiles (`core:`, `software:`...) instead of `ns1:`, `ns2:`... | [SPDX](https://spdx.org/rdf/3.0.1/spdx-model.ttl) |
 
 ## Changelog
 
+- **2026-10-18**: regenerated with the development version of Ontospy, now 34 ontologies.
+    - Added two ontologies that ship with SHACL shapes, see Sources above: SPDX 3.0.1 and the QUDT 3.5.2 schema (SHACL version).
+    - Shape pages now show the shapes' constraints: their targets, and a table of their property constraints (path, name and description, min and max count, value type and the other constraints, eg `sh:in`, `sh:pattern` or `sh:or`). Before, the table was only filled through a target class defined in the same file, so the DCAT-AP shape pages, whose targets are DCAT's classes, showed none.
+    - Class pages show the property shapes of classes that are node shapes themselves (SPDX, QUDT), and of named property shapes.
 - **2026-10-13**: regenerated with Ontospy 2.5, now 32 ontologies.
     - Added widely used standards and vocabularies, see Sources above: PROV-O, DCAT 3, Dublin Core Terms, SKOS, SOSA, SSN, W3C ORG, ODRL, GeoSPARQL 1.1, BFO 2020 (replacing BFO 1.1), FIBO Business Entities, the COAR Resource Types thesaurus (SKOS) and the DCAT-AP 3 SHACL shapes, the first SHACL example.
     - Removed dated, toy or very niche ones: GOLD 2010, Countries, Koala, InstructionalObjects, Uncertainty, LiMo, Resume, EthOn, Finlex (laki) and Conflict.
