@@ -32,7 +32,7 @@ The files added in October 2026, and where they come from (all published under o
 
 ## Changelog
 
-- **2026-10-18**: regenerated with the development version of Ontospy, now 33 ontologies.
+- **2026-10-19**: regenerated with Ontospy 2.6, now 33 ontologies.
     - Added two ontologies that ship with SHACL shapes, see Sources above: SPDX 3.0.1 and the QUDT 3.5.2 schema (SHACL version).
     - Removed the DCAT-AP 3 SHACL shapes: their targets are classes of other ontologies (DCAT, Dublin Core...), which aren't in the file, so the documentation had shapes only and little to browse.
     - Shape pages now show the shapes' constraints: their targets, and a table of their property constraints (path, name and description, min and max count, value type and the other constraints, eg `sh:in`, `sh:pattern` or `sh:or`). Before, the table was only filled through a target class defined in the same file.
