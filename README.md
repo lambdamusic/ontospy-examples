@@ -25,7 +25,7 @@ The files added or updated in October 2026, and where they come from (all publis
 | `dcterms.ttl` | DCMI Metadata Terms | [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) |
 | `dolce-basic-3.5.owl` | DOLCE-basic 3.5 (ISO/IEC 21838-3:2023), marked beta by its maintainers (replaces DOLCE-Lite 397) | [appliedontolab/DOLCE](https://github.com/appliedontolab/DOLCE/blob/main/OWL/DOLCEbasic.owl) |
 | `fabio.rdf` | FaBiO 2.3.1 (2026-09-03) | [SPAR Ontologies](http://purl.org/spar/fabio) |
-| `fibo-be.ttl` | FIBO Business Entities, release 2026Q2: its 45 modules merged into one file (without the regional `AllBE-*` aggregators) | [edmcouncil/fibo](https://github.com/edmcouncil/fibo/tree/master/BE) |
+| `fibo-be.ttl` | FIBO Business Entities, release 2026Q2: its 45 modules merged into one file (without the regional `AllBE-*` aggregators) by [`tools/fibo_merge.py`](tools/fibo_merge.py), eg `python tools/fibo_merge.py 2026Q2 rdf/fibo-be.ttl` | [edmcouncil/fibo](https://github.com/edmcouncil/fibo/tree/master/BE) |
 | `frbr.rdf` | Essential FRBR in OWL 2 DL 1.1.0 (2026-08-14) | [SPAR Ontologies](http://purl.org/spar/frbr) |
 | `geosparql-1.1.ttl` | OGC GeoSPARQL 1.1 | [opengeospatial/ogc-geosparql](https://github.com/opengeospatial/ogc-geosparql/blob/1.1.0-ghpages/geosparql11/geo.ttl) (branch `1.1.0-ghpages`) |
 | `oa.rdf` | W3C Web Annotation Vocabulary, Recommendation 2017 (replaces the 2013 Open Annotation draft) | [W3C](https://www.w3.org/ns/oa.rdf) |
