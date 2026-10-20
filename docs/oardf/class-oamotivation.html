@@ -319,19 +319,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#Motivation">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:Motivation">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (29)</a>
           </li>
         
 
@@ -448,7 +448,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <a href="entities-tree-classes.html">Classes</a>
     </li>
       <li class="active">
-            oa:#Motivation
+            oa:Motivation
         </li>
   </ol>
 
@@ -475,7 +475,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
     <h1>
-      oa:#Motivation
+      oa:Motivation
       
         <small class="label label-info label-xs">leaf node</small>
       
@@ -492,7 +492,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <li>
                 <a href="class-skosconcept.html" title="'Concept'">skos:Concept</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'Motivation' - The Motivation for creating an Annotation, indicated with oa:motivatedBy, is a reason for its creation, and might include things like..">oa:#Motivation</a>
+                    <li><a style="font-weight: bold;" title="'Motivation' - The Motivation class is used to record the user&#39;s intent or motivation for the creation of the Annotation, or the..">oa:Motivation</a>
                     
                   </li>
                 </ul>
@@ -545,9 +545,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Description</h3>
             </div>
             <div class="panel-body">
-              <p>The Motivation for creating an Annotation, indicated with oa:motivatedBy, is a reason for its creation, and might include things like oa:replying to another annotation, oa:commenting on a resource, or oa:linking to a related resource.</p>
-
-<p>Each Annotation SHOULD have at least one oa:motivatedBy relationship to an instance of oa:Motivation, which is a subClass of skos:Concept.</p>
+              <p>The Motivation class is used to record the user&#39;s intent or motivation for the creation of the Annotation, or the inclusion of the body or target, that it is associated with.</p>
             </div>
           </div>
         </div>
@@ -599,10 +597,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Usage</h3>
             </div>
             <div class="panel-body" style="overflow: auto;">
-              <p>Instances of oa:#Motivation can have the following properties:</p>
+              <p>Instances of oa:Motivation can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7080">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7166">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -629,15 +627,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <div class="panel-body implementation-panel">
             
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">oa:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/oa#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="nn">oa</span><span class="p">:</span><span class="nt">Motivation</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Motivation"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"""The Motivation for creating an Annotation, indicated with oa:motivatedBy, is a reason for its creation, and might include things like oa:replying to another annotation, oa:commenting on a resource, or oa:linking to a related resource.</span>
-
-<span class="s">Each Annotation SHOULD have at least one oa:motivatedBy relationship to an instance of oa:Motivation, which is a subClass of skos:Concept."""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="nn">oa</span><span class="p">:</span><span class="nt">Motivation</span> <span class="kt">a</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Motivation"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"The Motivation class is used to record the user's intent or motivation for the creation of the Annotation, or the inclusion of the body or target, that it is associated with."</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">skos</span><span class="p">:</span><span class="nt">Concept</span> <span class="p">.</span>
 </pre></div>
@@ -669,7 +664,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:03 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

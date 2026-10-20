@@ -331,12 +331,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -495,9 +495,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             
               <li>
-                <a href="class-timeproperinterval.html" title="'ProperInterval'">time:ProperInterval</a>
+                <a href="class-timeproperinterval.html" title="'Proper interval' - A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different">time:ProperInterval</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'DateTimeInterval'">time:DateTimeInterval</a>
+                    <li><a style="font-weight: bold;" title="'Date-time interval' - DateTimeInterval is a subclass of ProperInterval, defined using the multi-element DateTimeDescription.">time:DateTimeInterval</a>
                     
                   </li>
                 </ul>
@@ -533,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">Label</h3>
           </div>
           <div class="panel-body">
-            DateTimeInterval
+            Date-time interval
           </div>
           </div>
         </div>
@@ -542,6 +542,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
     
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+              <p>DateTimeInterval is a subclass of ProperInterval, defined using the multi-element DateTimeDescription.</p>
+            </div>
+          </div>
+        </div>
+      </div>
     
 
     
@@ -596,7 +609,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <p>Instances of time:DateTimeInterval can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12039 12045 12043 12046 12036">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12148 12158 12155 12161 12145">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -625,9 +638,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">DateTimeInterval</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">:</span><span class="nt">ProperInterval</span> <span class="p">.</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Date-time interval"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"intervalo de fecha-hora"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"DateTimeInterval is a subclass of ProperInterval, defined using the multi-element DateTimeDescription."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"'intervalo de fecha-hora' es una subclase de 'intervalo propio', definida utilizando el multi-elemento 'descripción de fecha-hora'."</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">:</span><span class="nt">ProperInterval</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"DateTimeInterval is a subclass of ProperInterval, defined using the multi-element DateTimeDescription."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"'intervalo de fecha-hora' es una subclase de 'intervalo propio', definida utilizando el multi-elemento 'descripción de fecha-hora'."</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">note</span> <span class="s">":DateTimeInterval can only be used for an interval whose limits coincide with a date-time element aligned to the calendar and timezone indicated. For example, while both have a duration of one day, the 24-hour interval beginning at midnight at the beginning of 8 May in Central Europe can be expressed as a :DateTimeInterval, but the 24-hour interval starting at 1:30pm cannot."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"'intervalo de fecha-hora' se puede utilizar sólo para un intervalo cuyos límites coinciden con un elemento de fecha-hora alineados con el calendario y la zona horaria indicados. Por ejemplo, aunque ambos tienen una duración de un día, el intervalo de 24 horas que empieza en la media noche del comienzo del 8 mayo en Europa Central se puede expresar como un 'intervalo de fecha-hora', el intervalo de 24 horas que empieza a las 1:30pm no."</span><span class="o">@</span><span class="ge">es</span> <span class="p">.</span>
 </pre></div>
 
             
@@ -657,7 +679,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

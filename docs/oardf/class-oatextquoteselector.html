@@ -319,19 +319,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#TextQuoteSelector">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:TextQuoteSelector">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (29)</a>
           </li>
         
 
@@ -448,7 +448,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <a href="entities-tree-classes.html">Classes</a>
     </li>
       <li class="active">
-            oa:#TextQuoteSelector
+            oa:TextQuoteSelector
         </li>
   </ol>
 
@@ -475,7 +475,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
     <h1>
-      oa:#TextQuoteSelector
+      oa:TextQuoteSelector
       
         <small class="label label-info label-xs">leaf node</small>
       
@@ -490,9 +490,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             
               <li>
-                <a href="class-oaselector.html" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:#Selector</a>
+                <a href="class-oaselector.html" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:Selector</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'TextQuoteSelector' - A Selector that describes a textual segment by means of quoting it, plus passages before or after it. For example,..">oa:#TextQuoteSelector</a>
+                    <li><a style="font-weight: bold;" title="'TextQuoteSelector' - The TextQuoteSelector describes a range of text by copying it, and including some of the text immediately before (a prefix)..">oa:TextQuoteSelector</a>
                     
                   </li>
                 </ul>
@@ -545,17 +545,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Description</h3>
             </div>
             <div class="panel-body">
-              <p>A Selector that describes a textual segment by means of quoting it, plus passages before or after it.</p>
-
-<p>For example, if the document were &#34;abcdefghijklmnopqrstuvwxyz&#34;, one could select &#34;efg&#34; by a oa:prefix of &#34;abcd&#34;, the quotation of oa:exact &#34;efg&#34; and a oa:suffix of &#34;hijk&#34;.</p>
-
-<p>The text MUST be normalized before recording.</p>
-
-<p>Each TextQuoteSelector MUST have exactly 1 oa:exact property.</p>
-
-<p>Each TextQuoteSelector SHOULD have exactly 1 oa:prefix property, and MUST NOT have more than 1.</p>
-
-<p>Each TextQuoteSelector SHOULD have exactly 1 oa:suffix property, and MUST NOT have more than 1.</p>
+              <p>The TextQuoteSelector describes a range of text by copying it, and including some of the text immediately before (a prefix) and after (a suffix) it to distinguish between multiple copies of the same sequence of characters.</p>
             </div>
           </div>
         </div>
@@ -579,7 +569,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <ul class="entity-list">
               
                 
-                  <li><a href="class-oaselector.html" title="http://www.w3.org/ns/oa#Selector">oa:#Selector</a></li>
+                  <li><a href="class-oaselector.html" title="http://www.w3.org/ns/oa#Selector">oa:Selector</a></li>
                 
               
               </ul>
@@ -607,10 +597,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Usage</h3>
             </div>
             <div class="panel-body" style="overflow: auto;">
-              <p>Instances of oa:#TextQuoteSelector can have the following properties:</p>
+              <p>Instances of oa:TextQuoteSelector can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7092 7080">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7166">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -637,22 +627,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <div class="panel-body implementation-panel">
             
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">oa:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/oa#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="nn">oa</span><span class="p">:</span><span class="nt">TextQuoteSelector</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"TextQuoteSelector"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"""A Selector that describes a textual segment by means of quoting it, plus passages before or after it.</span>
-
-<span class="s">For example, if the document were "abcdefghijklmnopqrstuvwxyz", one could select "efg" by a oa:prefix of "abcd", the quotation of oa:exact "efg" and a oa:suffix of "hijk".</span>
-
-<span class="s">The text MUST be normalized before recording.</span>
-
-<span class="s">Each TextQuoteSelector MUST have exactly 1 oa:exact property.</span>
-
-<span class="s">Each TextQuoteSelector SHOULD have exactly 1 oa:prefix property, and MUST NOT have more than 1.</span>
-
-<span class="s">Each TextQuoteSelector SHOULD have exactly 1 oa:suffix property, and MUST NOT have more than 1."""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="nn">oa</span><span class="p">:</span><span class="nt">TextQuoteSelector</span> <span class="kt">a</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"TextQuoteSelector"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"The TextQuoteSelector describes a range of text by copying it, and including some of the text immediately before (a prefix) and after (a suffix) it to distinguish between multiple copies of the same sequence of characters."</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">oa</span><span class="p">:</span><span class="nt">Selector</span> <span class="p">.</span>
 </pre></div>
@@ -684,7 +663,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:03 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

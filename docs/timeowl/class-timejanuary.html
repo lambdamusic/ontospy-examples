@@ -331,12 +331,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -495,7 +495,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             
               <li>
-                <a href="class-timedatetimedescription.html" title="'DateTimeDescription'">time:DateTimeDescription</a>
+                <a href="class-timedatetimedescription.html" title="'Date-Time description' - Description of date and time structured with separate values for the various elements of a calendar-clock system. The temporal reference..">time:DateTimeDescription</a>
                   <ul>
                     <li><a style="font-weight: bold;" title="'January'">time:January</a>
                     
@@ -555,13 +555,17 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <div class="col-md-12">
           <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Superclasses (1)</h3>
+              <h3 class="panel-title">Superclasses (3)</h3>
             </div>
             <div class="panel-body">
               <ul class="entity-list">
               
                 
                   <li><a href="class-timedatetimedescription.html" title="http://www.w3.org/2006/time#DateTimeDescription">time:DateTimeDescription</a></li>
+                
+                  <li><a href="class-timegeneraldatetimedescription.html" title="http://www.w3.org/2006/time#GeneralDateTimeDescription">time:GeneralDateTimeDescription</a></li>
+                
+                  <li><a href="class-timetemporalposition.html" title="http://www.w3.org/2006/time#TemporalPosition">time:TemporalPosition</a></li>
                 
               
               </ul>
@@ -592,7 +596,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <p>Instances of time:January can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12038 12036">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12152 12145">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -621,16 +625,21 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="p">:</span><span class="nt">January</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+<span class="p">:</span><span class="nt">January</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span><span class="p">,</span>
+        <span class="nn">owl</span><span class="p">:</span><span class="nt">DeprecatedClass</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"January"</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">hasValue</span> <span class="s">"--01"</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">month</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">hasValue</span> <span class="p">:</span><span class="nt">unitMonth</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">unitType</span> <span class="p">],</span>
-        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">hasValue</span> <span class="s">"--01"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">gMonth</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">month</span> <span class="p">],</span>
-        <span class="p">:</span><span class="nt">DateTimeDescription</span> <span class="p">.</span>
+        <span class="p">:</span><span class="nt">DateTimeDescription</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">deprecated</span> <span class="l">true</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">historyNote</span> <span class="s">"This class was present in the 2006 version of OWL-Time. It was presented as an example of how DateTimeDescription could be specialized, but does not belong in the revised ontology. "</span> <span class="p">.</span>
 </pre></div>
 
             
@@ -660,7 +669,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

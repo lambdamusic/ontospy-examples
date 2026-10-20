@@ -331,12 +331,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -493,13 +493,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             
               <li>
-                <a href="class-timetemporalentity.html" title="'TemporalEntity'">time:TemporalEntity</a>
+                <a href="class-timetemporalentity.html" title="'Temporal entity' - A temporal interval or instant.">time:TemporalEntity</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'Interval'">time:Interval</a>
+                    <li><a style="font-weight: bold;" title="'Time interval' - A temporal entity with an extent or duration">time:Interval</a>
                     
                       <ul>
                       
-                        <li><a href="class-timeproperinterval.html" title="'ProperInterval'">time:ProperInterval</a></li>
+                        <li><a href="class-timeproperinterval.html" title="'Proper interval' - A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different">time:ProperInterval</a></li>
                       
                       </ul>
                     
@@ -537,7 +537,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">Label</h3>
           </div>
           <div class="panel-body">
-            Interval
+            Time interval
           </div>
           </div>
         </div>
@@ -546,6 +546,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
     
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+              <p>A temporal entity with an extent or duration</p>
+            </div>
+          </div>
+        </div>
+      </div>
     
 
     
@@ -596,7 +609,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <p>Instances of time:Interval can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12043 12046 12036">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12155 12161 12145">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -625,9 +638,16 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">Interval</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">:</span><span class="nt">TemporalEntity</span> <span class="p">.</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Time interval"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"intervalo de tiempo"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A temporal entity with an extent or duration"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Una entidad temporal con una extensión o duración."</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">:</span><span class="nt">TemporalEntity</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"A temporal entity with an extent or duration"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Una entidad temporal con una extensión o duración."</span><span class="o">@</span><span class="ge">es</span> <span class="p">.</span>
 </pre></div>
 
             
@@ -657,7 +677,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

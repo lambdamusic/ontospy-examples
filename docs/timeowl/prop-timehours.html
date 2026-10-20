@@ -328,12 +328,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -502,7 +502,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                         <li><a href="entities-tree-properties.html">owl:DatatypeProperty</a>
 
                           <ul>
-                            <li><a style="font-weight: bold;" title="'hours'">time:hours</a>
+                            <li><a style="font-weight: bold;" title="'hours duration' - length of, or element of the length of, a temporal extent expressed in hours">time:hours</a>
 
                             
                               </li>
@@ -554,7 +554,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 hours
+                 hours duration
              </div>
            </div>
             </div></div>
@@ -562,6 +562,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
             
+            <div class="row"><div class="col-md-12">
+              <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+
+                <p>length of, or element of the length of, a temporal extent expressed in hours</p>
+            </div>
+          </div>
+           </div></div>
+           
 
     
     
@@ -593,7 +605,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                      
                          
                          
-                              <a href="class-timedurationdescription.html" title="http://www.w3.org/2006/time#DurationDescription">time:DurationDescription</a>
+                              <a href="class-timegeneraldurationdescription.html" title="http://www.w3.org/2006/time#GeneralDurationDescription">time:GeneralDurationDescription</a>
                            
                            
                          
@@ -636,11 +648,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                     <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">hours</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="p">:</span><span class="nt">DurationDescription</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">decimal</span> <span class="p">.</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"hours duration"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"duración en horas"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"length of, or element of the length of, a temporal extent expressed in hours"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Longitud de, o elemento de la longitud de, una extensión temporal expresada en horas."</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="p">:</span><span class="nt">GeneralDurationDescription</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">decimal</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"length of, or element of the length of, a temporal extent expressed in hours"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Longitud de, o elemento de la longitud de, una extensión temporal expresada en horas."</span><span class="o">@</span><span class="ge">es</span> <span class="p">.</span>
 </pre></div>
 
 
@@ -679,7 +698,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

@@ -13,7 +13,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > http://purl.org/spar/cito/</title>
+		<title>Ontospy > http://purl.org/spar/cito</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -201,7 +201,7 @@
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li class="active"><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/cito/</code></a></li>
+        <li class="active"><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/cito</code></a></li>
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -253,12 +253,12 @@
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (1)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (10)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (103)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (130)</a>
           </li>
         
 
@@ -418,77 +418,252 @@
               
               <dl>
                 <dt>URI</dt>
-                <dd><code>http://purl.org/spar/cito/</code></dd>
+                <dd><code>http://purl.org/spar/cito</code></dd>
               </dl>
                 
                     
                     <dl>
+  <dt>bibo:doi</dt>
+  <dd><a href="https://doi.org/10.25504/FAIRsharing.b220d4" target="_blank">https://doi.org/10.25504/FAIRsharing.b220d4</a></dd>
+  <dt>bibo:status</dt>
+  <dd><a href="http://purl.org/ontology/bibo/status/published" target="_blank">http://purl.org/ontology/bibo/status/published</a></dd>
   <dt>dc:contributor</dt>
-  <dd><p>Paolo Ciccarese</p></dd>
-  <dd><p>Tim Clark</p></dd>
+  <dd><p>Paolo Ciccarese (https://orcid.org/0000-0002-5156-2703)</p></dd>
+  <dd><p>Sebastian Barzaghi (https://orcid.org/0000-0002-0799-1527)</p></dd>
+  <dd><p>Tim Clark (https://orcid.org/0000-0003-4060-7360)</p></dd>
   <dt>dc:creator</dt>
-  <dd><p>David Shotton</p></dd>
-  <dd><p>Silvio Peroni</p></dd>
+  <dd><p>David Shotton (http://orcid.org/0000-0001-5506-523X)</p></dd>
+  <dd><p>Silvio Peroni (http://orcid.org/0000-0003-0530-4305)</p></dd>
   <dt>dc:date</dt>
-  <dd><p>2014-05-22</p></dd>
-  <dt>dc:description</dt>
-  <dd><p>CiTO, the Citation Typing Ontology, is an ontology written in OWL 2 DL to enable characterization of the nature or type of citations, both factually and rhetorically, and to permit these descriptions to be published on the Web.  </p>
-
-<p>The citations characterized may be either direct and explicit (as in the reference list of a journal article), indirect (e.g. a citation to a more recent paper by the same research group on the same topic), or implicit (e.g. as in artistic quotations or parodies, or in cases of plagiarism).</p>
-
-<p>CiTO contains the object property cito:cites and its sub-properties, and its inverse property cito:isCitedBy, from the original Citation Typing Ontology, CiTO v1.6.  Upon the creation of version 2.0 of CiTO, a number of new sub-properties of cito:cites were added, and the inverse properties of all the sub-properties of cito:cites were created, all of which are sub-properties of cito:isCitedBy.  The ontology has also been integrated with the SWAN Discourse Relationships Ontology by making cito:cites a sub-property of http://purl.org/swan/2.0/discourse-relationships/refersTo.</p>
-
-<p>Restrictions of domain and range present in the previous version of CiTO were removed from the object properties when creating CiTO v 2.0, permitting its independent use in other contexts, in addition to conventional bibliographic citations.  </p>
-
-<p>So that they can be used independently, other entities that were previously included in CiTO v1.6 have now been made components of other SPAR ontologies: FaBiO, the FRBR-aligned Bibliographic Ontology; C4O, the Citation Counting and Context Characterization Ontology; and PSO, the Publication Status Ontology. </p>
-
-<p>The addition of two new properties:cito:usesConclusionsFrom and its inverse cito:providesConclusionsFor on 09Dec2011 led to a version number increment from v2.0 to v2.1.</p>
-
-<p>The addition of two additional properties, cito:compiles and cito:isCompiledBy, previously in the deprecated CiTO4Data ontology, on 03 July 2012 led to a version increment from v2.1 to v2.2.</p>
-
-<p>Subsequent expansions include:</p>
-
-<p>in versions 2.3 and 2.4 the addition of the object properties cito:citesAsPotentialSolution, cito:citesAsRecommended, cito:repliesTo, cito:retracts, cito:speculates on, and their inverse properties;</p>
-
-<p>in v2.5 the addition of cito:CitationAct, cito:hasCitationEvent, cito:hasCitedEntity and cito:hasCitingEntity;</p>
-
-<p>in v 2.6: <br>
-renaming cito:hasCitationEvent to become cito:hasCitationCharacterization;<br>
-improving definitions of cito:CitationAct, cito:hasCitationCharacterization, cito:hasCitedEntity and cito:hasCitingEntity;<br>
-revising the definition of cito:isCompiledBy to correct it and bring it into line with the DataCite Metadata Kernel v2.2 definition;<br>
-changing the definition of cito:sharesAuthorsWith from &#39;An object property indicating that the citing entity has at least one author in common with the cited entity.&#39; to &#39;An object property between two entities indicating that they have at least one author in common.&#39; so that it can be used when one entity does not actually cite the other;<br>
-adding the object properties cito:hasRelatedEntity, cito:sharesFundingAgencyWith and cito:sharesAuthorInstitutionWith;<br>
-and adding the text &#39;An object property indicating that . . .&#39; at the beginning of the textual definition (rdfs:comment) for each CiTO object property.</p>
-
-<p>in v 2.6.1:<br>
-Removed text &#39;An object property indicating that . . .&#39; added in v 2.6 at the beginning of the textual definition (rdfs:comment) for each CiTO object property, so that each definition is just a direct statement of the relationship.  <br>
-Removed the property cito:hasRelatedEntity (in favour of using dcterms:relation).<br>
-Renamed cito:hasReply to become cito:hasReplyFrom.<br>
-Improved the textual definitions of cito:derides and its inverse property.</p>
-
-<p>in v 2.6.2:<br>
-Improved definitions of of cito:CitationAct, cito:hasCitationCharacterization, cito:hasCitedEntity and cito:hasCitingEntity.</p>
-
-<p>in v 2.6.3:<br>
-Added examples for each citation type (i.e., all the subproperties of cito:cites).</p>
-
-<p></p></dd>
-  <dt>dc:rights</dt>
-  <dd><p>This work is distributed under a Creative Commons Attribution License (http://creativecommons.org/licenses/by/3.0/).</p></dd>
+  <dd><p>2026-09-03</p></dd>
   <dt>dc:title</dt>
-  <dd><p>CiTO, the Citation Typing Ontology</p></dd>
+  <dd><p>The Citation Typing Ontology (CiTO)</p></dd>
+  <dt>dcterms:bibliographicCitation</dt>
+  <dd><p>Peroni, S., Shotton, D. (2012). FaBiO and CiTO: ontologies for describing bibliographic resources and citations. In Journal of Web Semantics, 17: 33-43. https://doi.org/10.1016/j.websem.2012.08.001. Open Access at: https://doi.org/10.2139/ssrn.3198992</p></dd>
+  <dt>dcterms:created</dt>
+  <dd><p>2017-10-30</p></dd>
+  <dt>dcterms:description</dt>
+  <dd><p><br>
+The **_Citation Typing Ontology (CiTO)_** is an ontology written in OWL 2 DL to enable characterization of the nature or type of citations, both factually and rhetorically, and to permit these descriptions to be published on the Web.<br>
+It makes it possible for authors (or others) to mark citation links and to capture their citation intent (e.g., `cito:extends`, `cito:usesMethodIn`, `cito:supports`) when someone cites a particular publication. <br>
+In particular, CiTO allows one to create metadata describing citations that are distinct from metadata describing the cited works themselves, and permits the motives of an author when referring to another document to be captured.</p>
+
+<p>CiTO contains just two main object properties, `cito:cites` and its inverse `cito:isCitedBy`, each of which has forty-one sub-properties, plus four additional generic object properties – i.e. `cito:shareAuthorWith`, `cito:sharesAuthorInstitutionWith`, `cito:sharesFundingAgencyWith` and `cito:likes` – that may be used even outside a citation. <br>
+Note that all the domain and range constraints from these properties are not defined, so that this ontology could be easily integrated with other models, e.g., [FaBiO](http://purl.org/spar/fabio).</p>
+
+<p>CiTO makes available a mechanism that permits the citation itself to be reified, so that it can become the subject or object of other RDF statements. <br>
+In particular, the reifying class is `cito:Citation`, and its accompanying object properties, i.e., `cito:hasCitingEntity`, `cito:hasCitationCharacterization` and `cito:hasCitedEntity`, can be employed to reify direct citation statements made using the CiTO citation object property `cito:cites` or one of its sub-properties.</p>
+
+<p>![The architecture of the citation reification mechanism in CiTO.](cito.png)</p>
+
+<p>## Examples of use</p>
+
+<p>In the following subsections, we introduce some examples to showcase how to use CiTO. </p>
+
+<p>The prefixes that are used in all the examples provided below are defined as follows:</p>
+
+<p>    @prefix : &lt;http://www.sparontologies.net/example/&gt; .<br>
+    @prefix c4o: &lt;http://purl.org/spar/c4o/&gt; .<br>
+    @prefix cito: &lt;http://purl.org/spar/cito&gt; .<br>
+    @prefix cnt: &lt;http://www.w3.org/2011/content#&gt; .<br>
+    @prefix oa: &lt;http://www.w3.org/ns/oa#&gt; .<br>
+    @prefix per: &lt;http://data.semanticweb.org/person/&gt; .</p>
+
+<p>### Defining citation links and their functions</p>
+
+<p>CiTO allows one to link two papers – or, more generally, two generic resources – where one (i.e., the citing paper) cites another one (i.e., the cited paper) according to a particular citation function (e.g., `cito:extends`, `cito:usesMethodIn`, `cito:supports`).</p>
+
+<p>CiTO makes available two different approaches for creating such links. <br>
+In the direct approach, we can use any of the CiTO properties as predicate of statements for defining citations. <br>
+In the reified approach, we can define the citation as a proper individual of the class `cito:Citation`, in order to use it as subject/object of other statements.</p>
+
+<p>    # Direct form for a citation<br>
+    :paper-a cito:extends :paper-b .</p>
+
+<p>    # Reified form for a citation sharing the same<br>
+    # citation function of the above one<br>
+    :citation a cito:Citation ;<br>
+        cito:hasCitingEntity :paper-a ;<br>
+        cito:hasCitationCharacterization cito:extends ;<br>
+        cito:hasCitedEntity :paper-b .</p>
+
+<p>### Annotating a citation with an additional text-defined citation function</p>
+
+<p>Despite the extensive list of CiTO properties, there could be situations in which the purpose of making a citation cannot be adequately expressed using these CiTO properties. <br>
+It is now possible to use the [Open Annotation Data Model](http://www.openannotation.org/spec/core/) to define the reason for, or the nature of, the citation.</p>
+
+<p>In the [Open Annotation Data Model Ontology](http://www.w3.org/ns/oa), an annotation is described as a member of the class `oa:Annotation`, which has a body containing the annotation itself defined by `oa:hasBody`, and an annotation target (the thing to which the annotation relates) defined by `oa:hasTarget`.</p>
+
+<p>In order to express a more precise justification of a citation, the target of the annotation should be an individual of the class `cito:Citation`, while the body, i.e. the textual content of the annotation itself, is described using the [W3C Content Vocabulary](http://www.w3.org/TR/Content-in-RDF10/) as an individual of the class `cnt:ContentAsText`, which the property `cnt:chars` relates to the text string actually providing the annotation. <br>
+In addition, an OA annotation can be further characterized by the motivation for making such annotation, defined by `oa:motivatedBy`. <br>
+In this case, the appropriate motivation is `oa:commenting`, an instance of the class `oa:Motivation`.</p>
+
+<p>The whole example has been extracted from the blog post &#39;Extending CiTO to enable use of the Open Annotation Data Model to describe citations&#39;.</p>
+
+<p>    :annotation a oa:Annotation;<br>
+        oa:motivatedBy oa:commenting ;<br>
+        oa:hasBody :comment ;<br>
+        oa:hasTarget :citation .</p>
+
+<p>    :comment a cnt:ContentAsText ;<br>
+        cnt:chars &#39;I&#39;m citing that paper because it<br>
+            initiated this whole new field of research.&#39; .</p>
+
+<p>    :citation a cito:Citation;<br>
+        cito:hasCitingEntity :paper-a ;<br>
+        cito:hasCitationCharacterization cito:cites ;<br>
+        cito:hasCitedEntity :paper-b .</p>
+
+<p>### Annotating an in-text reference pointer with a citation function</p>
+
+<p>Several citations to the same article could exist in the same text, and such citations could express different functions depending on the author&#39;s view. <br>
+Usually, in a scientific paper, each of these citations is actually described by means of an in-text reference pointers, i.e., a textual device (e.g., &#39;[6]&#39;) denoting a single bibliographic reference (referring to the cited paper) that is embedded in the text of a document within the context of a particular sentence. <br>
+One of the SPAR Ontologies, i.e., [C4O](https://www.sparontologies.net/ontologies/c4o), defines the entities for describing in-text reference pointers (individuals of the class `c4o:InTextReferencePointer`) and to link them to the related bibliographic references included in the paper.</p>
+
+<p>The [Open Annotation Data Model Ontology](http://www.w3.org/ns/oa) can be used to annotate each in-text reference pointer of a paper with the particular citation it conveys. <br>
+In particular, we can create an annotation (i.e., an individual of the class `oa:Annotation`) with a body (object property `oa:hasBody`) containing a specific citation among the citing paper and the cited paper, and with the in-text reference pointer as target (object property `oa:hasTarget`) of the annotation. <br>
+In addition, it is also possible to specify (through the object property `oa:annotatedBy`) the agent who created such annotation – who can be the author of the paper containing the in-text reference pointer, a reader or a software agent.</p>
+
+<p>    :annotation a oa:Annotation ;<br>
+        oa:hasBody :citation ;<br>
+        oa:hasTarget :in-text-ref-pointer ;<br>
+        oa:annotatedBy per:silvio-peroni .</p>
+
+<p>    :citation a cito:Citation;<br>
+        cito:hasCitingEntity :paper-a ;<br>
+        cito:hasCitationEvent cito:extends ;<br>
+        cito:hasCitedEntity :paper-b .</p>
+
+<p>    :in-text-ref-pointer a c4o:InTextReferencePointer ;<br>
+        c4o:hasContent &#39;[6]&#39; .</p>
+
+<p>## Competency Questions</p>
+
+<p>CiTO can be used for answering several questions related to citations, their intent and their overall context.</p>
+
+<p>In the following subsections, some of them are introduced together with their respective SPARQL queries. </p>
+
+<p>The prefixes that are used in all the SPARQL queries provided below are defined as follows:</p>
+
+<p>    PREFIX : &lt;http://www.sparontologies.net/example/&gt;<br>
+    PREFIX c4o: &lt;http://purl.org/spar/c4o/&gt;<br>
+    PREFIX cito: &lt;http://purl.org/spar/cito&gt;<br>
+    PREFIX cnt: &lt;http://www.w3.org/2011/content#&gt;<br>
+    PREFIX oa: &lt;http://www.w3.org/ns/oa#&gt;<br>
+    PREFIX per: &lt;http://data.semanticweb.org/person/&gt;</p>
+
+<p>### CQ1</p>
+
+<p>Which papers directly extend other papers?</p>
+
+<p>    SELECT ?citingPaper ?citedPaper<br>
+    WHERE {<br>
+        ?citingPaper cito:extends ?citedPaper .<br>
+    }</p>
+
+<p>### CQ2</p>
+
+<p>What are the reified citations originated by a specific paper, and what are their citation functions?</p>
+
+<p>    SELECT ?citation ?citedPaper ?characterization<br>
+    WHERE {<br>
+        ?citation a cito:Citation ;<br>
+            cito:hasCitingEntity :paper-a ;<br>
+            cito:hasCitedEntity ?citedPaper ;<br>
+            cito:hasCitationCharacterization ?characterization .<br>
+    }</p>
+
+<p>### CQ3</p>
+
+<p>What is the text of the motivational comment associated with a citation?</p>
+
+<p>    SELECT ?citation ?commentText<br>
+    WHERE {<br>
+        ?annotation a oa:Annotation ;<br>
+            oa:motivatedBy oa:commenting ;<br>
+            oa:hasTarget ?citation ;<br>
+            oa:hasBody ?comment .<br>
+        <br>
+        ?comment a cnt:ContentAsText ;<br>
+            cnt:chars ?commentText .<br>
+    }</p>
+
+<p>### CQ4</p>
+
+<p>Which in-text reference pointers have been annotated by a specific agent?</p>
+
+<p>    SELECT ?pointer ?textValue<br>
+    WHERE {<br>
+        ?annotation a oa:Annotation ;<br>
+            oa:annotatedBy per:silvio-peroni ;<br>
+            oa:hasTarget ?pointer .<br>
+        <br>
+        ?pointer a c4o:InTextReferencePointer ;<br>
+            c4o:hasContent ?textValue .<br>
+    }</p>
+
+<p>### CQ5</p>
+
+<p>Which citations are linked to an in-text reference pointer, and what are the papers involved?</p>
+
+<p>    SELECT ?pointer ?citation ?citingPaper ?citedPaper<br>
+    WHERE {<br>
+        ?annotation a oa:Annotation ;<br>
+            oa:hasTarget ?pointer ;<br>
+            oa:hasBody ?citation .<br>
+        <br>
+        ?pointer a c4o:InTextReferencePointer .<br>
+        <br>
+        ?citation a cito:Citation ;<br>
+            cito:hasCitingEntity ?citingPaper ;<br>
+            cito:hasCitedEntity ?citedPaper .<br>
+    }</p>
+
+<p>    </p></dd>
+  <dt>dcterms:issued</dt>
+  <dd><p>2017-10-30</p></dd>
+  <dt>dcterms:license</dt>
+  <dd><a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank">https://creativecommons.org/licenses/by/4.0/legalcode</a></dd>
+  <dt>dcterms:modified</dt>
+  <dd><p>2026-09-03</p></dd>
+  <dt>dcterms:publisher</dt>
+  <dd><a href="https://ror.org/00wb4mk85" target="_blank">https://ror.org/00wb4mk85</a></dd>
+  <dt>dcterms:source</dt>
+  <dd><a href="https://github.com/SPAROntologies/cito/blob/master/docs/cq.md" target="_blank">https://github.com/SPAROntologies/cito/blob/master/docs/cq.md</a></dd>
+  <dt>foaf:logo</dt>
+  <dd><a href="https://github.com/SPAROntologies/cito/blob/master/spar.png" target="_blank">https://github.com/SPAROntologies/cito/blob/master/spar.png</a></dd>
+  <dt>owl:backwardCompatibleWith</dt>
+  <dd><a href="http://purl.org/spar/cito/2026-06-22" target="_blank">http://purl.org/spar/cito/2026-06-22</a></dd>
   <dt>owl:imports</dt>
   <dd><a href="http://www.ontologydesignpatterns.org/cp/owl/situation.owl" target="_blank">http://www.ontologydesignpatterns.org/cp/owl/situation.owl</a></dd>
   <dt>owl:priorVersion</dt>
-  <dd><a href="http://imageweb.zoo.ox.ac.uk/pub/2009/citobase/cito-20100528-1.6/cito-content/cito.owl" target="_blank">http://imageweb.zoo.ox.ac.uk/pub/2009/citobase/cito-20100528-1.6/cito-content/cito.owl</a></dd>
-  <dd><a href="https://svn.code.sf.net/p/sempublishing/code/CiTO/2014-05-22-cito-2_6_3.owl" target="_blank">https://svn.code.sf.net/p/sempublishing/code/CiTO/2014-05-22-cito-2_6_3.owl</a></dd>
+  <dd><a href="http://purl.org/spar/cito/2026-06-22" target="_blank">http://purl.org/spar/cito/2026-06-22</a></dd>
+  <dt>owl:versionIRI</dt>
+  <dd><a href="http://purl.org/spar/cito/2026-09-03" target="_blank">http://purl.org/spar/cito/2026-09-03</a></dd>
   <dt>owl:versionInfo</dt>
-  <dd><p>2.6.3</p></dd>
+  <dd><p>2.9.0</p></dd>
   <dt>rdf:type</dt>
   <dd><a href="http://www.w3.org/2002/07/owl#Ontology" target="_blank">http://www.w3.org/2002/07/owl#Ontology</a></dd>
-  <dt>rdfs:comment</dt>
-  <dd><p>CiTO, the Citation Typing Ontology, is an ontology for the characterization of citations, both factually and rhetorically.  It forms part of SPAR, a suite of Semantic Publishing and Referencing Ontologies.  Other SPAR ontologies are described at http://purl.org/spar/.</p></dd>
-  <dd><p>This ontology is available at http://purl.org/spar/cito/, and uses the namespace prefix cito.</p></dd>
+  <dt>rdfs:label</dt>
+  <dd><p>Citation Typing Ontology (CiTO)</p></dd>
+  <dt>rdfs:seeAlso</dt>
+  <dd><a href="http://www.sparontologies.net/ontologies/cito" target="_blank">http://www.sparontologies.net/ontologies/cito</a></dd>
+  <dt>schema1:codeRepository</dt>
+  <dd><a href="https://github.com/SPAROntologies/cito" target="_blank">https://github.com/SPAROntologies/cito</a></dd>
+  <dt>schema1:image</dt>
+  <dd><a href="https://github.com/SPAROntologies/cito/blob/master/docs/current/cito.png" target="_blank">https://github.com/SPAROntologies/cito/blob/master/docs/current/cito.png</a></dd>
+  <dt>schema1:includedInDataCatalog</dt>
+  <dd><a href="https://fairsharing.org/" target="_blank">https://fairsharing.org/</a></dd>
+  <dt>schema1:keywords</dt>
+  <dd><p>bibliometrics</p></dd>
+  <dd><p>citation networks</p></dd>
+  <dd><p>scholarly publishing</p></dd>
+  <dd><p>scientometrics</p></dd>
+  <dd><p>semantic publishing</p></dd>
+  <dt>vann:preferredNamespacePrefix</dt>
+  <dd><p>cito</p></dd>
+  <dt>vann:preferredNamespaceUri</dt>
+  <dd><a href="http://purl.org/spar/cito/" target="_blank">http://purl.org/spar/cito/</a></dd>
 </dl>
                 
 
@@ -522,7 +697,7 @@ Added examples for each citation type (i.e., all the subproperties of cito:cites
                   
 
                       <dt>Triples</dt>
-                      <dd>500</dd>
+                      <dd>972</dd>
 
                   
 
@@ -531,24 +706,6 @@ Added examples for each citation type (i.e., all the subproperties of cito:cites
                   
 
                       <dt>Classes</dt>
-                      <dd>1</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Properties</dt>
-                      <dd>103</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Annotation Properties</dt>
                       <dd>10</dd>
 
                   
@@ -557,8 +714,26 @@ Added examples for each citation type (i.e., all the subproperties of cito:cites
 
                   
 
+                      <dt>Properties</dt>
+                      <dd>130</dd>
+
+                  
+
+                    
+
+                  
+
+                      <dt>Annotation Properties</dt>
+                      <dd>28</dd>
+
+                  
+
+                    
+
+                  
+
                       <dt>Object Properties</dt>
-                      <dd>93</dd>
+                      <dd>99</dd>
 
                   
 
@@ -567,7 +742,7 @@ Added examples for each citation type (i.e., all the subproperties of cito:cites
                   
 
                       <dt>Datatype Properties</dt>
-                      <dd>0</dd>
+                      <dd>3</dd>
 
                   
 
@@ -622,20 +797,20 @@ Added examples for each citation type (i.e., all the subproperties of cito:cites
                  <dl class="-dl-horizontal" style="--margin-left: -100px;">
 
                  
-                     <dt><span class="label label-info"></span></dt>
-                     <dd><a href="http://purl.org/spar/cito/" target="_blank">http://purl.org/spar/cito/</a></dd>
-
-                 
-                     <dt><span class="label label-info">cito</span></dt>
-                     <dd><a href="http://purl.org/spar/cito/cito:" target="_blank">http://purl.org/spar/cito/cito:</a></dd>
+                     <dt><span class="label label-info">bibo</span></dt>
+                     <dd><a href="http://purl.org/ontology/bibo/" target="_blank">http://purl.org/ontology/bibo/</a></dd>
 
                  
                      <dt><span class="label label-info">dc</span></dt>
                      <dd><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></dd>
 
                  
-                     <dt><span class="label label-info">discourse-relationships</span></dt>
-                     <dd><a href="http://purl.org/swan/2.0/discourse-relationships/" target="_blank">http://purl.org/swan/2.0/discourse-relationships/</a></dd>
+                     <dt><span class="label label-info">dcterms</span></dt>
+                     <dd><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></dd>
+
+                 
+                     <dt><span class="label label-info">foaf</span></dt>
+                     <dd><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></dd>
 
                  
                      <dt><span class="label label-info">owl</span></dt>
@@ -650,8 +825,20 @@ Added examples for each citation type (i.e., all the subproperties of cito:cites
                      <dd><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></dd>
 
                  
-                     <dt><span class="label label-info">sit</span></dt>
-                     <dd><a href="http://www.ontologydesignpatterns.org/cp/owl/situation.owl#" target="_blank">http://www.ontologydesignpatterns.org/cp/owl/situation.owl#</a></dd>
+                     <dt><span class="label label-info">schema1</span></dt>
+                     <dd><a href="http://schema.org/" target="_blank">http://schema.org/</a></dd>
+
+                 
+                     <dt><span class="label label-info">skos</span></dt>
+                     <dd><a href="http://www.w3.org/2004/02/skos/core#" target="_blank">http://www.w3.org/2004/02/skos/core#</a></dd>
+
+                 
+                     <dt><span class="label label-info">vann</span></dt>
+                     <dd><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></dd>
+
+                 
+                     <dt><span class="label label-info">vs</span></dt>
+                     <dd><a href="http://www.w3.org/2003/06/sw-vocab-status/ns#" target="_blank">http://www.w3.org/2003/06/sw-vocab-status/ns#</a></dd>
 
                  
                      <dt><span class="label label-info">xsd</span></dt>
@@ -697,7 +884,7 @@ Added examples for each citation type (i.e., all the subproperties of cito:cites
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:26 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:04:56 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

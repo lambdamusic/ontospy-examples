@@ -328,12 +328,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -499,17 +499,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                 <ul>
                     
 
-                        <li><a href="entities-tree-properties.html">owl:ObjectProperty</a>
+                        
+
+                        <li>
+
+                          <a href="prop-timeintervalin.html" title="'interval in' - If a proper interval T1 is intervalIn another proper interval T2, then the beginning of T1 is after the beginning..">time:intervalIn</a>
 
                           <ul>
-                            <li><a style="font-weight: bold;" title="'intervalStarts'">time:intervalStarts</a>
 
+                            <li><a style="font-weight: bold;" title="'interval starts' - If a proper interval T1 is intervalStarts another proper interval T2, then the beginning of T1 is coincident with the..">time:intervalStarts</a>
                             
                               </li>
 
                           </ul>
 
-                        </li>
+                          </li>
+                        
+
                     
 
                 </ul>
@@ -554,7 +560,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 intervalStarts
+                 interval starts
              </div>
            </div>
             </div></div>
@@ -562,12 +568,43 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
             
+            <div class="row"><div class="col-md-12">
+              <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+
+                <p>If a proper interval T1 is intervalStarts another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is before the end of T2.</p>
+            </div>
+          </div>
+           </div></div>
+           
 
     
     
 
 
 
+
+            
+
+                    <div class="row"><div class="col-md-12">
+                      <div class="panel panel-default">
+                    <div class="panel-heading">
+                      <h3 class="panel-title">Inherits from</h3>
+                    </div>
+                    <div class="panel-body">
+                      <ul class="entity-list">
+
+                    
+                            <li><a href="prop-timeintervalin.html" title="http://www.w3.org/2006/time#intervalIn">time:intervalIn</a></li>
+                    
+
+                      </ul>
+                    </div>
+                  </div>
+                   </div></div>
 
             
 
@@ -636,10 +673,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                     <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">intervalStarts</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">ObjectProperty</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"interval starts"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"intervalo empieza"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"If a proper interval T1 is intervalStarts another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is before the end of T2."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Si un intervalo propio T1 empieza otro intervalo propio T2, entonces del principio de T1 con el principio de T2, y el final de T1 es anterior al final de T2."</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="p">:</span><span class="nt">ProperInterval</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="p">:</span><span class="nt">ProperInterval</span> <span class="p">.</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="p">:</span><span class="nt">ProperInterval</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subPropertyOf</span> <span class="p">:</span><span class="nt">intervalIn</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">inverseOf</span> <span class="p">:</span><span class="nt">intervalStartedBy</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"If a proper interval T1 is intervalStarts another proper interval T2, then the beginning of T1 is coincident with the beginning of T2, and the end of T1 is before the end of T2."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Si un intervalo propio T1 empieza otro intervalo propio T2, entonces del principio de T1 con el final de T2, y el final de T1 es anterior al final de T2."</span><span class="o">@</span><span class="ge">es</span> <span class="p">.</span>
 </pre></div>
 
 
@@ -678,7 +724,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

@@ -316,19 +316,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#cachedSource">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:cachedSource">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (29)</a>
           </li>
         
 
@@ -454,7 +454,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <a href="entities-tree-properties.html">Properties</a>
     </li>
       <li class="active">
-            oa:#cachedSource
+            oa:cachedSource
         </li>
   </ol>
 
@@ -478,7 +478,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
             <h1>
 
-                oa:#cachedSource
+                oa:cachedSource
                 
                     <small class="label label-info label-xs ">leaf node</small>
                   
@@ -494,10 +494,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                 <ul>
                     
 
-                        <li><a href="entities-tree-properties.html">owl:ObjectProperty</a>
+                        <li><a href="entities-tree-properties.html">rdf:Property</a>
 
                           <ul>
-                            <li><a style="font-weight: bold;" title="'cachedSource' - A link to a copy of the Source resource&#39;s representation appropriate for the Annotation, typically a copy of the original..">oa:#cachedSource</a>
+                            <li><a style="font-weight: bold;" title="'cachedSource' - A object of the relationship is a copy of the Source resource&#39;s representation, appropriate for the Annotation.">oa:cachedSource</a>
 
                             
                               </li>
@@ -533,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                <h3 class="panel-title">Type</h3>
              </div>
              <div class="panel-body">
-                 <code>owl:ObjectProperty</code>
+                 <code>rdf:Property</code>
              </div>
            </div>
             </div></div>
@@ -564,7 +564,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             </div>
             <div class="panel-body">
 
-                <p>A link to a copy of the Source resource&#39;s representation appropriate for the Annotation, typically a copy of the original at the time that the Annotation was created</p>
+                <p>A object of the relationship is a copy of the Source resource&#39;s representation, appropriate for the Annotation.</p>
             </div>
           </div>
            </div></div>
@@ -600,7 +600,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                      
                          
                          
-                              <a href="class-oatimestate.html" title="http://www.w3.org/ns/oa#TimeState">oa:#TimeState</a>
+                              <a href="class-oatimestate.html" title="http://www.w3.org/ns/oa#TimeState">oa:TimeState</a>
                            
                            
                          
@@ -609,7 +609,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                    </td>
 
                     <td>
-                      oa:#cachedSource
+                      oa:cachedSource
                     </td>
 
                     <td>
@@ -635,12 +635,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                 
 
                     <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">oa:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/oa#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdf:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="nn">oa</span><span class="p">:</span><span class="nt">cachedSource</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">ObjectProperty</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"cachedSource"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A link to a copy of the Source resource's representation appropriate for the Annotation, typically a copy of the original at the time that the Annotation was created"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="nn">oa</span><span class="p">:</span><span class="nt">cachedSource</span> <span class="kt">a</span> <span class="nn">rdf</span><span class="p">:</span><span class="nt">Property</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"cachedSource"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A object of the relationship is a copy of the Source resource's representation, appropriate for the Annotation."</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">oa</span><span class="p">:</span><span class="nt">TimeState</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">.</span>
 </pre></div>
@@ -681,7 +681,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:03 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

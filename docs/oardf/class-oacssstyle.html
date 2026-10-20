@@ -319,19 +319,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#CssStyle">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:CssStyle">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (29)</a>
           </li>
         
 
@@ -448,7 +448,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <a href="entities-tree-classes.html">Classes</a>
     </li>
       <li class="active">
-            oa:#CssStyle
+            oa:CssStyle
         </li>
   </ol>
 
@@ -475,7 +475,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
     <h1>
-      oa:#CssStyle
+      oa:CssStyle
       
         <small class="label label-info label-xs">leaf node</small>
       
@@ -490,9 +490,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             
               <li>
-                <a href="class-oastyle.html" title="'Style' - A resource which describes the style in which the selection or resource should be rendered, indicated with oa:styledBy from an..">oa:#Style</a>
+                <a href="class-oastyle.html" title="'Style' - A Style describes the intended styling of a resource as applied to the particular Annotation, and thus provides the information..">oa:Style</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'CssStyle' - A resource which describes styles for resources participating in the Annotation using CSS. Specific Resources MAY be assigned a CSS..">oa:#CssStyle</a>
+                    <li><a style="font-weight: bold;" title="'CssStyle' - A resource which describes styles for resources participating in the Annotation using CSS.">oa:CssStyle</a>
                     
                   </li>
                 </ul>
@@ -546,10 +546,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             </div>
             <div class="panel-body">
               <p>A resource which describes styles for resources participating in the Annotation using CSS.</p>
-
-<p>Specific Resources MAY be assigned a CSS style class using oa:styleClass.</p>
-
-<p>The CSS resource MAY have its own dereferencable URI that provides the information. For example, &#34;Style1&#34; in the diagram below might actually have the URI &#34;http://www.example.com/styles/annotations.css&#34;. It MAY be embedded within the Annotation using the inline constructions described in Embedding Resources.</p>
             </div>
           </div>
         </div>
@@ -573,7 +569,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <ul class="entity-list">
               
                 
-                  <li><a href="class-oastyle.html" title="http://www.w3.org/ns/oa#Style">oa:#Style</a></li>
+                  <li><a href="class-oastyle.html" title="http://www.w3.org/ns/oa#Style">oa:Style</a></li>
                 
               
               </ul>
@@ -601,10 +597,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Usage</h3>
             </div>
             <div class="panel-body" style="overflow: auto;">
-              <p>Instances of oa:#CssStyle can have the following properties:</p>
+              <p>Instances of oa:CssStyle can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7080">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7166">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -631,16 +627,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <div class="panel-body implementation-panel">
             
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">oa:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/oa#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="nn">oa</span><span class="p">:</span><span class="nt">CssStyle</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"CssStyle"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"""A resource which describes styles for resources participating in the Annotation using CSS.</span>
-
-<span class="s">Specific Resources MAY be assigned a CSS style class using oa:styleClass.</span>
-
-<span class="s">The CSS resource MAY have its own dereferencable URI that provides the information. For example, "Style1" in the diagram below might actually have the URI "http://www.example.com/styles/annotations.css". It MAY be embedded within the Annotation using the inline constructions described in Embedding Resources."""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="nn">oa</span><span class="p">:</span><span class="nt">CssStyle</span> <span class="kt">a</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"CssStyle"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A resource which describes styles for resources participating in the Annotation using CSS."</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">oa</span><span class="p">:</span><span class="nt">Style</span> <span class="p">.</span>
 </pre></div>
@@ -672,7 +663,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:03 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > http://www.co-ode.org/ontologies/pizza/pizza.owl</title>
+		<title>Ontospy > http://www.co-ode.org/ontologies/pizza</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -283,7 +283,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">http://www.co-ode.org/ontologies/pizza/pizza.owl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">http://www.co-ode.org/ontologies/pizza</code></a></li>
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -336,7 +336,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (8)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (16)</a>
           </li>
         
 
@@ -497,7 +497,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <li>
                 <a href="class-pizzaowlnamedpizza.html" title="'PizzaComUmNome' - A pizza that can be found on a pizza menu">pizza.owl:NamedPizza</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'AmericanaPicante'">pizza.owl:AmericanHot</a>
+                    <li><a style="font-weight: bold;" title="'AmericanHot'">pizza.owl:AmericanHot</a>
                     
                   </li>
                 </ul>
@@ -533,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">Label</h3>
           </div>
           <div class="panel-body">
-            AmericanaPicante
+            AmericanHot
           </div>
           </div>
         </div>
@@ -598,7 +598,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <p>Instances of pizza.owl:AmericanHot can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7579 7536 7515">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7680 7637 7616">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -628,54 +628,37 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdf:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">AmericanHot</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"AmericanaPicante"</span><span class="o">@</span><span class="ge">pt</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"AmericanHot"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"AmericanaPicante"</span><span class="o">@</span><span class="ge">pt</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">allValuesFrom</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-                    <span class="nn">owl</span><span class="p">:</span><span class="nt">unionOf</span> <span class="p">(</span> <span class="p">:</span><span class="nt">MozzarellaTopping</span> <span class="p">:</span><span class="nt">PeperoniSausageTopping</span> <span class="p">:</span><span class="nt">JalapenoPepperTopping</span> <span class="p">:</span><span class="nt">TomatoTopping</span> <span class="p">:</span><span class="nt">HotGreenPepperTopping</span> <span class="p">)</span> <span class="p">]</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">],</span>
-        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">hasValue</span> <span class="p">:</span><span class="nt">America</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasCountryOfOrigin</span> <span class="p">],</span>
-        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">someValuesFrom</span> <span class="p">:</span><span class="nt">HotGreenPepperTopping</span> <span class="p">],</span>
-        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">someValuesFrom</span> <span class="p">:</span><span class="nt">JalapenoPepperTopping</span> <span class="p">],</span>
-        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">someValuesFrom</span> <span class="p">:</span><span class="nt">MozzarellaTopping</span> <span class="p">],</span>
-        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">someValuesFrom</span> <span class="p">:</span><span class="nt">PeperoniSausageTopping</span> <span class="p">],</span>
         <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">someValuesFrom</span> <span class="p">:</span><span class="nt">TomatoTopping</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">allValuesFrom</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+                    <span class="nn">owl</span><span class="p">:</span><span class="nt">unionOf</span> <span class="p">(</span> <span class="p">:</span><span class="nt">HotGreenPepperTopping</span> <span class="p">:</span><span class="nt">JalapenoPepperTopping</span> <span class="p">:</span><span class="nt">MozzarellaTopping</span> <span class="p">:</span><span class="nt">PeperoniSausageTopping</span> <span class="p">:</span><span class="nt">TomatoTopping</span> <span class="p">)</span> <span class="p">]</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">someValuesFrom</span> <span class="p">:</span><span class="nt">HotGreenPepperTopping</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">hasValue</span> <span class="p">:</span><span class="nt">America</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasCountryOfOrigin</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">someValuesFrom</span> <span class="p">:</span><span class="nt">MozzarellaTopping</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">someValuesFrom</span> <span class="p">:</span><span class="nt">JalapenoPepperTopping</span> <span class="p">],</span>
         <span class="p">:</span><span class="nt">NamedPizza</span> <span class="p">;</span>
-    <span class="nn">owl</span><span class="p">:</span><span class="nt">disjointWith</span> <span class="p">:</span><span class="nt">American</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Cajun</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Capricciosa</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Caprina</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Fiorentina</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">FourSeasons</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">FruttiDiMare</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Giardiniera</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">LaReine</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Margherita</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Mushroom</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Napoletana</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Parmense</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">PolloAdAstra</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">PrinceCarlo</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">QuattroFormaggi</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Rosa</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Siciliana</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">SloppyGiuseppe</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Soho</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">UnclosedPizza</span><span class="p">,</span>
-        <span class="p">:</span><span class="nt">Veneziana</span> <span class="p">.</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">altLabel</span> <span class="s">"American Hot"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"American Hot Pizza"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"American Hot"</span><span class="o">@</span><span class="ge">en</span> <span class="p">.</span>
 </pre></div>
 
             
@@ -705,7 +688,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:04 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

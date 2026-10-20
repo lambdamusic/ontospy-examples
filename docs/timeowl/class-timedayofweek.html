@@ -331,12 +331,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -495,7 +495,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             <li><a href="entities-tree-classes.html">owl:Thing</a>
               <ul>
-                <li><a style="font-weight: bold;" title="'DayOfWeek'">time:DayOfWeek</a>
+                <li><a style="font-weight: bold;" title="'Day of week' - The day of week">time:DayOfWeek</a>
                   
                 </li>
               </ul>
@@ -530,7 +530,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">Label</h3>
           </div>
           <div class="panel-body">
-            DayOfWeek
+            Day of week
           </div>
           </div>
         </div>
@@ -539,6 +539,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
     
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+              <p>The day of week</p>
+            </div>
+          </div>
+        </div>
+      </div>
     
 
     
@@ -570,7 +583,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <p>Instances of time:DayOfWeek can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12036">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12145">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -598,10 +611,32 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdf:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">DayOfWeek</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">owl</span><span class="p">:</span><span class="nt">oneOf</span> <span class="p">(</span> <span class="p">:</span><span class="nt">Sunday</span> <span class="p">:</span><span class="nt">Monday</span> <span class="p">:</span><span class="nt">Tuesday</span> <span class="p">:</span><span class="nt">Wednesday</span> <span class="p">:</span><span class="nt">Thursday</span> <span class="p">:</span><span class="nt">Friday</span> <span class="p">:</span><span class="nt">Saturday</span> <span class="p">)</span> <span class="p">.</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Day of week"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"día de la semana"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"The day of week"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"El día de la semana"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Thing</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">changeNote</span> <span class="s">"""Remove enumeration from definition, in order to allow other days to be used when required in other calendars. </span>
+<span class="s">NOTE: existing days are still present as members of the class, but the class membership is now open. </span>
+
+<span class="s">In the original OWL-Time the following constraint appeared: </span>
+<span class="s">  owl:oneOf (</span>
+<span class="s">      time:Monday</span>
+<span class="s">      time:Tuesday</span>
+<span class="s">      time:Wednesday</span>
+<span class="s">      time:Thursday</span>
+<span class="s">      time:Friday</span>
+<span class="s">      time:Saturday</span>
+<span class="s">      time:Sunday</span>
+<span class="s">    ) ;"""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"The day of week"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"El día de la semana"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">note</span> <span class="s">"Membership of the class :DayOfWeek is open, to allow for alternative week lengths and different day names."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"La pertenencia a la clase 'día de la semana' está abierta, para permitir longitudes de semana alternativas y diferentes nombres de días."</span><span class="o">@</span><span class="ge">es</span> <span class="p">.</span>
 </pre></div>
 
             
@@ -631,7 +666,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

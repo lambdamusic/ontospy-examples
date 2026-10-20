@@ -12,32 +12,42 @@ python -m ontospy.scripts.export_all -i path/to/ontospy-examples/rdf -o path/to/
 
 ## Sources
 
-The files added in October 2026, and where they come from (all published under open licences by their maintainers):
+The files added or updated in October 2026, and where they come from (all published under open licences by their maintainers):
 
 | File | Ontology | Source |
 |---|---|---|
 | `bfo-2020-core.ttl` | Basic Formal Ontology 2020 (ISO/IEC 21838-2) | [BFO-ontology/BFO-2020](https://github.com/BFO-ontology/BFO-2020) |
 | `brick-1.4.4.ttl` | Brick 1.4.4, buildings and their equipment, points and sensors: OWL classes that are also SHACL node shapes, at scale (1,794 classes, 2,219 shapes) | [Brick](https://brickschema.org/schema/1.4.4/Brick.ttl) |
+| `cidoc-crm-7.1.3.ttl` | CIDOC CRM 7.1.3 (ISO 21127:2023), the official RDFS implementation, Turtle encoding (replaces Erlangen CRM 150929, i.e. CRM 6.2) | [CIDOC CRM SIG](https://gitlab.isl.ics.forth.gr/cidoc-crm/cidoc_crm_rdf/-/blob/master/7.1.3/other_encodings/CIDOC_CRM_v7.1.3.ttl) |
+| `cito.rdf` | CiTO 2.9.0 (2026-09-03) | [SPAR Ontologies](http://purl.org/spar/cito) |
 | `coar-resource-types.nt` | COAR Resource Types 3.2 (SKOS) | [coar-repositories/coar-vocabularies-website](https://github.com/coar-repositories/coar-vocabularies-website) |
 | `dcat3.ttl` | Data Catalog Vocabulary (DCAT) 3 | [W3C](https://www.w3.org/ns/dcat3.ttl) |
 | `dcterms.ttl` | DCMI Metadata Terms | [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) |
-| `fibo-be.ttl` | FIBO Business Entities, merged into one file (without the regional `AllBE-*` aggregators) | [edmcouncil/fibo](https://github.com/edmcouncil/fibo/tree/master/BE) |
+| `dolce-basic-3.5.owl` | DOLCE-basic 3.5 (ISO/IEC 21838-3:2023), marked beta by its maintainers (replaces DOLCE-Lite 397) | [appliedontolab/DOLCE](https://github.com/appliedontolab/DOLCE/blob/main/OWL/DOLCEbasic.owl) |
+| `fabio.rdf` | FaBiO 2.3.1 (2026-09-03) | [SPAR Ontologies](http://purl.org/spar/fabio) |
+| `fibo-be.ttl` | FIBO Business Entities, release 2026Q2: its 45 modules merged into one file (without the regional `AllBE-*` aggregators) | [edmcouncil/fibo](https://github.com/edmcouncil/fibo/tree/master/BE) |
+| `frbr.rdf` | Essential FRBR in OWL 2 DL 1.1.0 (2026-08-14) | [SPAR Ontologies](http://purl.org/spar/frbr) |
 | `geosparql-1.1.ttl` | OGC GeoSPARQL 1.1 | [opengeospatial/ogc-geosparql](https://github.com/opengeospatial/ogc-geosparql/blob/1.1.0-ghpages/geosparql11/geo.ttl) (branch `1.1.0-ghpages`) |
+| `oa.rdf` | W3C Web Annotation Vocabulary, Recommendation 2017 (replaces the 2013 Open Annotation draft) | [W3C](https://www.w3.org/ns/oa.rdf) |
 | `odrl.ttl` | ODRL Information Model 2.2 | [W3C](https://www.w3.org/ns/odrl/2/) |
 | `org.ttl` | The Organization Ontology | [W3C](https://www.w3.org/ns/org) |
+| `pizza.ttl` | Pizza 2.0, converted to Turtle from the RDF/XML original (same triples) | [Protégé](https://protege.stanford.edu/ontologies/pizza/pizza.owl) |
 | `prov-o.ttl` | PROV-O | [W3C](https://www.w3.org/ns/prov-o) |
 | `qudt-shacl-3.5.2.ttl` | QUDT 3.5.2 schema, SHACL version: classes that are also node shapes, with named property shapes | [QUDT](https://qudt.org/3.5.2/schema/shacl/qudt) |
 | `schemaorg-30.1.ttl` | Schema.org 30.1 (`https://schema.org/` namespace), 1,038 types and 1,694 properties | [schema.org](https://schema.org/version/latest/schemaorg-current-https.ttl) (released 2026-09-16) |
 | `skos.rdf` | SKOS | [W3C](http://www.w3.org/2004/02/skos/core) |
 | `sosa.ttl`, `ssn.ttl` | SOSA and SSN | [W3C/OGC](https://www.w3.org/ns/ssn/) |
 | `spdx-3.0.1.ttl` | SPDX 3.0.1 model (ISO/IEC 5962), OWL classes and SHACL shapes in one file, with prefixes named after the profiles (`core:`, `software:`...) instead of `ns1:`, `ns2:`... | [SPDX](https://spdx.org/rdf/3.0.1/spdx-model.ttl) |
+| `time.owl` | OWL-Time, W3C Recommendation 2017, RDF/XML (replaces the 2006 draft) | [W3C](https://www.w3.org/2006/time.rdf) |
 
 ## Changelog
 
-- **2026-10-20**: regenerated with Ontospy 2.7, now 35 ontologies.
-    - Added schema.org 30.1 and Brick 1.4.4, see Sources above. They were too large before: each page repeated the sidebar's list of every entity, and each class page the properties of all its superclasses, which Ontospy 2.7 writes once instead (`sidebar.js`, `usage.js`). With 2.6, Brick alone came to 1.6 GB, over GitHub Pages' 1 GB limit; now 141 MB, and schema.org 64 MB. The whole site is 327 MB, from 307 MB for 33 ontologies.
+- **2026-10-20**: regenerated with Ontospy 2.7, now 35 ontologies (331 MB).
+    - Added schema.org 30.1 and Brick 1.4.4, see Sources above. They were too large before: each page repeated the sidebar's list of every entity, and each class page the properties of all its superclasses, which Ontospy 2.7 writes once instead (`sidebar.js`, `usage.js`). With 2.6, Brick alone came to 1.6 GB, over GitHub Pages' 1 GB limit; now 141 MB, and schema.org 64 MB.
     - The statistics pages show the hierarchy and the density of the classes, properties and concepts, with a drawer for each entity's details.
     - The sidebar and the class pages' Usage tables need JavaScript.
+    - Updated nine sources to their current versions, see Sources above: CIDOC CRM 7.1.3 (from Erlangen CRM / CRM 6.2), the W3C Web Annotation Vocabulary (from the 2013 Open Annotation draft), OWL-Time 2017 (from the 2006 draft), DOLCE-basic 3.5 (from DOLCE-Lite 397), FaBiO 2.3.1, CiTO 2.9.0, FRBR 1.1.0, Pizza 2.0 and FIBO BE 2026Q2. CIDOC CRM's and DOLCE's pages have new addresses (`cidoc-crm-713ttl/`, `dolce-basic-35owl/`); the others keep theirs.
+    - Kept as they are, though no longer maintained or online: GoodRelations, the Springer Nature SciGraph and Nature ontologies, HuCit, Muninn naval, Semantic Bible and whisky.
 - **2026-10-19**: regenerated with Ontospy 2.6, now 33 ontologies.
     - Added two ontologies that ship with SHACL shapes, see Sources above: SPDX 3.0.1 and the QUDT 3.5.2 schema (SHACL version).
     - Removed the DCAT-AP 3 SHACL shapes: their targets are classes of other ontologies (DCAT, Dublin Core...), which aren't in the file, so the documentation had shapes only and little to browse.

@@ -316,19 +316,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#exact">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:exact">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (29)</a>
           </li>
         
 
@@ -454,7 +454,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <a href="entities-tree-properties.html">Properties</a>
     </li>
       <li class="active">
-            oa:#exact
+            oa:exact
         </li>
   </ol>
 
@@ -478,7 +478,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
             <h1>
 
-                oa:#exact
+                oa:exact
                 
                     <small class="label label-info label-xs ">leaf node</small>
                   
@@ -494,12 +494,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                 <ul>
                     
 
-                        <li><a href="entities-tree-properties.html">owl:DatatypeProperty</a>
+                        <li><a href="entities-tree-properties.html">rdf:Property</a>
 
                           <ul>
-                            <li><a style="font-weight: bold;" title="'exact' - A copy of the text which is being selected, after normalization.
-
-See oa:TextQuoteSelector.">oa:#exact</a>
+                            <li><a style="font-weight: bold;" title="'exact' - The object of the predicate is a copy of the text which is being selected, after normalization.">oa:exact</a>
 
                             
                               </li>
@@ -535,7 +533,7 @@ See oa:TextQuoteSelector.">oa:#exact</a>
                <h3 class="panel-title">Type</h3>
              </div>
              <div class="panel-body">
-                 <code>owl:DatatypeProperty</code>
+                 <code>rdf:Property</code>
              </div>
            </div>
             </div></div>
@@ -566,9 +564,7 @@ See oa:TextQuoteSelector.">oa:#exact</a>
             </div>
             <div class="panel-body">
 
-                <p>A copy of the text which is being selected, after normalization.</p>
-
-<p>See oa:TextQuoteSelector.</p>
+                <p>The object of the predicate is a copy of the text which is being selected, after normalization.</p>
             </div>
           </div>
            </div></div>
@@ -602,24 +598,24 @@ See oa:TextQuoteSelector.">oa:#exact</a>
                    <td>
                      
                      
-                         
-                         
-                              <a href="class-oaselector.html" title="http://www.w3.org/ns/oa#Selector">oa:#Selector</a>
-                           
-                           
-                         
-                         
+                         <a>owl:Thing</a> (inferred)
                      
                    </td>
 
                     <td>
-                      oa:#exact
+                      oa:exact
                     </td>
 
                     <td>
                       
                       
-                          <a>owl:Thing</a> (inferred)
+                          
+                          
+                               <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">xsd:string</a>
+                             
+                            
+                          
+                          
                       
                     </td>
             </table>
@@ -639,16 +635,15 @@ See oa:TextQuoteSelector.">oa:#exact</a>
                 
 
                     <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">oa:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/oa#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdf:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="nn">oa</span><span class="p">:</span><span class="nt">exact</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"exact"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"""A copy of the text which is being selected, after normalization.</span>
-
-<span class="s">See oa:TextQuoteSelector."""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="nn">oa</span><span class="p">:</span><span class="nt">Selector</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">.</span>
+<span class="nn">oa</span><span class="p">:</span><span class="nt">exact</span> <span class="kt">a</span> <span class="nn">rdf</span><span class="p">:</span><span class="nt">Property</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"exact"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"The object of the predicate is a copy of the text which is being selected, after normalization."</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">.</span>
 </pre></div>
 
 
@@ -687,7 +682,7 @@ See oa:TextQuoteSelector.">oa:#exact</a>
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:03 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

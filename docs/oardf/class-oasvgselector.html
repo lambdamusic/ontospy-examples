@@ -319,19 +319,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#SvgSelector">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:SvgSelector">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (29)</a>
           </li>
         
 
@@ -448,7 +448,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <a href="entities-tree-classes.html">Classes</a>
     </li>
       <li class="active">
-            oa:#SvgSelector
+            oa:SvgSelector
         </li>
   </ol>
 
@@ -475,7 +475,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
     <h1>
-      oa:#SvgSelector
+      oa:SvgSelector
       
         <small class="label label-info label-xs">leaf node</small>
       
@@ -490,9 +490,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             
               <li>
-                <a href="class-oaselector.html" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:#Selector</a>
+                <a href="class-oaselector.html" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:Selector</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'SvgSelector' - A Selector which selects an area specified as an SVG shape. The SVG document should either be retrievable by resolving..">oa:#SvgSelector</a>
+                    <li><a style="font-weight: bold;" title="'SvgSelector' - An SvgSelector defines an area through the use of the Scalable Vector Graphics [SVG] standard. This allows the user to..">oa:SvgSelector</a>
                     
                   </li>
                 </ul>
@@ -545,15 +545,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Description</h3>
             </div>
             <div class="panel-body">
-              <p>A Selector which selects an area specified as an SVG shape.</p>
-
-<p>The SVG document should either be retrievable by resolving the URI of this resource, or be included as an Embedded Resource using cnt:Content.</p>
-
-<p>It is RECOMMENDED that the document contain only a single shape element and that element SHOULD be one of: path, rect, circle, ellipse, polyline, polygon or g. The g element SHOULD ONLY be used to construct a multi-element group, for example to define a donut shape requiring an outer circle and a clipped inner circle.</p>
-
-<p>The dimensions of both the shape and the SVG canvas MUST be relative to the dimensions of the Source resource. For example, given an image which is 600 pixels by 400 pixels, and the desired section is a circle of 100 pixel radius at the center of the image, then the SVG element would be: &lt;circle cx=&#34;300&#34; cy=&#34;200&#34; r=&#34;100&#34;/&gt;</p>
-
-<p>It is NOT RECOMMENDED to include style information within the SVG element, nor Javascript, animation, text or other non shape oriented information. Clients SHOULD ignore such information if present.</p>
+              <p>An SvgSelector defines an area through the use of the Scalable Vector Graphics [SVG] standard. This allows the user to select a non-rectangular area of the content, such as a circle or polygon by describing the region using SVG. The SVG may be either embedded within the Annotation or referenced as an External Resource.</p>
             </div>
           </div>
         </div>
@@ -577,7 +569,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <ul class="entity-list">
               
                 
-                  <li><a href="class-oaselector.html" title="http://www.w3.org/ns/oa#Selector">oa:#Selector</a></li>
+                  <li><a href="class-oaselector.html" title="http://www.w3.org/ns/oa#Selector">oa:Selector</a></li>
                 
               
               </ul>
@@ -605,10 +597,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Usage</h3>
             </div>
             <div class="panel-body" style="overflow: auto;">
-              <p>Instances of oa:#SvgSelector can have the following properties:</p>
+              <p>Instances of oa:SvgSelector can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7092 7080">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7166">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -635,20 +627,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <div class="panel-body implementation-panel">
             
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">oa:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/oa#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="nn">oa</span><span class="p">:</span><span class="nt">SvgSelector</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"SvgSelector"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"""A Selector which selects an area specified as an SVG shape.</span>
-
-<span class="s">The SVG document should either be retrievable by resolving the URI of this resource, or be included as an Embedded Resource using cnt:Content.</span>
-
-<span class="s">It is RECOMMENDED that the document contain only a single shape element and that element SHOULD be one of: path, rect, circle, ellipse, polyline, polygon or g. The g element SHOULD ONLY be used to construct a multi-element group, for example to define a donut shape requiring an outer circle and a clipped inner circle.</span>
-
-<span class="s">The dimensions of both the shape and the SVG canvas MUST be relative to the dimensions of the Source resource. For example, given an image which is 600 pixels by 400 pixels, and the desired section is a circle of 100 pixel radius at the center of the image, then the SVG element would be: &lt;circle cx="300" cy="200" r="100"/&gt;</span>
-
-<span class="s">It is NOT RECOMMENDED to include style information within the SVG element, nor Javascript, animation, text or other non shape oriented information. Clients SHOULD ignore such information if present."""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="nn">oa</span><span class="p">:</span><span class="nt">SvgSelector</span> <span class="kt">a</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"SvgSelector"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"An SvgSelector defines an area through the use of the Scalable Vector Graphics [SVG] standard. This allows the user to select a non-rectangular area of the content, such as a circle or polygon by describing the region using SVG. The SVG may be either embedded within the Annotation or referenced as an External Resource."</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">oa</span><span class="p">:</span><span class="nt">Selector</span> <span class="p">.</span>
 </pre></div>
@@ -680,7 +663,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:03 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

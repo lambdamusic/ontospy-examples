@@ -319,19 +319,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#DataPositionSelector">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:DataPositionSelector">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (29)</a>
           </li>
         
 
@@ -448,7 +448,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <a href="entities-tree-classes.html">Classes</a>
     </li>
       <li class="active">
-            oa:#DataPositionSelector
+            oa:DataPositionSelector
         </li>
   </ol>
 
@@ -475,7 +475,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
     <h1>
-      oa:#DataPositionSelector
+      oa:DataPositionSelector
       
         <small class="label label-info label-xs">leaf node</small>
       
@@ -490,9 +490,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             
               <li>
-                <a href="class-oaselector.html" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:#Selector</a>
+                <a href="class-oaselector.html" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:Selector</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'DataPositionSelector' - A Selector which describes a range of data based on its start and end positions within the byte stream of..">oa:#DataPositionSelector</a>
+                    <li><a style="font-weight: bold;" title="'DataPositionSelector' - DataPositionSelector describes a range of data by recording the start and end positions of the selection in the stream. Position..">oa:DataPositionSelector</a>
                     
                   </li>
                 </ul>
@@ -545,13 +545,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Description</h3>
             </div>
             <div class="panel-body">
-              <p>A Selector which describes a range of data based on its start and end positions within the byte stream of the representation.</p>
-
-<p>Each DataPositionSelector MUST have exactly 1 oa:start property.</p>
-
-<p>Each TextPositionSelector MUST have exactly 1 oa:end property.</p>
-
-<p>See oa:TextPositionSelector for selection at normalized character level rather than bytestream level.</p>
+              <p>DataPositionSelector describes a range of data by recording the start and end positions of the selection in the stream. Position 0 would be immediately before the first byte, position 1 would be immediately before the second byte, and so on. The start byte is thus included in the list, but the end byte is not.</p>
             </div>
           </div>
         </div>
@@ -575,7 +569,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <ul class="entity-list">
               
                 
-                  <li><a href="class-oaselector.html" title="http://www.w3.org/ns/oa#Selector">oa:#Selector</a></li>
+                  <li><a href="class-oaselector.html" title="http://www.w3.org/ns/oa#Selector">oa:Selector</a></li>
                 
               
               </ul>
@@ -603,10 +597,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Usage</h3>
             </div>
             <div class="panel-body" style="overflow: auto;">
-              <p>Instances of oa:#DataPositionSelector can have the following properties:</p>
+              <p>Instances of oa:DataPositionSelector can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7092 7080">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7166">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -633,18 +627,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <div class="panel-body implementation-panel">
             
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">oa:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/oa#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="nn">oa</span><span class="p">:</span><span class="nt">DataPositionSelector</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"DataPositionSelector"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"""A Selector which describes a range of data based on its start and end positions within the byte stream of the representation.</span>
-
-<span class="s">Each DataPositionSelector MUST have exactly 1 oa:start property.</span>
-
-<span class="s">Each TextPositionSelector MUST have exactly 1 oa:end property.</span>
-
-<span class="s">See oa:TextPositionSelector for selection at normalized character level rather than bytestream level."""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="nn">oa</span><span class="p">:</span><span class="nt">DataPositionSelector</span> <span class="kt">a</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"DataPositionSelector"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"DataPositionSelector describes a range of data by recording the start and end positions of the selection in the stream. Position 0 would be immediately before the first byte, position 1 would be immediately before the second byte, and so on. The start byte is thus included in the list, but the end byte is not."</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">oa</span><span class="p">:</span><span class="nt">Selector</span> <span class="p">.</span>
 </pre></div>
@@ -676,7 +663,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:03 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

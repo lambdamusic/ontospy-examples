@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > http://www.co-ode.org/ontologies/pizza/pizza.owl</title>
+		<title>Ontospy > http://www.co-ode.org/ontologies/pizza</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -283,7 +283,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">http://www.co-ode.org/ontologies/pizza/pizza.owl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">http://www.co-ode.org/ontologies/pizza</code></a></li>
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -336,7 +336,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (8)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (16)</a>
           </li>
         
 
@@ -495,7 +495,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             <li><a href="entities-tree-classes.html">owl:Thing</a>
               <ul>
-                <li><a style="font-weight: bold;" title="'PizzaVegetarianaEquivalente1' - Any pizza that only has vegetarian toppings or no toppings is a VegetarianPizzaEquiv1. Should be inferred to be equivalent to..">pizza.owl:VegetarianPizzaEquivalent1</a>
+                <li><a style="font-weight: bold;" title="'VegetarianPizza1' - Any pizza that only has vegetarian toppings or no toppings is a VegetarianPizzaEquiv1. Should be inferred to be equivalent to..">pizza.owl:VegetarianPizzaEquivalent1</a>
                   
                 </li>
               </ul>
@@ -530,7 +530,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">Label</h3>
           </div>
           <div class="panel-body">
-            PizzaVegetarianaEquivalente1
+            VegetarianPizza1
           </div>
           </div>
         </div>
@@ -583,7 +583,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <p>Instances of pizza.owl:VegetarianPizzaEquivalent1 can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7515">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7616">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -613,14 +613,17 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdf:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">VegetarianPizzaEquivalent1</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"PizzaVegetarianaEquivalente1"</span><span class="o">@</span><span class="ge">pt</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"VegetarianPizza1"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"PizzaVegetarianaEquivalente1"</span><span class="o">@</span><span class="ge">pt</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"Any pizza that only has vegetarian toppings or no toppings is a VegetarianPizzaEquiv1. Should be inferred to be equivalent to VegetarianPizzaEquiv2.  Not equivalent to VegetarianPizza because PizzaTopping is not covering"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
     <span class="nn">owl</span><span class="p">:</span><span class="nt">equivalentClass</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">intersectionOf</span> <span class="p">(</span> <span class="p">:</span><span class="nt">Pizza</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
                         <span class="nn">owl</span><span class="p">:</span><span class="nt">allValuesFrom</span> <span class="p">:</span><span class="nt">VegetarianTopping</span> <span class="p">;</span>
-                        <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">]</span> <span class="p">)</span> <span class="p">]</span> <span class="p">.</span>
+                        <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hasTopping</span> <span class="p">]</span> <span class="p">)</span> <span class="p">]</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"Vegetarian Pizza1"</span><span class="o">@</span><span class="ge">en</span> <span class="p">.</span>
 </pre></div>
 
             
@@ -650,7 +653,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:04 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

@@ -328,12 +328,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -502,7 +502,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                         <li><a href="entities-tree-properties.html">owl:ObjectProperty</a>
 
                           <ul>
-                            <li><a style="font-weight: bold;" title="'unitType'">time:unitType</a>
+                            <li><a style="font-weight: bold;" title="'temporal unit type' - The temporal unit which provides the precision of a date-time value or scale of a temporal extent">time:unitType</a>
 
                             
                               </li>
@@ -535,10 +535,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <div class="row"><div class="col-md-12">
                <div class="panel panel-default">
              <div class="panel-heading">
-               <h3 class="panel-title">Type</h3>
+               <h3 class="panel-title">Types</h3>
              </div>
              <div class="panel-body">
-                 <code>owl:ObjectProperty</code>
+                 <code>owl:Class</code>, <code>owl:ObjectProperty</code>
              </div>
            </div>
             </div></div>
@@ -554,7 +554,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 unitType
+                 temporal unit type
              </div>
            </div>
             </div></div>
@@ -562,6 +562,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
             
+            <div class="row"><div class="col-md-12">
+              <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+
+                <p>The temporal unit which provides the precision of a date-time value or scale of a temporal extent</p>
+            </div>
+          </div>
+           </div></div>
+           
 
     
     
@@ -593,7 +605,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                      
                          
                          
-                              <a href="class-timedatetimedescription.html" title="http://www.w3.org/2006/time#DateTimeDescription">time:DateTimeDescription</a>
+                              <a>Blank node</a> (see implementation)
                            
                            
                          
@@ -635,10 +647,16 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
                     <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdf:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">unitType</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">ObjectProperty</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="p">:</span><span class="nt">DateTimeDescription</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"temporal unit type"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"tipo de unidad temporal"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"The temporal unit which provides the precision of a date-time value or scale of a temporal extent"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"La unidad de tiempo que proporciona la precisión de un valor fecha-hora o la escala de una extensión temporal."</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">domain</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">unionOf</span> <span class="p">(</span> <span class="p">:</span><span class="nt">GeneralDateTimeDescription</span> <span class="p">:</span><span class="nt">Duration</span> <span class="p">)</span> <span class="p">]</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="p">:</span><span class="nt">TemporalUnit</span> <span class="p">.</span>
 </pre></div>
 
@@ -678,7 +696,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

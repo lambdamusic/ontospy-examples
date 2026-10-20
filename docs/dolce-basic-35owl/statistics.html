@@ -1,0 +1,1254 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="../static/custom/favicon.ico">
+
+	
+		<title>Ontospy > https://w3id.org/DOLCE/OWL/DOLCEbasic</title>
+	
+
+    <!-- Bootstrap core CSS -->
+    <!-- <link href="../static/libs/bootstrap-3_3_7-dist/css/bootstrap.min.css" rel="stylesheet">  -->
+    <!-- Bootswatch:  -->
+    <!-- cerulean  | cyborg |  flatly |  lumen |  sandstone |   spacelab  |  yeti | cosmo |  darkly |  paper | simplex | superhero |  journal | readable  |   slate |  united -->
+    <link href="../static/libs/bootswatch3_2/readable/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/custom/css/simple-sidebar.css" rel="stylesheet">
+    <link href="../static/custom/css/familytree.css" rel="stylesheet">
+    <link href="../static/custom/css/tabletree.css" rel="stylesheet">
+
+    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+    <link href="../static/libs/bootstrap-3_3_7-dist/css/ie10-viewport-bug-workaround.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="../static/custom/css/sticky-footer-navbar.css" rel="stylesheet">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+<style type="text/css">
+
+  .lead-plus {font-size: 26.5px;}
+  .label-xs {font-size: 10px;}
+  .label-dark {background: #2c3e50; color: white; padding: 1px;}
+  .margin50 {margin-top: 50px; margin-bottom: 50px;}
+
+  .namespaces {background: #ced2d6; width: 100%;}
+
+
+  /*so that the d3plus tooltip panel doesnt cover the top banner*/
+  .navbar {z-index: 3000;}
+
+
+  .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
+  .page-header  {margin-top: 30px;}
+  #wrapper {margin-top: 50px;}
+
+  .implementation-panel {
+    overflow: auto;
+    /*max-height: 500px;*/
+  }
+
+  tr.table-classproperties {
+      /*background: #f5f5f5;*/
+  }
+  tr.table-classproperties th {
+      font-size: 80%;
+      font-weight: normal;
+  }
+
+
+  tr.table-inheritanceinfo {
+      /*background: #f5f5f5;*/
+      text-align: left;
+  }
+
+  tr.table-inheritanceinfo th {
+      font-size: 90%;
+      font-weight: normal;
+  }
+
+
+  .breadcrumb {
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+
+  .breadcrumb a {
+      text-transform: capitalize;
+  }
+  .breadcrumb li {
+      text-transform: none;
+      /*so to catch the uri @todo improve*/
+  }
+
+
+  .fromclass_link {
+    /*color: white;
+    text-decoration: underline;*/
+    /*background: #1c1e52;*/
+    color: inherit;
+    /*padding: 1px;*/
+  }
+
+		.mythumbnail {
+			display: block;
+			padding: 13px;
+			margin-bottom: 30px;
+			line-height: 13.428571;
+			background-color: #fff;
+			border: 1px solid #ddd;
+			border-radius: 30px;
+		}
+
+		.mythumbnail:hover {
+			background: lightyellow;
+			text-decoration: none;
+		}
+
+
+		.img-container{
+		    height:100%;
+			overflow: hidden;
+		    max-height:200px;
+			padding: 10px;
+/*			margin: 20px 0px 20px 0px;*/
+			border: 1em #EAE5E5 solid;
+		}
+
+		.img-container:hover {
+			border: 1px grey solid;
+		}
+
+		img{
+/*		    height:100% !important;*/
+		}
+
+
+		.icon-xxs {
+			font-size: 15px;
+		}
+
+
+    /* dropdown open on hover */
+
+    @media (min-width: 979px) {
+      ul.nav li.dropdown:hover > ul.dropdown-menu {
+        display: block;
+      }
+    }
+
+
+
+/*pygments css*/
+
+
+/*overloading this class from pygments*/
+.highlight {
+  overflow: auto;
+}
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+  </head>
+
+  <body>
+
+
+
+    
+
+    
+<!-- Fixed navbar -->
+<nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      <a class="navbar-brand" id="menu-toggle" title="Toggle sidebar">
+        
+        <span class="glyphicon glyphicon-align-left" aria-hidden="true"></span>
+      </a>
+    </div>
+    <div id="navbar" class="collapse navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li ><a href="index.html"><code style="font-size: 115%;">https://w3id.org/DOLCE/OWL/DOLCEbasic</code></a></li>
+
+        <li  ><a href="entities-az.html">Entities A-Z</a></li>
+        
+        <li ><a href="entities-tree-classes.html">Classes</a></li>
+        
+        
+        <li ><a href="entities-tree-properties.html">Properties</a></li>
+        
+        
+        
+        
+        <li class="active" ><a href="statistics.html">Statistics</a></li>
+
+
+
+
+
+      </ul>
+      
+    </div><!--/.nav-collapse -->
+
+  </div>
+</nav>
+
+    
+
+
+
+
+
+
+
+
+
+<div id="wrapper" class="toggled">
+
+
+    
+
+    
+        
+
+<!-- Sidebar -->
+<div id="sidebar-wrapper">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
+
+        <li>
+          <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
+        </li>
+
+        
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (39)</a>
+          </li>
+        
+
+        
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (26)</a>
+          </li>
+        
+
+        
+
+        
+
+        <li style="height: 140px;"></li>
+
+    </ul>
+</div>
+
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
+<!-- /#sidebar-wrapper -->
+    
+
+
+
+
+    <!-- Begin page content -->
+    <div class="container" id="page-content-wrapper">
+
+      
+
+	
+
+
+
+    
+        
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li class="active">
+        Statistics
+    </li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+        <div class="page-header">
+
+            <h3>Statistics
+
+            </h3>
+
+        </div>
+
+
+
+
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
+
+      <div class="row stats-top">
+
+        <div class="col-md-4">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Triples</h3>
+            </div>
+            <div class="panel-body">
+              <div class="triples-total">
+                <span class="number">1,904</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
+      </div>
+
+
+
+
+    <div class="container margin50">
+
+
+    </div> <!-- /container -->
+
+
+  
+
+
+	</div><!-- /#page-content-wrapper -->
+
+
+  
+
+
+
+  
+
+
+
+
+  <footer class="footer">
+    <div class="container">
+    
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:04:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+
+    
+    </div>
+  </footer>
+
+
+</div><!-- /#wrapper -->
+
+
+<!-- Bootstrap core JavaScript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="../static/libs/jquery/1_12_4/jquery.min.js"></script>
+<script src="../static/libs/bootstrap-3_3_7-dist/js/bootstrap.min.js"></script>
+
+<!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+<script src="../static/libs/bootstrap-3_3_7-dist/js/ie10-viewport-bug-workaround.js"></script>
+
+<script src="../static/libs/chartjs-2_4_0/chart.bundle.js"></script>
+
+
+<!-- Menu Toggle Script -->
+<script>
+$("#menu-toggle").click(function(e) {
+    e.preventDefault();
+    $("#wrapper").toggleClass("toggled");
+});
+</script>
+
+
+
+
+<script type="text/javascript">
+
+$('#search-input-sidebar').keyup(function() {
+
+  var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+  // var $rows = $(this).next(".entities-list").find("div");
+  var $rows = $(this).parent().parent().find("li.second-level");
+
+  $rows.show().filter(function() {
+      var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+      return !~text.indexOf(val);
+  }).hide();
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "DOLCEbasic:Particular", "name": "DOLCEbasic:Particular", "objid": 5181, "size": 10, "realsize": 5}, {"qname": "DOLCEbasic:Particular", "name": "DOLCEbasic:Particular", "objid": 5181, "children": [{"qname": "DOLCEbasic:Abstract", "name": "DOLCEbasic:Abstract", "objid": 5162, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:Abstract", "name": "DOLCEbasic:Abstract", "objid": 5162, "children": [{"qname": "DOLCEbasic:Region", "name": "DOLCEbasic:Region", "objid": 5189, "size": 8, "realsize": 3}, {"qname": "DOLCEbasic:Region", "name": "DOLCEbasic:Region", "objid": 5189, "children": [{"qname": "DOLCEbasic:AbstractRegion", "name": "DOLCEbasic:AbstractRegion", "objid": 5164, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:PhysicalRegion", "name": "DOLCEbasic:PhysicalRegion", "objid": 5186, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:PhysicalRegion", "name": "DOLCEbasic:PhysicalRegion", "objid": 5186, "children": [{"qname": "DOLCEbasic:SpaceRegion", "name": "DOLCEbasic:SpaceRegion", "objid": 5193, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:TemporalRegion", "name": "DOLCEbasic:TemporalRegion", "objid": 5199, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:TemporalRegion", "name": "DOLCEbasic:TemporalRegion", "objid": 5199, "children": [{"qname": "DOLCEbasic:TimeInterval", "name": "DOLCEbasic:TimeInterval", "objid": 5200, "size": 1, "realsize": 0}]}]}]}, {"qname": "DOLCEbasic:Atom", "name": "DOLCEbasic:Atom", "objid": 5171, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:Endurant", "name": "DOLCEbasic:Endurant", "objid": 5173, "size": 9, "realsize": 4}, {"qname": "DOLCEbasic:Endurant", "name": "DOLCEbasic:Endurant", "objid": 5173, "children": [{"qname": "DOLCEbasic:ArbitrarySum", "name": "DOLCEbasic:ArbitrarySum", "objid": 5170, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:ConstantAtom", "name": "DOLCEbasic:ConstantAtom", "objid": 5172, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:NonPhysicalEndurant", "name": "DOLCEbasic:NonPhysicalEndurant", "objid": 5179, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:NonPhysicalEndurant", "name": "DOLCEbasic:NonPhysicalEndurant", "objid": 5179, "children": [{"qname": "DOLCEbasic:NonPhysicalObject", "name": "DOLCEbasic:NonPhysicalObject", "objid": 5180, "size": 7, "realsize": 2}, {"qname": "DOLCEbasic:NonPhysicalObject", "name": "DOLCEbasic:NonPhysicalObject", "objid": 5180, "children": [{"qname": "DOLCEbasic:MentalObject", "name": "DOLCEbasic:MentalObject", "objid": 5176, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:SocialObject", "name": "DOLCEbasic:SocialObject", "objid": 5191, "size": 7, "realsize": 2}, {"qname": "DOLCEbasic:SocialObject", "name": "DOLCEbasic:SocialObject", "objid": 5191, "children": [{"qname": "DOLCEbasic:AgentiveSocialObject", "name": "DOLCEbasic:AgentiveSocialObject", "objid": 5168, "size": 7, "realsize": 2}, {"qname": "DOLCEbasic:AgentiveSocialObject", "name": "DOLCEbasic:AgentiveSocialObject", "objid": 5168, "children": [{"qname": "DOLCEbasic:SocialAgent", "name": "DOLCEbasic:SocialAgent", "objid": 5190, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:Society", "name": "DOLCEbasic:Society", "objid": 5192, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:NonAgentiveSocialObject", "name": "DOLCEbasic:NonAgentiveSocialObject", "objid": 5178, "size": 1, "realsize": 0}]}]}]}, {"qname": "DOLCEbasic:PhysicalEndurant", "name": "DOLCEbasic:PhysicalEndurant", "objid": 5183, "size": 8, "realsize": 3}, {"qname": "DOLCEbasic:PhysicalEndurant", "name": "DOLCEbasic:PhysicalEndurant", "objid": 5183, "children": [{"qname": "DOLCEbasic:AmountOfMatter", "name": "DOLCEbasic:AmountOfMatter", "objid": 5169, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:Feature", "name": "DOLCEbasic:Feature", "objid": 5175, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:PhysicalObject", "name": "DOLCEbasic:PhysicalObject", "objid": 5184, "size": 7, "realsize": 2}, {"qname": "DOLCEbasic:PhysicalObject", "name": "DOLCEbasic:PhysicalObject", "objid": 5184, "children": [{"qname": "DOLCEbasic:AgentivePhysicalObject", "name": "DOLCEbasic:AgentivePhysicalObject", "objid": 5167, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:NonAgentivePhysicalObject", "name": "DOLCEbasic:NonAgentivePhysicalObject", "objid": 5177, "size": 1, "realsize": 0}]}]}]}, {"qname": "DOLCEbasic:Perdurant", "name": "DOLCEbasic:Perdurant", "objid": 5182, "size": 7, "realsize": 2}, {"qname": "DOLCEbasic:Perdurant", "name": "DOLCEbasic:Perdurant", "objid": 5182, "children": [{"qname": "DOLCEbasic:Event", "name": "DOLCEbasic:Event", "objid": 5174, "size": 7, "realsize": 2}, {"qname": "DOLCEbasic:Event", "name": "DOLCEbasic:Event", "objid": 5174, "children": [{"qname": "DOLCEbasic:Accomplishment", "name": "DOLCEbasic:Accomplishment", "objid": 5165, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:Achievement", "name": "DOLCEbasic:Achievement", "objid": 5166, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:Stative", "name": "DOLCEbasic:Stative", "objid": 5196, "size": 7, "realsize": 2}, {"qname": "DOLCEbasic:Stative", "name": "DOLCEbasic:Stative", "objid": 5196, "children": [{"qname": "DOLCEbasic:Process", "name": "DOLCEbasic:Process", "objid": 5187, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:State", "name": "DOLCEbasic:State", "objid": 5195, "size": 1, "realsize": 0}]}]}, {"qname": "DOLCEbasic:Quality", "name": "DOLCEbasic:Quality", "objid": 5188, "size": 8, "realsize": 3}, {"qname": "DOLCEbasic:Quality", "name": "DOLCEbasic:Quality", "objid": 5188, "children": [{"qname": "DOLCEbasic:AbstractQuality", "name": "DOLCEbasic:AbstractQuality", "objid": 5163, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:PhysicalQuality", "name": "DOLCEbasic:PhysicalQuality", "objid": 5185, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:PhysicalQuality", "name": "DOLCEbasic:PhysicalQuality", "objid": 5185, "children": [{"qname": "DOLCEbasic:SpatialLocation", "name": "DOLCEbasic:SpatialLocation", "objid": 5194, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:TemporalQuality", "name": "DOLCEbasic:TemporalQuality", "objid": 5198, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:TemporalQuality", "name": "DOLCEbasic:TemporalQuality", "objid": 5198, "children": [{"qname": "DOLCEbasic:TemporalLocation", "name": "DOLCEbasic:TemporalLocation", "objid": 5197, "size": 1, "realsize": 0}]}]}]}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "DOLCEbasic:Particular", "name": "DOLCEbasic:Particular", "objid": 5181, "size": 10, "realsize": 5, "children": [{"qname": "DOLCEbasic:Abstract", "name": "DOLCEbasic:Abstract", "objid": 5162, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:Region", "name": "DOLCEbasic:Region", "objid": 5189, "size": 8, "realsize": 3, "children": [{"qname": "DOLCEbasic:AbstractRegion", "name": "DOLCEbasic:AbstractRegion", "objid": 5164, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:PhysicalRegion", "name": "DOLCEbasic:PhysicalRegion", "objid": 5186, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:SpaceRegion", "name": "DOLCEbasic:SpaceRegion", "objid": 5193, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:TemporalRegion", "name": "DOLCEbasic:TemporalRegion", "objid": 5199, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:TimeInterval", "name": "DOLCEbasic:TimeInterval", "objid": 5200, "size": 1, "realsize": 0}]}]}]}, {"qname": "DOLCEbasic:Atom", "name": "DOLCEbasic:Atom", "objid": 5171, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:Endurant", "name": "DOLCEbasic:Endurant", "objid": 5173, "size": 9, "realsize": 4, "children": [{"qname": "DOLCEbasic:ArbitrarySum", "name": "DOLCEbasic:ArbitrarySum", "objid": 5170, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:ConstantAtom", "name": "DOLCEbasic:ConstantAtom", "objid": 5172, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:NonPhysicalEndurant", "name": "DOLCEbasic:NonPhysicalEndurant", "objid": 5179, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:NonPhysicalObject", "name": "DOLCEbasic:NonPhysicalObject", "objid": 5180, "size": 7, "realsize": 2, "children": [{"qname": "DOLCEbasic:MentalObject", "name": "DOLCEbasic:MentalObject", "objid": 5176, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:SocialObject", "name": "DOLCEbasic:SocialObject", "objid": 5191, "size": 7, "realsize": 2, "children": [{"qname": "DOLCEbasic:AgentiveSocialObject", "name": "DOLCEbasic:AgentiveSocialObject", "objid": 5168, "size": 7, "realsize": 2, "children": [{"qname": "DOLCEbasic:SocialAgent", "name": "DOLCEbasic:SocialAgent", "objid": 5190, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:Society", "name": "DOLCEbasic:Society", "objid": 5192, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:NonAgentiveSocialObject", "name": "DOLCEbasic:NonAgentiveSocialObject", "objid": 5178, "size": 1, "realsize": 0}]}]}]}, {"qname": "DOLCEbasic:PhysicalEndurant", "name": "DOLCEbasic:PhysicalEndurant", "objid": 5183, "size": 8, "realsize": 3, "children": [{"qname": "DOLCEbasic:AmountOfMatter", "name": "DOLCEbasic:AmountOfMatter", "objid": 5169, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:Feature", "name": "DOLCEbasic:Feature", "objid": 5175, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:PhysicalObject", "name": "DOLCEbasic:PhysicalObject", "objid": 5184, "size": 7, "realsize": 2, "children": [{"qname": "DOLCEbasic:AgentivePhysicalObject", "name": "DOLCEbasic:AgentivePhysicalObject", "objid": 5167, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:NonAgentivePhysicalObject", "name": "DOLCEbasic:NonAgentivePhysicalObject", "objid": 5177, "size": 1, "realsize": 0}]}]}]}, {"qname": "DOLCEbasic:Perdurant", "name": "DOLCEbasic:Perdurant", "objid": 5182, "size": 7, "realsize": 2, "children": [{"qname": "DOLCEbasic:Event", "name": "DOLCEbasic:Event", "objid": 5174, "size": 7, "realsize": 2, "children": [{"qname": "DOLCEbasic:Accomplishment", "name": "DOLCEbasic:Accomplishment", "objid": 5165, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:Achievement", "name": "DOLCEbasic:Achievement", "objid": 5166, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:Stative", "name": "DOLCEbasic:Stative", "objid": 5196, "size": 7, "realsize": 2, "children": [{"qname": "DOLCEbasic:Process", "name": "DOLCEbasic:Process", "objid": 5187, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:State", "name": "DOLCEbasic:State", "objid": 5195, "size": 1, "realsize": 0}]}]}, {"qname": "DOLCEbasic:Quality", "name": "DOLCEbasic:Quality", "objid": 5188, "size": 8, "realsize": 3, "children": [{"qname": "DOLCEbasic:AbstractQuality", "name": "DOLCEbasic:AbstractQuality", "objid": 5163, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:PhysicalQuality", "name": "DOLCEbasic:PhysicalQuality", "objid": 5185, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:SpatialLocation", "name": "DOLCEbasic:SpatialLocation", "objid": 5194, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:TemporalQuality", "name": "DOLCEbasic:TemporalQuality", "objid": 5198, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:TemporalLocation", "name": "DOLCEbasic:TemporalLocation", "objid": 5197, "size": 1, "realsize": 0}]}]}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 40}, "properties": {"bubble": {"children": [{"qname": "DOLCEbasic:constantConstituentOf", "name": "DOLCEbasic:constantConstituentOf", "objid": 5215, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:constantParticipantOf", "name": "DOLCEbasic:constantParticipantOf", "objid": 5217, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:constantQualeOf", "name": "DOLCEbasic:constantQualeOf", "objid": 5219, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:constantlyOverlaps", "name": "DOLCEbasic:constantlyOverlaps", "objid": 5220, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:constantlyOverlaps", "name": "DOLCEbasic:constantlyOverlaps", "objid": 5220, "children": [{"qname": "DOLCEbasic:constantPartOf", "name": "DOLCEbasic:constantPartOf", "objid": 5216, "size": 7, "realsize": 2}, {"qname": "DOLCEbasic:constantPartOf", "name": "DOLCEbasic:constantPartOf", "objid": 5216, "children": [{"qname": "DOLCEbasic:constantAtomicPartOf", "name": "DOLCEbasic:constantAtomicPartOf", "objid": 5214, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:constantProperPartOf", "name": "DOLCEbasic:constantProperPartOf", "objid": 5218, "size": 1, "realsize": 0}]}]}, {"qname": "DOLCEbasic:overlaps", "name": "DOLCEbasic:overlaps", "objid": 5221, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:overlaps", "name": "DOLCEbasic:overlaps", "objid": 5221, "children": [{"qname": "DOLCEbasic:partOf", "name": "DOLCEbasic:partOf", "objid": 5222, "size": 8, "realsize": 3}, {"qname": "DOLCEbasic:partOf", "name": "DOLCEbasic:partOf", "objid": 5222, "children": [{"qname": "DOLCEbasic:atomicPartOf", "name": "DOLCEbasic:atomicPartOf", "objid": 5213, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:properPartOf", "name": "DOLCEbasic:properPartOf", "objid": 5224, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:temporalPartOf", "name": "DOLCEbasic:temporalPartOf", "objid": 5226, "size": 1, "realsize": 0}]}]}, {"qname": "DOLCEbasic:presentAt", "name": "DOLCEbasic:presentAt", "objid": 5223, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:presentAt", "name": "DOLCEbasic:presentAt", "objid": 5223, "children": [{"qname": "DOLCEbasic:temporallyLocatedAt", "name": "DOLCEbasic:temporallyLocatedAt", "objid": 5211, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:qualeOf", "name": "DOLCEbasic:qualeOf", "objid": 5212, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:specificallyDependsOn", "name": "DOLCEbasic:specificallyDependsOn", "objid": 5225, "size": 6, "realsize": 1}, {"qname": "DOLCEbasic:specificallyDependsOn", "name": "DOLCEbasic:specificallyDependsOn", "objid": 5225, "children": [{"qname": "DOLCEbasic:directQualityOf", "name": "DOLCEbasic:directQualityOf", "objid": 5210, "size": 1, "realsize": 0}]}, {"qname": "ace_lexicon:CN_pl", "name": "ace_lexicon:CN_pl", "objid": 5201, "size": 1, "realsize": 0}, {"qname": "ace_lexicon:CN_sg", "name": "ace_lexicon:CN_sg", "objid": 5202, "size": 1, "realsize": 0}, {"qname": "ace_lexicon:TV_pl", "name": "ace_lexicon:TV_pl", "objid": 5203, "size": 1, "realsize": 0}, {"qname": "ace_lexicon:TV_sg", "name": "ace_lexicon:TV_sg", "objid": 5204, "size": 1, "realsize": 0}, {"qname": "ace_lexicon:TV_vbg", "name": "ace_lexicon:TV_vbg", "objid": 5205, "size": 1, "realsize": 0}, {"qname": "terms:contributor", "name": "terms:contributor", "objid": 5206, "size": 1, "realsize": 0}, {"qname": "terms:creator", "name": "terms:creator", "objid": 5207, "size": 1, "realsize": 0}, {"qname": "terms:license", "name": "terms:license", "objid": 5208, "size": 1, "realsize": 0}, {"qname": "vann:preferredNamespacePrefix", "name": "vann:preferredNamespacePrefix", "objid": 5209, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "DOLCEbasic:constantConstituentOf", "name": "DOLCEbasic:constantConstituentOf", "objid": 5215, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:constantParticipantOf", "name": "DOLCEbasic:constantParticipantOf", "objid": 5217, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:constantQualeOf", "name": "DOLCEbasic:constantQualeOf", "objid": 5219, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:constantlyOverlaps", "name": "DOLCEbasic:constantlyOverlaps", "objid": 5220, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:constantPartOf", "name": "DOLCEbasic:constantPartOf", "objid": 5216, "size": 7, "realsize": 2, "children": [{"qname": "DOLCEbasic:constantAtomicPartOf", "name": "DOLCEbasic:constantAtomicPartOf", "objid": 5214, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:constantProperPartOf", "name": "DOLCEbasic:constantProperPartOf", "objid": 5218, "size": 1, "realsize": 0}]}]}, {"qname": "DOLCEbasic:overlaps", "name": "DOLCEbasic:overlaps", "objid": 5221, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:partOf", "name": "DOLCEbasic:partOf", "objid": 5222, "size": 8, "realsize": 3, "children": [{"qname": "DOLCEbasic:atomicPartOf", "name": "DOLCEbasic:atomicPartOf", "objid": 5213, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:properPartOf", "name": "DOLCEbasic:properPartOf", "objid": 5224, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:temporalPartOf", "name": "DOLCEbasic:temporalPartOf", "objid": 5226, "size": 1, "realsize": 0}]}]}, {"qname": "DOLCEbasic:presentAt", "name": "DOLCEbasic:presentAt", "objid": 5223, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:temporallyLocatedAt", "name": "DOLCEbasic:temporallyLocatedAt", "objid": 5211, "size": 1, "realsize": 0}]}, {"qname": "DOLCEbasic:qualeOf", "name": "DOLCEbasic:qualeOf", "objid": 5212, "size": 1, "realsize": 0}, {"qname": "DOLCEbasic:specificallyDependsOn", "name": "DOLCEbasic:specificallyDependsOn", "objid": 5225, "size": 6, "realsize": 1, "children": [{"qname": "DOLCEbasic:directQualityOf", "name": "DOLCEbasic:directQualityOf", "objid": 5210, "size": 1, "realsize": 0}]}, {"qname": "ace_lexicon:CN_pl", "name": "ace_lexicon:CN_pl", "objid": 5201, "size": 1, "realsize": 0}, {"qname": "ace_lexicon:CN_sg", "name": "ace_lexicon:CN_sg", "objid": 5202, "size": 1, "realsize": 0}, {"qname": "ace_lexicon:TV_pl", "name": "ace_lexicon:TV_pl", "objid": 5203, "size": 1, "realsize": 0}, {"qname": "ace_lexicon:TV_sg", "name": "ace_lexicon:TV_sg", "objid": 5204, "size": 1, "realsize": 0}, {"qname": "ace_lexicon:TV_vbg", "name": "ace_lexicon:TV_vbg", "objid": 5205, "size": 1, "realsize": 0}, {"qname": "terms:contributor", "name": "terms:contributor", "objid": 5206, "size": 1, "realsize": 0}, {"qname": "terms:creator", "name": "terms:creator", "objid": 5207, "size": 1, "realsize": 0}, {"qname": "terms:license", "name": "terms:license", "objid": 5208, "size": 1, "realsize": 0}, {"qname": "vann:preferredNamespacePrefix", "name": "vann:preferredNamespacePrefix", "objid": 5209, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 27}};
+    var info = {"classes": {"5162": ["DOLCEbasic:Abstract", "DOLCEbasic:Abstract", "class-dolcebasicabstract", "An Abstract entity is an entity that has neither spatial nor temporal qualities and is not a quality itself (examples: a number, a set, a quality space).", [5181], 1], "5163": ["DOLCEbasic:AbstractQuality", "DOLCEbasic:AbstractQuality", "class-dolcebasicabstractquality", "Warning: Abstract qualities are not qualities of abstract entities, but of non-physical endurants - An Abstract Quality is a quality that directly inheres to a non-physical endurant (examples: the value of an asset, the rights of the UN general secretary).", [5188], 0], "5164": ["DOLCEbasic:AbstractRegion", "DOLCEbasic:AbstractRegion", "class-dolcebasicabstractregion", "An Abstract Region is a region in the abstract quality space for abstract qualities (example: the conventional value of 1 Euro).", [5189], 0], "5165": ["DOLCEbasic:Accomplishment", "DOLCEbasic:Accomplishment", "class-dolcebasicaccomplishment", "An Accomplishment is an event which is mereologically non-atomic (examples: a conference, an ascent, a performance).", [5174], 0], "5166": ["DOLCEbasic:Achievement", "DOLCEbasic:Achievement", "class-dolcebasicachievement", "An Achievement is an event which is mereologically atomic (examples: reaching the summit of K2, a departure, a death).", [5174], 0], "5167": ["DOLCEbasic:AgentivePhysicalObject", "DOLCEbasic:AgentivePhysicalObject", "class-dolcebasicagentivephysicalobject", "An Agentive Physical Object is a physical object to which intentions, believes and desires are ascribed (examples: a human person as opposed to a legal person).", [5184], 0], "5168": ["DOLCEbasic:AgentiveSocialObject", "DOLCEbasic:AgentiveSocialObject", "class-dolcebasicagentivesocialobject", "An Agentive Social Object is a social object to which intentions, believes and desires are ascribed (examples: a teacher, a president, a software agent, a nation).", [5191], 2], "5169": ["DOLCEbasic:AmountOfMatter", "DOLCEbasic:AmountOfMatter", "class-dolcebasicamountofmatter", "An Amount Of Matter is a physical endurant which has no unity criterion and is mereologically invariant, that is, all its part are essential parts (examples: the gold of my wedding ring, the sand used to make this glass).", [5183], 0], "5170": ["DOLCEbasic:ArbitrarySum", "DOLCEbasic:ArbitrarySum", "class-dolcebasicarbitrarysum", "An Arbitrary Sum is an endurant which is the mereological sum of at least a physical and a non-physical endurant.", [5173], 0], "5171": ["DOLCEbasic:Atom", "DOLCEbasic:Atom", "class-dolcebasicatom", "Atom (atomic Abstract or Perdurant)", [5181], 0], "5172": ["DOLCEbasic:ConstantAtom", "DOLCEbasic:ConstantAtom", "class-dolcebasicconstantatom", "A constant atom is an endurant that has no constant proper parts", [5173], 0], "5173": ["DOLCEbasic:Endurant", "DOLCEbasic:Endurant", "class-dolcebasicendurant", "An Endurant is an entity wholly present, i.e., all its proper parts are present, at any time that it is present (examples: a person, a tree, an atom, an idea).", [5181], 4], "5174": ["DOLCEbasic:Event", "DOLCEbasic:Event", "class-dolcebasicevent", "An Event is an anti-cumulative perdurant, i.e., a perdurant that when summed to another perdurant of the same type, gives a perdurant of a different type (examples: closing a door, reaching the top of a mountain, breaking a seal).", [5182], 2], "5175": ["DOLCEbasic:Feature", "DOLCEbasic:Feature", "class-dolcebasicfeature", "A Feature is a physical endurant which has a unity criterion and is existentially dependent on another physical endurant, its host (examples: a hole, a bump, an object’s boundary, a stain on a t-shirt).", [5183], 0], "5176": ["DOLCEbasic:MentalObject", "DOLCEbasic:MentalObject", "class-dolcebasicmentalobject", "A Mental Object is a non-physical object which existentially depends on an agentive physical object (examples: a percept, a sense datum).", [5180], 0], "5177": ["DOLCEbasic:NonAgentivePhysicalObject", "DOLCEbasic:NonAgentivePhysicalObject", "class-dolcebasicnonagentivephysicalobject", "A Non-Agentive Physical Object is a physical object to which intentions, believes and desires are not ascribed (examples: a pebble, a house, a computer, a human body).", [5184], 0], "5178": ["DOLCEbasic:NonAgentiveSocialObject", "DOLCEbasic:NonAgentiveSocialObject", "class-dolcebasicnonagentivesocialobject", "A Non-Agentive Social Object is a social object to which intentions, believes and desires are not ascribed (examples: a law, an economic system, a currency, an asset).", [5191], 0], "5179": ["DOLCEbasic:NonPhysicalEndurant", "DOLCEbasic:NonPhysicalEndurant", "class-dolcebasicnonphysicalendurant", "A Non-Physical Endurant is an endurant with no direct spatial quality (examples: democracy, the United Nations, the general secretary of Amnesty International).", [5173], 1], "5180": ["DOLCEbasic:NonPhysicalObject", "DOLCEbasic:NonPhysicalObject", "class-dolcebasicnonphysicalobject", "A Non-Physical Object is a non-physical endurant with unity criterion (examples: a theory, a topic, a concept).", [5179], 2], "5181": ["DOLCEbasic:Particular", "DOLCEbasic:Particular", "class-dolcebasicparticular", "A Particular is an entity that cannot have instances, in this sense it is opposed to universals (examples: a person, a soccer game, a plan, the color red, a feeling, a fact, a theory, number forty-two).", [], 5], "5182": ["DOLCEbasic:Perdurant", "DOLCEbasic:Perdurant", "class-dolcebasicperdurant", "A Perdurant is an entity that happens in time (examples: a person’s life, a soccer game, the reading of a book, the state of feeling happy). Some perdurants are temporally atomic (example: the change of a letter’s state due to the breaking of the seal).", [5181], 2], "5183": ["DOLCEbasic:PhysicalEndurant", "DOLCEbasic:PhysicalEndurant", "class-dolcebasicphysicalendurant", "A Physical Endurant is an endurant with direct spatial quality (examples: a person, a tree, an atom, the water in a glass, a hole in a wall, the center of the Earth).", [5173], 3], "5184": ["DOLCEbasic:PhysicalObject", "DOLCEbasic:PhysicalObject", "class-dolcebasicphysicalobject", "A Physical Object is a physical endurant with unity criterion (examples: a person, a human body, a house, a computer).", [5183], 2], "5185": ["DOLCEbasic:PhysicalQuality", "DOLCEbasic:PhysicalQuality", "class-dolcebasicphysicalquality", "A Physical Quality is a quality that directly inheres to a physical endurant (examples: the weight of a pen, the color of an apple).", [5188], 1], "5186": ["DOLCEbasic:PhysicalRegion", "DOLCEbasic:PhysicalRegion", "class-dolcebasicphysicalregion", "A Physical Region is a region in a quality space for physical qualities (examples: the physical space, an area in the color quality space, 80Kg).", [5189], 1], "5187": ["DOLCEbasic:Process", "DOLCEbasic:Process", "class-dolcebasicprocess", "A Process is a stative perdurant such that at some temporal scale some parts are of a different type (examples: running, writing).", [5196], 0], "5188": ["DOLCEbasic:Quality", "DOLCEbasic:Quality", "class-dolcebasicquality", "A Quality is an entity that inheres in an endurant or a perdurant, and that can be perceived or measured (examples: the shape of a book, the color of a car, the size of a t-shirt, the electrical charge of a battery).", [5181], 3], "5189": ["DOLCEbasic:Region", "DOLCEbasic:Region", "class-dolcebasicregion", "A Region is an abstract entity classified by a quality type and with mereological structure, the sum of all the regions of a quality type is called a quality space (examples: the color red is a region in the quality space of color, the red of a rose is a (sub)region of the red region in the quality…", [5162], 3], "5190": ["DOLCEbasic:SocialAgent", "DOLCEbasic:SocialAgent", "class-dolcebasicsocialagent", "A Social Agent is an individual agentive social object (examples: a teacher, a president, a software agent).", [5168], 0], "5191": ["DOLCEbasic:SocialObject", "DOLCEbasic:SocialObject", "class-dolcebasicsocialobject", "A Social Object is a non-physical object which is generically dependent on a community of agents (examples: a person in the legal sense, a client, a law, an economic system).", [5180], 2], "5192": ["DOLCEbasic:Society", "DOLCEbasic:Society", "class-dolcebasicsociety", "A Society is a collective agentive social object (examples: a nation, the FCA Group, Apple, the European Central Bank).", [5168], 0], "5193": ["DOLCEbasic:SpaceRegion", "DOLCEbasic:SpaceRegion", "class-dolcebasicspaceregion", "A Space Region is a physical region, possibly disconnected, for spatial locations (examples: the region occupied by Earth in this moment, the region where it snowed in the year 1900).", [5186], 0], "5194": ["DOLCEbasic:SpatialLocation", "DOLCEbasic:SpatialLocation", "class-dolcebasicspatiallocation", "A Spatial Location is the individual spatial quality of a physical endurant (examples: the spatial quality of the Earth, the spatial quality of a hole, the spatial quality of Adolf Anderssen).", [5185], 0], "5195": ["DOLCEbasic:State", "DOLCEbasic:State", "class-dolcebasicstate", "A State is a stative perdurant such that all its parts are of the same type (examples: being sitting, being open, being happy, being red).", [5196], 0], "5196": ["DOLCEbasic:Stative", "DOLCEbasic:Stative", "class-dolcebasicstative", "A Stative is a cumulative perdurant, i.e., a perdurant that when summed to another perdurant of the same type, gives a perdurant of the same type (examples: sitting, walking, waiting).", [5182], 2], "5197": ["DOLCEbasic:TemporalLocation", "DOLCEbasic:TemporalLocation", "class-dolcebasictemporallocation", "A Temporal Location is a temporal quality of a perdurant and is specific to that perdurant, that is, two concurrent perdurants have distinct temporal locations. The temporal location is the temporal quality which has as quale the unique time interval at which the perdurant is exactly located…", [5198], 0], "5198": ["DOLCEbasic:TemporalQuality", "DOLCEbasic:TemporalQuality", "class-dolcebasictemporalquality", "A Temporal Quality is a quality that directly inheres to a perdurant (example: the duration of World War I, the starting time of the 2000 Olympics).", [5188], 1], "5199": ["DOLCEbasic:TemporalRegion", "DOLCEbasic:TemporalRegion", "class-dolcebasictemporalregion", "A Temporal Region is a region in a quality space for temporal qualities (examples: a time interval, a historical period, a velocity).", [5189], 1], "5200": ["DOLCEbasic:TimeInterval", "DOLCEbasic:TimeInterval", "class-dolcebasictimeinterval", "A Time Interval is a temporal region which is an interval or a sum of intervals. A Time Interval can be atomic, i.e., instantaneous. (examples: the first second of your life, the Cretaceous time period, the time interval of all winters of the third millennium).", [5199], 0]}, "properties": {"5213": ["DOLCEbasic:atomicPartOf", "DOLCEbasic:atomicPartOf", "prop-dolcebasicatomicpartof", "atomicPartOf is the specialization of the PartOf relation to the case that the part argument is a mereological atom", [5222], 0, [[5171, "DOLCEbasic:Atom"]], [[5229, "Nf1daf00e35f44f4ea4b7d18941bf773f"]]], "5214": ["DOLCEbasic:constantAtomicPartOf", "DOLCEbasic:constantAtomicPartOf", "prop-dolcebasicconstantatomicpartof", "constantAtomicPartOf is the specialization of the ConstantPartOf relation to the case that the part argument is a mereological atom", [5216], 0, [[5172, "DOLCEbasic:ConstantAtom"]], [[5173, "DOLCEbasic:Endurant"]]], "5215": ["DOLCEbasic:constantConstituentOf", "DOLCEbasic:constantConstituentOf", "prop-dolcebasicconstantconstituentof", "constantConstituentOf is the constant version of Constitution which is a ternary relation between two endurants x, y and time interval t or between two perdurants x, y and time interval t. The intended interpretation is that x constitutes y over the time interval t. In this constant version, the…", [], 0, [[5230, "N5339670e64d14a7f911cda4a98abf3b2"]], [[5231, "Nd813cd0bd3ae4ae391e9dbab6db57b30"]]], "5216": ["DOLCEbasic:constantPartOf", "DOLCEbasic:constantPartOf", "prop-dolcebasicconstantpartof", "ConstantPartOf is the constant version of Temporary Parthood which is a ternary relation between two endurants x, y and a time interval t. The intended interpretation is that the endurant x is a part of the endurant y over the time interval t. In this constant version, the endurant x is part of the…", [5220], 2, [[5173, "DOLCEbasic:Endurant"]], [[5173, "DOLCEbasic:Endurant"]]], "5217": ["DOLCEbasic:constantParticipantOf", "DOLCEbasic:constantParticipantOf", "prop-dolcebasicconstantparticipantof", "constantParticipantOf is the constant version of Participation which is a ternary relation between an endurant x, a perdurant y, and a time interval t. The intended interpretation is that x participates in y at time t. Every perdurant has at least an endurant that participates in it, and every…", [], 0, [[5173, "DOLCEbasic:Endurant"]], [[5182, "DOLCEbasic:Perdurant"]]], "5218": ["DOLCEbasic:constantProperPartOf", "DOLCEbasic:constantProperPartOf", "prop-dolcebasicconstantproperpartof", "constantProperPartOf is the irreflexive specialization of the constantPartOf relation.", [5216], 0, [[5173, "DOLCEbasic:Endurant"]], [[5173, "DOLCEbasic:Endurant"]]], "5219": ["DOLCEbasic:constantQualeOf", "DOLCEbasic:constantQualeOf", "prop-dolcebasicconstantqualeof", "constantQualeOf is the constant version of Temporary Quale Of which is a ternary relation among a physical region x, a physical quality y and a time interval t or among an abstract region x, an abstract quality y and a time interval t. It relates the quality to its quale (position) at a certain…", [], 0, [[5232, "N224ca0bce90842b6bf3cbcb8fb48fb24"]], [[5233, "Naf6bdc83db5d44d4a219001fc0e6ad4b"]]], "5220": ["DOLCEbasic:constantlyOverlaps", "DOLCEbasic:constantlyOverlaps", "prop-dolcebasicconstantlyoverlaps", "constantlyOverlaps holds between two endurants that share a constant part, and are such that the time intervals at which they are temporally located overlap.", [], 1, [[5173, "DOLCEbasic:Endurant"]], [[5173, "DOLCEbasic:Endurant"]]], "5210": ["DOLCEbasic:directQualityOf", "DOLCEbasic:directQualityOf", "prop-dolcebasicdirectqualityof", "directQualityOf is a binary relation between a quality and the unique entity it inheres in, which is an endurant or a perdurant. It implies specific constant dependence.", [5225], 0, [[5188, "DOLCEbasic:Quality"]], [[5227, "N42cf2770f5fb43beb2e817741779147b"]]], "5221": ["DOLCEbasic:overlaps", "DOLCEbasic:overlaps", "prop-dolcebasicoverlaps", "overlaps holds between two abstracts or two perdurants when they both share a part.", [], 1, [[5234, "Nfebc737595a5496686735e369b450297"]], [[5235, "N9e7b0c46cdbf44e8bd3b80ddc43e04a7"]]], "5222": ["DOLCEbasic:partOf", "DOLCEbasic:partOf", "prop-dolcebasicpartof", "PartOf is a binary relation that is a partial ordering between abstract entities or between perdurants. It founds an extensional mereology on each of these two categories.", [5221], 3, [[5236, "N1150613053cc4c6da409550dfc002f1f"]], [[5237, "Ncdc8ca73597540aeac5f5b94b57e6d04"]]], "5223": ["DOLCEbasic:presentAt", "DOLCEbasic:presentAt", "prop-dolcebasicpresentat", "presentAt is a binary relation between an endurant or a perdurant or a quality x and a time interval t which is part of x's temporal location.", [], 1, [[5238, "N48aa1d0d2cfb4ac9b1f6d14eb649ac8e"]], [[5200, "DOLCEbasic:TimeInterval"]]], "5224": ["DOLCEbasic:properPartOf", "DOLCEbasic:properPartOf", "prop-dolcebasicproperpartof", "properPartOf is the irreflexive specialization of the partOf relation. (Irreflexivity not captured here, as transitivity is favored)", [5222], 0, [[5239, "N2f281d7feae541a496aa12f68bc25a12"]], [[5240, "Nc329cf333c444843acfc9eb4af34b46c"]]], "5212": ["DOLCEbasic:qualeOf", "DOLCEbasic:qualeOf", "prop-dolcebasicqualeof", "aka immediate quale - qualeOf is a binary relation between a temporal region and a temporal quality, relating the quality to its quale (position in the quality space).", [], 0, [[5199, "DOLCEbasic:TemporalRegion"]], [[5198, "DOLCEbasic:TemporalQuality"]]], "5225": ["DOLCEbasic:specificallyDependsOn", "DOLCEbasic:specificallyDependsOn", "prop-dolcebasicspecificallydependson", "Specific Constant Dependence - specificallyDependsOn is a binary relation between two entities x, y present in time, i.e., endurants, perdurants or qualities, with the intended interpretation that the existence of x specifically and constantly depends on the existence of y.", [], 1, [[5241, "Nefdf21f384b84de6820113ac92e7f3df"]], [[5242, "N513f63800a8647f682ec9b0a791a2c08"]]], "5226": ["DOLCEbasic:temporalPartOf", "DOLCEbasic:temporalPartOf", "prop-dolcebasictemporalpartof", "temporalPartOf is the specialisation of the partOf relation between two perdurants x and y, x being a temporal slice of y, that is, a maximal part of y during some time interval.", [5222], 0, [[5182, "DOLCEbasic:Perdurant"]], [[5182, "DOLCEbasic:Perdurant"]]], "5211": ["DOLCEbasic:temporallyLocatedAt", "DOLCEbasic:temporallyLocatedAt", "prop-dolcebasictemporallylocatedat", "temporallyLocatedAt is a binary relation between an endurant or a perdurant or a quality and the unique time interval it is exactly located in.", [5223], 0, [[5228, "N63a5cc79acae418a96e9a1abe981fb3c"]], [[5200, "DOLCEbasic:TimeInterval"]]], "5201": ["ace_lexicon:CN_pl", "ace_lexicon:CN_pl", "prop-ace_lexiconcn_pl", "", [], 0, [], []], "5202": ["ace_lexicon:CN_sg", "ace_lexicon:CN_sg", "prop-ace_lexiconcn_sg", "", [], 0, [], []], "5203": ["ace_lexicon:TV_pl", "ace_lexicon:TV_pl", "prop-ace_lexicontv_pl", "", [], 0, [], []], "5204": ["ace_lexicon:TV_sg", "ace_lexicon:TV_sg", "prop-ace_lexicontv_sg", "", [], 0, [], []], "5205": ["ace_lexicon:TV_vbg", "ace_lexicon:TV_vbg", "prop-ace_lexicontv_vbg", "", [], 0, [], []], "5206": ["terms:contributor", "terms:contributor", "prop-termscontributor", "", [], 0, [], []], "5207": ["terms:creator", "terms:creator", "prop-termscreator", "", [], 0, [], []], "5208": ["terms:license", "terms:license", "prop-termslicense", "", [], 0, [], []], "5209": ["vann:preferredNamespacePrefix", "vann:preferredNamespacePrefix", "prop-vannpreferrednamespaceprefix", "", [], 0, [], []]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
+
+
+
+
+
+
+<script type="text/javascript">
+
+    // utility to assign colors dynamically at js level
+
+    function getColor(i) {
+        var colors = [["#F7464A", "#FF5A5E"],    // color , highlightColor
+                       ["#46BFBD", "#5AD3D1"],
+                       ["#FDB45C", "#FFC870"],
+                       ["#6588A8", "#CCD3FF"],
+                       ["#6960EC", "#736AFF"],
+                       ["#FFA62F", "#FBB917"],
+                       ["#7D0552", "#7E354D"],
+                       ["#FDB45C", "#FFC870"],
+                        ];
+        return colors[i]
+    }
+
+
+
+// FIRST CHART : types of entities
+
+
+	var ctx = document.getElementById("entitiesBarChart").getContext("2d");
+
+    var data = {
+    // labels: ["January", "February", "March", "April", "May", "June", "July"],
+    labels: [
+             
+                
+            
+                
+            
+                "Classes"
+                     , 
+                
+            
+                "Properties"
+                     , 
+                
+            
+                "Annotation Properties"
+                     , 
+                
+            
+                "Object Properties"
+                     , 
+                
+            
+                "Datatype Properties"
+                     , 
+                
+            
+                "Skos Concepts"
+                     , 
+                
+            
+                "Data Shapes"
+                     , 
+                
+            
+                
+            
+    ],
+    datasets: [
+        {
+            label: "Entities Count",
+            backgroundColor: [
+                'rgba(255, 99, 132, 0.2)',
+                'rgba(54, 162, 235, 0.2)',
+                'rgba(255, 206, 86, 0.2)',
+                'rgba(75, 192, 192, 0.2)',
+                'rgba(153, 102, 255, 0.2)',
+                'rgba(255, 159, 64, 0.2)',
+                'rgba(108, 240, 92, 0.2)',
+                'rgba(186, 186, 186, 0.2)'
+            ],
+            borderColor: [
+                'rgba(255,99,132,1)',
+                'rgba(54, 162, 235, 1)',
+                'rgba(255, 206, 86, 1)',
+                'rgba(75, 192, 192, 1)',
+                'rgba(153, 102, 255, 1)',
+                'rgba(255, 159, 64, 1)',
+                'rgba(33, 178, 15, 1)',
+                'rgba(74, 69, 69, 1)'
+            ],
+            borderWidth: 1,
+          // data: [65, 59, 80, 81, 56, 55, 40],
+            data: [
+             
+                
+            
+                
+            
+                39
+                     , 
+                
+            
+                26
+                     , 
+                
+            
+                9
+                     , 
+                
+            
+                17
+                     , 
+                
+            
+                0
+                     , 
+                
+            
+                0
+                     , 
+                
+            
+                0
+                     , 
+                
+            
+                
+            
+                 ],
+            }
+        ]
+        };
+
+    var myBarChart = new Chart(ctx, {
+    type: 'bar',
+    data: data,
+    options: {
+        legend: {
+            display: false,
+        }
+        }
+    });
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

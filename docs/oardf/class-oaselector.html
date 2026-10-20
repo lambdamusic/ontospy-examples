@@ -319,19 +319,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#Selector">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:Selector">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (29)</a>
           </li>
         
 
@@ -448,7 +448,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <a href="entities-tree-classes.html">Classes</a>
     </li>
       <li class="active">
-            oa:#Selector
+            oa:Selector
         </li>
   </ol>
 
@@ -475,7 +475,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
     <h1>
-      oa:#Selector
+      oa:Selector
       
     </h1>
 
@@ -488,19 +488,25 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             <li><a href="entities-tree-classes.html">owl:Thing</a>
               <ul>
-                <li><a style="font-weight: bold;" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:#Selector</a>
+                <li><a style="font-weight: bold;" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:Selector</a>
                   
                     <ul>
                       
-                        <li><a href="class-oadatapositionselector.html" title="'DataPositionSelector' - A Selector which describes a range of data based on its start and end positions within the byte stream of..">oa:#DataPositionSelector</a></li>
+                        <li><a href="class-oacssselector.html" title="'CssSelector' - A CssSelector describes a Segment of interest in a representation that conforms to the Document Object Model through the use..">oa:CssSelector</a></li>
                       
-                        <li><a href="class-oafragmentselector.html" title="'FragmentSelector' - A Selector which describes the segment of interest in a representation, through the use of the fragment identifier component of..">oa:#FragmentSelector</a></li>
+                        <li><a href="class-oadatapositionselector.html" title="'DataPositionSelector' - DataPositionSelector describes a range of data by recording the start and end positions of the selection in the stream. Position..">oa:DataPositionSelector</a></li>
                       
-                        <li><a href="class-oasvgselector.html" title="'SvgSelector' - A Selector which selects an area specified as an SVG shape. The SVG document should either be retrievable by resolving..">oa:#SvgSelector</a></li>
+                        <li><a href="class-oafragmentselector.html" title="'FragmentSelector' - The FragmentSelector class is used to record the segment of a representation using the IRI fragment specification defined by the..">oa:FragmentSelector</a></li>
                       
-                        <li><a href="class-oatextpositionselector.html" title="'TextPositionSelector' - An oa:Selector which describes a range of text based on its start and end positions. The text MUST be normalized..">oa:#TextPositionSelector</a></li>
+                        <li><a href="class-oarangeselector.html" title="'RangeSelector' - A Range Selector can be used to identify the beginning and the end of the selection by using other Selectors...">oa:RangeSelector</a></li>
                       
-                        <li><a href="class-oatextquoteselector.html" title="'TextQuoteSelector' - A Selector that describes a textual segment by means of quoting it, plus passages before or after it. For example,..">oa:#TextQuoteSelector</a></li>
+                        <li><a href="class-oasvgselector.html" title="'SvgSelector' - An SvgSelector defines an area through the use of the Scalable Vector Graphics [SVG] standard. This allows the user to..">oa:SvgSelector</a></li>
+                      
+                        <li><a href="class-oatextpositionselector.html" title="'TextPositionSelector' - The TextPositionSelector describes a range of text by recording the start and end positions of the selection in the stream...">oa:TextPositionSelector</a></li>
+                      
+                        <li><a href="class-oatextquoteselector.html" title="'TextQuoteSelector' - The TextQuoteSelector describes a range of text by copying it, and including some of the text immediately before (a prefix)..">oa:TextQuoteSelector</a></li>
+                      
+                        <li><a href="class-oaxpathselector.html" title="'XPathSelector' - An XPathSelector is used to select elements and content within a resource that supports the Document Object Model via a..">oa:XPathSelector</a></li>
                       
                     </ul>
                   
@@ -554,13 +560,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Description</h3>
             </div>
             <div class="panel-body">
-              <p>A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the Specific Resource. </p>
-
-<p>This class is not used directly in Annotations, only its subclasses are.</p>
-
-<p>The nature of the Selector will be dependent on the type of the representation for which the segment is conveyed. The specific type of selector should be indicated using a subclass of oa:Selector.</p>
-
-<p>The Specifier&#39;s description MAY be conveyed as an external or embedded resource (cnt:Content), or as RDF properties within the graph. The description SHOULD use existing standards whenever possible. If the Specifier has an HTTP URI, then its description, and only its description, MUST be returned when the URI is dereferenced.</p>
+              <p>A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the Specific Resource. This class is not used directly in the Annotation model, only its subclasses.</p>
             </div>
           </div>
         </div>
@@ -593,10 +593,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Usage</h3>
             </div>
             <div class="panel-body" style="overflow: auto;">
-              <p>Instances of oa:#Selector can have the following properties:</p>
+              <p>Instances of oa:Selector can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7092 7080">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7166">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -623,18 +623,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <div class="panel-body implementation-panel">
             
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">oa:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/oa#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="nn">oa</span><span class="p">:</span><span class="nt">Selector</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Selector"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"""A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the Specific Resource. </span>
-
-<span class="s">This class is not used directly in Annotations, only its subclasses are.</span>
-
-<span class="s">The nature of the Selector will be dependent on the type of the representation for which the segment is conveyed. The specific type of selector should be indicated using a subclass of oa:Selector.</span>
-
-<span class="s">The Specifier's description MAY be conveyed as an external or embedded resource (cnt:Content), or as RDF properties within the graph. The description SHOULD use existing standards whenever possible. If the Specifier has an HTTP URI, then its description, and only its description, MUST be returned when the URI is dereferenced."""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+<span class="nn">oa</span><span class="p">:</span><span class="nt">Selector</span> <span class="kt">a</span> <span class="nn">rdfs</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Selector"</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the Specific Resource. This class is not used directly in the Annotation model, only its subclasses."</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">oa</span><span class="p">:</span> <span class="p">.</span>
 </pre></div>
 
@@ -665,7 +658,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:03 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

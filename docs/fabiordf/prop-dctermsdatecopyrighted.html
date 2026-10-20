@@ -13,7 +13,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > http://purl.org/spar/fabio/</title>
+		<title>Ontospy > http://purl.org/spar/fabio</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -278,7 +278,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/fabio/</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/fabio</code></a></li>
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -328,12 +328,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (242)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (262)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (106)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (121)</a>
           </li>
         
 
@@ -503,11 +503,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
                         <li>
 
-                          <a href="prop-dctermsdate.html" title="'has date' - A point or period of time associated with an event in the lifecycle of the resource. Date may be used..">dcterms:date</a>
+                          <a href="prop-dctermsdate.html" title="'has date' - A point or period of time associated with an event in the lifecycle of a resource.">dcterms:date</a>
 
                           <ul>
 
-                            <li><a style="font-weight: bold;" title="'has copyright date' - The date on which an entity has been copyrighted.">dcterms:dateCopyrighted</a>
+                            <li><a style="font-weight: bold;" title="'has copyright date' - The date on which a resource has been copyrighted.">dcterms:dateCopyrighted</a>
                             
                               </li>
 
@@ -575,7 +575,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             </div>
             <div class="panel-body">
 
-                <p>The date on which an entity has been copyrighted.</p>
+                <p>The date on which a resource has been copyrighted.</p>
             </div>
           </div>
            </div></div>
@@ -667,14 +667,22 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                     <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">dcterms:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/terms/&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">vann:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/vocab/vann/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">vs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2003/06/sw-vocab-status/ns#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="nn">dcterms</span><span class="p">:</span><span class="nt">dateCopyrighted</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">DatatypeProperty</span><span class="p">,</span>
         <span class="nn">owl</span><span class="p">:</span><span class="nt">FunctionalProperty</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"has copyright date"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"The date on which an entity has been copyrighted."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">vann</span><span class="p">:</span><span class="nt">example</span> <span class="s">"""</span>
+<span class="s">        :my-journal-article a fabio:JournalArticle ;</span>
+<span class="s">            dcterms:dateCopyrighted '2026-04-28'^^xsd:date .</span>
+<span class="s">    """</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"The date on which a resource has been copyrighted."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">isDefinedBy</span> <span class="nn">dcterms</span><span class="p">:</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">range</span> <span class="nn">xsd</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
-    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subPropertyOf</span> <span class="nn">dcterms</span><span class="p">:</span><span class="nt">date</span> <span class="p">.</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subPropertyOf</span> <span class="nn">dcterms</span><span class="p">:</span><span class="nt">date</span> <span class="p">;</span>
+    <span class="nn">vs</span><span class="p">:</span><span class="nt">term_status</span> <span class="nv">&lt;http://purl.org/linked-data/registry#statusStable&gt;</span> <span class="p">.</span>
 </pre></div>
 
 
@@ -713,7 +721,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:28 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:04:59 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

@@ -253,12 +253,12 @@
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (13)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (18)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (59)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -423,21 +423,265 @@
                 
                     
                     <dl>
+  <dt>bibo:doi</dt>
+  <dd><a href="https://doi.org/10.25504/FAIRsharing.b34b43" target="_blank">https://doi.org/10.25504/FAIRsharing.b34b43</a></dd>
+  <dt>bibo:status</dt>
+  <dd><a href="http://purl.org/ontology/bibo/status/published" target="_blank">http://purl.org/ontology/bibo/status/published</a></dd>
+  <dt>dc:contributor</dt>
+  <dd><p>David Shotton (http://orcid.org/0000-0001-5506-523X)</p></dd>
+  <dd><p>Sebastian Barzaghi (https://orcid.org/0000-0002-0799-1527)</p></dd>
   <dt>dc:creator</dt>
-  <dd><p>Paolo Ciccarese</p></dd>
-  <dd><p>Silvio Peroni</p></dd>
+  <dd><p>Paolo Ciccarese (http://orcid.org/0000-0002-5156-2703)</p></dd>
+  <dd><p>Silvio Peroni (http://orcid.org/0000-0003-0530-4305)</p></dd>
   <dt>dc:date</dt>
-  <dd><p>2011-06-29</p></dd>
+  <dd><p>2026-08-14</p></dd>
   <dt>dc:description</dt>
-  <dd><p>This vocabulary is an expression in OWL 2 DL of the basic concepts and relations described in the IFLA report on the Functional Requirements for Bibliographic Records (FRBR), also described in Ian Davis&#39;s RDF vocabulary (http://vocab.org/frbr/core).</p></dd>
-  <dt>dc:rights</dt>
-  <dd><p>This work is distributed under a Creative Commons Attribution License (http://creativecommons.org/licenses/by/3.0/).</p></dd>
+  <dd><p><br>
+The **_Essential FRBR in OWL2 DL Ontology (FRBR DL)_** is an expression in OWL 2 DL of the basic concepts and relations described in the _IFLA report on the Functional Requirements for Bibliographic Records (FRBR)_, also described in [Ian Davis&#39;s RDF vocabulary](http://vocab.org/frbr/core).</p>
+
+<p>FRBR is a general model, proposed by the _International Federation of Library Association (IFLA)_, for describing documents and their evolution. <br>
+It works for both physical and digital resources and it has proved to be very flexible and powerful. <br>
+One of the most important aspects of FRBR is the fact that it is not associated with a particular metadata schema or implementation.</p>
+
+<p>![The main classes of FRBR.](frbr.png)</p>
+
+<p>FRBR describes all documents from four different and correlated points of view: _Work_, _Expression_, _Manifestation_ and _Item_; each of which is a FRBR _Endeavour_. <br>
+These can be illustrated by considering of the book _Alice&#39;s Adventures in Wonderland_ by Lewis Carroll as an example:<br>
+* _Work._ A FRBR Work is a high-level abstract Platonic concept of the essence of a distinct intellectual or artistic creation, for example the ideas in Lewis Carroll&#39;s head concerning _Alice&#39;s Adventures in Wonderland_, independent of any representation of these ideas in a particular form. <br>
+A Work is realised through one or more Expressions;<br>
+* _Expression._ A FRBR Expression is the realisation of the intellectual or artistic content of a Work. <br>
+Thus, the original text of _Alice&#39;s Adventures in Wonderland_ and its Italian translation _Le Avventure di Alice nel Paese delle Meraviglie_ refer to different Expressions of the same Work. <br>
+An Expression is embodied in one or more Manifestations;<br>
+* _Manifestation._ A FRBR Manifestation of a work defines its particular physical or electronic embodiment, for example, the particular format in which _Alice&#39;s Adventures in Wonderland_ is stored: as a printed object or in HTML, represent two quite different Manifestations. <br>
+In publishing, different manifestations of a journal article will all bear the same Digital Object Identifier (DOI), which identifies the Expression of the work, not its various Manifestations. <br>
+However, a paperback and a hardback version of a book will bear different International Standard Book Numbers (ISBNs), since these identifiers are assigned at the Manifestation level. <br>
+A Manifestation is exemplified by one or more Items;<br>
+* _Item._ A FRBR Item is a particular physical or electronic copy of _Alice&#39;s Adventures in Wonderland_ that a person can own, for example the printed version of the book you have in your bookcase, or the Mobipocket format copy you have downloaded to read on your e-book device. <br>
+All Items that are identical to one another – for example books from the same printing, are exemplars of the same Manifestation.</p>
+
+<p>Starting from [Ian Davis&#39;s RDF vocabulary](http://vocab.org/frbr/core) that expresses the basic concepts and relations described in the IFLA report on FRBR, we have created an expression in OWL 2 DL of FRBR in order to be used in other SPAR Ontologies that require this kind of descriptions, e.g., [FaBiO](https://www.sparontologies.net/ontologies/fabio) and [BiRO](https://www.sparontologies.net/ontologies/biro).</p>
+
+<p>## Examples of use</p>
+
+<p>In the following subsections, we introduce some examples to showcase how to use FRBR DL. </p>
+
+<p>The prefixes that are used in all the examples provided below are defined as follows:</p>
+
+<p>    @prefix application: &lt;http://purl.org/NET/mediatypes/application/&gt; .<br>
+    @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .<br>
+    @prefix frbr: &lt;http://purl.org/vocab/frbr/core#&gt; .<br>
+    @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .</p>
+
+<p>### Using FRBR for describing a bibliographic entity</p>
+
+<p>FRBR DL allows one to describe information related to a bibliographic entity such as the following one:</p>
+
+<p>    Pompeu Casanovas, Núria Casellas, Christoph Tempich, Denny Vrandečić, Richard Benjamins (2007). OPJK and DILIGENT: ontology modeling in a distributed environment. <br>
+    Artificial Intelligence and Law, 15 (2): 171-186. June 2007. Springer. DOI: 10.1007/s10506-007-9036-2. Print ISSN 0924-8463. Online ISSN 1572-8382. Published <br>
+    online (PDF) May 31, 2007.</p>
+
+<p>From the previous reference we can extract the following information:<br>
+1. the document is an academic research article – deducible from the journal in which it is published;<br>
+2. Pompeu Casanovas, Núria Casellas, Christoph Tempich, Denny Vrandečić, and Richard Benjamins are the authors of the article;<br>
+3. the article was published in 2007;<br>
+4. the article is entitled &#34;OPJK and DILIGENT: ontology modeling in a distributed environment&#34;;<br>
+5. it was published in the 2nd issue of the 15th volume of Artificial Intelligence and Law;<br>
+6. the DOI of the article is &#34;10.1007/s10506-007-9036-2&#34;;<br>
+7. the Print ISSN of the journal is &#34;0924-8463&#34;;<br>
+8. the Online ISSN of the journal is &#34;1572-8382&#34;;<br>
+9. the PDF version of the article was published online on May 31, 2007;<br>
+10. the journal issue within which the printed version of the article was published bears the publication date June 2007;<br>
+11. the page range of the article within the printed version is &#34;171-186&#34;;<br>
+12. the publisher of the journal is Springer.</p>
+
+<p>Although it is possible to use FRBR (in combination with DC Terms) to give a structured and unambiguous description of all the bibliographic entities, the example makes it clear the severe limitations of FRBR. <br>
+These are caused by the lack of terms in the FRBR Core ontology which allow publications to be described in normal everyday language. <br>
+This issue is addressed by using FaBiO entities.</p>
+
+<p>    :opjk-and-diligent a frbr:Work ;<br>
+        frbr:creator<br>
+            :casanovas ,<br>
+            :casellas,<br>
+            :tempich,<br>
+            :vrandecic,<br>
+            :benjamins ;<br>
+        dcterms:title<br>
+            &#39;OPJK and DILIGENT: ontology modeling in a distributed environment&#39; ;<br>
+        frbr:realization :version-of-record .</p>
+
+<p>    :version-of-record a frbr:Expression ;<br>
+        dcterms:issued &#39;2007&#39;^^xsd:gYear ;<br>
+        dcterms:identifier &#39;doi:10.1007/s10506-007-9036-2&#39; ;<br>
+        frbr:embodiment :printed , :pdf ;<br>
+        frbr:partOf :issue-2-volume-15-ail .</p>
+
+<p>    :issue-2-volume-15-ail a frbr:Expression ;<br>
+        dcterms:identifier &#39;2&#39; ;<br>
+        dcterms:description &#39;Issue&#39; ;<br>
+        frbr:embodiment :printed-issue ;<br>
+        frbr:partOf :volume-15-ail .</p>
+
+<p>    :volume-15-ail a frbr:Expression ;<br>
+        dcterms:identifier &#39;15&#39; ;<br>
+        dcterms:description &#39;Volume&#39; ;<br>
+        frbr:partOf :ail .</p>
+
+<p>    :ail a frbr:Expression ;<br>
+        dcterms:title &#39;Artificial Intelligence and Law&#39; .</p>
+
+<p>    :printed-issue a frbr:Manifestation ;<br>
+        frbr:producer :springer ;<br>
+        dcterms:issued &#39;06-2007&#39;^^xsd:gYearMonth ;<br>
+        frbr:part :printed .</p>
+
+<p>    :printed a frbr:Manifestation ;<br>
+        frbr:producer :springer ;<br>
+        dcterms:issued &#39;06-2007&#39;^^xsd:gYearMonth ;<br>
+        dcterms:extent [ a dcterms:SizeOrDuration ;<br>
+            dcterms:description &#39;171-186&#39;  ] .</p>
+
+<p>    :pdf a frbr:Manifestation ;<br>
+        frbr:producer :springer ;<br>
+        dcterms:format application:pdf ;<br>
+        dcterms:issued &#39;31-05-2007&#39;^^xsd:date .</p>
+
+<p>    :casanovas a frbr:Person ;<br>
+        dcterms:description &#39;Pompeu Casanovas&#39; .</p>
+
+<p>    :casellas a frbr:Person ;<br>
+        dcterms:description &#39;Nuria Casellas&#39; .</p>
+
+<p>    :tempich a frbr:Person ;<br>
+        dcterms:description &#39;Christoph Tempich&#39; .</p>
+
+<p>    :vrandecic a frbr:Person ;<br>
+        dcterms:description &#39;Denny Vrandečić&#39; .</p>
+
+<p>    :benjamins a frbr:Person ;<br>
+        dcterms:description &#39;Richard Benjamins&#39; .</p>
+
+<p>    :springer a frbr:CorporateBody ;<br>
+        dcterms:description &#39;Springer&#39; .</p>
+
+<p>## Competency Questions</p>
+
+<p>FRBR DL can be used for answering several questions related to documents and their different description levels.<br>
+In the following subsections, some of them are introduced together with their respective SPARQL queries. </p>
+
+<p>The prefixes that are used in all the SPARQL queries provided below are defined as follows:</p>
+
+<p>    PREFIX frbr: &lt;http://purl.org/vocab/frbr/core#&gt;<br>
+    PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;</p>
+
+<p>### CQ1</p>
+
+<p>Which expressions realize a given work, along with the creators of that work?</p>
+
+<p>    SELECT ?work ?title ?creator ?expression<br>
+    WHERE {<br>
+        ?work a frbr:Work ;<br>
+            frbr:realization ?expression .<br>
+        OPTIONAL { ?work dcterms:title ?title . }<br>
+        OPTIONAL { ?work frbr:creator ?creator . }<br>
+    }</p>
+
+<p>### CQ2</p>
+
+<p>What are the manifestations embodying an expression, along with their format and producer?</p>
+
+<p>    SELECT ?expression ?manifestation ?producer ?format<br>
+    WHERE {<br>
+        ?expression a frbr:Expression ;<br>
+            frbr:embodiment ?manifestation .<br>
+        ?manifestation a frbr:Manifestation .<br>
+        OPTIONAL { ?manifestation frbr:producer ?producer . }<br>
+        OPTIONAL { ?manifestation dcterms:format ?format . }<br>
+    }</p>
+
+<p>### CQ3</p>
+
+<p>What is the hierarchical containment chain of an expression (e.g., article to issue, volume, and journal)?</p>
+
+<p>    SELECT ?childExpression ?parentExpression ?identifier ?description ?title<br>
+    WHERE {<br>
+        ?childExpression a frbr:Expression ;<br>
+            frbr:partOf ?parentExpression .<br>
+        OPTIONAL { ?parentExpression dcterms:identifier ?identifier . }<br>
+        OPTIONAL { ?parentExpression dcterms:description ?description . }<br>
+        OPTIONAL { ?parentExpression dcterms:title ?title . }<br>
+    }</p>
+
+<p>### CQ4</p>
+
+<p>What are the full WEMI relationships (Work, Expression, Manifestation) for a publication and its responsible corporate body or persons?</p>
+
+<p>    SELECT ?work ?expression ?manifestation ?producer ?issueDate<br>
+    WHERE {<br>
+        ?work a frbr:Work ;<br>
+            frbr:realization ?expression .<br>
+        ?expression a frbr:Expression ;<br>
+            frbr:embodiment ?manifestation .<br>
+        ?manifestation a frbr:Manifestation .<br>
+        OPTIONAL { ?manifestation frbr:producer ?producer . }<br>
+        OPTIONAL { ?manifestation dcterms:issued ?issueDate . }<br>
+    }</p>
+
+<p></p></dd>
   <dt>dc:title</dt>
-  <dd><p>Essential FRBR in OWL2 DL</p></dd>
+  <dd><p>Essential FRBR in OWL2 DL Ontology (FRBR)</p></dd>
+  <dt>dcterms:bibliographicCitation</dt>
+  <dd><p>Paolo Ciccarese, Silvio Peroni. The Essential FRBR in OWL2 DL Ontology. Revision: 1.1.0. http://purl.org/spar/frbr.</p></dd>
+  <dt>dcterms:created</dt>
+  <dd><p>2011-06-29</p></dd>
+  <dt>dcterms:issued</dt>
+  <dd><p>2011-06-29</p></dd>
+  <dt>dcterms:license</dt>
+  <dd><a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">http://creativecommons.org/licenses/by/4.0/</a></dd>
+  <dt>dcterms:modified</dt>
+  <dd><p>2026-08-14</p></dd>
+  <dt>dcterms:publisher</dt>
+  <dd><a href="https://ror.org/00wb4mk85" target="_blank">https://ror.org/00wb4mk85</a></dd>
+  <dt>dcterms:source</dt>
+  <dd><a href="https://github.com/SPAROntologies/frbr/blob/master/docs/cq.md" target="_blank">https://github.com/SPAROntologies/frbr/blob/master/docs/cq.md</a></dd>
+  <dt>foaf:logo</dt>
+  <dd><a href="https://github.com/SPAROntologies/frbr/blob/master/spar.png" target="_blank">https://github.com/SPAROntologies/frbr/blob/master/spar.png</a></dd>
+  <dt>owl:backwardCompatibleWith</dt>
+  <dd><a href="http://purl.org/spar/frbr/2018-03-29" target="_blank">http://purl.org/spar/frbr/2018-03-29</a></dd>
+  <dt>owl:priorVersion</dt>
+  <dd><a href="http://purl.org/spar/frbr/2018-03-29" target="_blank">http://purl.org/spar/frbr/2018-03-29</a></dd>
+  <dt>owl:versionIRI</dt>
+  <dd><a href="http://purl.org/spar/frbr/2026-08-14" target="_blank">http://purl.org/spar/frbr/2026-08-14</a></dd>
+  <dt>owl:versionInfo</dt>
+  <dd><p>1.1.0</p></dd>
   <dt>rdf:type</dt>
   <dd><a href="http://www.w3.org/2002/07/owl#Ontology" target="_blank">http://www.w3.org/2002/07/owl#Ontology</a></dd>
-  <dt>rdfs:comment</dt>
-  <dd><p>FRBR DL is an OWL 2 DL expression of the FRBR model.</p></dd>
+  <dt>rdfs:label</dt>
+  <dd><p>Essential FRBR in OWL2 DL Ontology (FRBR DL)</p></dd>
+  <dt>rdfs:seeAlso</dt>
+  <dd><a href="http://www.sparontologies.net/ontologies/frbr" target="_blank">http://www.sparontologies.net/ontologies/frbr</a></dd>
+  <dt>schema:codeRepository</dt>
+  <dd><a href="https://github.com/SPAROntologies/frbr" target="_blank">https://github.com/SPAROntologies/frbr</a></dd>
+  <dt>schema:image</dt>
+  <dd><a href="https://github.com/SPAROntologies/frbr/blob/master/docs/current/frbr.png" target="_blank">https://github.com/SPAROntologies/frbr/blob/master/docs/current/frbr.png</a></dd>
+  <dt>schema:includedInDataCatalog</dt>
+  <dd><a href="https://fairsharing.org/" target="_blank">https://fairsharing.org/</a></dd>
+  <dt>schema:keywords</dt>
+  <dd><p>FRBR</p></dd>
+  <dd><p>Functional Requirements for Bibliographic Records</p></dd>
+  <dd><p>bibliometrics</p></dd>
+  <dd><p>scholarly publishing</p></dd>
+  <dd><p>scientometrics</p></dd>
+  <dd><p>semantic publishing</p></dd>
+  <dt>vann:changes</dt>
+  <dd><p><br>
+* **v1.1.0**: <br>
+Added new documentation, including annotation properties (e.g., `bibo:doi`, `schema:codeRepository`, etc.), term properties (e.g., `vann:example`, `vs:term_status`, etc.), exemplary competency questions with their respective SPARQL queries, and a Grafoo diagram.<br>
+Added alignment with `openwemi` classes.<br>
+    </p></dd>
+  <dt>vann:preferredNamespacePrefix</dt>
+  <dd><p>frbr</p></dd>
+  <dt>vann:preferredNamespaceUri</dt>
+  <dd><a href="http://purl.org/spar/frbr" target="_blank">http://purl.org/spar/frbr</a></dd>
 </dl>
                 
 
@@ -471,7 +715,7 @@
                   
 
                       <dt>Triples</dt>
-                      <dd>909</dd>
+                      <dd>1169</dd>
 
                   
 
@@ -480,7 +724,7 @@
                   
 
                       <dt>Classes</dt>
-                      <dd>13</dd>
+                      <dd>18</dd>
 
                   
 
@@ -489,7 +733,7 @@
                   
 
                       <dt>Properties</dt>
-                      <dd>59</dd>
+                      <dd>58</dd>
 
                   
 
@@ -507,7 +751,7 @@
                   
 
                       <dt>Object Properties</dt>
-                      <dd>50</dd>
+                      <dd>49</dd>
 
                   
 
@@ -571,12 +815,8 @@
                  <dl class="-dl-horizontal" style="--margin-left: -100px;">
 
                  
-                     <dt><span class="label label-info"></span></dt>
-                     <dd><a href="http://purl.org/spar/frbr/" target="_blank">http://purl.org/spar/frbr/</a></dd>
-
-                 
-                     <dt><span class="label label-info">core</span></dt>
-                     <dd><a href="http://purl.org/vocab/frbr/core#" target="_blank">http://purl.org/vocab/frbr/core#</a></dd>
+                     <dt><span class="label label-info">bibo</span></dt>
+                     <dd><a href="http://purl.org/ontology/bibo/" target="_blank">http://purl.org/ontology/bibo/</a></dd>
 
                  
                      <dt><span class="label label-info">dc</span></dt>
@@ -585,6 +825,10 @@
                  
                      <dt><span class="label label-info">dcterms</span></dt>
                      <dd><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></dd>
+
+                 
+                     <dt><span class="label label-info">foaf</span></dt>
+                     <dd><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></dd>
 
                  
                      <dt><span class="label label-info">owl</span></dt>
@@ -599,7 +843,11 @@
                      <dd><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></dd>
 
                  
-                     <dt><span class="label label-info">skos</span></dt>
+                     <dt><span class="label label-info">schema</span></dt>
+                     <dd><a href="https://schema.org/" target="_blank">https://schema.org/</a></dd>
+
+                 
+                     <dt><span class="label label-info">skos1</span></dt>
                      <dd><a href="http://www.w3.org/2008/05/skos#" target="_blank">http://www.w3.org/2008/05/skos#</a></dd>
 
                  
@@ -607,8 +855,12 @@
                      <dd><a href="http://www.w3.org/2003/11/swrl#" target="_blank">http://www.w3.org/2003/11/swrl#</a></dd>
 
                  
-                     <dt><span class="label label-info">swrlb</span></dt>
-                     <dd><a href="http://www.w3.org/2003/11/swrlb#" target="_blank">http://www.w3.org/2003/11/swrlb#</a></dd>
+                     <dt><span class="label label-info">vann</span></dt>
+                     <dd><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></dd>
+
+                 
+                     <dt><span class="label label-info">vs</span></dt>
+                     <dd><a href="http://www.w3.org/2003/06/sw-vocab-status/ns#" target="_blank">http://www.w3.org/2003/06/sw-vocab-status/ns#</a></dd>
 
                  
                      <dt><span class="label label-info">xsd</span></dt>
@@ -654,7 +906,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:30 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:00 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

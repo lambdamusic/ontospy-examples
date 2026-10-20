@@ -331,12 +331,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -495,9 +495,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           
             
               <li>
-                <a href="class-timedurationdescription.html" title="'DurationDescription'">time:DurationDescription</a>
+                <a href="class-timedurationdescription.html" title="'Duration description' - Description of temporal extent structured with separate values for the various elements of a calendar-clock system. The temporal reference system..">time:DurationDescription</a>
                   <ul>
-                    <li><a style="font-weight: bold;" title="'Year'">time:Year</a>
+                    <li><a style="font-weight: bold;" title="'Year' - Year duration">time:Year</a>
                     
                   </li>
                 </ul>
@@ -543,6 +543,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
     
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+              <p>Year duration</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    
 
     
     
@@ -555,13 +568,17 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <div class="col-md-12">
           <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Superclasses (1)</h3>
+              <h3 class="panel-title">Superclasses (3)</h3>
             </div>
             <div class="panel-body">
               <ul class="entity-list">
               
                 
                   <li><a href="class-timedurationdescription.html" title="http://www.w3.org/2006/time#DurationDescription">time:DurationDescription</a></li>
+                
+                  <li><a href="class-timegeneraldurationdescription.html" title="http://www.w3.org/2006/time#GeneralDurationDescription">time:GeneralDurationDescription</a></li>
+                
+                  <li><a href="class-timetemporalduration.html" title="http://www.w3.org/2006/time#TemporalDuration">time:TemporalDuration</a></li>
                 
               
               </ul>
@@ -592,7 +609,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <p>Instances of time:Year can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12041 12036">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12153 12145">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -621,31 +638,52 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-<span class="p">:</span><span class="nt">Year</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
+<span class="p">:</span><span class="nt">Year</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span><span class="p">,</span>
+        <span class="nn">owl</span><span class="p">:</span><span class="nt">DeprecatedClass</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Year"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"Year duration"</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="s">"1"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">nonNegativeInteger</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="mi">1</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">years</span> <span class="p">],</span>
         <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="s">"0"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">nonNegativeInteger</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hours</span> <span class="p">],</span>
-        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="s">"0"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">nonNegativeInteger</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">minutes</span> <span class="p">],</span>
-        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="s">"0"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">nonNegativeInteger</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="mi">0</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">days</span> <span class="p">],</span>
         <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="s">"0"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">nonNegativeInteger</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="mi">0</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">weeks</span> <span class="p">],</span>
         <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="s">"0"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">nonNegativeInteger</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="mi">0</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">months</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="mi">0</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">seconds</span> <span class="p">],</span>
         <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="s">"0"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">nonNegativeInteger</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">months</span> <span class="p">],</span>
-        <span class="p">:</span><span class="nt">DurationDescription</span> <span class="p">.</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="mi">0</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">hours</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">cardinality</span> <span class="mi">0</span> <span class="p">;</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">minutes</span> <span class="p">],</span>
+        <span class="p">:</span><span class="nt">DurationDescription</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">deprecated</span> <span class="l">true</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"Year duration"</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">historyNote</span> <span class="s">"""Year was proposed in the 2006 version of OWL-Time as an example of how DurationDescription could be specialized to allow for a duration to be restricted to a number of years. </span>
+
+<span class="s">It is deprecated in this edition of OWL-Time. """</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"سنة"</span><span class="o">@</span><span class="ge">ar</span><span class="p">,</span>
+        <span class="s">"Jahr"</span><span class="o">@</span><span class="ge">de</span><span class="p">,</span>
+        <span class="s">"Year"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Año"</span><span class="o">@</span><span class="ge">es</span><span class="p">,</span>
+        <span class="s">"Année (calendrier)"</span><span class="o">@</span><span class="ge">fr</span><span class="p">,</span>
+        <span class="s">"Anno"</span><span class="o">@</span><span class="ge">it</span><span class="p">,</span>
+        <span class="s">"年"</span><span class="o">@</span><span class="ge">ja</span><span class="p">,</span>
+        <span class="s">"Jaar"</span><span class="o">@</span><span class="ge">nl</span><span class="p">,</span>
+        <span class="s">"Rok"</span><span class="o">@</span><span class="ge">pl</span><span class="p">,</span>
+        <span class="s">"Ano"</span><span class="o">@</span><span class="ge">pt</span><span class="p">,</span>
+        <span class="s">"Год"</span><span class="o">@</span><span class="ge">ru</span><span class="p">,</span>
+        <span class="s">"年"</span><span class="o">@</span><span class="ge">zh</span> <span class="p">.</span>
 </pre></div>
 
             
@@ -675,7 +713,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>

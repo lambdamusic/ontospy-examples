@@ -331,12 +331,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         </li>
 
         
-          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
         
 
         
-          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (58)</a>
           </li>
         
 
@@ -493,13 +493,16 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       <div class="tree">
         <ul>
           
-            <li><a href="entities-tree-classes.html">owl:Thing</a>
-              <ul>
-                <li><a style="font-weight: bold;" title="'TemporalUnit'">time:TemporalUnit</a>
-                  
-                </li>
-              </ul>
-            </li>
+            
+              <li>
+                <a href="class-timetemporalduration.html" title="'Temporal duration' - Time extent; duration of a time interval separate from its particular start position">time:TemporalDuration</a>
+                  <ul>
+                    <li><a style="font-weight: bold;" title="'Temporal unit' - A standard duration, which provides a scale factor for a time extent, or the granularity or precision for a time..">time:TemporalUnit</a>
+                    
+                  </li>
+                </ul>
+              </li>
+            
           
         </ul>
       </div>
@@ -530,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">Label</h3>
           </div>
           <div class="panel-body">
-            TemporalUnit
+            Temporal unit
           </div>
           </div>
         </div>
@@ -540,6 +543,19 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
     
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+              <p>A standard duration, which provides a scale factor for a time extent, or the granularity or precision for a time position.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    
 
     
     
@@ -547,6 +563,25 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
     
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Superclasses (1)</h3>
+            </div>
+            <div class="panel-body">
+              <ul class="entity-list">
+              
+                
+                  <li><a href="class-timetemporalduration.html" title="http://www.w3.org/2006/time#TemporalDuration">time:TemporalDuration</a></li>
+                
+              
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
     
 
 
@@ -570,7 +605,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <p>Instances of time:TemporalUnit can have the following properties:</p>
               <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12036">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12145">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
@@ -598,10 +633,32 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             
               <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2006/time#&gt;</span><span class="w"> </span><span class="p">.</span>
 <span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
-<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdf:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
 
 <span class="p">:</span><span class="nt">TemporalUnit</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span> <span class="p">;</span>
-    <span class="nn">owl</span><span class="p">:</span><span class="nt">oneOf</span> <span class="p">(</span> <span class="p">:</span><span class="nt">unitSecond</span> <span class="p">:</span><span class="nt">unitMinute</span> <span class="p">:</span><span class="nt">unitHour</span> <span class="p">:</span><span class="nt">unitDay</span> <span class="p">:</span><span class="nt">unitWeek</span> <span class="p">:</span><span class="nt">unitMonth</span> <span class="p">:</span><span class="nt">unitYear</span> <span class="p">)</span> <span class="p">.</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Temporal unit"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"unidad de tiempo"</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"A standard duration, which provides a scale factor for a time extent, or the granularity or precision for a time position."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Una duración estándar, que proporciona un factor de escala para una extensión de tiempo, o la granularidad o precisión para una posición de tiempo."</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">:</span><span class="nt">TemporalDuration</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">changeNote</span> <span class="s">"""Remove enumeration from definition, in order to allow other units to be used when required in other coordinate systems. </span>
+<span class="s">NOTE: existing units are still present as members of the class, but the class membership is now open. </span>
+
+<span class="s">In the original OWL-Time the following constraint appeared: </span>
+<span class="s">  owl:oneOf (</span>
+<span class="s">      time:unitSecond</span>
+<span class="s">      time:unitMinute</span>
+<span class="s">      time:unitHour</span>
+<span class="s">      time:unitDay</span>
+<span class="s">      time:unitWeek</span>
+<span class="s">      time:unitMonth</span>
+<span class="s">      time:unitYear</span>
+<span class="s">    ) ;"""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"A standard duration, which provides a scale factor for a time extent, or the granularity or precision for a time position."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Una duración estándar, que proporciona un factor de escala para una extensión de tiempo, o la granularidad o precisión para una posición de tiempo."</span><span class="o">@</span><span class="ge">es</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">note</span> <span class="s">"Membership of the class TemporalUnit is open, to allow for other temporal units used in some technical applications (e.g. millions of years, Baha'i month)."</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"La pertenencia de la clase 'unidad de tiempo' está abierta, para permitir otras unidades de tiempo utilizadas en algunas aplicaciones técnicas (por ejemplo, millones de años o el mes Baha'i)."</span><span class="o">@</span><span class="ge">es</span> <span class="p">.</span>
 </pre></div>
 
             
@@ -631,7 +688,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:05:12 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
