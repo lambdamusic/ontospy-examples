@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -311,156 +313,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="schema:rangeIncludes">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (16)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (16)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4595"><a  href="class-foafagent.html">foaf:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4582"><a  href="class-sosaactuatableproperty.html">sosa:ActuatableProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4583"><a  href="class-sosaactuation.html">sosa:Actuation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4584"><a  href="class-sosaactuator.html">sosa:Actuator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4585"><a  href="class-sosafeatureofinterest.html">sosa:FeatureOfInterest</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4586"><a  href="class-sosaobservableproperty.html">sosa:ObservableProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4587"><a  href="class-sosaobservation.html">sosa:Observation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4588"><a  href="class-sosaplatform.html">sosa:Platform</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4589"><a  href="class-sosaprocedure.html">sosa:Procedure</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4590"><a  href="class-sosaresult.html">sosa:Result</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4591"><a  href="class-sosasample.html">sosa:Sample</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4592"><a  href="class-sosasampler.html">sosa:Sampler</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4593"><a  href="class-sosasampling.html">sosa:Sampling</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4594"><a  href="class-sosasensor.html">sosa:Sensor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4581"><a  href="class-timetemporalentity.html">time:TemporalEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4580"><a  href="class-voafvocabulary.html">voaf:Vocabulary</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (37)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4596"><a   href="prop-dctermscreated.html">dcterms:created</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4597"><a   href="prop-dctermscreator.html">dcterms:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4598"><a   href="prop-dctermsdescription.html">dcterms:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4599"><a   href="prop-dctermslicense.html">dcterms:license</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4600"><a   href="prop-dctermsrights.html">dcterms:rights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4601"><a   href="prop-dctermstitle.html">dcterms:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4609"><a   href="prop-foafname.html">foaf:name</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4604"><a   href="prop-schemadomainincludes.html">schema:domainIncludes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4605"><a class="active"  href="prop-schemarangeincludes.html">schema:rangeIncludes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4606"><a   href="prop-skosdefinition.html">skos:definition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4607"><a   href="prop-skosexample.html">skos:example</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4608"><a   href="prop-skosnote.html">skos:note</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4612"><a   href="prop-sosaactsonproperty.html">sosa:actsOnProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4613"><a   href="prop-sosahasfeatureofinterest.html">sosa:hasFeatureOfInterest</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4614"><a   href="prop-sosahasresult.html">sosa:hasResult</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4615"><a   href="prop-sosahassample.html">sosa:hasSample</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4610"><a   href="prop-sosahassimpleresult.html">sosa:hasSimpleResult</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4616"><a   href="prop-sosahosts.html">sosa:hosts</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4617"><a   href="prop-sosaisactedonby.html">sosa:isActedOnBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4618"><a   href="prop-sosaisfeatureofinterestof.html">sosa:isFeatureOfInterestOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4619"><a   href="prop-sosaishostedby.html">sosa:isHostedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4620"><a   href="prop-sosaisobservedby.html">sosa:isObservedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4621"><a   href="prop-sosaisresultof.html">sosa:isResultOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4622"><a   href="prop-sosaissampleof.html">sosa:isSampleOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4623"><a   href="prop-sosamadeactuation.html">sosa:madeActuation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4624"><a   href="prop-sosamadebyactuator.html">sosa:madeByActuator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4625"><a   href="prop-sosamadebysampler.html">sosa:madeBySampler</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4626"><a   href="prop-sosamadebysensor.html">sosa:madeBySensor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4627"><a   href="prop-sosamadeobservation.html">sosa:madeObservation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4628"><a   href="prop-sosamadesampling.html">sosa:madeSampling</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4629"><a   href="prop-sosaobservedproperty.html">sosa:observedProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4630"><a   href="prop-sosaobserves.html">sosa:observes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4631"><a   href="prop-sosaphenomenontime.html">sosa:phenomenonTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4611"><a   href="prop-sosaresulttime.html">sosa:resultTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4632"><a   href="prop-sosausedprocedure.html">sosa:usedProcedure</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4602"><a   href="prop-vannpreferrednamespaceprefix.html">vann:preferredNamespacePrefix</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4603"><a   href="prop-vannpreferrednamespaceuri.html">vann:preferredNamespaceUri</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (37)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -747,7 +658,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:40 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -797,22 +708,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_4605").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

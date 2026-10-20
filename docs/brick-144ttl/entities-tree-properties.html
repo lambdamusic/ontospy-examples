@@ -1,0 +1,1083 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="../static/custom/favicon.ico">
+
+	
+		<title>Ontospy > https://brickschema.org/schema/1.4/Brick</title>
+	
+
+    <!-- Bootstrap core CSS -->
+    <!-- <link href="../static/libs/bootstrap-3_3_7-dist/css/bootstrap.min.css" rel="stylesheet">  -->
+    <!-- Bootswatch:  -->
+    <!-- cerulean  | cyborg |  flatly |  lumen |  sandstone |   spacelab  |  yeti | cosmo |  darkly |  paper | simplex | superhero |  journal | readable  |   slate |  united -->
+    <link href="../static/libs/bootswatch3_2/flatly/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/custom/css/simple-sidebar.css" rel="stylesheet">
+    <link href="../static/custom/css/familytree.css" rel="stylesheet">
+    <link href="../static/custom/css/tabletree.css" rel="stylesheet">
+
+    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+    <link href="../static/libs/bootstrap-3_3_7-dist/css/ie10-viewport-bug-workaround.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="../static/custom/css/sticky-footer-navbar.css" rel="stylesheet">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+<style type="text/css">
+
+  .lead-plus {font-size: 26.5px;}
+  .label-xs {font-size: 10px;}
+  .label-dark {background: #2c3e50; color: white; padding: 1px;}
+  .margin50 {margin-top: 50px; margin-bottom: 50px;}
+
+  .namespaces {background: #ced2d6; width: 100%;}
+
+
+  /*so that the d3plus tooltip panel doesnt cover the top banner*/
+  .navbar {z-index: 3000;}
+
+
+  .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
+  .page-header  {margin-top: 30px;}
+  #wrapper {margin-top: 50px;}
+
+  .implementation-panel {
+    overflow: auto;
+    /*max-height: 500px;*/
+  }
+
+  tr.table-classproperties {
+      /*background: #f5f5f5;*/
+  }
+  tr.table-classproperties th {
+      font-size: 80%;
+      font-weight: normal;
+  }
+
+
+  tr.table-inheritanceinfo {
+      /*background: #f5f5f5;*/
+      text-align: left;
+  }
+
+  tr.table-inheritanceinfo th {
+      font-size: 90%;
+      font-weight: normal;
+  }
+
+
+  .breadcrumb {
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+
+  .breadcrumb a {
+      text-transform: capitalize;
+  }
+  .breadcrumb li {
+      text-transform: none;
+      /*so to catch the uri @todo improve*/
+  }
+
+
+  .fromclass_link {
+    /*color: white;
+    text-decoration: underline;*/
+    /*background: #1c1e52;*/
+    color: inherit;
+    /*padding: 1px;*/
+  }
+
+		.mythumbnail {
+			display: block;
+			padding: 13px;
+			margin-bottom: 30px;
+			line-height: 13.428571;
+			background-color: #fff;
+			border: 1px solid #ddd;
+			border-radius: 30px;
+		}
+
+		.mythumbnail:hover {
+			background: lightyellow;
+			text-decoration: none;
+		}
+
+
+		.img-container{
+		    height:100%;
+			overflow: hidden;
+		    max-height:200px;
+			padding: 10px;
+/*			margin: 20px 0px 20px 0px;*/
+			border: 1em #EAE5E5 solid;
+		}
+
+		.img-container:hover {
+			border: 1px grey solid;
+		}
+
+		img{
+/*		    height:100% !important;*/
+		}
+
+
+		.icon-xxs {
+			font-size: 15px;
+		}
+
+
+    /* dropdown open on hover */
+
+    @media (min-width: 979px) {
+      ul.nav li.dropdown:hover > ul.dropdown-menu {
+        display: block;
+      }
+    }
+
+
+
+/*pygments css*/
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+
+/*overloading this class from pygments*/
+.highlight {
+  overflow: auto;
+}
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+  </head>
+
+  <body>
+
+
+
+  
+      
+<!-- Fixed navbar -->
+<nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      <a class="navbar-brand" id="menu-toggle" title="Toggle sidebar">
+        
+        <span class="glyphicon glyphicon-align-left" aria-hidden="true"></span>
+      </a>
+    </div>
+    <div id="navbar" class="collapse navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+
+        <li  ><a href="entities-az.html">Entities A-Z</a></li>
+        
+        <li ><a href="entities-tree-classes.html">Classes</a></li>
+        
+        
+        <li class="active"><a href="entities-tree-properties.html">Properties</a></li>
+        
+        
+        
+        <li ><a href="entities-tree-shapes.html">Shapes</a></li>
+        
+        
+        <li  ><a href="statistics.html">Statistics</a></li>
+
+
+
+
+
+      </ul>
+      
+    </div><!--/.nav-collapse -->
+
+  </div>
+</nav>
+  
+
+
+
+
+
+
+
+
+
+<div id="wrapper" class="toggled">
+
+
+    
+
+    
+        
+
+<!-- Sidebar -->
+<div id="sidebar-wrapper">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="properties">
+
+        <li>
+          <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
+        </li>
+
+        
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (1794)</a>
+          </li>
+        
+
+        
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a class="active" href="entities-tree-properties.html">Properties (206)</a>
+          </li>
+        
+
+        
+
+        
+
+        <li style="height: 140px;"></li>
+
+    </ul>
+</div>
+
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
+<!-- /#sidebar-wrapper -->
+    
+
+
+
+
+    <!-- Begin page content -->
+    <div class="container" id="page-content-wrapper">
+
+      
+
+	
+
+
+
+    
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li>
+    <a href="index.html">Home</a>
+  </li>
+  <li>
+        <a href="entities-az.html">Entities</a>
+    </li>
+    <li class="active">
+          Properties
+      </li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+
+  <div class="page-header">
+
+      <h3>Properties Tree
+      </h3>
+      <input id="search-input" type="text" class="form-control" placeholder="Filter...">
+
+  </div>
+
+
+
+     <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title">Tree</h3>
+      </div>
+      <div class="panel-body entities-list">
+
+          <table class="h"><tr>
+							<td class="tc" colspan=4><a title="http://data.ashrae.org/bacnet/2020#description" class="treelinks" href="prop-bacnetdescription.html">bacnet:description</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="http://data.ashrae.org/bacnet/2020#object-identifier" class="treelinks" href="prop-bacnetobject-identifier.html">bacnet:object-identifier</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="http://data.ashrae.org/bacnet/2020#object-name" class="treelinks" href="prop-bacnetobject-name.html">bacnet:object-name</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="http://data.ashrae.org/bacnet/2020#object-type" class="treelinks" href="prop-bacnetobject-type.html">bacnet:object-type</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="http://data.ashrae.org/bacnet/2020#objectOf" class="treelinks" href="prop-bacnetobjectof.html">bacnet:objectOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#EntityProperty" class="treelinks" href="prop-brickentityproperty.html">brick:EntityProperty</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#Relationship" class="treelinks" href="prop-brickrelationship.html">brick:Relationship</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#aggregate" class="treelinks" href="prop-brickaggregate.html">brick:aggregate</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#aggregationFunction" class="treelinks" href="prop-brickaggregationfunction.html">brick:aggregationFunction</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#aggregationInterval" class="treelinks" href="prop-brickaggregationinterval.html">brick:aggregationInterval</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#aliasOf" class="treelinks" href="prop-brickaliasof.html">brick:aliasOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ambientTemperatureOfMeasurement" class="treelinks" href="prop-brickambienttemperatureofmeasurement.html">brick:ambientTemperatureOfMeasurement</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#area" class="treelinks" href="prop-brickarea.html">brick:area</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#grossArea" class="treelinks" href="prop-brickgrossarea.html">brick:grossArea</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#netArea" class="treelinks" href="prop-bricknetarea.html">brick:netArea</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#panelArea" class="treelinks" href="prop-brickpanelarea.html">brick:panelArea</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#azimuth" class="treelinks" href="prop-brickazimuth.html">brick:azimuth</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#buildingPrimaryFunction" class="treelinks" href="prop-brickbuildingprimaryfunction.html">brick:buildingPrimaryFunction</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#connectedTo" class="treelinks" href="prop-brickconnectedto.html">brick:connectedTo</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#conversionEfficiency" class="treelinks" href="prop-brickconversionefficiency.html">brick:conversionEfficiency</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#measuredModuleConversionEfficiency" class="treelinks" href="prop-brickmeasuredmoduleconversionefficiency.html">brick:measuredModuleConversionEfficiency</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedModuleConversionEfficiency" class="treelinks" href="prop-brickratedmoduleconversionefficiency.html">brick:ratedModuleConversionEfficiency</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#coolingCapacity" class="treelinks" href="prop-brickcoolingcapacity.html">brick:coolingCapacity</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#coordinates" class="treelinks" href="prop-brickcoordinates.html">brick:coordinates</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#currentFlowType" class="treelinks" href="prop-brickcurrentflowtype.html">brick:currentFlowType</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#deprecatedInVersion" class="treelinks" href="prop-brickdeprecatedinversion.html">brick:deprecatedInVersion</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#deprecation" class="treelinks" href="prop-brickdeprecation.html">brick:deprecation</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#deprecationMitigationMessage" class="treelinks" href="prop-brickdeprecationmitigationmessage.html">brick:deprecationMitigationMessage</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#deprecationMitigationRule" class="treelinks" href="prop-brickdeprecationmitigationrule.html">brick:deprecationMitigationRule</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#electricVehicleChargerDirectionality" class="treelinks" href="prop-brickelectricvehiclechargerdirectionality.html">brick:electricVehicleChargerDirectionality</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#electricVehicleChargerType" class="treelinks" href="prop-brickelectricvehiclechargertype.html">brick:electricVehicleChargerType</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#electricVehicleConnectorType" class="treelinks" href="prop-brickelectricvehicleconnectortype.html">brick:electricVehicleConnectorType</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#electricalComplexPower" class="treelinks" href="prop-brickelectricalcomplexpower.html">brick:electricalComplexPower</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#electricalFlow" class="treelinks" href="prop-brickelectricalflow.html">brick:electricalFlow</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#electricalPhaseCount" class="treelinks" href="prop-brickelectricalphasecount.html">brick:electricalPhaseCount</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#electricalPhases" class="treelinks" href="prop-brickelectricalphases.html">brick:electricalPhases</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#feeds" class="treelinks" href="prop-brickfeeds.html">brick:feeds</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasAddress" class="treelinks" href="prop-brickhasaddress.html">brick:hasAddress</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasAmbientTemperature" class="treelinks" href="prop-brickhasambienttemperature.html">brick:hasAmbientTemperature</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasAssociatedTag" class="treelinks" href="prop-brickhasassociatedtag.html">brick:hasAssociatedTag</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasInputSubstance" class="treelinks" href="prop-brickhasinputsubstance.html">brick:hasInputSubstance</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasLocation" class="treelinks" href="prop-brickhaslocation.html">brick:hasLocation</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasOutputSubstance" class="treelinks" href="prop-brickhasoutputsubstance.html">brick:hasOutputSubstance</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasPart" class="treelinks" href="prop-brickhaspart.html">brick:hasPart</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#hasPart" class="treelinks" href="prop-rechaspart.html">rec:hasPart</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasPoint" class="treelinks" href="prop-brickhaspoint.html">brick:hasPoint</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasQUDTReference" class="treelinks" href="prop-brickhasqudtreference.html">brick:hasQUDTReference</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasQuantity" class="treelinks" href="prop-brickhasquantity.html">brick:hasQuantity</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasSubMeter" class="treelinks" href="prop-brickhassubmeter.html">brick:hasSubMeter</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasSubstance" class="treelinks" href="prop-brickhassubstance.html">brick:hasSubstance</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasTag" class="treelinks" href="prop-brickhastag.html">brick:hasTag</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#hasUnit" class="treelinks" href="prop-brickhasunit.html">brick:hasUnit</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isAssociatedWith" class="treelinks" href="prop-brickisassociatedwith.html">brick:isAssociatedWith</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isFedBy" class="treelinks" href="prop-brickisfedby.html">brick:isFedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isLocationOf" class="treelinks" href="prop-brickislocationof.html">brick:isLocationOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isMeteredBy" class="treelinks" href="prop-brickismeteredby.html">brick:isMeteredBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isPartOf" class="treelinks" href="prop-brickispartof.html">brick:isPartOf</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#isPartOf" class="treelinks" href="prop-recispartof.html">rec:isPartOf</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isPointOf" class="treelinks" href="prop-brickispointof.html">brick:isPointOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isReplacedBy" class="treelinks" href="prop-brickisreplacedby.html">brick:isReplacedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isSubMeterOf" class="treelinks" href="prop-brickissubmeterof.html">brick:isSubMeterOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isTagOf" class="treelinks" href="prop-brickistagof.html">brick:isTagOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#isVirtualMeter" class="treelinks" href="prop-brickisvirtualmeter.html">brick:isVirtualMeter</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#lastKnownValue" class="treelinks" href="prop-bricklastknownvalue.html">brick:lastKnownValue</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#latitude" class="treelinks" href="prop-bricklatitude.html">brick:latitude</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#longitude" class="treelinks" href="prop-bricklongitude.html">brick:longitude</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#measuredPowerInput" class="treelinks" href="prop-brickmeasuredpowerinput.html">brick:measuredPowerInput</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#measuredPowerOutput" class="treelinks" href="prop-brickmeasuredpoweroutput.html">brick:measuredPowerOutput</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#meters" class="treelinks" href="prop-brickmeters.html">brick:meters</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#operationalStage" class="treelinks" href="prop-brickoperationalstage.html">brick:operationalStage</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#operationalStageCount" class="treelinks" href="prop-brickoperationalstagecount.html">brick:operationalStageCount</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedCurrentInput" class="treelinks" href="prop-brickratedcurrentinput.html">brick:ratedCurrentInput</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedMaximumCurrentInput" class="treelinks" href="prop-brickratedmaximumcurrentinput.html">brick:ratedMaximumCurrentInput</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedMinimumCurrentInput" class="treelinks" href="prop-brickratedminimumcurrentinput.html">brick:ratedMinimumCurrentInput</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedCurrentOutput" class="treelinks" href="prop-brickratedcurrentoutput.html">brick:ratedCurrentOutput</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedMaximumCurrentOutput" class="treelinks" href="prop-brickratedmaximumcurrentoutput.html">brick:ratedMaximumCurrentOutput</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedMinimumCurrentOutput" class="treelinks" href="prop-brickratedminimumcurrentoutput.html">brick:ratedMinimumCurrentOutput</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedPowerInput" class="treelinks" href="prop-brickratedpowerinput.html">brick:ratedPowerInput</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedPowerOutput" class="treelinks" href="prop-brickratedpoweroutput.html">brick:ratedPowerOutput</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedVoltageInput" class="treelinks" href="prop-brickratedvoltageinput.html">brick:ratedVoltageInput</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedMaximumVoltageInput" class="treelinks" href="prop-brickratedmaximumvoltageinput.html">brick:ratedMaximumVoltageInput</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedMinimumVoltageInput" class="treelinks" href="prop-brickratedminimumvoltageinput.html">brick:ratedMinimumVoltageInput</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedVoltageOutput" class="treelinks" href="prop-brickratedvoltageoutput.html">brick:ratedVoltageOutput</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedMaximumVoltageOutput" class="treelinks" href="prop-brickratedmaximumvoltageoutput.html">brick:ratedMaximumVoltageOutput</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#ratedMinimumVoltageOutput" class="treelinks" href="prop-brickratedminimumvoltageoutput.html">brick:ratedMinimumVoltageOutput</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#resolution" class="treelinks" href="prop-brickresolution.html">brick:resolution</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#temperatureCoefficientofPmax" class="treelinks" href="prop-bricktemperaturecoefficientofpmax.html">brick:temperatureCoefficientofPmax</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#thermalTransmittance" class="treelinks" href="prop-brickthermaltransmittance.html">brick:thermalTransmittance</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#buildingThermalTransmittance" class="treelinks" href="prop-brickbuildingthermaltransmittance.html">brick:buildingThermalTransmittance</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#tilt" class="treelinks" href="prop-bricktilt.html">brick:tilt</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#timestamp" class="treelinks" href="prop-bricktimestamp.html">brick:timestamp</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#volume" class="treelinks" href="prop-brickvolume.html">brick:volume</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#yearBuilt" class="treelinks" href="prop-brickyearbuilt.html">brick:yearBuilt</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#IPAddress" class="treelinks" href="prop-recipaddress.html">rec:IPAddress</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#MACAddress" class="treelinks" href="prop-recmacaddress.html">rec:MACAddress</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#acknowledgedBy" class="treelinks" href="prop-recacknowledgedby.html">rec:acknowledgedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#acknowledgedTime" class="treelinks" href="prop-recacknowledgedtime.html">rec:acknowledgedTime</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#address" class="treelinks" href="prop-recaddress.html">rec:address</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#addressLine1" class="treelinks" href="prop-recaddressline1.html">rec:addressLine1</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#addressLine2" class="treelinks" href="prop-recaddressline2.html">rec:addressLine2</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#adjacentElement" class="treelinks" href="prop-recadjacentelement.html">rec:adjacentElement</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#architectedBy" class="treelinks" href="prop-recarchitectedby.html">rec:architectedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#area" class="treelinks" href="prop-recarea.html">rec:area</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#assetTag" class="treelinks" href="prop-recassettag.html">rec:assetTag</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#batteryPercentage" class="treelinks" href="prop-recbatterypercentage.html">rec:batteryPercentage</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#capacity" class="treelinks" href="prop-reccapacity.html">rec:capacity</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#city" class="treelinks" href="prop-reccity.html">rec:city</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#closedBy" class="treelinks" href="prop-recclosedby.html">rec:closedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#closedTime" class="treelinks" href="prop-recclosedtime.html">rec:closedTime</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#commissionedBy" class="treelinks" href="prop-reccommissionedby.html">rec:commissionedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#commissioningDate" class="treelinks" href="prop-reccommissioningdate.html">rec:commissioningDate</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#constructedBy" class="treelinks" href="prop-recconstructedby.html">rec:constructedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#containsElement" class="treelinks" href="prop-reccontainselement.html">rec:containsElement</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#coordinateSystem" class="treelinks" href="prop-reccoordinatesystem.html">rec:coordinateSystem</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#coordinates" class="treelinks" href="prop-reccoordinates.html">rec:coordinates</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#country" class="treelinks" href="prop-reccountry.html">rec:country</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#createdBy" class="treelinks" href="prop-reccreatedby.html">rec:createdBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#createdTime" class="treelinks" href="prop-reccreatedtime.html">rec:createdTime</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#currentLevel" class="treelinks" href="prop-reccurrentlevel.html">rec:currentLevel</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#documentTopic" class="treelinks" href="prop-recdocumenttopic.html">rec:documentTopic</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#documentation" class="treelinks" href="prop-recdocumentation.html">rec:documentation</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#end" class="treelinks" href="prop-recend.html">rec:end</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#endLevel" class="treelinks" href="prop-recendlevel.html">rec:endLevel</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#familyName" class="treelinks" href="prop-recfamilyname.html">rec:familyName</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#gender" class="treelinks" href="prop-recgender.html">rec:gender</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#generation" class="treelinks" href="prop-recgeneration.html">rec:generation</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#georeference" class="treelinks" href="prop-recgeoreference.html">rec:georeference</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#givenName" class="treelinks" href="prop-recgivenname.html">rec:givenName</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#grossArea" class="treelinks" href="prop-recgrossarea.html">rec:grossArea</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#hasMember" class="treelinks" href="prop-rechasmember.html">rec:hasMember</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#hasPoint" class="treelinks" href="prop-rechaspoint.html">rec:hasPoint</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#heightRUs" class="treelinks" href="prop-recheightrus.html">rec:heightRUs</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#heightScaleFactor" class="treelinks" href="prop-recheightscalefactor.html">rec:heightScaleFactor</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#image" class="treelinks" href="prop-recimage.html">rec:image</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#includes" class="treelinks" href="prop-recincludes.html">rec:includes</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#initialCost" class="treelinks" href="prop-recinitialcost.html">rec:initialCost</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#installationDate" class="treelinks" href="prop-recinstallationdate.html">rec:installationDate</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#installedBy" class="treelinks" href="prop-recinstalledby.html">rec:installedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#intersectingElement" class="treelinks" href="prop-recintersectingelement.html">rec:intersectingElement</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#isFedBy" class="treelinks" href="prop-recisfedby.html">rec:isFedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#isLocationOf" class="treelinks" href="prop-recislocationof.html">rec:isLocationOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#isMemberOf" class="treelinks" href="prop-recismemberof.html">rec:isMemberOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#leaseOf" class="treelinks" href="prop-recleaseof.html">rec:leaseOf</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#leasee" class="treelinks" href="prop-recleasee.html">rec:leasee</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#leasor" class="treelinks" href="prop-recleasor.html">rec:leasor</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#levelNumber" class="treelinks" href="prop-reclevelnumber.html">rec:levelNumber</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#locatedIn" class="treelinks" href="prop-reclocatedin.html">rec:locatedIn</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#logo" class="treelinks" href="prop-reclogo.html">rec:logo</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#maintenanceInterval" class="treelinks" href="prop-recmaintenanceinterval.html">rec:maintenanceInterval</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#manufacturedBy" class="treelinks" href="prop-recmanufacturedby.html">rec:manufacturedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#maxOccupancy" class="treelinks" href="prop-recmaxoccupancy.html">rec:maxOccupancy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#modelNumber" class="treelinks" href="prop-recmodelnumber.html">rec:modelNumber</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#mountedOn" class="treelinks" href="prop-recmountedon.html">rec:mountedOn</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#netArea" class="treelinks" href="prop-recnetarea.html">rec:netArea</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#numberOfPorts" class="treelinks" href="prop-recnumberofports.html">rec:numberOfPorts</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#objectOfInterest" class="treelinks" href="prop-recobjectofinterest.html">rec:objectOfInterest</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#operatedBy" class="treelinks" href="prop-recoperatedby.html">rec:operatedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#originX" class="treelinks" href="prop-recoriginx.html">rec:originX</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#originY" class="treelinks" href="prop-recoriginy.html">rec:originY</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#ownedBy" class="treelinks" href="prop-recownedby.html">rec:ownedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#owns" class="treelinks" href="prop-recowns.html">rec:owns</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#poeType" class="treelinks" href="prop-recpoetype.html">rec:poeType</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#portSpeed" class="treelinks" href="prop-recportspeed.html">rec:portSpeed</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#postalCode" class="treelinks" href="prop-recpostalcode.html">rec:postalCode</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#producedBy" class="treelinks" href="prop-recproducedby.html">rec:producedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#region" class="treelinks" href="prop-recregion.html">rec:region</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#regulatedBy" class="treelinks" href="prop-recregulatedby.html">rec:regulatedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#regulates" class="treelinks" href="prop-recregulates.html">rec:regulates</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#relatedTo" class="treelinks" href="prop-recrelatedto.html">rec:relatedTo</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#rentableArea" class="treelinks" href="prop-recrentablearea.html">rec:rentableArea</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#seatingCapacity" class="treelinks" href="prop-recseatingcapacity.html">rec:seatingCapacity</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#serialNumber" class="treelinks" href="prop-recserialnumber.html">rec:serialNumber</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#servicedBy" class="treelinks" href="prop-recservicedby.html">rec:servicedBy</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#severity" class="treelinks" href="prop-recseverity.html">rec:severity</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#sourcePoint" class="treelinks" href="prop-recsourcepoint.html">rec:sourcePoint</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#standard" class="treelinks" href="prop-recstandard.html">rec:standard</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#start" class="treelinks" href="prop-recstart.html">rec:start</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#startLevel" class="treelinks" href="prop-recstartlevel.html">rec:startLevel</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#status" class="treelinks" href="prop-recstatus.html">rec:status</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#substance" class="treelinks" href="prop-recsubstance.html">rec:substance</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#targetPoint" class="treelinks" href="prop-rectargetpoint.html">rec:targetPoint</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#timestamp" class="treelinks" href="prop-rectimestamp.html">rec:timestamp</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#tripDirection" class="treelinks" href="prop-rectripdirection.html">rec:tripDirection</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#turnoverDate" class="treelinks" href="prop-recturnoverdate.html">rec:turnoverDate</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#url" class="treelinks" href="prop-recurl.html">rec:url</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#value" class="treelinks" href="prop-recvalue.html">rec:value</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick#value" class="treelinks" href="prop-brickvalue.html">brick:value</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#weight" class="treelinks" href="prop-recweight.html">rec:weight</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#widthScaleFactor" class="treelinks" href="prop-recwidthscalefactor.html">rec:widthScaleFactor</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#wifiSignalStrength" class="treelinks" href="prop-recwifisignalstrength.html">rec:wifiSignalStrength</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#xRotationalScaleFactor" class="treelinks" href="prop-recxrotationalscalefactor.html">rec:xRotationalScaleFactor</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://w3id.org/rec#yRotationalScaleFactor" class="treelinks" href="prop-recyrotationalscalefactor.html">rec:yRotationalScaleFactor</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#BACnetURI" class="treelinks" href="prop-refbacneturi.html">ref:BACnetURI</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#bacnet-read-property" class="treelinks" href="prop-refbacnet-read-property.html">ref:bacnet-read-property</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#hasExternalReference" class="treelinks" href="prop-refhasexternalreference.html">ref:hasExternalReference</a></td>
+						  </tr> <tr>
+							<td class="space"></td>
+							<td class="bar"></td>
+							<td class="space"></td>
+							<td><table class="h"><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#hasTimeseriesReference" class="treelinks" href="prop-refhastimeseriesreference.html">ref:hasTimeseriesReference</a></td>
+						  </tr></table></td>
+							</tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#hasIfcProjectReference" class="treelinks" href="prop-refhasifcprojectreference.html">ref:hasIfcProjectReference</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#hasTimeseriesId" class="treelinks" href="prop-refhastimeseriesid.html">ref:hasTimeseriesId</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#ifcFileLocation" class="treelinks" href="prop-refifcfilelocation.html">ref:ifcFileLocation</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#ifcGlobalID" class="treelinks" href="prop-refifcglobalid.html">ref:ifcGlobalID</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#ifcName" class="treelinks" href="prop-refifcname.html">ref:ifcName</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#ifcProjectID" class="treelinks" href="prop-refifcprojectid.html">ref:ifcProjectID</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#preferred" class="treelinks" href="prop-refpreferred.html">ref:preferred</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="https://brickschema.org/schema/Brick/ref#storedAt" class="treelinks" href="prop-refstoredat.html">ref:storedAt</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="http://www.w3.org/2004/02/skos/core#broader" class="treelinks" href="prop-skosbroader.html">skos:broader</a></td>
+						  </tr><tr>
+							<td class="tc" colspan=4><a title="http://www.w3.org/2004/02/skos/core#narrower" class="treelinks" href="prop-skosnarrower.html">skos:narrower</a></td>
+						  </tr></table>
+
+
+      </div>
+    </div>
+     </div></div>
+
+
+
+
+
+
+    <div class="container margin50">
+
+
+    </div> <!-- /container -->
+
+
+  
+
+
+	</div><!-- /#page-content-wrapper -->
+
+
+  
+
+
+
+  
+
+
+
+
+  <footer class="footer">
+    <div class="container">
+    
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:22 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+
+    
+    </div>
+  </footer>
+
+
+</div><!-- /#wrapper -->
+
+
+<!-- Bootstrap core JavaScript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="../static/libs/jquery/1_12_4/jquery.min.js"></script>
+<script src="../static/libs/bootstrap-3_3_7-dist/js/bootstrap.min.js"></script>
+
+<!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+<script src="../static/libs/bootstrap-3_3_7-dist/js/ie10-viewport-bug-workaround.js"></script>
+
+<script src="../static/libs/chartjs-2_4_0/chart.bundle.js"></script>
+
+
+<!-- Menu Toggle Script -->
+<script>
+$("#menu-toggle").click(function(e) {
+    e.preventDefault();
+    $("#wrapper").toggleClass("toggled");
+});
+</script>
+
+
+
+
+<script type="text/javascript">
+
+$('#search-input-sidebar').keyup(function() {
+
+  var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+  // var $rows = $(this).next(".entities-list").find("div");
+  var $rows = $(this).parent().parent().find("li.second-level");
+
+  $rows.show().filter(function() {
+      var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+      return !~text.indexOf(val);
+  }).hide();
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
+
+// http://stackoverflow.com/questions/9127498/how-to-perform-a-real-time-search-and-filter-on-a-html-table
+
+  $('#search-input').keyup(function() {
+
+    var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+
+    // var $rows = $(this).next(".entities-list").find("div");
+    var $rows = $(this).parent().next().find(".entities-list tr");
+
+    $rows.show().filter(function() {
+        var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+        return !~text.indexOf(val);
+    }).hide();
+});
+
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>

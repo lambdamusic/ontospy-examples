@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -316,222 +318,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="NTNames:spouseOf">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (48)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (48)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4436"><a  href="class-ntnamesagent.html">NTNames:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4437"><a  href="class-ntnamesangel.html">NTNames:Angel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4438"><a  href="class-ntnamesbeliefgroup.html">NTNames:BeliefGroup</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4439"><a  href="class-ntnamesbeliefsystem.html">NTNames:BeliefSystem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4440"><a  href="class-ntnamescharacter.html">NTNames:Character</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4441"><a  href="class-ntnamescitizenshipattribute.html">NTNames:CitizenshipAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4442"><a  href="class-ntnamescity.html">NTNames:City</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4443"><a  href="class-ntnamescognitiveagent.html">NTNames:CognitiveAgent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4444"><a  href="class-ntnamescontentbearingobject.html">NTNames:ContentBearingObject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4445"><a  href="class-ntnamesethnicgroup.html">NTNames:EthnicGroup</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4446"><a  href="class-ntnamesethnicityattribute.html">NTNames:EthnicityAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4447"><a  href="class-ntnamesevilsupernaturalbeing.html">NTNames:EvilSupernaturalBeing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4448"><a  href="class-ntnamesfixedholiday.html">NTNames:FixedHoliday</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4449"><a  href="class-ntnamesfreshwaterarea.html">NTNames:FreshWaterArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4450"><a  href="class-ntnamesgeographicarea.html">NTNames:GeographicArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4451"><a  href="class-ntnamesgeographiclocation.html">NTNames:GeographicLocation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4452"><a  href="class-ntnamesgeopoliticalarea.html">NTNames:GeopoliticalArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4453"><a  href="class-ntnamesgod.html">NTNames:God</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4454"><a  href="class-ntnamesgroup.html">NTNames:Group</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4455"><a  href="class-ntnamesgroupofpeople.html">NTNames:GroupOfPeople</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4456"><a  href="class-ntnameshuman.html">NTNames:Human</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4457"><a  href="class-ntnameshumanattribute.html">NTNames:HumanAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4458"><a  href="class-ntnamesisland.html">NTNames:Island</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4459"><a  href="class-ntnameslandarea.html">NTNames:LandArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4460"><a  href="class-ntnamesman.html">NTNames:Man</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4461"><a  href="class-ntnamesmountain.html">NTNames:Mountain</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4462"><a  href="class-ntnamesnation.html">NTNames:Nation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4463"><a  href="class-ntnamesnaturallanguage.html">NTNames:NaturalLanguage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4464"><a  href="class-ntnamesobject.html">NTNames:Object</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4465"><a  href="class-ntnamesorganization.html">NTNames:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4466"><a  href="class-ntnamespoliticalattribute.html">NTNames:PoliticalAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4467"><a  href="class-ntnamespoliticalbeliefsystem.html">NTNames:PoliticalBeliefSystem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4468"><a  href="class-ntnamespoliticalorganization.html">NTNames:PoliticalOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4469"><a  href="class-ntnamesregion.html">NTNames:Region</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4470"><a  href="class-ntnamesreligiousbelief.html">NTNames:ReligiousBelief</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4471"><a  href="class-ntnamesreligiousbeliefsystem.html">NTNames:ReligiousBeliefSystem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4472"><a  href="class-ntnamesreligiousorganization.html">NTNames:ReligiousOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4473"><a  href="class-ntnamesresidencegroup.html">NTNames:ResidenceGroup</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4474"><a  href="class-ntnamesresidencyattribute.html">NTNames:ResidencyAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4475"><a  href="class-ntnamessaltwaterarea.html">NTNames:SaltWaterArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4476"><a  href="class-ntnamesseries.html">NTNames:Series</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4477"><a  href="class-ntnamessonofgod.html">NTNames:SonOfGod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4478"><a  href="class-ntnamesstateorprovince.html">NTNames:StateOrProvince</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4479"><a  href="class-ntnamessupernaturalbeing.html">NTNames:SupernaturalBeing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4480"><a  href="class-ntnamessupernaturalregion.html">NTNames:SupernaturalRegion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4481"><a  href="class-ntnamestribe.html">NTNames:Tribe</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4482"><a  href="class-ntnameswaterarea.html">NTNames:WaterArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4483"><a  href="class-ntnameswoman.html">NTNames:Woman</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (38)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4484"><a   href="prop-ntnameslnid.html">NTNames:LNID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4485"><a   href="prop-ntnamesaltitude.html">NTNames:altitude</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4497"><a   href="prop-ntnamesantagonistof.html">NTNames:antagonistOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4498"><a   href="prop-ntnameschildof.html">NTNames:childOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4499"><a   href="prop-ntnamescollaborateswith.html">NTNames:collaboratesWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4486"><a   href="prop-ntnamesdescription.html">NTNames:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4500"><a   href="prop-ntnamesenemyof.html">NTNames:enemyOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4501"><a   href="prop-ntnamesethnicity.html">NTNames:ethnicity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4502"><a   href="prop-ntnamesethnicityof.html">NTNames:ethnicityOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4503"><a   href="prop-ntnameshasantagonist.html">NTNames:hasAntagonist</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4504"><a   href="prop-ntnameshasenemy.html">NTNames:hasEnemy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4487"><a   href="prop-ntnameshasonlygenealogymention.html">NTNames:hasOnlyGenealogyMention</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4505"><a   href="prop-ntnamesknows.html">NTNames:knows</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4488"><a   href="prop-ntnameslatitude.html">NTNames:latitude</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4493"><a   href="prop-ntnameslocation.html">NTNames:location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4495"><a   href="prop-ntnameslocationof.html">NTNames:locationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4489"><a   href="prop-ntnameslongitude.html">NTNames:longitude</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4506"><a   href="prop-ntnamesmember.html">NTNames:member</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4507"><a   href="prop-ntnamesmemberof.html">NTNames:memberOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4490"><a   href="prop-ntnamesname_en.html">NTNames:name_en</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4491"><a   href="prop-ntnamesname_grc.html">NTNames:name_grc</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4494"><a   href="prop-ntnamesnativeplace.html">NTNames:nativePlace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4496"><a   href="prop-ntnamesnativeplaceof.html">NTNames:nativePlaceOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4492"><a   href="prop-ntnamesoccupation.html">NTNames:occupation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4508"><a   href="prop-ntnamesparentof.html">NTNames:parentOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4509"><a   href="prop-ntnamespoliticalbelief.html">NTNames:politicalBelief</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4510"><a   href="prop-ntnamespossiblysamepersonas.html">NTNames:possiblySamePersonAs</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4511"><a   href="prop-ntnamesrelativeof.html">NTNames:relativeOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4512"><a   href="prop-ntnamesreligiousbelief.html">NTNames:religiousBelief</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4513"><a   href="prop-ntnamesreligiousbeliefof.html">NTNames:religiousBeliefOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4514"><a   href="prop-ntnamesresidentplace.html">NTNames:residentPlace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4515"><a   href="prop-ntnamesresidentplaceof.html">NTNames:residentPlaceOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4516"><a   href="prop-ntnamessiblingof.html">NTNames:siblingOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4517"><a class="active"  href="prop-ntnamesspouseof.html">NTNames:spouseOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4518"><a   href="prop-ntnamessubregion.html">NTNames:subregion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4519"><a   href="prop-ntnamessubregionof.html">NTNames:subregionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4520"><a   href="prop-ntnamesvisitedplace.html">NTNames:visitedPlace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4521"><a   href="prop-ntnamesvisitedplaceof.html">NTNames:visitedPlaceOf</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (38)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -849,7 +694,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:39 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -899,22 +744,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_4517").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

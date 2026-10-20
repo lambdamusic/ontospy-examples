@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,348 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (37)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (37)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2067"><a  href="class-gractualproductorserviceinstance.html">gr:ActualProductOrServiceInstance</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2068"><a  href="class-grbrand.html">gr:Brand</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2069"><a  href="class-grbusinessentity.html">gr:BusinessEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2070"><a  href="class-grbusinessentitytype.html">gr:BusinessEntityType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2071"><a  href="class-grbusinessfunction.html">gr:BusinessFunction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2072"><a  href="class-grdayofweek.html">gr:DayOfWeek</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2073"><a  href="class-grdeliverychargespecification.html">gr:DeliveryChargeSpecification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2074"><a  href="class-grdeliverymethod.html">gr:DeliveryMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2075"><a  href="class-grdeliverymodeparcelservice.html">gr:DeliveryModeParcelService</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2076"><a  href="class-grindividual.html">gr:Individual</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2077"><a  href="class-grlicense.html">gr:License</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2078"><a  href="class-grlocation.html">gr:Location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2079"><a  href="class-grlocationofsalesorserviceprovisioning.html">gr:LocationOfSalesOrServiceProvisioning</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2080"><a  href="class-grn-ary-relations.html">gr:N-Ary-Relations</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2081"><a  href="class-groffering.html">gr:Offering</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2082"><a  href="class-gropeninghoursspecification.html">gr:OpeningHoursSpecification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2083"><a  href="class-grpaymentchargespecification.html">gr:PaymentChargeSpecification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2084"><a  href="class-grpaymentmethod.html">gr:PaymentMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2085"><a  href="class-grpaymentmethodcreditcard.html">gr:PaymentMethodCreditCard</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2086"><a  href="class-grpricespecification.html">gr:PriceSpecification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2087"><a  href="class-grproductorservice.html">gr:ProductOrService</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2088"><a  href="class-grproductorservicemodel.html">gr:ProductOrServiceModel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2089"><a  href="class-grproductorservicessomeinstancesplaceholder.html">gr:ProductOrServicesSomeInstancesPlaceholder</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2090"><a  href="class-grqualitativevalue.html">gr:QualitativeValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2091"><a  href="class-grquantitativevalue.html">gr:QuantitativeValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2092"><a  href="class-grquantitativevaluefloat.html">gr:QuantitativeValueFloat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2093"><a  href="class-grquantitativevalueinteger.html">gr:QuantitativeValueInteger</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2094"><a  href="class-grsomeitems.html">gr:SomeItems</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2095"><a  href="class-grtypeandquantitynode.html">gr:TypeAndQuantityNode</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2096"><a  href="class-grunitpricespecification.html">gr:UnitPriceSpecification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2097"><a  href="class-grwarrantypromise.html">gr:WarrantyPromise</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2098"><a  href="class-grwarrantyscope.html">gr:WarrantyScope</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2099"><a  href="class-httpschemaorgoffer.html">http://schema.org/Offer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2100"><a  href="class-httpschemaorgorganization.html">http://schema.org/Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2101"><a  href="class-httpschemaorgperson.html">http://schema.org/Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2102"><a  href="class-httpschemaorgplace.html">http://schema.org/Place</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2103"><a  href="class-httpschemaorgproduct.html">http://schema.org/Product</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (112)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2104"><a   href="prop-dccontributor.html">dc:contributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2105"><a   href="prop-dccreator.html">dc:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2106"><a   href="prop-dcrights.html">dc:rights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2107"><a   href="prop-dcsubject.html">dc:subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2108"><a   href="prop-dctitle.html">dc:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2109"><a   href="prop-dctermslicense.html">dcterms:license</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2215"><a   href="prop-foafdepiction.html">foaf:depiction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2113"><a   href="prop-foafhomepage.html">foaf:homepage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2163"><a   href="prop-gracceptedpaymentmethods.html">gr:acceptedPaymentMethods</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2164"><a   href="prop-graddon.html">gr:addOn</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2165"><a   href="prop-gradvancebookingrequirement.html">gr:advanceBookingRequirement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2114"><a   href="prop-gramountofthisgood.html">gr:amountOfThisGood</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2166"><a   href="prop-grappliestodeliverymethod.html">gr:appliesToDeliveryMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2167"><a   href="prop-grappliestopaymentmethod.html">gr:appliesToPaymentMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2115"><a   href="prop-gravailabilityends.html">gr:availabilityEnds</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2116"><a   href="prop-gravailabilitystarts.html">gr:availabilityStarts</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2168"><a   href="prop-gravailableatorfrom.html">gr:availableAtOrFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2169"><a   href="prop-gravailabledeliverymethods.html">gr:availableDeliveryMethods</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2117"><a   href="prop-grbillingincrement.html">gr:billingIncrement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2118"><a   href="prop-grcategory.html">gr:category</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2119"><a   href="prop-grcloses.html">gr:closes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2120"><a   href="prop-grcolor.html">gr:color</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2121"><a   href="prop-grcondition.html">gr:condition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2122"><a   href="prop-grdatatypeproductorserviceproperty.html">gr:datatypeProductOrServiceProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2170"><a   href="prop-grdeliveryleadtime.html">gr:deliveryLeadTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2171"><a   href="prop-grdepth.html">gr:depth</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2123"><a   href="prop-grdescription.html">gr:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2110"><a   href="prop-grdisplayposition.html">gr:displayPosition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2124"><a   href="prop-grdurationofwarrantyinmonths.html">gr:durationOfWarrantyInMonths</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2172"><a   href="prop-greligiblecustomertypes.html">gr:eligibleCustomerTypes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2173"><a   href="prop-greligibleduration.html">gr:eligibleDuration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2125"><a   href="prop-greligibleregions.html">gr:eligibleRegions</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2174"><a   href="prop-greligibletransactionvolume.html">gr:eligibleTransactionVolume</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2175"><a   href="prop-grequal.html">gr:equal</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2176"><a   href="prop-grgreater.html">gr:greater</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2177"><a   href="prop-grgreaterorequal.html">gr:greaterOrEqual</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2178"><a   href="prop-grhasbrand.html">gr:hasBrand</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2179"><a   href="prop-grhasbusinessfunction.html">gr:hasBusinessFunction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2126"><a   href="prop-grhascurrency.html">gr:hasCurrency</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2127"><a   href="prop-grhascurrencyvalue.html">gr:hasCurrencyValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2128"><a   href="prop-grhasduns.html">gr:hasDUNS</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2129"><a   href="prop-grhasean_ucc-13.html">gr:hasEAN_UCC-13</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2180"><a   href="prop-grhaseligiblequantity.html">gr:hasEligibleQuantity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2130"><a   href="prop-grhasgtin-14.html">gr:hasGTIN-14</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2131"><a   href="prop-grhasgtin-8.html">gr:hasGTIN-8</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2132"><a   href="prop-grhasgloballocationnumber.html">gr:hasGlobalLocationNumber</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2133"><a   href="prop-grhasisicv4.html">gr:hasISICv4</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2181"><a   href="prop-grhasinventorylevel.html">gr:hasInventoryLevel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2134"><a   href="prop-grhasmpn.html">gr:hasMPN</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2182"><a   href="prop-grhasmakeandmodel.html">gr:hasMakeAndModel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2183"><a   href="prop-grhasmanufacturer.html">gr:hasManufacturer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2135"><a   href="prop-grhasmaxcurrencyvalue.html">gr:hasMaxCurrencyValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2136"><a   href="prop-grhasmaxvalue.html">gr:hasMaxValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2137"><a   href="prop-grhasmaxvaluefloat.html">gr:hasMaxValueFloat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2138"><a   href="prop-grhasmaxvalueinteger.html">gr:hasMaxValueInteger</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2139"><a   href="prop-grhasmincurrencyvalue.html">gr:hasMinCurrencyValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2140"><a   href="prop-grhasminvalue.html">gr:hasMinValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2141"><a   href="prop-grhasminvaluefloat.html">gr:hasMinValueFloat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2142"><a   href="prop-grhasminvalueinteger.html">gr:hasMinValueInteger</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2143"><a   href="prop-grhasnaics.html">gr:hasNAICS</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2184"><a   href="prop-grhasnext.html">gr:hasNext</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2185"><a   href="prop-grhasopeninghoursdayofweek.html">gr:hasOpeningHoursDayOfWeek</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2186"><a   href="prop-grhasopeninghoursspecification.html">gr:hasOpeningHoursSpecification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2187"><a   href="prop-grhaspos.html">gr:hasPOS</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2188"><a   href="prop-grhasprevious.html">gr:hasPrevious</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2189"><a   href="prop-grhaspricespecification.html">gr:hasPriceSpecification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2144"><a   href="prop-grhasstockkeepingunit.html">gr:hasStockKeepingUnit</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2145"><a   href="prop-grhasunitofmeasurement.html">gr:hasUnitOfMeasurement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2146"><a   href="prop-grhasvalue.html">gr:hasValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2147"><a   href="prop-grhasvaluefloat.html">gr:hasValueFloat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2148"><a   href="prop-grhasvalueinteger.html">gr:hasValueInteger</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2190"><a   href="prop-grhaswarrantypromise.html">gr:hasWarrantyPromise</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2191"><a   href="prop-grhaswarrantyscope.html">gr:hasWarrantyScope</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2192"><a   href="prop-grheight.html">gr:height</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2193"><a   href="prop-grincludes.html">gr:includes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2194"><a   href="prop-grincludesobject.html">gr:includesObject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2195"><a   href="prop-grisaccessoryorsparepartfor.html">gr:isAccessoryOrSparePartFor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2196"><a   href="prop-grisconsumablefor.html">gr:isConsumableFor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2149"><a   href="prop-grislistprice.html">gr:isListPrice</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2197"><a   href="prop-grissimilarto.html">gr:isSimilarTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2198"><a   href="prop-grisvariantof.html">gr:isVariantOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2150"><a   href="prop-grlegalname.html">gr:legalName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2199"><a   href="prop-grlesser.html">gr:lesser</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2200"><a   href="prop-grlesserorequal.html">gr:lesserOrEqual</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2151"><a   href="prop-grname.html">gr:name</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2201"><a   href="prop-grnonequal.html">gr:nonEqual</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2202"><a   href="prop-groffers.html">gr:offers</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2152"><a   href="prop-gropens.html">gr:opens</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2203"><a   href="prop-growns.html">gr:owns</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2204"><a   href="prop-grpredecessorof.html">gr:predecessorOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2153"><a   href="prop-grpricetype.html">gr:priceType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2205"><a   href="prop-grqualitativeproductorserviceproperty.html">gr:qualitativeProductOrServiceProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2206"><a   href="prop-grquantitativeproductorserviceproperty.html">gr:quantitativeProductOrServiceProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2111"><a   href="prop-grrelatedwebservice.html">gr:relatedWebService</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2207"><a   href="prop-grseeks.html">gr:seeks</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2154"><a   href="prop-grserialnumber.html">gr:serialNumber</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2208"><a   href="prop-grsuccessorof.html">gr:successorOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2155"><a   href="prop-grtaxid.html">gr:taxID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2209"><a   href="prop-grtypeofgood.html">gr:typeOfGood</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2156"><a   href="prop-grvalidfrom.html">gr:validFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2157"><a   href="prop-grvalidthrough.html">gr:validThrough</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2158"><a   href="prop-grvalueaddedtaxincluded.html">gr:valueAddedTaxIncluded</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2210"><a   href="prop-grvaluereference.html">gr:valueReference</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2159"><a   href="prop-grvatid.html">gr:vatID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2211"><a   href="prop-grweight.html">gr:weight</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2212"><a   href="prop-grwidth.html">gr:width</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2160"><a   href="prop-httpschemaorgdescription.html">http://schema.org/description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2213"><a   href="prop-httpschemaorgimage.html">http://schema.org/image</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2214"><a   href="prop-httpschemaorgmanufacturer.html">http://schema.org/manufacturer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2161"><a   href="prop-httpschemaorgname.html">http://schema.org/name</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2162"><a   href="prop-httpschemaorgproductid.html">http://schema.org/productID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2112"><a   href="prop-owldeprecated.html">owl:deprecated</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (112)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -686,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 1834</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">1,834</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -823,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:31 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -876,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "gr:Brand", "name": "gr:Brand", "objid": 6292, "size": 1, "realsize": 0}, {"qname": "gr:BusinessEntity", "name": "gr:BusinessEntity", "objid": 6293, "size": 7, "realsize": 2}, {"qname": "gr:BusinessEntity", "name": "gr:BusinessEntity", "objid": 6293, "children": [{"qname": "http://schema.org/Organization", "name": "http://schema.org/Organization", "objid": 6324, "size": 1, "realsize": 0}, {"qname": "http://schema.org/Person", "name": "http://schema.org/Person", "objid": 6325, "size": 1, "realsize": 0}]}, {"qname": "gr:BusinessEntityType", "name": "gr:BusinessEntityType", "objid": 6294, "size": 1, "realsize": 0}, {"qname": "gr:BusinessFunction", "name": "gr:BusinessFunction", "objid": 6295, "size": 6, "realsize": 1}, {"qname": "gr:BusinessFunction", "name": "gr:BusinessFunction", "objid": 6295, "children": [{"qname": "gr:License", "name": "gr:License", "objid": 6301, "size": 1, "realsize": 0}]}, {"qname": "gr:DayOfWeek", "name": "gr:DayOfWeek", "objid": 6296, "size": 1, "realsize": 0}, {"qname": "gr:DeliveryMethod", "name": "gr:DeliveryMethod", "objid": 6298, "size": 6, "realsize": 1}, {"qname": "gr:DeliveryMethod", "name": "gr:DeliveryMethod", "objid": 6298, "children": [{"qname": "gr:DeliveryModeParcelService", "name": "gr:DeliveryModeParcelService", "objid": 6299, "size": 1, "realsize": 0}]}, {"qname": "gr:Location", "name": "gr:Location", "objid": 6302, "size": 1, "realsize": 0}, {"qname": "gr:LocationOfSalesOrServiceProvisioning", "name": "gr:LocationOfSalesOrServiceProvisioning", "objid": 6303, "size": 1, "realsize": 0}, {"qname": "gr:N-Ary-Relations", "name": "gr:N-Ary-Relations", "objid": 6304, "size": 1, "realsize": 0}, {"qname": "gr:Offering", "name": "gr:Offering", "objid": 6305, "size": 6, "realsize": 1}, {"qname": "gr:Offering", "name": "gr:Offering", "objid": 6305, "children": [{"qname": "http://schema.org/Offer", "name": "http://schema.org/Offer", "objid": 6323, "size": 1, "realsize": 0}]}, {"qname": "gr:OpeningHoursSpecification", "name": "gr:OpeningHoursSpecification", "objid": 6306, "size": 1, "realsize": 0}, {"qname": "gr:PaymentMethod", "name": "gr:PaymentMethod", "objid": 6308, "size": 6, "realsize": 1}, {"qname": "gr:PaymentMethod", "name": "gr:PaymentMethod", "objid": 6308, "children": [{"qname": "gr:PaymentMethodCreditCard", "name": "gr:PaymentMethodCreditCard", "objid": 6309, "size": 1, "realsize": 0}]}, {"qname": "gr:PriceSpecification", "name": "gr:PriceSpecification", "objid": 6310, "size": 8, "realsize": 3}, {"qname": "gr:PriceSpecification", "name": "gr:PriceSpecification", "objid": 6310, "children": [{"qname": "gr:DeliveryChargeSpecification", "name": "gr:DeliveryChargeSpecification", "objid": 6297, "size": 1, "realsize": 0}, {"qname": "gr:PaymentChargeSpecification", "name": "gr:PaymentChargeSpecification", "objid": 6307, "size": 1, "realsize": 0}, {"qname": "gr:UnitPriceSpecification", "name": "gr:UnitPriceSpecification", "objid": 6320, "size": 1, "realsize": 0}]}, {"qname": "gr:ProductOrService", "name": "gr:ProductOrService", "objid": 6311, "size": 10, "realsize": 5}, {"qname": "gr:ProductOrService", "name": "gr:ProductOrService", "objid": 6311, "children": [{"qname": "gr:ActualProductOrServiceInstance", "name": "gr:ActualProductOrServiceInstance", "objid": 6291, "size": 1, "realsize": 0}, {"qname": "gr:Individual", "name": "gr:Individual", "objid": 6300, "size": 1, "realsize": 0}, {"qname": "gr:ProductOrServiceModel", "name": "gr:ProductOrServiceModel", "objid": 6312, "size": 1, "realsize": 0}, {"qname": "gr:ProductOrServicesSomeInstancesPlaceholder", "name": "gr:ProductOrServicesSomeInstancesPlaceholder", "objid": 6313, "size": 1, "realsize": 0}, {"qname": "gr:SomeItems", "name": "gr:SomeItems", "objid": 6318, "size": 1, "realsize": 0}]}, {"qname": "gr:QualitativeValue", "name": "gr:QualitativeValue", "objid": 6314, "size": 1, "realsize": 0}, {"qname": "gr:QuantitativeValue", "name": "gr:QuantitativeValue", "objid": 6315, "size": 7, "realsize": 2}, {"qname": "gr:QuantitativeValue", "name": "gr:QuantitativeValue", "objid": 6315, "children": [{"qname": "gr:QuantitativeValueFloat", "name": "gr:QuantitativeValueFloat", "objid": 6316, "size": 1, "realsize": 0}, {"qname": "gr:QuantitativeValueInteger", "name": "gr:QuantitativeValueInteger", "objid": 6317, "size": 1, "realsize": 0}]}, {"qname": "gr:TypeAndQuantityNode", "name": "gr:TypeAndQuantityNode", "objid": 6319, "size": 1, "realsize": 0}, {"qname": "gr:WarrantyPromise", "name": "gr:WarrantyPromise", "objid": 6321, "size": 1, "realsize": 0}, {"qname": "gr:WarrantyScope", "name": "gr:WarrantyScope", "objid": 6322, "size": 1, "realsize": 0}, {"qname": "http://schema.org/Place", "name": "http://schema.org/Place", "objid": 6326, "size": 1, "realsize": 0}, {"qname": "http://schema.org/Product", "name": "http://schema.org/Product", "objid": 6327, "size": 8, "realsize": 3}, {"qname": "http://schema.org/Product", "name": "http://schema.org/Product", "objid": 6327, "children": []}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "gr:Brand", "name": "gr:Brand", "objid": 6292, "size": 1, "realsize": 0}, {"qname": "gr:BusinessEntity", "name": "gr:BusinessEntity", "objid": 6293, "size": 7, "realsize": 2, "children": [{"qname": "http://schema.org/Organization", "name": "http://schema.org/Organization", "objid": 6324, "size": 1, "realsize": 0}, {"qname": "http://schema.org/Person", "name": "http://schema.org/Person", "objid": 6325, "size": 1, "realsize": 0}]}, {"qname": "gr:BusinessEntityType", "name": "gr:BusinessEntityType", "objid": 6294, "size": 1, "realsize": 0}, {"qname": "gr:BusinessFunction", "name": "gr:BusinessFunction", "objid": 6295, "size": 6, "realsize": 1, "children": [{"qname": "gr:License", "name": "gr:License", "objid": 6301, "size": 1, "realsize": 0}]}, {"qname": "gr:DayOfWeek", "name": "gr:DayOfWeek", "objid": 6296, "size": 1, "realsize": 0}, {"qname": "gr:DeliveryMethod", "name": "gr:DeliveryMethod", "objid": 6298, "size": 6, "realsize": 1, "children": [{"qname": "gr:DeliveryModeParcelService", "name": "gr:DeliveryModeParcelService", "objid": 6299, "size": 1, "realsize": 0}]}, {"qname": "gr:Location", "name": "gr:Location", "objid": 6302, "size": 1, "realsize": 0}, {"qname": "gr:LocationOfSalesOrServiceProvisioning", "name": "gr:LocationOfSalesOrServiceProvisioning", "objid": 6303, "size": 1, "realsize": 0}, {"qname": "gr:N-Ary-Relations", "name": "gr:N-Ary-Relations", "objid": 6304, "size": 1, "realsize": 0}, {"qname": "gr:Offering", "name": "gr:Offering", "objid": 6305, "size": 6, "realsize": 1, "children": [{"qname": "http://schema.org/Offer", "name": "http://schema.org/Offer", "objid": 6323, "size": 1, "realsize": 0}]}, {"qname": "gr:OpeningHoursSpecification", "name": "gr:OpeningHoursSpecification", "objid": 6306, "size": 1, "realsize": 0}, {"qname": "gr:PaymentMethod", "name": "gr:PaymentMethod", "objid": 6308, "size": 6, "realsize": 1, "children": [{"qname": "gr:PaymentMethodCreditCard", "name": "gr:PaymentMethodCreditCard", "objid": 6309, "size": 1, "realsize": 0}]}, {"qname": "gr:PriceSpecification", "name": "gr:PriceSpecification", "objid": 6310, "size": 8, "realsize": 3, "children": [{"qname": "gr:DeliveryChargeSpecification", "name": "gr:DeliveryChargeSpecification", "objid": 6297, "size": 1, "realsize": 0}, {"qname": "gr:PaymentChargeSpecification", "name": "gr:PaymentChargeSpecification", "objid": 6307, "size": 1, "realsize": 0}, {"qname": "gr:UnitPriceSpecification", "name": "gr:UnitPriceSpecification", "objid": 6320, "size": 1, "realsize": 0}]}, {"qname": "gr:ProductOrService", "name": "gr:ProductOrService", "objid": 6311, "size": 10, "realsize": 5, "children": [{"qname": "gr:ActualProductOrServiceInstance", "name": "gr:ActualProductOrServiceInstance", "objid": 6291, "size": 1, "realsize": 0}, {"qname": "gr:Individual", "name": "gr:Individual", "objid": 6300, "size": 1, "realsize": 0}, {"qname": "gr:ProductOrServiceModel", "name": "gr:ProductOrServiceModel", "objid": 6312, "size": 1, "realsize": 0}, {"qname": "gr:ProductOrServicesSomeInstancesPlaceholder", "name": "gr:ProductOrServicesSomeInstancesPlaceholder", "objid": 6313, "size": 1, "realsize": 0}, {"qname": "gr:SomeItems", "name": "gr:SomeItems", "objid": 6318, "size": 1, "realsize": 0}]}, {"qname": "gr:QualitativeValue", "name": "gr:QualitativeValue", "objid": 6314, "size": 1, "realsize": 0}, {"qname": "gr:QuantitativeValue", "name": "gr:QuantitativeValue", "objid": 6315, "size": 7, "realsize": 2, "children": [{"qname": "gr:QuantitativeValueFloat", "name": "gr:QuantitativeValueFloat", "objid": 6316, "size": 1, "realsize": 0}, {"qname": "gr:QuantitativeValueInteger", "name": "gr:QuantitativeValueInteger", "objid": 6317, "size": 1, "realsize": 0}]}, {"qname": "gr:TypeAndQuantityNode", "name": "gr:TypeAndQuantityNode", "objid": 6319, "size": 1, "realsize": 0}, {"qname": "gr:WarrantyPromise", "name": "gr:WarrantyPromise", "objid": 6321, "size": 1, "realsize": 0}, {"qname": "gr:WarrantyScope", "name": "gr:WarrantyScope", "objid": 6322, "size": 1, "realsize": 0}, {"qname": "http://schema.org/Place", "name": "http://schema.org/Place", "objid": 6326, "size": 1, "realsize": 0}, {"qname": "http://schema.org/Product", "name": "http://schema.org/Product", "objid": 6327, "size": 8, "realsize": 3, "children": [{"qname": "gr:Individual", "name": "gr:Individual", "objid": 6300, "size": 1, "realsize": 0}, {"qname": "gr:ProductOrServiceModel", "name": "gr:ProductOrServiceModel", "objid": 6312, "size": 1, "realsize": 0}, {"qname": "gr:SomeItems", "name": "gr:SomeItems", "objid": 6318, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 41}, "properties": {"bubble": {"children": [{"qname": "dc:contributor", "name": "dc:contributor", "objid": 6328, "size": 1, "realsize": 0}, {"qname": "dc:creator", "name": "dc:creator", "objid": 6329, "size": 1, "realsize": 0}, {"qname": "dc:rights", "name": "dc:rights", "objid": 6330, "size": 1, "realsize": 0}, {"qname": "dc:subject", "name": "dc:subject", "objid": 6331, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 6332, "size": 1, "realsize": 0}, {"qname": "dcterms:license", "name": "dcterms:license", "objid": 6333, "size": 1, "realsize": 0}, {"qname": "foaf:depiction", "name": "foaf:depiction", "objid": 6439, "size": 1, "realsize": 0}, {"qname": "foaf:homepage", "name": "foaf:homepage", "objid": 6337, "size": 1, "realsize": 0}, {"qname": "gr:acceptedPaymentMethods", "name": "gr:acceptedPaymentMethods", "objid": 6387, "size": 1, "realsize": 0}, {"qname": "gr:addOn", "name": "gr:addOn", "objid": 6388, "size": 1, "realsize": 0}, {"qname": "gr:advanceBookingRequirement", "name": "gr:advanceBookingRequirement", "objid": 6389, "size": 1, "realsize": 0}, {"qname": "gr:amountOfThisGood", "name": "gr:amountOfThisGood", "objid": 6338, "size": 1, "realsize": 0}, {"qname": "gr:appliesToDeliveryMethod", "name": "gr:appliesToDeliveryMethod", "objid": 6390, "size": 1, "realsize": 0}, {"qname": "gr:appliesToPaymentMethod", "name": "gr:appliesToPaymentMethod", "objid": 6391, "size": 1, "realsize": 0}, {"qname": "gr:availabilityEnds", "name": "gr:availabilityEnds", "objid": 6339, "size": 1, "realsize": 0}, {"qname": "gr:availabilityStarts", "name": "gr:availabilityStarts", "objid": 6340, "size": 1, "realsize": 0}, {"qname": "gr:availableAtOrFrom", "name": "gr:availableAtOrFrom", "objid": 6392, "size": 1, "realsize": 0}, {"qname": "gr:availableDeliveryMethods", "name": "gr:availableDeliveryMethods", "objid": 6393, "size": 1, "realsize": 0}, {"qname": "gr:billingIncrement", "name": "gr:billingIncrement", "objid": 6341, "size": 1, "realsize": 0}, {"qname": "gr:category", "name": "gr:category", "objid": 6342, "size": 1, "realsize": 0}, {"qname": "gr:closes", "name": "gr:closes", "objid": 6343, "size": 1, "realsize": 0}, {"qname": "gr:condition", "name": "gr:condition", "objid": 6345, "size": 1, "realsize": 0}, {"qname": "gr:datatypeProductOrServiceProperty", "name": "gr:datatypeProductOrServiceProperty", "objid": 6346, "size": 6, "realsize": 1}, {"qname": "gr:datatypeProductOrServiceProperty", "name": "gr:datatypeProductOrServiceProperty", "objid": 6346, "children": [{"qname": "gr:color", "name": "gr:color", "objid": 6344, "size": 1, "realsize": 0}]}, {"qname": "gr:deliveryLeadTime", "name": "gr:deliveryLeadTime", "objid": 6394, "size": 1, "realsize": 0}, {"qname": "gr:description", "name": "gr:description", "objid": 6347, "size": 1, "realsize": 0}, {"qname": "gr:displayPosition", "name": "gr:displayPosition", "objid": 6334, "size": 1, "realsize": 0}, {"qname": "gr:durationOfWarrantyInMonths", "name": "gr:durationOfWarrantyInMonths", "objid": 6348, "size": 1, "realsize": 0}, {"qname": "gr:eligibleCustomerTypes", "name": "gr:eligibleCustomerTypes", "objid": 6396, "size": 1, "realsize": 0}, {"qname": "gr:eligibleDuration", "name": "gr:eligibleDuration", "objid": 6397, "size": 1, "realsize": 0}, {"qname": "gr:eligibleRegions", "name": "gr:eligibleRegions", "objid": 6349, "size": 1, "realsize": 0}, {"qname": "gr:eligibleTransactionVolume", "name": "gr:eligibleTransactionVolume", "objid": 6398, "size": 1, "realsize": 0}, {"qname": "gr:equal", "name": "gr:equal", "objid": 6399, "size": 1, "realsize": 0}, {"qname": "gr:greater", "name": "gr:greater", "objid": 6400, "size": 1, "realsize": 0}, {"qname": "gr:greaterOrEqual", "name": "gr:greaterOrEqual", "objid": 6401, "size": 1, "realsize": 0}, {"qname": "gr:hasBrand", "name": "gr:hasBrand", "objid": 6402, "size": 1, "realsize": 0}, {"qname": "gr:hasBusinessFunction", "name": "gr:hasBusinessFunction", "objid": 6403, "size": 1, "realsize": 0}, {"qname": "gr:hasCurrency", "name": "gr:hasCurrency", "objid": 6350, "size": 1, "realsize": 0}, {"qname": "gr:hasDUNS", "name": "gr:hasDUNS", "objid": 6352, "size": 1, "realsize": 0}, {"qname": "gr:hasEligibleQuantity", "name": "gr:hasEligibleQuantity", "objid": 6404, "size": 1, "realsize": 0}, {"qname": "gr:hasGlobalLocationNumber", "name": "gr:hasGlobalLocationNumber", "objid": 6356, "size": 1, "realsize": 0}, {"qname": "gr:hasISICv4", "name": "gr:hasISICv4", "objid": 6357, "size": 1, "realsize": 0}, {"qname": "gr:hasInventoryLevel", "name": "gr:hasInventoryLevel", "objid": 6405, "size": 1, "realsize": 0}, {"qname": "gr:hasMakeAndModel", "name": "gr:hasMakeAndModel", "objid": 6406, "size": 1, "realsize": 0}, {"qname": "gr:hasManufacturer", "name": "gr:hasManufacturer", "objid": 6407, "size": 1, "realsize": 0}, {"qname": "gr:hasMaxCurrencyValue", "name": "gr:hasMaxCurrencyValue", "objid": 6359, "size": 6, "realsize": 1}, {"qname": "gr:hasMaxCurrencyValue", "name": "gr:hasMaxCurrencyValue", "objid": 6359, "children": [{"qname": "gr:hasCurrencyValue", "name": "gr:hasCurrencyValue", "objid": 6351, "size": 1, "realsize": 0}]}, {"qname": "gr:hasMaxValue", "name": "gr:hasMaxValue", "objid": 6360, "size": 8, "realsize": 3}, {"qname": "gr:hasMaxValue", "name": "gr:hasMaxValue", "objid": 6360, "children": [{"qname": "gr:hasMaxValueFloat", "name": "gr:hasMaxValueFloat", "objid": 6361, "size": 6, "realsize": 1}, {"qname": "gr:hasMaxValueFloat", "name": "gr:hasMaxValueFloat", "objid": 6361, "children": [{"qname": "gr:hasValueFloat", "name": "gr:hasValueFloat", "objid": 6371, "size": 1, "realsize": 0}]}, {"qname": "gr:hasMaxValueInteger", "name": "gr:hasMaxValueInteger", "objid": 6362, "size": 6, "realsize": 1}, {"qname": "gr:hasMaxValueInteger", "name": "gr:hasMaxValueInteger", "objid": 6362, "children": [{"qname": "gr:hasValueInteger", "name": "gr:hasValueInteger", "objid": 6372, "size": 1, "realsize": 0}]}, {"qname": "gr:hasValue", "name": "gr:hasValue", "objid": 6370, "size": 1, "realsize": 0}]}, {"qname": "gr:hasMinCurrencyValue", "name": "gr:hasMinCurrencyValue", "objid": 6363, "size": 6, "realsize": 1}, {"qname": "gr:hasMinCurrencyValue", "name": "gr:hasMinCurrencyValue", "objid": 6363, "children": []}, {"qname": "gr:hasMinValue", "name": "gr:hasMinValue", "objid": 6364, "size": 8, "realsize": 3}, {"qname": "gr:hasMinValue", "name": "gr:hasMinValue", "objid": 6364, "children": [{"qname": "gr:hasMinValueFloat", "name": "gr:hasMinValueFloat", "objid": 6365, "size": 6, "realsize": 1}, {"qname": "gr:hasMinValueFloat", "name": "gr:hasMinValueFloat", "objid": 6365, "children": []}, {"qname": "gr:hasMinValueInteger", "name": "gr:hasMinValueInteger", "objid": 6366, "size": 6, "realsize": 1}, {"qname": "gr:hasMinValueInteger", "name": "gr:hasMinValueInteger", "objid": 6366, "children": []}]}, {"qname": "gr:hasNAICS", "name": "gr:hasNAICS", "objid": 6367, "size": 1, "realsize": 0}, {"qname": "gr:hasNext", "name": "gr:hasNext", "objid": 6408, "size": 1, "realsize": 0}, {"qname": "gr:hasOpeningHoursDayOfWeek", "name": "gr:hasOpeningHoursDayOfWeek", "objid": 6409, "size": 1, "realsize": 0}, {"qname": "gr:hasOpeningHoursSpecification", "name": "gr:hasOpeningHoursSpecification", "objid": 6410, "size": 1, "realsize": 0}, {"qname": "gr:hasPOS", "name": "gr:hasPOS", "objid": 6411, "size": 1, "realsize": 0}, {"qname": "gr:hasPrevious", "name": "gr:hasPrevious", "objid": 6412, "size": 1, "realsize": 0}, {"qname": "gr:hasPriceSpecification", "name": "gr:hasPriceSpecification", "objid": 6413, "size": 1, "realsize": 0}, {"qname": "gr:hasUnitOfMeasurement", "name": "gr:hasUnitOfMeasurement", "objid": 6369, "size": 1, "realsize": 0}, {"qname": "gr:hasWarrantyPromise", "name": "gr:hasWarrantyPromise", "objid": 6414, "size": 1, "realsize": 0}, {"qname": "gr:hasWarrantyScope", "name": "gr:hasWarrantyScope", "objid": 6415, "size": 1, "realsize": 0}, {"qname": "gr:includes", "name": "gr:includes", "objid": 6417, "size": 1, "realsize": 0}, {"qname": "gr:includesObject", "name": "gr:includesObject", "objid": 6418, "size": 1, "realsize": 0}, {"qname": "gr:isAccessoryOrSparePartFor", "name": "gr:isAccessoryOrSparePartFor", "objid": 6419, "size": 1, "realsize": 0}, {"qname": "gr:isConsumableFor", "name": "gr:isConsumableFor", "objid": 6420, "size": 1, "realsize": 0}, {"qname": "gr:isListPrice", "name": "gr:isListPrice", "objid": 6373, "size": 1, "realsize": 0}, {"qname": "gr:isSimilarTo", "name": "gr:isSimilarTo", "objid": 6421, "size": 1, "realsize": 0}, {"qname": "gr:isVariantOf", "name": "gr:isVariantOf", "objid": 6422, "size": 1, "realsize": 0}, {"qname": "gr:legalName", "name": "gr:legalName", "objid": 6374, "size": 1, "realsize": 0}, {"qname": "gr:lesser", "name": "gr:lesser", "objid": 6423, "size": 1, "realsize": 0}, {"qname": "gr:lesserOrEqual", "name": "gr:lesserOrEqual", "objid": 6424, "size": 1, "realsize": 0}, {"qname": "gr:name", "name": "gr:name", "objid": 6375, "size": 1, "realsize": 0}, {"qname": "gr:nonEqual", "name": "gr:nonEqual", "objid": 6425, "size": 1, "realsize": 0}, {"qname": "gr:offers", "name": "gr:offers", "objid": 6426, "size": 1, "realsize": 0}, {"qname": "gr:opens", "name": "gr:opens", "objid": 6376, "size": 1, "realsize": 0}, {"qname": "gr:owns", "name": "gr:owns", "objid": 6427, "size": 1, "realsize": 0}, {"qname": "gr:predecessorOf", "name": "gr:predecessorOf", "objid": 6428, "size": 1, "realsize": 0}, {"qname": "gr:priceType", "name": "gr:priceType", "objid": 6377, "size": 1, "realsize": 0}, {"qname": "gr:qualitativeProductOrServiceProperty", "name": "gr:qualitativeProductOrServiceProperty", "objid": 6429, "size": 1, "realsize": 0}, {"qname": "gr:quantitativeProductOrServiceProperty", "name": "gr:quantitativeProductOrServiceProperty", "objid": 6430, "size": 9, "realsize": 4}, {"qname": "gr:quantitativeProductOrServiceProperty", "name": "gr:quantitativeProductOrServiceProperty", "objid": 6430, "children": [{"qname": "gr:depth", "name": "gr:depth", "objid": 6395, "size": 1, "realsize": 0}, {"qname": "gr:height", "name": "gr:height", "objid": 6416, "size": 1, "realsize": 0}, {"qname": "gr:weight", "name": "gr:weight", "objid": 6435, "size": 1, "realsize": 0}, {"qname": "gr:width", "name": "gr:width", "objid": 6436, "size": 1, "realsize": 0}]}, {"qname": "gr:relatedWebService", "name": "gr:relatedWebService", "objid": 6335, "size": 1, "realsize": 0}, {"qname": "gr:seeks", "name": "gr:seeks", "objid": 6431, "size": 1, "realsize": 0}, {"qname": "gr:serialNumber", "name": "gr:serialNumber", "objid": 6378, "size": 1, "realsize": 0}, {"qname": "gr:successorOf", "name": "gr:successorOf", "objid": 6432, "size": 1, "realsize": 0}, {"qname": "gr:taxID", "name": "gr:taxID", "objid": 6379, "size": 1, "realsize": 0}, {"qname": "gr:typeOfGood", "name": "gr:typeOfGood", "objid": 6433, "size": 1, "realsize": 0}, {"qname": "gr:validFrom", "name": "gr:validFrom", "objid": 6380, "size": 1, "realsize": 0}, {"qname": "gr:validThrough", "name": "gr:validThrough", "objid": 6381, "size": 1, "realsize": 0}, {"qname": "gr:valueAddedTaxIncluded", "name": "gr:valueAddedTaxIncluded", "objid": 6382, "size": 1, "realsize": 0}, {"qname": "gr:valueReference", "name": "gr:valueReference", "objid": 6434, "size": 1, "realsize": 0}, {"qname": "gr:vatID", "name": "gr:vatID", "objid": 6383, "size": 1, "realsize": 0}, {"qname": "http://schema.org/description", "name": "http://schema.org/description", "objid": 6384, "size": 1, "realsize": 0}, {"qname": "http://schema.org/image", "name": "http://schema.org/image", "objid": 6437, "size": 1, "realsize": 0}, {"qname": "http://schema.org/manufacturer", "name": "http://schema.org/manufacturer", "objid": 6438, "size": 1, "realsize": 0}, {"qname": "http://schema.org/name", "name": "http://schema.org/name", "objid": 6385, "size": 1, "realsize": 0}, {"qname": "http://schema.org/productID", "name": "http://schema.org/productID", "objid": 6386, "size": 10, "realsize": 5}, {"qname": "http://schema.org/productID", "name": "http://schema.org/productID", "objid": 6386, "children": [{"qname": "gr:hasEAN_UCC-13", "name": "gr:hasEAN_UCC-13", "objid": 6353, "size": 1, "realsize": 0}, {"qname": "gr:hasGTIN-14", "name": "gr:hasGTIN-14", "objid": 6354, "size": 1, "realsize": 0}, {"qname": "gr:hasGTIN-8", "name": "gr:hasGTIN-8", "objid": 6355, "size": 1, "realsize": 0}, {"qname": "gr:hasMPN", "name": "gr:hasMPN", "objid": 6358, "size": 1, "realsize": 0}, {"qname": "gr:hasStockKeepingUnit", "name": "gr:hasStockKeepingUnit", "objid": 6368, "size": 1, "realsize": 0}]}, {"qname": "owl:deprecated", "name": "owl:deprecated", "objid": 6336, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "dc:contributor", "name": "dc:contributor", "objid": 6328, "size": 1, "realsize": 0}, {"qname": "dc:creator", "name": "dc:creator", "objid": 6329, "size": 1, "realsize": 0}, {"qname": "dc:rights", "name": "dc:rights", "objid": 6330, "size": 1, "realsize": 0}, {"qname": "dc:subject", "name": "dc:subject", "objid": 6331, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 6332, "size": 1, "realsize": 0}, {"qname": "dcterms:license", "name": "dcterms:license", "objid": 6333, "size": 1, "realsize": 0}, {"qname": "foaf:depiction", "name": "foaf:depiction", "objid": 6439, "size": 1, "realsize": 0}, {"qname": "foaf:homepage", "name": "foaf:homepage", "objid": 6337, "size": 1, "realsize": 0}, {"qname": "gr:acceptedPaymentMethods", "name": "gr:acceptedPaymentMethods", "objid": 6387, "size": 1, "realsize": 0}, {"qname": "gr:addOn", "name": "gr:addOn", "objid": 6388, "size": 1, "realsize": 0}, {"qname": "gr:advanceBookingRequirement", "name": "gr:advanceBookingRequirement", "objid": 6389, "size": 1, "realsize": 0}, {"qname": "gr:amountOfThisGood", "name": "gr:amountOfThisGood", "objid": 6338, "size": 1, "realsize": 0}, {"qname": "gr:appliesToDeliveryMethod", "name": "gr:appliesToDeliveryMethod", "objid": 6390, "size": 1, "realsize": 0}, {"qname": "gr:appliesToPaymentMethod", "name": "gr:appliesToPaymentMethod", "objid": 6391, "size": 1, "realsize": 0}, {"qname": "gr:availabilityEnds", "name": "gr:availabilityEnds", "objid": 6339, "size": 1, "realsize": 0}, {"qname": "gr:availabilityStarts", "name": "gr:availabilityStarts", "objid": 6340, "size": 1, "realsize": 0}, {"qname": "gr:availableAtOrFrom", "name": "gr:availableAtOrFrom", "objid": 6392, "size": 1, "realsize": 0}, {"qname": "gr:availableDeliveryMethods", "name": "gr:availableDeliveryMethods", "objid": 6393, "size": 1, "realsize": 0}, {"qname": "gr:billingIncrement", "name": "gr:billingIncrement", "objid": 6341, "size": 1, "realsize": 0}, {"qname": "gr:category", "name": "gr:category", "objid": 6342, "size": 1, "realsize": 0}, {"qname": "gr:closes", "name": "gr:closes", "objid": 6343, "size": 1, "realsize": 0}, {"qname": "gr:condition", "name": "gr:condition", "objid": 6345, "size": 1, "realsize": 0}, {"qname": "gr:datatypeProductOrServiceProperty", "name": "gr:datatypeProductOrServiceProperty", "objid": 6346, "size": 6, "realsize": 1, "children": [{"qname": "gr:color", "name": "gr:color", "objid": 6344, "size": 1, "realsize": 0}]}, {"qname": "gr:deliveryLeadTime", "name": "gr:deliveryLeadTime", "objid": 6394, "size": 1, "realsize": 0}, {"qname": "gr:description", "name": "gr:description", "objid": 6347, "size": 1, "realsize": 0}, {"qname": "gr:displayPosition", "name": "gr:displayPosition", "objid": 6334, "size": 1, "realsize": 0}, {"qname": "gr:durationOfWarrantyInMonths", "name": "gr:durationOfWarrantyInMonths", "objid": 6348, "size": 1, "realsize": 0}, {"qname": "gr:eligibleCustomerTypes", "name": "gr:eligibleCustomerTypes", "objid": 6396, "size": 1, "realsize": 0}, {"qname": "gr:eligibleDuration", "name": "gr:eligibleDuration", "objid": 6397, "size": 1, "realsize": 0}, {"qname": "gr:eligibleRegions", "name": "gr:eligibleRegions", "objid": 6349, "size": 1, "realsize": 0}, {"qname": "gr:eligibleTransactionVolume", "name": "gr:eligibleTransactionVolume", "objid": 6398, "size": 1, "realsize": 0}, {"qname": "gr:equal", "name": "gr:equal", "objid": 6399, "size": 1, "realsize": 0}, {"qname": "gr:greater", "name": "gr:greater", "objid": 6400, "size": 1, "realsize": 0}, {"qname": "gr:greaterOrEqual", "name": "gr:greaterOrEqual", "objid": 6401, "size": 1, "realsize": 0}, {"qname": "gr:hasBrand", "name": "gr:hasBrand", "objid": 6402, "size": 1, "realsize": 0}, {"qname": "gr:hasBusinessFunction", "name": "gr:hasBusinessFunction", "objid": 6403, "size": 1, "realsize": 0}, {"qname": "gr:hasCurrency", "name": "gr:hasCurrency", "objid": 6350, "size": 1, "realsize": 0}, {"qname": "gr:hasDUNS", "name": "gr:hasDUNS", "objid": 6352, "size": 1, "realsize": 0}, {"qname": "gr:hasEligibleQuantity", "name": "gr:hasEligibleQuantity", "objid": 6404, "size": 1, "realsize": 0}, {"qname": "gr:hasGlobalLocationNumber", "name": "gr:hasGlobalLocationNumber", "objid": 6356, "size": 1, "realsize": 0}, {"qname": "gr:hasISICv4", "name": "gr:hasISICv4", "objid": 6357, "size": 1, "realsize": 0}, {"qname": "gr:hasInventoryLevel", "name": "gr:hasInventoryLevel", "objid": 6405, "size": 1, "realsize": 0}, {"qname": "gr:hasMakeAndModel", "name": "gr:hasMakeAndModel", "objid": 6406, "size": 1, "realsize": 0}, {"qname": "gr:hasManufacturer", "name": "gr:hasManufacturer", "objid": 6407, "size": 1, "realsize": 0}, {"qname": "gr:hasMaxCurrencyValue", "name": "gr:hasMaxCurrencyValue", "objid": 6359, "size": 6, "realsize": 1, "children": [{"qname": "gr:hasCurrencyValue", "name": "gr:hasCurrencyValue", "objid": 6351, "size": 1, "realsize": 0}]}, {"qname": "gr:hasMaxValue", "name": "gr:hasMaxValue", "objid": 6360, "size": 8, "realsize": 3, "children": [{"qname": "gr:hasMaxValueFloat", "name": "gr:hasMaxValueFloat", "objid": 6361, "size": 6, "realsize": 1, "children": [{"qname": "gr:hasValueFloat", "name": "gr:hasValueFloat", "objid": 6371, "size": 1, "realsize": 0}]}, {"qname": "gr:hasMaxValueInteger", "name": "gr:hasMaxValueInteger", "objid": 6362, "size": 6, "realsize": 1, "children": [{"qname": "gr:hasValueInteger", "name": "gr:hasValueInteger", "objid": 6372, "size": 1, "realsize": 0}]}, {"qname": "gr:hasValue", "name": "gr:hasValue", "objid": 6370, "size": 1, "realsize": 0}]}, {"qname": "gr:hasMinCurrencyValue", "name": "gr:hasMinCurrencyValue", "objid": 6363, "size": 6, "realsize": 1, "children": [{"qname": "gr:hasCurrencyValue", "name": "gr:hasCurrencyValue", "objid": 6351, "size": 1, "realsize": 0}]}, {"qname": "gr:hasMinValue", "name": "gr:hasMinValue", "objid": 6364, "size": 8, "realsize": 3, "children": [{"qname": "gr:hasMinValueFloat", "name": "gr:hasMinValueFloat", "objid": 6365, "size": 6, "realsize": 1, "children": [{"qname": "gr:hasValueFloat", "name": "gr:hasValueFloat", "objid": 6371, "size": 1, "realsize": 0}]}, {"qname": "gr:hasMinValueInteger", "name": "gr:hasMinValueInteger", "objid": 6366, "size": 6, "realsize": 1, "children": [{"qname": "gr:hasValueInteger", "name": "gr:hasValueInteger", "objid": 6372, "size": 1, "realsize": 0}]}, {"qname": "gr:hasValue", "name": "gr:hasValue", "objid": 6370, "size": 1, "realsize": 0}]}, {"qname": "gr:hasNAICS", "name": "gr:hasNAICS", "objid": 6367, "size": 1, "realsize": 0}, {"qname": "gr:hasNext", "name": "gr:hasNext", "objid": 6408, "size": 1, "realsize": 0}, {"qname": "gr:hasOpeningHoursDayOfWeek", "name": "gr:hasOpeningHoursDayOfWeek", "objid": 6409, "size": 1, "realsize": 0}, {"qname": "gr:hasOpeningHoursSpecification", "name": "gr:hasOpeningHoursSpecification", "objid": 6410, "size": 1, "realsize": 0}, {"qname": "gr:hasPOS", "name": "gr:hasPOS", "objid": 6411, "size": 1, "realsize": 0}, {"qname": "gr:hasPrevious", "name": "gr:hasPrevious", "objid": 6412, "size": 1, "realsize": 0}, {"qname": "gr:hasPriceSpecification", "name": "gr:hasPriceSpecification", "objid": 6413, "size": 1, "realsize": 0}, {"qname": "gr:hasUnitOfMeasurement", "name": "gr:hasUnitOfMeasurement", "objid": 6369, "size": 1, "realsize": 0}, {"qname": "gr:hasWarrantyPromise", "name": "gr:hasWarrantyPromise", "objid": 6414, "size": 1, "realsize": 0}, {"qname": "gr:hasWarrantyScope", "name": "gr:hasWarrantyScope", "objid": 6415, "size": 1, "realsize": 0}, {"qname": "gr:includes", "name": "gr:includes", "objid": 6417, "size": 1, "realsize": 0}, {"qname": "gr:includesObject", "name": "gr:includesObject", "objid": 6418, "size": 1, "realsize": 0}, {"qname": "gr:isAccessoryOrSparePartFor", "name": "gr:isAccessoryOrSparePartFor", "objid": 6419, "size": 1, "realsize": 0}, {"qname": "gr:isConsumableFor", "name": "gr:isConsumableFor", "objid": 6420, "size": 1, "realsize": 0}, {"qname": "gr:isListPrice", "name": "gr:isListPrice", "objid": 6373, "size": 1, "realsize": 0}, {"qname": "gr:isSimilarTo", "name": "gr:isSimilarTo", "objid": 6421, "size": 1, "realsize": 0}, {"qname": "gr:isVariantOf", "name": "gr:isVariantOf", "objid": 6422, "size": 1, "realsize": 0}, {"qname": "gr:legalName", "name": "gr:legalName", "objid": 6374, "size": 1, "realsize": 0}, {"qname": "gr:lesser", "name": "gr:lesser", "objid": 6423, "size": 1, "realsize": 0}, {"qname": "gr:lesserOrEqual", "name": "gr:lesserOrEqual", "objid": 6424, "size": 1, "realsize": 0}, {"qname": "gr:name", "name": "gr:name", "objid": 6375, "size": 1, "realsize": 0}, {"qname": "gr:nonEqual", "name": "gr:nonEqual", "objid": 6425, "size": 1, "realsize": 0}, {"qname": "gr:offers", "name": "gr:offers", "objid": 6426, "size": 1, "realsize": 0}, {"qname": "gr:opens", "name": "gr:opens", "objid": 6376, "size": 1, "realsize": 0}, {"qname": "gr:owns", "name": "gr:owns", "objid": 6427, "size": 1, "realsize": 0}, {"qname": "gr:predecessorOf", "name": "gr:predecessorOf", "objid": 6428, "size": 1, "realsize": 0}, {"qname": "gr:priceType", "name": "gr:priceType", "objid": 6377, "size": 1, "realsize": 0}, {"qname": "gr:qualitativeProductOrServiceProperty", "name": "gr:qualitativeProductOrServiceProperty", "objid": 6429, "size": 1, "realsize": 0}, {"qname": "gr:quantitativeProductOrServiceProperty", "name": "gr:quantitativeProductOrServiceProperty", "objid": 6430, "size": 9, "realsize": 4, "children": [{"qname": "gr:depth", "name": "gr:depth", "objid": 6395, "size": 1, "realsize": 0}, {"qname": "gr:height", "name": "gr:height", "objid": 6416, "size": 1, "realsize": 0}, {"qname": "gr:weight", "name": "gr:weight", "objid": 6435, "size": 1, "realsize": 0}, {"qname": "gr:width", "name": "gr:width", "objid": 6436, "size": 1, "realsize": 0}]}, {"qname": "gr:relatedWebService", "name": "gr:relatedWebService", "objid": 6335, "size": 1, "realsize": 0}, {"qname": "gr:seeks", "name": "gr:seeks", "objid": 6431, "size": 1, "realsize": 0}, {"qname": "gr:serialNumber", "name": "gr:serialNumber", "objid": 6378, "size": 1, "realsize": 0}, {"qname": "gr:successorOf", "name": "gr:successorOf", "objid": 6432, "size": 1, "realsize": 0}, {"qname": "gr:taxID", "name": "gr:taxID", "objid": 6379, "size": 1, "realsize": 0}, {"qname": "gr:typeOfGood", "name": "gr:typeOfGood", "objid": 6433, "size": 1, "realsize": 0}, {"qname": "gr:validFrom", "name": "gr:validFrom", "objid": 6380, "size": 1, "realsize": 0}, {"qname": "gr:validThrough", "name": "gr:validThrough", "objid": 6381, "size": 1, "realsize": 0}, {"qname": "gr:valueAddedTaxIncluded", "name": "gr:valueAddedTaxIncluded", "objid": 6382, "size": 1, "realsize": 0}, {"qname": "gr:valueReference", "name": "gr:valueReference", "objid": 6434, "size": 1, "realsize": 0}, {"qname": "gr:vatID", "name": "gr:vatID", "objid": 6383, "size": 1, "realsize": 0}, {"qname": "http://schema.org/description", "name": "http://schema.org/description", "objid": 6384, "size": 1, "realsize": 0}, {"qname": "http://schema.org/image", "name": "http://schema.org/image", "objid": 6437, "size": 1, "realsize": 0}, {"qname": "http://schema.org/manufacturer", "name": "http://schema.org/manufacturer", "objid": 6438, "size": 1, "realsize": 0}, {"qname": "http://schema.org/name", "name": "http://schema.org/name", "objid": 6385, "size": 1, "realsize": 0}, {"qname": "http://schema.org/productID", "name": "http://schema.org/productID", "objid": 6386, "size": 10, "realsize": 5, "children": [{"qname": "gr:hasEAN_UCC-13", "name": "gr:hasEAN_UCC-13", "objid": 6353, "size": 1, "realsize": 0}, {"qname": "gr:hasGTIN-14", "name": "gr:hasGTIN-14", "objid": 6354, "size": 1, "realsize": 0}, {"qname": "gr:hasGTIN-8", "name": "gr:hasGTIN-8", "objid": 6355, "size": 1, "realsize": 0}, {"qname": "gr:hasMPN", "name": "gr:hasMPN", "objid": 6358, "size": 1, "realsize": 0}, {"qname": "gr:hasStockKeepingUnit", "name": "gr:hasStockKeepingUnit", "objid": 6368, "size": 1, "realsize": 0}]}, {"qname": "owl:deprecated", "name": "owl:deprecated", "objid": 6336, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 117}};
+    var info = {"classes": {"6291": ["gr:ActualProductOrServiceInstance", "gr:ActualProductOrServiceInstance", "class-gractualproductorserviceinstance", "DEPRECATED - This class is superseded by gr:Individual. Replace all occurrences of gr:ActualProductOrServiceInstance by gr:Individual, if possible.", [6311], 0], "6292": ["gr:Brand", "gr:Brand", "class-grbrand", "A brand is the identity of a specific product, service, or business. Use foaf:logo for attaching a brand logo and gr:name or rdfs:label for attaching the brand name. (Source: Wikipedia, the free encyclopedia, see http://en.wikipedia.org/wiki/Brand)", [], 0], "6293": ["gr:BusinessEntity", "gr:BusinessEntity", "class-grbusinessentity", "An instance of this class represents the legal agent making (or seeking) a particular offering. This can be a legal body or a person. A business entity has at least a primary mailing address and contact details. For this, typical address standards (vCard) and location data (geo, WGS84) can be…", [], 2], "6294": ["gr:BusinessEntityType", "gr:BusinessEntityType", "class-grbusinessentitytype", "A business entity type is a conceptual entity representing the legal form, the size, the main line of business, the position in the value chain, or any combination thereof, of a gr:BusinessEntity. From the ontological point of view, business entity types are mostly roles that a business entity has…", [], 0], "6295": ["gr:BusinessFunction", "gr:BusinessFunction", "class-grbusinessfunction", "The business function specifies the type of activity or access (i.e., the bundle of rights) offered by the gr:BusinessEntity on the gr:ProductOrService through the gr:Offering. Typical are sell, rental or lease, maintenance or repair, manufacture / produce, recycle / dispose, engineering /…", [], 1], "6296": ["gr:DayOfWeek", "gr:DayOfWeek", "class-grdayofweek", "The day of the week, used to specify to which day the opening hours of a gr:OpeningHoursSpecification refer. Examples: Monday, Tuesday, Wednesday,...", [], 0], "6297": ["gr:DeliveryChargeSpecification", "gr:DeliveryChargeSpecification", "class-grdeliverychargespecification", "A delivery charge specification is a conceptual entity that specifies the additional costs asked for the delivery of a given gr:Offering using a particular gr:DeliveryMethod by the respective gr:BusinessEntity. A delivery charge specification is characterized by (1) a monetary amount per order,…", [6310], 0], "6298": ["gr:DeliveryMethod", "gr:DeliveryMethod", "class-grdeliverymethod", "A delivery method is a standardized procedure for transferring the product or service to the destination of fulfilment chosen by the customer. Delivery methods are characterized by the means of transportation used, and by the organization or group that is the contracting party for the sending…", [], 1], "6299": ["gr:DeliveryModeParcelService", "gr:DeliveryModeParcelService", "class-grdeliverymodeparcelservice", "A private parcel service as the delivery mode available for a certain offering. Examples: UPS, DHL", [6298], 0], "6300": ["gr:Individual", "gr:Individual", "class-grindividual", "A gr:Individual is an actual product or service instance, i.e., a single identifiable object or action that creates some increase in utility (in the economic sense) for the individual possessing or using this very object (product) or for the individual in whose favor this very action is being taken…", [6311, 6327], 0], "6301": ["gr:License", "gr:License", "class-grlicense", "A license is the specification of a bundle of rights that determines the type of activity or access offered by the gr:BusinessEntity on the gr:ProductOrService through the gr:Offering. Licenses can be standardized (e.g. LPGL, Creative Commons, ...), vendor-specific, or individually defined for a…", [6295], 0], "6302": ["gr:Location", "gr:Location", "class-grlocation", "A location is a point or area of interest from which a particular product or service is available, e.g. a store, a bus stop, a gas station, or a ticket booth. The difference to gr:BusinessEntity is that the gr:BusinessEntity is the legal entity (e.g. a person or corporation) making the offer, while…", [], 0], "6303": ["gr:LocationOfSalesOrServiceProvisioning", "gr:LocationOfSalesOrServiceProvisioning", "class-grlocationofsalesorserviceprovisioning", "DEPRECATED - This class is superseded by gr:Location. Replace all occurrences of gr:LocationOfSalesOrServiceProvisioning by gr:Location, if possible.", [], 0], "6304": ["gr:N-Ary-Relations", "gr:N-Ary-Relations", "class-grn-ary-relations", "This is the superclass for all classes that are placeholders for n-ary relations, which OWL cannot represent. DEPRECATED. Do not use this class in data or queries.", [], 0], "6305": ["gr:Offering", "gr:Offering", "class-groffering", "An offering represents the public, not necessarily binding, not necessarily exclusive, announcement by a gr:BusinessEntity to provide (or seek) a certain gr:BusinessFunction for a certain gr:ProductOrService to a specified target audience. An offering is specified by the type of product or service…", [], 1], "6306": ["gr:OpeningHoursSpecification", "gr:OpeningHoursSpecification", "class-gropeninghoursspecification", "This is a conceptual entity that holds together all information about the opening hours on a given day (gr:DayOfWeek).", [], 0], "6307": ["gr:PaymentChargeSpecification", "gr:PaymentChargeSpecification", "class-grpaymentchargespecification", "A payment charge specification is a conceptual entity that specifies the additional costs asked for settling the payment after accepting a given gr:Offering using a particular gr:PaymentMethod. A payment charge specification is characterized by (1) a monetary amount per order specified as a literal…", [6310], 0], "6308": ["gr:PaymentMethod", "gr:PaymentMethod", "class-grpaymentmethod", "A payment method is a standardized procedure for transferring the monetary amount for a purchase. Payment methods are characterized by the legal and technical structures used, and by the organization or group carrying out the transaction. This element is mostly used for specifying the types of…", [], 1], "6309": ["gr:PaymentMethodCreditCard", "gr:PaymentMethodCreditCard", "class-grpaymentmethodcreditcard", "The subclass of gr:PaymentMethod represents all variants and brands of credit or debit cards as a standardized procedure for transferring the monetary amount for a purchase. It is mostly used for specifying the types of payment accepted by a gr:Business Entity. Examples: VISA, MasterCard, or…", [6308], 0], "6310": ["gr:PriceSpecification", "gr:PriceSpecification", "class-grpricespecification", "The superclass of all price specifications.", [], 3], "6311": ["gr:ProductOrService", "gr:ProductOrService", "class-grproductorservice", "The superclass of all classes describing products or services types, either by nature or purpose. Examples for such subclasses are \"TV set\", \"vacuum cleaner\", etc. An instance of this class can be either an actual product or service (gr:Individual), a placeholder instance for unknown instances of a…", [], 5], "6312": ["gr:ProductOrServiceModel", "gr:ProductOrServiceModel", "class-grproductorservicemodel", "A product or service model is a intangible entity that specifies some characteristics of a group of similar, usually mass-produced products, in the sense of a prototype. In case of mass-produced products, there exists a relation gr:hasMakeAndModel between the actual product or service…", [6311, 6327], 0], "6313": ["gr:ProductOrServicesSomeInstancesPlaceholder", "gr:ProductOrServicesSomeInstancesPlaceholder", "class-grproductorservicessomeinstancesplaceholder", "DEPRECATED - This class is superseded by gr:SomeItems. Replace all occurrences of gr:ProductOrServicesSomeInstancesPlaceholder by gr:SomeItems, if possible.", [6311], 0], "6314": ["gr:QualitativeValue", "gr:QualitativeValue", "class-grqualitativevalue", "A qualitative value is a predefined value for a product characteristic. Examples: the color \"green\" or the power cord plug type \"US\"; the garment sizes \"S\", \"M\", \"L\", and \"XL\". Note: Value sets are supported by creating subclasses of this class. Ordinal relations between values (gr:greater,…", [], 0], "6315": ["gr:QuantitativeValue", "gr:QuantitativeValue", "class-grquantitativevalue", "A quantitative value is a numerical interval that represents the range of a certain gr:quantitativeProductOrServiceProperty in terms of the lower and upper bounds for a particular gr:ProductOrService. It is to be interpreted in combination with the respective unit of measurement. Most quantitative…", [], 2], "6316": ["gr:QuantitativeValueFloat", "gr:QuantitativeValueFloat", "class-grquantitativevaluefloat", "An instance of this class is an actual float value for a quantitative property of a product. This instance is usually characterized by a minimal value, a maximal value, and a unit of measurement. Examples: The intervals \"between 10.0 and 25.4 kilogramms\" or \"10.2 and 15.5 milimeters\". Compatibility…", [6315], 0], "6317": ["gr:QuantitativeValueInteger", "gr:QuantitativeValueInteger", "class-grquantitativevalueinteger", "An instance of this class is an actual integer value for a quantitative property of a product. This instance is usually characterized by a minimal value, a maximal value, and a unit of measurement. Example: A seating capacity between 1 and 8 persons. Note: Users must keep in mind that ranges in…", [6315], 0], "6318": ["gr:SomeItems", "gr:SomeItems", "class-grsomeitems", "A placeholder instance for unknown instances of a mass-produced commodity. This is used as a computationally cheap work-around for such instances that are not individually exposed on the Web but just stated to exist (i.e., which are existentially quantified). Example: An instance of this class can…", [6311, 6327], 0], "6319": ["gr:TypeAndQuantityNode", "gr:TypeAndQuantityNode", "class-grtypeandquantitynode", "This class collates all the information about a gr:ProductOrService included in a bundle. If a gr:Offering contains just one item, you can directly link from the gr:Offering to the gr:ProductOrService using gr:includes. If the offering contains multiple items, use an instance of this class for each…", [], 0], "6320": ["gr:UnitPriceSpecification", "gr:UnitPriceSpecification", "class-grunitpricespecification", "A unit price specification is a conceptual entity that specifies the price asked for a given gr:Offering by the respective gr:Business Entity. An offering may be linked to multiple unit price specifications that specify alternative prices for non-overlapping sets of conditions (e.g. quantities or…", [6310], 0], "6321": ["gr:WarrantyPromise", "gr:WarrantyPromise", "class-grwarrantypromise", "This is a conceptual entity that holds together all aspects of the n-ary relation gr:hasWarrantyPromise. A Warranty promise is an entity representing the duration and scope of services that will be provided to a customer free of charge in case of a defect or malfunction of the gr:ProductOrService.…", [], 0], "6322": ["gr:WarrantyScope", "gr:WarrantyScope", "class-grwarrantyscope", "The warranty scope represents types of services that will be provided free of charge by the vendor or manufacturer in the case of a defect (e.g. labor and parts, just parts), as part of the warranty included in an gr:Offering. The actual services may be provided by the gr:BusinessEntity making the…", [], 0], "6323": ["http://schema.org/Offer", "http://schema.org/Offer", "class-httpschemaorgoffer", "", [6305], 0], "6324": ["http://schema.org/Organization", "http://schema.org/Organization", "class-httpschemaorgorganization", "", [6293], 0], "6325": ["http://schema.org/Person", "http://schema.org/Person", "class-httpschemaorgperson", "", [6293], 0], "6326": ["http://schema.org/Place", "http://schema.org/Place", "class-httpschemaorgplace", "", [], 0], "6327": ["http://schema.org/Product", "http://schema.org/Product", "class-httpschemaorgproduct", "", [], 3]}, "properties": {"6328": ["dc:contributor", "dc:contributor", "prop-dccontributor", "", [], 0, [], []], "6329": ["dc:creator", "dc:creator", "prop-dccreator", "", [], 0, [], []], "6330": ["dc:rights", "dc:rights", "prop-dcrights", "", [], 0, [], []], "6331": ["dc:subject", "dc:subject", "prop-dcsubject", "", [], 0, [], []], "6332": ["dc:title", "dc:title", "prop-dctitle", "", [], 0, [], []], "6333": ["dcterms:license", "dcterms:license", "prop-dctermslicense", "", [], 0, [], []], "6439": ["foaf:depiction", "foaf:depiction", "prop-foafdepiction", "", [], 0, [], []], "6337": ["foaf:homepage", "foaf:homepage", "prop-foafhomepage", "", [], 0, [], []], "6387": ["gr:acceptedPaymentMethods", "gr:acceptedPaymentMethods", "prop-gracceptedpaymentmethods", "The gr:PaymentMethod or methods accepted by the gr:BusinessEntity for the given gr:Offering.", [], 0, [[6511, "N6e1e8231953243aca9b203ec080e203e"]], [[6308, "gr:PaymentMethod"]]], "6388": ["gr:addOn", "gr:addOn", "prop-graddon", "This property points from a gr:Offering to additional offerings that can only be obtained in combination with the first offering. This can be used to model supplements and extensions that are available for a surcharge. Any gr:PriceSpecification attached to the secondary offering is to be understood…", [], 0, [[6512, "N5aff76b266b4441680e1dc45749caa37"]], [[6305, "gr:Offering"]]], "6389": ["gr:advanceBookingRequirement", "gr:advanceBookingRequirement", "prop-gradvancebookingrequirement", "The minimal and maximal amount of time that is required between accepting the gr:Offering and the actual usage of the resource or service. This is mostly relevant for offers regarding hotel rooms, the rental of objects, or the provisioning of services. The duration is specified relatively to the…", [], 0, [[6513, "N404105ffbe4e4b67ba0adb43db758978"]], [[6317, "gr:QuantitativeValueInteger"]]], "6338": ["gr:amountOfThisGood", "gr:amountOfThisGood", "prop-gramountofthisgood", "This property specifies the quantity of the goods included in the gr:Offering via this gr:TypeAndQuantityNode. The quantity is given in the unit of measurement attached to the gr:TypeAndQuantityNode.", [], 0, [[6319, "gr:TypeAndQuantityNode"]], [[6440, "xsd:float"]]], "6390": ["gr:appliesToDeliveryMethod", "gr:appliesToDeliveryMethod", "prop-grappliestodeliverymethod", "This property specifies the gr:DeliveryMethod to which the gr:DeliveryChargeSpecification applies.", [], 0, [[6297, "gr:DeliveryChargeSpecification"]], [[6298, "gr:DeliveryMethod"]]], "6391": ["gr:appliesToPaymentMethod", "gr:appliesToPaymentMethod", "prop-grappliestopaymentmethod", "This property specifies the gr:PaymentMethod to which the gr:PaymentChargeSpecification applies.", [], 0, [[6307, "gr:PaymentChargeSpecification"]], [[6308, "gr:PaymentMethod"]]], "6339": ["gr:availabilityEnds", "gr:availabilityEnds", "prop-gravailabilityends", "This property specifies the end of the availability of the gr:ProductOrService included in the gr:Offering. The difference to the properties gr:validFrom and gr:validThrough is that those specify the period of time during which the offer is valid and can be accepted. Example: I offer to lease my…", [], 0, [[6441, "N7564c80043544e358b4d4c484eb42045"]], [[6442, "xsd:dateTime"]]], "6340": ["gr:availabilityStarts", "gr:availabilityStarts", "prop-gravailabilitystarts", "This property specifies the beginning of the availability of the gr:ProductOrService included in the gr:Offering. The difference to the properties gr:validFrom and gr:validThrough is that those specify the period of time during which the offer is valid and can be accepted. Example: I offer to lease…", [], 0, [[6443, "N2710f7fe75d0499586ad98bb53e0d995"]], [[6444, "xsd:dateTime"]]], "6392": ["gr:availableAtOrFrom", "gr:availableAtOrFrom", "prop-gravailableatorfrom", "This states that a particular gr:Offering is available at or from the given gr:Location (e.g. shop or branch).", [], 0, [[6514, "Ncc787cd616e1416baf683af9bacf8c3d"]], [[6302, "gr:Location"]]], "6393": ["gr:availableDeliveryMethods", "gr:availableDeliveryMethods", "prop-gravailabledeliverymethods", "This specifies the gr:DeliveryMethod or methods available for a given gr:Offering.", [], 0, [[6515, "N8d087e6e5a8f47b7a751dc6d9fda2778"]], [[6298, "gr:DeliveryMethod"]]], "6341": ["gr:billingIncrement", "gr:billingIncrement", "prop-grbillingincrement", "This property specifies the minimal quantity and rounding increment that will be the basis for the billing. The unit of measurement is specified by the UN/CEFACT code attached to the gr:UnitPriceSpecification via the gr:hasUnitOfMeasurement property. Examples: - The price for gasoline is 4 USD per…", [], 0, [[6320, "gr:UnitPriceSpecification"]], [[6445, "xsd:float"]]], "6342": ["gr:category", "gr:category", "prop-grcategory", "The name of a category to which this gr:ProductOrService, gr:Offering, gr:BusinessEntity, or gr:Location belongs. Note 1: For products, it is better to add an rdf:type statement referring to a GoodRelations-compliant ontology for vertical industries instead, but if you just have a short text label,…", [], 0, [[6446, "N516627da7ac846c4a0d16c0e5c3727ec"]], [[6447, "rdfs:Literal"]]], "6343": ["gr:closes", "gr:closes", "prop-grcloses", "The closing hour of the gr:Location on the given gr:DayOfWeek. If no time-zone suffix is included, the time is given in the local time valid at the gr:Location. For a time in GMT/UTC, simply add a \"Z\" following the time: 09:30:10Z. Alternatively, you can specify an offset from the UTC time by…", [], 0, [[6306, "gr:OpeningHoursSpecification"]], [[6448, "xsd:time"]]], "6344": ["gr:color", "gr:color", "prop-grcolor", "The color of the product.", [6346], 0, [[6449, "N1e3894c119874657a988707321e4f08f"]], [[6450, "rdfs:Literal"]]], "6345": ["gr:condition", "gr:condition", "prop-grcondition", "A textual description of the condition of the product or service, or the products or services included in the offer (when attached to a gr:Offering)", [], 0, [[6451, "Nb7fef0ef755b4fccaeb076cf47b57069"]], [[6452, "rdfs:Literal"]]], "6346": ["gr:datatypeProductOrServiceProperty", "gr:datatypeProductOrServiceProperty", "prop-grdatatypeproductorserviceproperty", "This property is the super property for all pure datatype properties that can be used to describe a gr:ProductOrService. In products and services ontologies, only such properties that are no quantitative properties and that have no predefined gr:QualitativeValue instances are subproperties of this…", [], 1, [[6453, "N18f627c79d3345b3aeeadf25b0a4fc81"]], [[6454, "rdfs:Literal"]]], "6394": ["gr:deliveryLeadTime", "gr:deliveryLeadTime", "prop-grdeliveryleadtime", "This property can be used to indicate the promised delay between the receipt of the order and the goods leaving the warehouse. The duration is specified by attaching an instance of gr:QuantitativeValueInteger. The lower and upper boundaries are specified using the properties gr:hasMinValueInteger…", [], 0, [[6516, "N3a2852f56b58453eab5bfd657d25cf82"]], [[6317, "gr:QuantitativeValueInteger"]]], "6395": ["gr:depth", "gr:depth", "prop-grdepth", "The depth of the product. Typical unit code(s): CMT for centimeters, INH for inches", [6430], 0, [[6517, "N43b1dda5ea434ef79d736ac8cb5e28b2"]], [[6315, "gr:QuantitativeValue"]]], "6347": ["gr:description", "gr:description", "prop-grdescription", "A short textual description of the resource. This property is semantically equivalent to rdfs:comment and just meant as a handy shortcut for marking up data.", [], 0, [[6455, "N932cc8153e314dc6adfaab288a563eb4"]], [[6456, "rdfs:Literal"]]], "6334": ["gr:displayPosition", "gr:displayPosition", "prop-grdisplayposition", "The position at which the option or element should be listed in a menu or user dialog, lower numbers come first. The main usage of this property are the days of the week (gr:DayOfWeek), but it is also possible to apply it e.g. to product features or any other conceptual element. Note: Rely on this…", [], 0, [], []], "6348": ["gr:durationOfWarrantyInMonths", "gr:durationOfWarrantyInMonths", "prop-grdurationofwarrantyinmonths", "This property specifies the duration of the gr:WarrantyPromise in months.", [], 0, [[6321, "gr:WarrantyPromise"]], [[6457, "xsd:int"]]], "6396": ["gr:eligibleCustomerTypes", "gr:eligibleCustomerTypes", "prop-greligiblecustomertypes", "The types of customers (gr:BusinessEntityType) for which the given gr:Offering is valid.", [], 0, [[6518, "Nd815d1bc36c747f6bcb2324fe6b7e8da"]], [[6294, "gr:BusinessEntityType"]]], "6397": ["gr:eligibleDuration", "gr:eligibleDuration", "prop-greligibleduration", "The minimal and maximal duration for which the given gr:Offering or gr:License is valid. This is mostly used for offers regarding accommodation, the rental of objects, or software licenses. The duration is specified by attaching an instance of gr:QuantitativeValue. The lower and upper boundaries…", [], 0, [[6519, "N3ce4e3d880c448129a551efec18a83ca"]], [[6315, "gr:QuantitativeValue"]]], "6349": ["gr:eligibleRegions", "gr:eligibleRegions", "prop-greligibleregions", "This property specifies the geo-political region or regions for which the gr:Offering, gr:License, or gr:DeliveryChargeSpecification is valid using the two-character version of ISO 3166-1 (ISO 3166-1 alpha-2) for regions or ISO 3166-2 , which breaks down the countries from ISO 3166-1 into…", [], 0, [[6458, "Na97f1948085f45448a43fba549f1fc92"]], [[6459, "xsd:string"]]], "6398": ["gr:eligibleTransactionVolume", "gr:eligibleTransactionVolume", "prop-greligibletransactionvolume", "This property can be used to indicate the transaction volume, in a monetary unit, for which the gr:Offering or gr:PriceSpecification is valid. This is mostly used to specify a minimal purchasing volume, to express free shipping above a certain order volume, or to limit the acceptance of credit…", [], 0, [[6520, "N3c35c54a4e8944ff9dee20e9aadb3b6b"]], [[6310, "gr:PriceSpecification"]]], "6399": ["gr:equal", "gr:equal", "prop-grequal", "This ordering relation for qualitative values indicates that the subject is equal to the object.", [], 0, [[6314, "gr:QualitativeValue"]], [[6314, "gr:QualitativeValue"]]], "6400": ["gr:greater", "gr:greater", "prop-grgreater", "This ordering relation for qualitative values indicates that the subject is greater than the object.", [], 0, [[6314, "gr:QualitativeValue"]], [[6314, "gr:QualitativeValue"]]], "6401": ["gr:greaterOrEqual", "gr:greaterOrEqual", "prop-grgreaterorequal", "This ordering relation for qualitative values indicates that the subject is greater than or equal to the object.", [], 0, [[6314, "gr:QualitativeValue"]], [[6314, "gr:QualitativeValue"]]], "6402": ["gr:hasBrand", "gr:hasBrand", "prop-grhasbrand", "This specifies the brand or brands (gr:Brand) associated with a gr:ProductOrService, or the brand or brands maintained by a gr:BusinessEntity.", [], 0, [[6521, "N00b6774adbfd450c96e3aaaacdee37b3"]], [[6292, "gr:Brand"]]], "6403": ["gr:hasBusinessFunction", "gr:hasBusinessFunction", "prop-grhasbusinessfunction", "This specifies the business function of the gr:Offering, i.e. whether the gr:BusinessEntity is offering to sell, to lease, or to repair the particular type of product. In the case of bundles, it is also possible to attach individual business functions to each gr:TypeAndQuantityNode. The business…", [], 0, [[6522, "N07ffb5e837434086934bfcd872b03440"]], [[6295, "gr:BusinessFunction"]]], "6350": ["gr:hasCurrency", "gr:hasCurrency", "prop-grhascurrency", "The currency for all prices in the gr:PriceSpecification given using the ISO 4217 standard (3 characters).", [], 0, [[6310, "gr:PriceSpecification"]], [[6460, "xsd:string"]]], "6351": ["gr:hasCurrencyValue", "gr:hasCurrencyValue", "prop-grhascurrencyvalue", "This property specifies the amount of money for a price per unit, shipping charges, or payment charges. The currency and other relevant details are attached to the respective gr:PriceSpecification etc. For a gr:UnitPriceSpecification, this is the price for one unit or bundle (as specified in the…", [6359, 6363], 0, [[6310, "gr:PriceSpecification"]], [[6461, "xsd:float"]]], "6352": ["gr:hasDUNS", "gr:hasDUNS", "prop-grhasduns", "The Dun & Bradstreet DUNS number for identifying a gr:BusinessEntity. The Dun & Bradstreet DUNS is a nine-digit number used to identify legal entities (but usually not branches or locations of logistical importance only).", [], 0, [[6462, "Nbdcd6f6b2b0145e5a53b622bf919d1a8"]], [[6463, "xsd:string"]]], "6353": ["gr:hasEAN_UCC-13", "gr:hasEAN_UCC-13", "prop-grhasean_ucc-13", "The EAN·UCC-13 code of the given gr:ProductOrService or gr:Offering. This code is now officially called GTIN-13 (Global Trade Identifier Number) or EAN·UCC-13. Former 12-digit UPC codes can be converted into EAN·UCC-13 code by simply adding a preceeding zero. Note 1: When using this property for…", [6386], 0, [[6464, "N5c4ec64b7ab848039a2a2b96f246f2d7"]], [[6465, "xsd:string"]]], "6404": ["gr:hasEligibleQuantity", "gr:hasEligibleQuantity", "prop-grhaseligiblequantity", "This specifies the interval and unit of measurement of ordering quantities for which the gr:Offering or gr:PriceSpecification is valid. This allows e.g. specifying that a certain freight charge is valid only for a certain quantity. Note that if an offering is a bundle, i.e. it consists of more than…", [], 0, [[6523, "Na36d8826bbb94ef6ada30f7493cbb01c"]], [[6315, "gr:QuantitativeValue"]]], "6354": ["gr:hasGTIN-14", "gr:hasGTIN-14", "prop-grhasgtin-14", "The Global Trade Item Number (GTIN-14) of the given gr:ProductOrService or gr:Offering.", [6386], 0, [[6466, "Nf289e85442934592a0d37b17a28cbe22"]], [[6467, "xsd:string"]]], "6355": ["gr:hasGTIN-8", "gr:hasGTIN-8", "prop-grhasgtin-8", "The 8-digit Global Trade Item Number (GTIN-8) of the given gr:ProductOrService or gr:Offering, also known as EAN/UCC-8 (8-digit EAN).", [6386], 0, [[6468, "Nd7a75f9e1a074c04bd80e6e58247e3fd"]], [[6469, "xsd:string"]]], "6356": ["gr:hasGlobalLocationNumber", "gr:hasGlobalLocationNumber", "prop-grhasgloballocationnumber", "The Global Location Number (GLN, sometimes also referred to as International Location Number or ILN) of the respective gr:BusinessEntity or gr:Location. The Global Location Number is a thirteen-digit number used to identify parties and physical locations.", [], 0, [[6470, "Nce6cb077465b4732bea2b20366f0fd77"]], [[6471, "xsd:string"]]], "6357": ["gr:hasISICv4", "gr:hasISICv4", "prop-grhasisicv4", "The International Standard of Industrial Classification of All Economic Activities (ISIC), Revision 4 code for a particular gr:BusinessEntity or gr:Location. See http://unstats.un.org/unsd/cr/registry/isic-4.asp for more information. Note: While ISIC codes are sometimes misused for classifying…", [], 0, [[6472, "N6fe0b6fc4adf41949921288f48b5878d"]], [[6473, "xsd:int"]]], "6405": ["gr:hasInventoryLevel", "gr:hasInventoryLevel", "prop-grhasinventorylevel", "This property specifies the current approximate inventory level for gr:SomeItems. The unit of measurement and the point value or interval are indicated using the attached gr:QuantitativeValueFloat instance. This property can also be attached to a gr:Offering in cases where the included products are…", [], 0, [[6524, "N1c55a3f9bae04b3aa9a683942282c996"]], [[6316, "gr:QuantitativeValueFloat"]]], "6358": ["gr:hasMPN", "gr:hasMPN", "prop-grhasmpn", "The Manufacturer Part Number or MPN is a unique identifier for a product, service, or bundle from the perspective of a particular manufacturer. MPNs can be assigned to products or product datasheets, or bundles. Accordingly, the domain of this property is the union of gr:ProductOrService (the…", [6386], 0, [[6474, "Nf6e0000db90c491f81807f79373c11b7"]], [[6475, "xsd:string"]]], "6406": ["gr:hasMakeAndModel", "gr:hasMakeAndModel", "prop-grhasmakeandmodel", "This states that an actual product instance (gr:Individual) or a placeholder instance for multiple, unidentified such instances (gr:SomeItems) is one occurence of a particular gr:ProductOrServiceModel. Example: myFordT hasMakeAndModel FordT.", [], 0, [[6525, "N9f4b40950a01472fafea956e7a5fdb5b"]], [[6312, "gr:ProductOrServiceModel"]]], "6407": ["gr:hasManufacturer", "gr:hasManufacturer", "prop-grhasmanufacturer", "This object property links a gr:ProductOrService to the gr:BusinessEntity that produces it. Mostly used with gr:ProductOrServiceModel.", [], 0, [[6526, "N1bd8d45893a6426491d3d74212207ee9"]], [[6293, "gr:BusinessEntity"]]], "6359": ["gr:hasMaxCurrencyValue", "gr:hasMaxCurrencyValue", "prop-grhasmaxcurrencyvalue", "This property specifies the UPPER BOUND of the amount of money for a price RANGE per unit, shipping charges, or payment charges. The currency and other relevant details are attached to the respective gr:PriceSpecification etc. For a gr:UnitPriceSpecification, this is the UPPER BOUND for the price…", [], 1, [[6310, "gr:PriceSpecification"]], [[6476, "xsd:float"]]], "6360": ["gr:hasMaxValue", "gr:hasMaxValue", "prop-grhasmaxvalue", "This property captures the upper limit of a gr:QuantitativeValue instance.", [], 3, [[6315, "gr:QuantitativeValue"]], [[6477, "rdfs:Literal"]]], "6361": ["gr:hasMaxValueFloat", "gr:hasMaxValueFloat", "prop-grhasmaxvaluefloat", "This property captures the upper limit of a gr:QuantitativeValueFloat instance.", [6360], 1, [[6316, "gr:QuantitativeValueFloat"]], [[6478, "xsd:float"]]], "6362": ["gr:hasMaxValueInteger", "gr:hasMaxValueInteger", "prop-grhasmaxvalueinteger", "This property captures the upper limit of a gr:QuantitativeValueInteger instance.", [6360], 1, [[6317, "gr:QuantitativeValueInteger"]], [[6479, "xsd:int"]]], "6363": ["gr:hasMinCurrencyValue", "gr:hasMinCurrencyValue", "prop-grhasmincurrencyvalue", "This property specifies the LOWER BOUND of the amount of money for a price RANGE per unit, shipping charges, or payment charges. The currency and other relevant details are attached to the respective gr:PriceSpecification etc. For a gr:UnitPriceSpecification, this is the LOWER BOUND for the price…", [], 1, [[6310, "gr:PriceSpecification"]], [[6480, "xsd:float"]]], "6364": ["gr:hasMinValue", "gr:hasMinValue", "prop-grhasminvalue", "This property captures the lower limit of a gr:QuantitativeValue instance.", [], 3, [[6315, "gr:QuantitativeValue"]], [[6481, "rdfs:Literal"]]], "6365": ["gr:hasMinValueFloat", "gr:hasMinValueFloat", "prop-grhasminvaluefloat", "This property captures the lower limit of a gr:QuantitativeValueFloat instance.", [6364], 1, [[6316, "gr:QuantitativeValueFloat"]], [[6482, "xsd:float"]]], "6366": ["gr:hasMinValueInteger", "gr:hasMinValueInteger", "prop-grhasminvalueinteger", "This property captures the lower limit of a gr:QuantitativeValueInteger instance.", [6364], 1, [[6317, "gr:QuantitativeValueInteger"]], [[6483, "xsd:int"]]], "6367": ["gr:hasNAICS", "gr:hasNAICS", "prop-grhasnaics", "The North American Industry Classification System (NAICS) code for a particular gr:BusinessEntity. See http://www.census.gov/eos/www/naics/ for more details. Note: While NAICS codes are sometimes misused for classifying products or services, they are designed and suited only for classifying…", [], 0, [[6484, "N8468bd59e15f4adf8dddf76fb5b43767"]], [[6485, "xsd:int"]]], "6408": ["gr:hasNext", "gr:hasNext", "prop-grhasnext", "This ordering relation for gr:DayOfWeek indicates that the subject is directly followed by the object. Example: Monday hasNext Tuesday Since days of the week are a cycle, this property is not transitive.", [], 0, [[6296, "gr:DayOfWeek"]], [[6296, "gr:DayOfWeek"]]], "6409": ["gr:hasOpeningHoursDayOfWeek", "gr:hasOpeningHoursDayOfWeek", "prop-grhasopeninghoursdayofweek", "This specifies the gr:DayOfWeek to which the gr:OpeningHoursSpecification is related. Note: Use multiple instances of gr:OpeningHoursSpecification for specifying the opening hours for multiple days if the opening hours differ.", [], 0, [[6306, "gr:OpeningHoursSpecification"]], [[6296, "gr:DayOfWeek"]]], "6410": ["gr:hasOpeningHoursSpecification", "gr:hasOpeningHoursSpecification", "prop-grhasopeninghoursspecification", "This property links a gr:Location to a gr:OpeningHoursSpecification.", [], 0, [[6527, "N797ed31170314031a9d316bd47a1a80b"]], [[6306, "gr:OpeningHoursSpecification"]]], "6411": ["gr:hasPOS", "gr:hasPOS", "prop-grhaspos", "This property states that the respective gr:Location is a point of sale for the respective gr:BusinessEntity. It allows linking those two types of entities without the need for a particular gr:Offering.", [], 0, [[6528, "N7415d9f1eadf471dab36ab89184958ee"]], [[6302, "gr:Location"]]], "6412": ["gr:hasPrevious", "gr:hasPrevious", "prop-grhasprevious", "This ordering relation for gr:DayOfWeek indicates that the subject is directly preceeded by the object. Example: Tuesday hasPrevious Monday Since days of the week are a cycle, this property is not transitive.", [], 0, [[6296, "gr:DayOfWeek"]], [[6296, "gr:DayOfWeek"]]], "6413": ["gr:hasPriceSpecification", "gr:hasPriceSpecification", "prop-grhaspricespecification", "This links a gr:Offering to a gr:PriceSpecification or specifications. There can be unit price specifications, payment charge specifications, and delivery charge specifications. For each type, multiple specifications for the same gr:Offering are possible, e.g. for different quantity ranges or for…", [], 0, [[6529, "N3bb8f624555d4507958475a27ea612f1"]], [[6310, "gr:PriceSpecification"]]], "6368": ["gr:hasStockKeepingUnit", "gr:hasStockKeepingUnit", "prop-grhasstockkeepingunit", "The Stock Keeping Unit, or SKU is a unique identifier for a product, service, or bundle from the perspective of a particular supplier, i.e. SKUs are mostly assigned and serialized at the merchant level. Examples of SKUs are the ordering or parts numbers used by a particular Web shop or catalog.…", [6386], 0, [[6486, "N4fe20175eb5f420f89aef50dcc1653ae"]], [[6487, "xsd:string"]]], "6369": ["gr:hasUnitOfMeasurement", "gr:hasUnitOfMeasurement", "prop-grhasunitofmeasurement", "The unit of measurement for a gr:QuantitativeValue, a gr:UnitPriceSpecification, or a gr:TypeAndQuantityNode given using the UN/CEFACT Common Code (3 characters).", [], 0, [[6488, "N09a71dd8bf4841f3ad3183faaa594c63"]], [[6489, "xsd:string"]]], "6370": ["gr:hasValue", "gr:hasValue", "prop-grhasvalue", "This subproperty specifies that the upper and lower limit of the given gr:QuantitativeValue are identical and have the respective value. It is a shortcut for such cases where a quantitative property is (at least practically) a single point value and not an interval.", [6360, 6364], 0, [[6315, "gr:QuantitativeValue"]], [[6490, "rdfs:Literal"]]], "6371": ["gr:hasValueFloat", "gr:hasValueFloat", "prop-grhasvaluefloat", "This subproperty specifies that the upper and lower limit of the given gr:QuantitativeValueFloat are identical and have the respective float value. It is a shortcut for such cases where a quantitative property is (at least practically) a single point value and not an interval.", [6361, 6365], 0, [[6316, "gr:QuantitativeValueFloat"]], [[6491, "xsd:float"]]], "6372": ["gr:hasValueInteger", "gr:hasValueInteger", "prop-grhasvalueinteger", "This subproperty specifies that the upper and lower limit of the given gr:QuantitativeValueInteger are identical and have the respective integer value. It is a shortcut for such cases where a quantitative property is (at least practically) a single point value and not an interval.", [6362, 6366], 0, [[6317, "gr:QuantitativeValueInteger"]], [[6492, "xsd:int"]]], "6414": ["gr:hasWarrantyPromise", "gr:hasWarrantyPromise", "prop-grhaswarrantypromise", "This specifies the gr:WarrantyPromise made by the gr:BusinessEntity for the given gr:Offering.", [], 0, [[6530, "Nab256d7175654946ac71359261bf6c31"]], [[6321, "gr:WarrantyPromise"]]], "6415": ["gr:hasWarrantyScope", "gr:hasWarrantyScope", "prop-grhaswarrantyscope", "This states the gr:WarrantyScope of a given gr:WarrantyPromise.", [], 0, [[6321, "gr:WarrantyPromise"]], [[6322, "gr:WarrantyScope"]]], "6416": ["gr:height", "gr:height", "prop-grheight", "The height of the product. Typical unit code(s): CMT for centimeters, INH for inches", [6430], 0, [[6531, "N0f69acedd71d48a59e421e4b1ec27fcc"]], [[6315, "gr:QuantitativeValue"]]], "6417": ["gr:includes", "gr:includes", "prop-grincludes", "This object property is a shortcut for the original gr:includesObject property for the common case of having exactly one single gr:ProductOrService instance included in an Offering. When linking to an instance of gr:SomeItems or gr:Individual, it is equivalent to using a gr:TypeAndQuantityNode with…", [], 0, [[6305, "gr:Offering"]], [[6311, "gr:ProductOrService"]]], "6418": ["gr:includesObject", "gr:includesObject", "prop-grincludesobject", "This object property links a gr:Offering to one or multiple gr:TypeAndQuantityNode or nodes that specify the components that are included in the respective offer.", [], 0, [[6532, "Nf147095e06c741e89d58cd680d59f664"]], [[6319, "gr:TypeAndQuantityNode"]]], "6419": ["gr:isAccessoryOrSparePartFor", "gr:isAccessoryOrSparePartFor", "prop-grisaccessoryorsparepartfor", "This states that a particular gr:ProductOrService is an accessory or spare part for another product or service.", [], 0, [[6533, "N9eef6e709c2c4c238d0c19f194f07ade"]], [[6311, "gr:ProductOrService"]]], "6420": ["gr:isConsumableFor", "gr:isConsumableFor", "prop-grisconsumablefor", "This states that a particular gr:ProductOrService is a consumable for another product or service.", [], 0, [[6534, "N417d2da822f94b12bc1d75f6d5838ce8"]], [[6311, "gr:ProductOrService"]]], "6373": ["gr:isListPrice", "gr:isListPrice", "prop-grislistprice", "This boolean attribute indicates whether a gr:UnitPriceSpecification is a list price (usually a vendor recommendation) or not. \"true\" indicates it is a list price, \"false\" indicates it is not. DEPRECATED. Use the gr:priceType property instead.", [], 0, [[6320, "gr:UnitPriceSpecification"]], [[6493, "xsd:boolean"]]], "6421": ["gr:isSimilarTo", "gr:isSimilarTo", "prop-grissimilarto", "This states that a given gr:ProductOrService is similar to another product or service. Of course, this is a subjective statement; when interpreting it, the trust in the origin of the statement should be taken into account.", [], 0, [[6535, "N80195e11337948cead82f14c179d64b1"]], [[6311, "gr:ProductOrService"]]], "6422": ["gr:isVariantOf", "gr:isVariantOf", "prop-grisvariantof", "This states that a particular gr:ProductOrServiceModel is a variant of another product or service model. It is pretty safe to infer that the variant inherits all gr:quantitativeProductOrServiceProperty, gr:qualitativeProductOrServiceProperty, and gr:datatypeProductOrServiceProperty values that are…", [], 0, [[6312, "gr:ProductOrServiceModel"]], [[6312, "gr:ProductOrServiceModel"]]], "6374": ["gr:legalName", "gr:legalName", "prop-grlegalname", "The legal name of the gr:BusinessEntity.", [], 0, [[6494, "N1ed568dbf0b14a1198705a4e145242d0"]], [[6495, "rdfs:Literal"]]], "6423": ["gr:lesser", "gr:lesser", "prop-grlesser", "This ordering relation for gr:QualitativeValue pairs indicates that the subject is lesser than the object.", [], 0, [[6314, "gr:QualitativeValue"]], [[6314, "gr:QualitativeValue"]]], "6424": ["gr:lesserOrEqual", "gr:lesserOrEqual", "prop-grlesserorequal", "This ordering relation for gr:QualitativeValue pairs indicates that the subject is lesser than or equal to the object.", [], 0, [[6314, "gr:QualitativeValue"]], [[6314, "gr:QualitativeValue"]]], "6375": ["gr:name", "gr:name", "prop-grname", "A short text describing the respective resource. This property is semantically equivalent to dcterms:title and rdfs:label and just meant as a handy shortcut for marking up data.", [], 0, [[6496, "N79f88c37b3ad4d83b6f514cff2b0f392"]], [[6497, "rdfs:Literal"]]], "6425": ["gr:nonEqual", "gr:nonEqual", "prop-grnonequal", "This ordering relation for gr:QualitativeValue pairs indicates that the subject is not equal to the object.", [], 0, [[6314, "gr:QualitativeValue"]], [[6314, "gr:QualitativeValue"]]], "6426": ["gr:offers", "gr:offers", "prop-groffers", "This links a gr:BusinessEntity to the offers (gr:Offering) it makes. If you want to express interest in receiving offers, use gr:seeks instead.", [], 0, [[6536, "Nf7c6218d502f440abce7a1ca57217022"]], [[6305, "gr:Offering"]]], "6376": ["gr:opens", "gr:opens", "prop-gropens", "The opening hour of the gr:Location on the given gr:DayOfWeek. If no time-zone suffix is included, the time is given in the local time valid at the gr:Location. For a time in GMT/UTC, simply add a \"Z\" following the time: 09:30:10Z. Alternatively, you can specify an offset from the UTC time by…", [], 0, [[6306, "gr:OpeningHoursSpecification"]], [[6498, "xsd:time"]]], "6427": ["gr:owns", "gr:owns", "prop-growns", "This property indicates that a particular person or business owns a particular product. It can be used to expose the products in one's posession in order to empower recommender systems to suggest matching offers. Note that the product must be an instance of the class gr:Individual. This property…", [], 0, [[6537, "N36015b7e54da4eb2b1f499fc0c5e03f8"]], [[6300, "gr:Individual"]]], "6428": ["gr:predecessorOf", "gr:predecessorOf", "prop-grpredecessorof", "This property indicates that the subject is a previous, often discontinued variant of the gr:ProductOrServiceModel used as the object. Example: Golf III predecessorOf Golf IV This relation is transitive.", [], 0, [[6312, "gr:ProductOrServiceModel"]], [[6312, "gr:ProductOrServiceModel"]]], "6377": ["gr:priceType", "gr:priceType", "prop-grpricetype", "This attribute can be used to distinguish multiple different price specifications for the same gr:Offering. It supersedes the former gr:isListPrice property. The following values are recommended: The absence of this property marks the actual sales price. SRP: \"suggested retail price\" - applicable…", [], 0, [[6320, "gr:UnitPriceSpecification"]], [[6499, "xsd:string"]]], "6429": ["gr:qualitativeProductOrServiceProperty", "gr:qualitativeProductOrServiceProperty", "prop-grqualitativeproductorserviceproperty", "This is the super property of all qualitative properties for products and services. All properties in product or service ontologies for which gr:QualitativeValue instances are specified are subproperties of this property.", [], 0, [[6538, "Ncf5228aa28ce4a29aba28edef30fe8a8"]], [[6314, "gr:QualitativeValue"]]], "6430": ["gr:quantitativeProductOrServiceProperty", "gr:quantitativeProductOrServiceProperty", "prop-grquantitativeproductorserviceproperty", "This is the super property of all quantitative properties for products and services. All properties in product or service ontologies that specify quantitative characteristics, for which an interval is at least theoretically an appropriate value, are subproperties of this property.", [], 4, [[6539, "Naabf6653a9b84338b043879696e013a3"]], [[6315, "gr:QuantitativeValue"]]], "6335": ["gr:relatedWebService", "gr:relatedWebService", "prop-grrelatedwebservice", "The URI of a SOAP or REST Web Service from which additional information about the gr:BusinessEntity, gr:Offering, gr:PriceSpecification, or gr:ProductOrService, or any other element, can be obtained. The recommended range is xsd:anyURI i.e., the URI of a SOAP or REST Web Service. In principle, any…", [], 0, [], []], "6431": ["gr:seeks", "gr:seeks", "prop-grseeks", "This links a gr:BusinessEntity to gr:Offering nodes that describe what the business entity is interested in (i.e., the buy side). If you want to express interest in offering something, use gr:offers instead. Note that this substitutes the former gr:BusinessFunction gr:Buy, which is now deprecated.", [], 0, [[6540, "Ne737756bf699450f99dbb9450986b461"]], [[6305, "gr:Offering"]]], "6378": ["gr:serialNumber", "gr:serialNumber", "prop-grserialnumber", "The serial number or any alphanumeric identifier of a particular product. Note that serial number are unique only for the same brand or the same model, so you cannot infer from two occurrences of the same serial number that the objects to which they are attached are identical. This property can…", [], 0, [[6500, "N8dc92e5da961495099ca77147aeef214"]], [[6501, "xsd:string"]]], "6432": ["gr:successorOf", "gr:successorOf", "prop-grsuccessorof", "This property indicates that the subject is a newer, often updated or improved variant of the gr:ProductOrServiceModel used as the object. Example: Golf III successorOf Golf II This relation is transitive.", [], 0, [[6312, "gr:ProductOrServiceModel"]], [[6312, "gr:ProductOrServiceModel"]]], "6379": ["gr:taxID", "gr:taxID", "prop-grtaxid", "The Tax / Fiscal ID of the gr:BusinessEntity, e.g. the TIN in the US or the CIF/NIF in Spain. It is usually assigned by the country of residence", [], 0, [[6502, "Nccc0acc7ce384609a443f602d6f3261d"]], [[6503, "xsd:string"]]], "6433": ["gr:typeOfGood", "gr:typeOfGood", "prop-grtypeofgood", "This specifies the gr:ProductOrService that the gr:TypeAndQuantityNode is referring to.", [], 0, [[6319, "gr:TypeAndQuantityNode"]], [[6541, "N5258e30820424b2c839765fdc9b2780d"]]], "6380": ["gr:validFrom", "gr:validFrom", "prop-grvalidfrom", "This property specifies the beginning of the validity of the gr:Offering, gr:PriceSpecification, gr:License, or gr:OpeningHoursSpecification. A time-zone should be specified. For a time in GMT/UTC, simply add a \"Z\" following the time: 2008-05-30T09:30:10Z. Alternatively, you can specify an offset…", [], 0, [[6504, "N2a8601a8a03247c98e9797afb96d8774"]], [[6505, "xsd:dateTime"]]], "6381": ["gr:validThrough", "gr:validThrough", "prop-grvalidthrough", "This property specifies the end of the validity of the gr:Offering, gr:PriceSpecification, gr:License, or gr:OpeningHoursSpecification. A time-zone should be specified. For a time in GMT/UTC, simply add a \"Z\" following the time: 2008-05-30T09:30:10Z. Alternatively, you can specify an offset from…", [], 0, [[6506, "N2c6731ecbed64b07887d48a5d79cb2a6"]], [[6507, "xsd:dateTime"]]], "6382": ["gr:valueAddedTaxIncluded", "gr:valueAddedTaxIncluded", "prop-grvalueaddedtaxincluded", "This property specifies whether the applicable value-added tax (VAT) is included in the price of the gr:PriceSpecification or not. Note: This is a simple representation which may not properly reflect all details of local taxation.", [], 0, [[6310, "gr:PriceSpecification"]], [[6508, "xsd:boolean"]]], "6434": ["gr:valueReference", "gr:valueReference", "prop-grvaluereference", "The superclass of properties that link a gr:QuantitativeValue or a gr:QualitativeValue to a second gr:QuantitativeValue or a gr:QualitativeValue that provides additional information on the original value. A good modeling practice is to define specializations of this property (e.g.…", [], 0, [[6542, "N87880e701b254cc1ab9fc4ec938415c7"]], [[6543, "N7292ba931418493f8da1baf7c366880d"]]], "6383": ["gr:vatID", "gr:vatID", "prop-grvatid", "The Value-added Tax ID of the gr:BusinessEntity. See http://en.wikipedia.org/wiki/Value_added_tax_identification_number for details.", [], 0, [[6509, "Na848803a8f504979b49f4b44b2f9356c"]], [[6510, "xsd:string"]]], "6435": ["gr:weight", "gr:weight", "prop-grweight", "The weight of the gr:ProductOrService. Typical unit code(s): GRM for gram, KGM for kilogram, LBR for pound", [6430], 0, [[6544, "Nf438d26494d64ab1abf5daa64dffd79d"]], [[6315, "gr:QuantitativeValue"]]], "6436": ["gr:width", "gr:width", "prop-grwidth", "The width of the gr:ProductOrService. Typical unit code(s): CMT for centimeters, INH for inches", [6430], 0, [[6545, "N2a95588d6b4c47d7b6769733f4fe3c57"]], [[6315, "gr:QuantitativeValue"]]], "6384": ["http://schema.org/description", "http://schema.org/description", "prop-httpschemaorgdescription", "", [], 0, [], []], "6437": ["http://schema.org/image", "http://schema.org/image", "prop-httpschemaorgimage", "", [], 0, [], []], "6438": ["http://schema.org/manufacturer", "http://schema.org/manufacturer", "prop-httpschemaorgmanufacturer", "", [], 0, [], []], "6385": ["http://schema.org/name", "http://schema.org/name", "prop-httpschemaorgname", "", [], 0, [], []], "6386": ["http://schema.org/productID", "http://schema.org/productID", "prop-httpschemaorgproductid", "", [], 5, [], []], "6336": ["owl:deprecated", "owl:deprecated", "prop-owldeprecated", "", [], 0, [], []]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -1017,171 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    0, 
-                    2, 
-                    0, 
-                    1, 
-                    0, 
-                    1, 
-                    0, 
-                    0, 
-                    0, 
-                    1, 
-                    0, 
-                    1, 
-                    3, 
-                    5, 
-                    0, 
-                    2, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    3
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "gr:Brand", 
-                "gr:BusinessEntity", 
-                "gr:BusinessEntityType", 
-                "gr:BusinessFunction", 
-                "gr:DayOfWeek", 
-                "gr:DeliveryMethod", 
-                "gr:Location", 
-                "gr:LocationOfSalesOrServiceProvisioning", 
-                "gr:N-Ary-Relations", 
-                "gr:Offering", 
-                "gr:OpeningHoursSpecification", 
-                "gr:PaymentMethod", 
-                "gr:PriceSpecification", 
-                "gr:ProductOrService", 
-                "gr:QualitativeValue", 
-                "gr:QuantitativeValue", 
-                "gr:TypeAndQuantityNode", 
-                "gr:WarrantyPromise", 
-                "gr:WarrantyScope", 
-                "http://schema.org/Place", 
-                "http://schema.org/Product"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [1834],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

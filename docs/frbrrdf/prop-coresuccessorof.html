@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -311,194 +313,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="core:successorOf">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (13)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (13)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1896"><a  href="class-coreconcept.html">core:Concept</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1897"><a  href="class-corecorporatebody.html">core:CorporateBody</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1898"><a  href="class-coreendeavour.html">core:Endeavour</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1899"><a  href="class-coreevent.html">core:Event</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1900"><a  href="class-coreexpression.html">core:Expression</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1901"><a  href="class-coreitem.html">core:Item</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1902"><a  href="class-coremanifestation.html">core:Manifestation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1903"><a  href="class-coreobject.html">core:Object</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1904"><a  href="class-coreperson.html">core:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1905"><a  href="class-coreplace.html">core:Place</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1906"><a  href="class-coreresponsibleentity.html">core:ResponsibleEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1907"><a  href="class-coresubject.html">core:Subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1908"><a  href="class-corework.html">core:Work</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (59)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1920"><a   href="prop-coreabridgement.html">core:abridgement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1921"><a   href="prop-coreabridgementof.html">core:abridgementOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1922"><a   href="prop-coreadaption.html">core:adaption</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1923"><a   href="prop-coreadaptionof.html">core:adaptionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1924"><a   href="prop-corealternate.html">core:alternate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1925"><a   href="prop-corealternateof.html">core:alternateOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1926"><a   href="prop-corearrangement.html">core:arrangement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1927"><a   href="prop-corearrangementof.html">core:arrangementOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1928"><a   href="prop-corecomplement.html">core:complement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1929"><a   href="prop-corecomplementof.html">core:complementOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1930"><a   href="prop-corecreator.html">core:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1931"><a   href="prop-corecreatorof.html">core:creatorOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1932"><a   href="prop-coreembodiment.html">core:embodiment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1933"><a   href="prop-coreembodimentof.html">core:embodimentOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1934"><a   href="prop-coreexemplar.html">core:exemplar</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1918"><a   href="prop-coreexemplarof.html">core:exemplarOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1935"><a   href="prop-coreimitation.html">core:imitation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1936"><a   href="prop-coreimitationof.html">core:imitationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1937"><a   href="prop-coreowner.html">core:owner</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1938"><a   href="prop-coreownerof.html">core:ownerOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1939"><a   href="prop-corepart.html">core:part</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1940"><a   href="prop-corepartof.html">core:partOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1941"><a   href="prop-coreproducer.html">core:producer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1942"><a   href="prop-coreproducerof.html">core:producerOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1943"><a   href="prop-corerealization.html">core:realization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1919"><a   href="prop-corerealizationof.html">core:realizationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1944"><a   href="prop-corerealizer.html">core:realizer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1945"><a   href="prop-corerealizerof.html">core:realizerOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1946"><a   href="prop-corereconfiguration.html">core:reconfiguration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1947"><a   href="prop-corereconfigurationof.html">core:reconfigurationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1948"><a   href="prop-corerelatedendeavour.html">core:relatedEndeavour</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1949"><a   href="prop-corereproduction.html">core:reproduction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1950"><a   href="prop-corereproductionof.html">core:reproductionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1951"><a   href="prop-coreresponsibleentity.html">core:responsibleEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1952"><a   href="prop-coreresponsibleentityof.html">core:responsibleEntityOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1953"><a   href="prop-corerevision.html">core:revision</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1954"><a   href="prop-corerevisionof.html">core:revisionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1955"><a   href="prop-coresubject.html">core:subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1956"><a   href="prop-coresubjectof.html">core:subjectOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1957"><a   href="prop-coresuccessor.html">core:successor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1958"><a class="active"  href="prop-coresuccessorof.html">core:successorOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1959"><a   href="prop-coresummarization.html">core:summarization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1960"><a   href="prop-coresummarizationof.html">core:summarizationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1961"><a   href="prop-coresupplement.html">core:supplement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1962"><a   href="prop-coresupplementof.html">core:supplementOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1963"><a   href="prop-coretransformation.html">core:transformation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1964"><a   href="prop-coretransformationof.html">core:transformationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1965"><a   href="prop-coretranslation.html">core:translation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1966"><a   href="prop-coretranslationof.html">core:translationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1909"><a   href="prop-dccreator.html">dc:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1910"><a   href="prop-dcdate.html">dc:date</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1911"><a   href="prop-dcdescription.html">dc:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1912"><a   href="prop-dcrights.html">dc:rights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1913"><a   href="prop-dctitle.html">dc:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1967"><a   href="prop-owltopobjectproperty.html">owl:topObjectProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1914"><a   href="prop-rdfscomment.html">rdfs:comment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1915"><a   href="prop-rdfsisdefinedby.html">rdfs:isDefinedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1916"><a   href="prop-rdfslabel.html">rdfs:label</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1917"><a   href="prop-skosnote.html">skos:note</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (59)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -717,11 +590,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                       <h3 class="panel-title">Inherits from</h3>
                     </div>
                     <div class="panel-body">
+                      <ul class="entity-list">
 
                     
                             <li><a href="prop-corerelatedendeavour.html" title="http://purl.org/vocab/frbr/core#relatedEndeavour">core:relatedEndeavour</a></li>
                     
 
+                      </ul>
                     </div>
                   </div>
                    </div></div>
@@ -836,7 +711,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:30 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -886,22 +761,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_1958").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

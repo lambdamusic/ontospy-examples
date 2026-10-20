@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -243,369 +245,68 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (23)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2357"><a  href="class-dbpediacountry.html">dbpedia:Country</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2358"><a  href="class-dbpediaeni_number.html">dbpedia:ENI_number</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2359"><a  href="class-dbpediaimo_number.html">dbpedia:IMO_number</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2360"><a  href="class-dbpediaport.html">dbpedia:Port</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2361"><a  href="class-dbpediaship_prefix.html">dbpedia:Ship_prefix</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2362"><a  href="class-navalballasttank.html">naval:BallastTank</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2363"><a  href="class-navaldoublebottomballasttank.html">naval:DoubleBottomBallastTank</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2364"><a  href="class-navalhospitalship.html">naval:HospitalShip</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2365"><a  href="class-navalhull.html">naval:Hull</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2366"><a  href="class-navalmilitaryshipclass.html">naval:MilitaryShipClass</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2367"><a  href="class-navalmilitaryshipfunction.html">naval:MilitaryShipFunction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2368"><a  href="class-navalmilitaryshiptype.html">naval:MilitaryShipType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2369"><a  href="class-navalsailship.html">naval:SailShip</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2370"><a  href="class-navalship.html">naval:Ship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2371"><a  href="class-navalshipclass.html">naval:ShipClass</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2372"><a  href="class-navalshipdesignation.html">naval:ShipDesignation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2373"><a  href="class-navalshipfunction.html">naval:ShipFunction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2374"><a  href="class-navalshiptype.html">naval:ShipType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2375"><a  href="class-navalsubmarine.html">naval:Submarine</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2376"><a  href="class-navaltrooptransport.html">naval:TroopTransport</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2377"><a  href="class-navalwarship.html">naval:Warship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2378"><a  href="class-navalsailplan.html">naval:sailPlan</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2379"><a  href="class-orgcountry.html">org:Country</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (33)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2390"><a   href="prop-navalpreceededby.html">naval:PreceededBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2391"><a   href="prop-navaleninumber.html">naval:eniNumber</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2392"><a   href="prop-navalhasagencyservice.html">naval:hasAgencyService</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2393"><a   href="prop-navalhasballasttank.html">naval:hasBallastTank</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2380"><a   href="prop-navalhasbeam.html">naval:hasBeam</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2394"><a   href="prop-navalhasbuilder.html">naval:hasBuilder</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2395"><a   href="prop-navalhascallsign.html">naval:hasCallSign</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2396"><a   href="prop-navalhascountryofservice.html">naval:hasCountryOfService</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2381"><a   href="prop-navalhascrewsize.html">naval:hasCrewSize</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2382"><a   href="prop-navalhasdisplacement.html">naval:hasDisplacement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2383"><a   href="prop-navalhasdraft.html">naval:hasDraft</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2384"><a   href="prop-navalhasfullloaddisplacement.html">naval:hasFullLoadDisplacement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2385"><a   href="prop-navalhasheight.html">naval:hasHeight</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2397"><a   href="prop-navalhashomeport.html">naval:hasHomePort</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2398"><a   href="prop-navalhasinstancesbuilt.html">naval:hasInstancesBuilt</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2386"><a   href="prop-navalhaslenght.html">naval:hasLenght</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2399"><a   href="prop-navalhasmmsinumber.html">naval:hasMMSINumber</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2387"><a   href="prop-navalhasmaxdraft.html">naval:hasMaxDraft</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2388"><a   href="prop-navalhasmaxspeed.html">naval:hasMaxSpeed</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2389"><a   href="prop-navalhasnatoreportingname.html">naval:hasNATOReportingName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2400"><a   href="prop-navalhasportofregistry.html">naval:hasPortOfRegistry</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2401"><a   href="prop-navalhasshipclass.html">naval:hasShipClass</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2402"><a   href="prop-navalhasshipfunction.html">naval:hasShipFunction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2403"><a   href="prop-navalhasshipnameprefix.html">naval:hasShipNamePrefix</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2404"><a   href="prop-navalhullnumber.html">naval:hullNumber</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2405"><a   href="prop-navalimonumber.html">naval:imoNumber</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2406"><a   href="prop-navalnextship.html">naval:nextShip</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2407"><a   href="prop-navalnomenclatureof.html">naval:nomenclatureOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2408"><a   href="prop-navalownedby.html">naval:ownedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2409"><a   href="prop-navalpreviousship.html">naval:previousShip</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2410"><a   href="prop-navalrig.html">naval:rig</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2411"><a   href="prop-navalshipusedby.html">naval:shipUsedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2412"><a   href="prop-navalsucceededby.html">naval:succeededBy</a></li>
-          
-
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (33)</a>
+          </li>
         
 
         
-            <li class="-second-level" id="sd_concepts"><a href="entities-tree-concepts.html">Concepts (100)</a>
-            </li>
-
-              
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2413"><a   href="concept-navaladmiralushakovclass.html">naval:AdmiralUshakovClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2414"><a   href="concept-navalaeranclass.html">naval:AeranClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2415"><a   href="concept-navalamiralbaudinclass.html">naval:AmiralBaudinClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2416"><a   href="concept-navalaudaciousclass.html">naval:AudaciousClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2417"><a   href="concept-navalballasttank.html">naval:BallastTank</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2418"><a   href="concept-navalbattleship.html">naval:BattleShip</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2419"><a   href="concept-navalbelleisleclass.html">naval:BelleisleClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2420"><a   href="concept-navalbjoergvinclass.html">naval:BjoergvinClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2421"><a   href="concept-navalcapitalship.html">naval:CapitalShip</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2422"><a   href="concept-navalcoastaldefenceship.html">naval:CoastalDefenceShip</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2423"><a   href="concept-navalcolbertclass.html">naval:ColbertClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2424"><a   href="concept-navaldefenceclass.html">naval:DefenceClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2425"><a   href="concept-navaldoublebottomballasttank.html">naval:DoubleBottomBallastTank</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2426"><a   href="concept-navaldreadnought.html">naval:Dreadnought</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2427"><a   href="concept-navaldunkerqueclass.html">naval:DunkerqueClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2428"><a   href="concept-navaleidsvoldclass.html">naval:EidsvoldClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2429"><a   href="concept-navalevertsenclass.html">naval:EvertsenClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2430"><a   href="concept-navalfastbattleship.html">naval:FastBattleship</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2431"><a   href="concept-navalfrigate.html">naval:Frigate</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2432"><a   href="concept-navalhectorclass.html">naval:HectorClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2433"><a   href="concept-navalherluftrolleclass.html">naval:HerlufTrolleClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2434"><a   href="concept-navalhospitalship.html">naval:HospitalShip</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2435"><a   href="concept-navalhull.html">naval:Hull</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2436"><a   href="concept-navalhydraclass.html">naval:HydraClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2437"><a   href="concept-navaliowaclass.html">naval:IowaClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2438"><a   href="concept-navalironcladwarship.html">naval:IroncladWarship</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2439"><a   href="concept-navalkaiserclass.html">naval:KaiserClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2440"><a   href="concept-navalkinggeorgevclass.html">naval:KingGeorgeVClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2441"><a   href="concept-navalkoninginregentesclass.html">naval:KoninginRegentesClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2442"><a   href="concept-navallionclass.html">naval:LionClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2443"><a   href="concept-navallittorioclass.html">naval:LittorioClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2444"><a   href="concept-navallordclydeclass.html">naval:LordClydeClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2445"><a   href="concept-navalmagentaclass.html">naval:MagentaClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2446"><a   href="concept-navalmarceauclass.html">naval:MarceauClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2447"><a   href="concept-navalmilitaryshipclass.html">naval:MilitaryShipClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2448"><a   href="concept-navalmilitaryshipfunction.html">naval:MilitaryShipFunction</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2449"><a   href="concept-navalmilitaryshiptype.html">naval:MilitaryShipType</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2450"><a   href="concept-navalmonarchclass.html">naval:MonarchClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2451"><a   href="concept-navalnelsonclass.html">naval:NelsonClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2452"><a   href="concept-navalnorthcarolinaclass.html">naval:NorthCarolinaClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2453"><a   href="concept-navalodenclass.html">naval:OdenClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2454"><a   href="concept-navalodinclass.html">naval:OdinClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2455"><a   href="concept-navalpredreadnought.html">naval:PreDreadnought</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2456"><a   href="concept-navalpreceededby.html">naval:PreceededBy</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2457"><a   href="concept-navalpreussenclass.html">naval:PreussenClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2458"><a   href="concept-navalprinceconsortclass.html">naval:PrinceConsortClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2459"><a   href="concept-navalrheinclass.html">naval:RheinClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2460"><a   href="concept-navalrichelieuclass.html">naval:RichelieuClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2461"><a   href="concept-navalsachsenclass.html">naval:SachsenClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2462"><a   href="concept-navalsailship.html">naval:SailShip</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2463"><a   href="concept-navalschooner.html">naval:Schooner</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2464"><a   href="concept-navalscorpionclass.html">naval:ScorpionClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2465"><a   href="concept-navalship.html">naval:Ship</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2466"><a   href="concept-navalshipclass.html">naval:ShipClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2467"><a   href="concept-navalshipdesignation.html">naval:ShipDesignation</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2468"><a   href="concept-navalshipfunction.html">naval:ShipFunction</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2469"><a   href="concept-navalshipoftheline.html">naval:ShipOfTheLine</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2470"><a   href="concept-navalshiptype.html">naval:ShipType</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2471"><a   href="concept-navalsiegfriedclass.html">naval:SiegfriedClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2472"><a   href="concept-navalsouthdakotaclass.html">naval:SouthDakotaClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2473"><a   href="concept-navalsubmarine.html">naval:Submarine</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2474"><a   href="concept-navalsveaclass.html">naval:SveaClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2475"><a   href="concept-navalsverigeclass.html">naval:SverigeClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2476"><a   href="concept-navalswiftsureclass.html">naval:SwiftsureClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2477"><a   href="concept-navaltordenskjoldclass.html">naval:TordenskjoldClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2478"><a   href="concept-navaltreatybattleship.html">naval:TreatyBattleship</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2479"><a   href="concept-navaltrooptransport.html">naval:TroopTransport</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2480"><a   href="concept-navalwarriorclass.html">naval:WarriorClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2481"><a   href="concept-navalwarship.html">naval:Warship</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2482"><a   href="concept-navaleninumber.html">naval:eniNumber</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2483"><a   href="concept-navalhasagencyservice.html">naval:hasAgencyService</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2484"><a   href="concept-navalhasballasttank.html">naval:hasBallastTank</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2485"><a   href="concept-navalhasbuilder.html">naval:hasBuilder</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2486"><a   href="concept-navalhascallsign.html">naval:hasCallSign</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2487"><a   href="concept-navalhascountryofservice.html">naval:hasCountryOfService</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2488"><a   href="concept-navalhascrewsize.html">naval:hasCrewSize</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2489"><a   href="concept-navalhasdisplacement.html">naval:hasDisplacement</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2490"><a   href="concept-navalhasdraft.html">naval:hasDraft</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2491"><a   href="concept-navalhasfullloaddisplacement.html">naval:hasFullLoadDisplacement</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2492"><a   href="concept-navalhasheight.html">naval:hasHeight</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2493"><a   href="concept-navalhashomeport.html">naval:hasHomePort</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2494"><a   href="concept-navalhasinstancesbuilt.html">naval:hasInstancesBuilt</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2495"><a   href="concept-navalhasmmsinumber.html">naval:hasMMSINumber</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2496"><a   href="concept-navalhasmaxdraft.html">naval:hasMaxDraft</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2497"><a   href="concept-navalhasmaxspeed.html">naval:hasMaxSpeed</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2498"><a   href="concept-navalhasnatoreportingname.html">naval:hasNATOReportingName</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2499"><a   href="concept-navalhasportofregistry.html">naval:hasPortOfRegistry</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2500"><a   href="concept-navalhasshipclass.html">naval:hasShipClass</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2501"><a   href="concept-navalhasshipfunction.html">naval:hasShipFunction</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2502"><a   href="concept-navalhasshipnameprefix.html">naval:hasShipNamePrefix</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2503"><a   href="concept-navalhullnumber.html">naval:hullNumber</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2504"><a   href="concept-navalimonumber.html">naval:imoNumber</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2505"><a   href="concept-navalnextship.html">naval:nextShip</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2506"><a   href="concept-navalnomenclatureof.html">naval:nomenclatureOf</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2507"><a   href="concept-navalownedby.html">naval:ownedBy</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2508"><a   href="concept-navalpreviousship.html">naval:previousShip</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2509"><a   href="concept-navalrig.html">naval:rig</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2510"><a   href="concept-navalsailplan.html">naval:sailPlan</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2511"><a   href="concept-navalshipusedby.html">naval:shipUsedBy</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_2512"><a   href="concept-navalsucceededby.html">naval:succeededBy</a></li>
-            
+          <li class="-second-level sidebar-section" id="sd_concepts" data-section="concepts"><a href="entities-tree-concepts.html">Concepts (100)</a>
+          </li>
+        
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -709,139 +410,118 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 1520</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">1,520</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
+        </div>
 
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-8">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Layer: SKOS</h3>
+              <h3 class="panel-title">Entity Types</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChartSKOS"></canvas>
-                    </div>
-
-
-
-                </div>
-
+              <canvas id="entitiesBarChart" height="110"></canvas>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
         </div>
-         
 
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+              <button type="button" class="btn btn-default" data-entities="concepts">Concepts</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-concepts" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+              <button type="button" class="btn btn-default" data-entities="concepts">Concepts</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-concepts" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -871,7 +551,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:28 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:31 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -924,6 +604,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "dbpedia:Country", "name": "dbpedia:Country", "objid": 6581, "size": 1, "realsize": 0}, {"qname": "dbpedia:ENI_number", "name": "dbpedia:ENI_number", "objid": 6582, "size": 1, "realsize": 0}, {"qname": "dbpedia:IMO_number", "name": "dbpedia:IMO_number", "objid": 6583, "size": 1, "realsize": 0}, {"qname": "dbpedia:Port", "name": "dbpedia:Port", "objid": 6584, "size": 1, "realsize": 0}, {"qname": "dbpedia:Ship_prefix", "name": "dbpedia:Ship_prefix", "objid": 6585, "size": 1, "realsize": 0}, {"qname": "naval:BallastTank", "name": "naval:BallastTank", "objid": 6586, "size": 1, "realsize": 0}, {"qname": "naval:DoubleBottomBallastTank", "name": "naval:DoubleBottomBallastTank", "objid": 6587, "size": 1, "realsize": 0}, {"qname": "naval:HospitalShip", "name": "naval:HospitalShip", "objid": 6588, "size": 1, "realsize": 0}, {"qname": "naval:Hull", "name": "naval:Hull", "objid": 6589, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipClass", "name": "naval:MilitaryShipClass", "objid": 6590, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipFunction", "name": "naval:MilitaryShipFunction", "objid": 6591, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipType", "name": "naval:MilitaryShipType", "objid": 6592, "size": 1, "realsize": 0}, {"qname": "naval:SailShip", "name": "naval:SailShip", "objid": 6593, "size": 1, "realsize": 0}, {"qname": "naval:Ship", "name": "naval:Ship", "objid": 6594, "size": 1, "realsize": 0}, {"qname": "naval:ShipClass", "name": "naval:ShipClass", "objid": 6595, "size": 1, "realsize": 0}, {"qname": "naval:ShipDesignation", "name": "naval:ShipDesignation", "objid": 6596, "size": 1, "realsize": 0}, {"qname": "naval:ShipFunction", "name": "naval:ShipFunction", "objid": 6597, "size": 1, "realsize": 0}, {"qname": "naval:ShipType", "name": "naval:ShipType", "objid": 6598, "size": 1, "realsize": 0}, {"qname": "naval:Submarine", "name": "naval:Submarine", "objid": 6599, "size": 1, "realsize": 0}, {"qname": "naval:TroopTransport", "name": "naval:TroopTransport", "objid": 6600, "size": 1, "realsize": 0}, {"qname": "naval:Warship", "name": "naval:Warship", "objid": 6601, "size": 1, "realsize": 0}, {"qname": "naval:sailPlan", "name": "naval:sailPlan", "objid": 6602, "size": 1, "realsize": 0}, {"qname": "org:Country", "name": "org:Country", "objid": 6603, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "dbpedia:Country", "name": "dbpedia:Country", "objid": 6581, "size": 1, "realsize": 0}, {"qname": "dbpedia:ENI_number", "name": "dbpedia:ENI_number", "objid": 6582, "size": 1, "realsize": 0}, {"qname": "dbpedia:IMO_number", "name": "dbpedia:IMO_number", "objid": 6583, "size": 1, "realsize": 0}, {"qname": "dbpedia:Port", "name": "dbpedia:Port", "objid": 6584, "size": 1, "realsize": 0}, {"qname": "dbpedia:Ship_prefix", "name": "dbpedia:Ship_prefix", "objid": 6585, "size": 1, "realsize": 0}, {"qname": "naval:BallastTank", "name": "naval:BallastTank", "objid": 6586, "size": 1, "realsize": 0}, {"qname": "naval:DoubleBottomBallastTank", "name": "naval:DoubleBottomBallastTank", "objid": 6587, "size": 1, "realsize": 0}, {"qname": "naval:HospitalShip", "name": "naval:HospitalShip", "objid": 6588, "size": 1, "realsize": 0}, {"qname": "naval:Hull", "name": "naval:Hull", "objid": 6589, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipClass", "name": "naval:MilitaryShipClass", "objid": 6590, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipFunction", "name": "naval:MilitaryShipFunction", "objid": 6591, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipType", "name": "naval:MilitaryShipType", "objid": 6592, "size": 1, "realsize": 0}, {"qname": "naval:SailShip", "name": "naval:SailShip", "objid": 6593, "size": 1, "realsize": 0}, {"qname": "naval:Ship", "name": "naval:Ship", "objid": 6594, "size": 1, "realsize": 0}, {"qname": "naval:ShipClass", "name": "naval:ShipClass", "objid": 6595, "size": 1, "realsize": 0}, {"qname": "naval:ShipDesignation", "name": "naval:ShipDesignation", "objid": 6596, "size": 1, "realsize": 0}, {"qname": "naval:ShipFunction", "name": "naval:ShipFunction", "objid": 6597, "size": 1, "realsize": 0}, {"qname": "naval:ShipType", "name": "naval:ShipType", "objid": 6598, "size": 1, "realsize": 0}, {"qname": "naval:Submarine", "name": "naval:Submarine", "objid": 6599, "size": 1, "realsize": 0}, {"qname": "naval:TroopTransport", "name": "naval:TroopTransport", "objid": 6600, "size": 1, "realsize": 0}, {"qname": "naval:Warship", "name": "naval:Warship", "objid": 6601, "size": 1, "realsize": 0}, {"qname": "naval:sailPlan", "name": "naval:sailPlan", "objid": 6602, "size": 1, "realsize": 0}, {"qname": "org:Country", "name": "org:Country", "objid": 6603, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 24}, "properties": {"bubble": {"children": [{"qname": "naval:PreceededBy", "name": "naval:PreceededBy", "objid": 6614, "size": 1, "realsize": 0}, {"qname": "naval:eniNumber", "name": "naval:eniNumber", "objid": 6615, "size": 1, "realsize": 0}, {"qname": "naval:hasAgencyService", "name": "naval:hasAgencyService", "objid": 6616, "size": 1, "realsize": 0}, {"qname": "naval:hasBallastTank", "name": "naval:hasBallastTank", "objid": 6617, "size": 1, "realsize": 0}, {"qname": "naval:hasBeam", "name": "naval:hasBeam", "objid": 6604, "size": 1, "realsize": 0}, {"qname": "naval:hasBuilder", "name": "naval:hasBuilder", "objid": 6618, "size": 1, "realsize": 0}, {"qname": "naval:hasCallSign", "name": "naval:hasCallSign", "objid": 6619, "size": 1, "realsize": 0}, {"qname": "naval:hasCountryOfService", "name": "naval:hasCountryOfService", "objid": 6620, "size": 1, "realsize": 0}, {"qname": "naval:hasCrewSize", "name": "naval:hasCrewSize", "objid": 6605, "size": 1, "realsize": 0}, {"qname": "naval:hasDisplacement", "name": "naval:hasDisplacement", "objid": 6606, "size": 1, "realsize": 0}, {"qname": "naval:hasDraft", "name": "naval:hasDraft", "objid": 6607, "size": 1, "realsize": 0}, {"qname": "naval:hasFullLoadDisplacement", "name": "naval:hasFullLoadDisplacement", "objid": 6608, "size": 1, "realsize": 0}, {"qname": "naval:hasHeight", "name": "naval:hasHeight", "objid": 6609, "size": 1, "realsize": 0}, {"qname": "naval:hasHomePort", "name": "naval:hasHomePort", "objid": 6621, "size": 1, "realsize": 0}, {"qname": "naval:hasInstancesBuilt", "name": "naval:hasInstancesBuilt", "objid": 6622, "size": 1, "realsize": 0}, {"qname": "naval:hasLenght", "name": "naval:hasLenght", "objid": 6610, "size": 1, "realsize": 0}, {"qname": "naval:hasMMSINumber", "name": "naval:hasMMSINumber", "objid": 6623, "size": 1, "realsize": 0}, {"qname": "naval:hasMaxDraft", "name": "naval:hasMaxDraft", "objid": 6611, "size": 1, "realsize": 0}, {"qname": "naval:hasMaxSpeed", "name": "naval:hasMaxSpeed", "objid": 6612, "size": 1, "realsize": 0}, {"qname": "naval:hasNATOReportingName", "name": "naval:hasNATOReportingName", "objid": 6613, "size": 1, "realsize": 0}, {"qname": "naval:hasPortOfRegistry", "name": "naval:hasPortOfRegistry", "objid": 6624, "size": 1, "realsize": 0}, {"qname": "naval:hasShipClass", "name": "naval:hasShipClass", "objid": 6625, "size": 1, "realsize": 0}, {"qname": "naval:hasShipFunction", "name": "naval:hasShipFunction", "objid": 6626, "size": 1, "realsize": 0}, {"qname": "naval:hasShipNamePrefix", "name": "naval:hasShipNamePrefix", "objid": 6627, "size": 1, "realsize": 0}, {"qname": "naval:hullNumber", "name": "naval:hullNumber", "objid": 6628, "size": 1, "realsize": 0}, {"qname": "naval:imoNumber", "name": "naval:imoNumber", "objid": 6629, "size": 1, "realsize": 0}, {"qname": "naval:nextShip", "name": "naval:nextShip", "objid": 6630, "size": 1, "realsize": 0}, {"qname": "naval:nomenclatureOf", "name": "naval:nomenclatureOf", "objid": 6631, "size": 1, "realsize": 0}, {"qname": "naval:ownedBy", "name": "naval:ownedBy", "objid": 6632, "size": 1, "realsize": 0}, {"qname": "naval:previousShip", "name": "naval:previousShip", "objid": 6633, "size": 1, "realsize": 0}, {"qname": "naval:rig", "name": "naval:rig", "objid": 6634, "size": 1, "realsize": 0}, {"qname": "naval:shipUsedBy", "name": "naval:shipUsedBy", "objid": 6635, "size": 1, "realsize": 0}, {"qname": "naval:succeededBy", "name": "naval:succeededBy", "objid": 6636, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "naval:PreceededBy", "name": "naval:PreceededBy", "objid": 6614, "size": 1, "realsize": 0}, {"qname": "naval:eniNumber", "name": "naval:eniNumber", "objid": 6615, "size": 1, "realsize": 0}, {"qname": "naval:hasAgencyService", "name": "naval:hasAgencyService", "objid": 6616, "size": 1, "realsize": 0}, {"qname": "naval:hasBallastTank", "name": "naval:hasBallastTank", "objid": 6617, "size": 1, "realsize": 0}, {"qname": "naval:hasBeam", "name": "naval:hasBeam", "objid": 6604, "size": 1, "realsize": 0}, {"qname": "naval:hasBuilder", "name": "naval:hasBuilder", "objid": 6618, "size": 1, "realsize": 0}, {"qname": "naval:hasCallSign", "name": "naval:hasCallSign", "objid": 6619, "size": 1, "realsize": 0}, {"qname": "naval:hasCountryOfService", "name": "naval:hasCountryOfService", "objid": 6620, "size": 1, "realsize": 0}, {"qname": "naval:hasCrewSize", "name": "naval:hasCrewSize", "objid": 6605, "size": 1, "realsize": 0}, {"qname": "naval:hasDisplacement", "name": "naval:hasDisplacement", "objid": 6606, "size": 1, "realsize": 0}, {"qname": "naval:hasDraft", "name": "naval:hasDraft", "objid": 6607, "size": 1, "realsize": 0}, {"qname": "naval:hasFullLoadDisplacement", "name": "naval:hasFullLoadDisplacement", "objid": 6608, "size": 1, "realsize": 0}, {"qname": "naval:hasHeight", "name": "naval:hasHeight", "objid": 6609, "size": 1, "realsize": 0}, {"qname": "naval:hasHomePort", "name": "naval:hasHomePort", "objid": 6621, "size": 1, "realsize": 0}, {"qname": "naval:hasInstancesBuilt", "name": "naval:hasInstancesBuilt", "objid": 6622, "size": 1, "realsize": 0}, {"qname": "naval:hasLenght", "name": "naval:hasLenght", "objid": 6610, "size": 1, "realsize": 0}, {"qname": "naval:hasMMSINumber", "name": "naval:hasMMSINumber", "objid": 6623, "size": 1, "realsize": 0}, {"qname": "naval:hasMaxDraft", "name": "naval:hasMaxDraft", "objid": 6611, "size": 1, "realsize": 0}, {"qname": "naval:hasMaxSpeed", "name": "naval:hasMaxSpeed", "objid": 6612, "size": 1, "realsize": 0}, {"qname": "naval:hasNATOReportingName", "name": "naval:hasNATOReportingName", "objid": 6613, "size": 1, "realsize": 0}, {"qname": "naval:hasPortOfRegistry", "name": "naval:hasPortOfRegistry", "objid": 6624, "size": 1, "realsize": 0}, {"qname": "naval:hasShipClass", "name": "naval:hasShipClass", "objid": 6625, "size": 1, "realsize": 0}, {"qname": "naval:hasShipFunction", "name": "naval:hasShipFunction", "objid": 6626, "size": 1, "realsize": 0}, {"qname": "naval:hasShipNamePrefix", "name": "naval:hasShipNamePrefix", "objid": 6627, "size": 1, "realsize": 0}, {"qname": "naval:hullNumber", "name": "naval:hullNumber", "objid": 6628, "size": 1, "realsize": 0}, {"qname": "naval:imoNumber", "name": "naval:imoNumber", "objid": 6629, "size": 1, "realsize": 0}, {"qname": "naval:nextShip", "name": "naval:nextShip", "objid": 6630, "size": 1, "realsize": 0}, {"qname": "naval:nomenclatureOf", "name": "naval:nomenclatureOf", "objid": 6631, "size": 1, "realsize": 0}, {"qname": "naval:ownedBy", "name": "naval:ownedBy", "objid": 6632, "size": 1, "realsize": 0}, {"qname": "naval:previousShip", "name": "naval:previousShip", "objid": 6633, "size": 1, "realsize": 0}, {"qname": "naval:rig", "name": "naval:rig", "objid": 6634, "size": 1, "realsize": 0}, {"qname": "naval:shipUsedBy", "name": "naval:shipUsedBy", "objid": 6635, "size": 1, "realsize": 0}, {"qname": "naval:succeededBy", "name": "naval:succeededBy", "objid": 6636, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 34}, "concepts": {"bubble": {"children": [{"qname": "naval:AdmiralUshakovClass", "name": "naval:AdmiralUshakovClass", "objid": 6637, "size": 1, "realsize": 0}, {"qname": "naval:AeranClass", "name": "naval:AeranClass", "objid": 6638, "size": 1, "realsize": 0}, {"qname": "naval:AmiralBaudinClass", "name": "naval:AmiralBaudinClass", "objid": 6639, "size": 1, "realsize": 0}, {"qname": "naval:AudaciousClass", "name": "naval:AudaciousClass", "objid": 6640, "size": 1, "realsize": 0}, {"qname": "naval:BallastTank", "name": "naval:BallastTank", "objid": 6641, "size": 1, "realsize": 0}, {"qname": "naval:BattleShip", "name": "naval:BattleShip", "objid": 6642, "size": 12, "realsize": 7}, {"qname": "naval:BattleShip", "name": "naval:BattleShip", "objid": 6642, "children": [{"qname": "naval:CoastalDefenceShip", "name": "naval:CoastalDefenceShip", "objid": 6646, "size": 1, "realsize": 0}, {"qname": "naval:Dreadnought", "name": "naval:Dreadnought", "objid": 6650, "size": 1, "realsize": 0}, {"qname": "naval:FastBattleship", "name": "naval:FastBattleship", "objid": 6654, "size": 1, "realsize": 0}, {"qname": "naval:IroncladWarship", "name": "naval:IroncladWarship", "objid": 6662, "size": 1, "realsize": 0}, {"qname": "naval:PreDreadnought", "name": "naval:PreDreadnought", "objid": 6679, "size": 1, "realsize": 0}, {"qname": "naval:ShipOfTheLine", "name": "naval:ShipOfTheLine", "objid": 6693, "size": 1, "realsize": 0}, {"qname": "naval:TreatyBattleship", "name": "naval:TreatyBattleship", "objid": 6702, "size": 1, "realsize": 0}]}, {"qname": "naval:BelleisleClass", "name": "naval:BelleisleClass", "objid": 6643, "size": 1, "realsize": 0}, {"qname": "naval:BjoergvinClass", "name": "naval:BjoergvinClass", "objid": 6644, "size": 1, "realsize": 0}, {"qname": "naval:CapitalShip", "name": "naval:CapitalShip", "objid": 6645, "size": 1, "realsize": 0}, {"qname": "naval:ColbertClass", "name": "naval:ColbertClass", "objid": 6647, "size": 1, "realsize": 0}, {"qname": "naval:DefenceClass", "name": "naval:DefenceClass", "objid": 6648, "size": 1, "realsize": 0}, {"qname": "naval:DoubleBottomBallastTank", "name": "naval:DoubleBottomBallastTank", "objid": 6649, "size": 1, "realsize": 0}, {"qname": "naval:DunkerqueClass", "name": "naval:DunkerqueClass", "objid": 6651, "size": 1, "realsize": 0}, {"qname": "naval:EidsvoldClass", "name": "naval:EidsvoldClass", "objid": 6652, "size": 1, "realsize": 0}, {"qname": "naval:EvertsenClass", "name": "naval:EvertsenClass", "objid": 6653, "size": 1, "realsize": 0}, {"qname": "naval:Frigate", "name": "naval:Frigate", "objid": 6655, "size": 1, "realsize": 0}, {"qname": "naval:HectorClass", "name": "naval:HectorClass", "objid": 6656, "size": 1, "realsize": 0}, {"qname": "naval:HerlufTrolleClass", "name": "naval:HerlufTrolleClass", "objid": 6657, "size": 1, "realsize": 0}, {"qname": "naval:HospitalShip", "name": "naval:HospitalShip", "objid": 6658, "size": 1, "realsize": 0}, {"qname": "naval:Hull", "name": "naval:Hull", "objid": 6659, "size": 1, "realsize": 0}, {"qname": "naval:HydraClass", "name": "naval:HydraClass", "objid": 6660, "size": 1, "realsize": 0}, {"qname": "naval:IowaClass", "name": "naval:IowaClass", "objid": 6661, "size": 1, "realsize": 0}, {"qname": "naval:KaiserClass", "name": "naval:KaiserClass", "objid": 6663, "size": 1, "realsize": 0}, {"qname": "naval:KingGeorgeVClass", "name": "naval:KingGeorgeVClass", "objid": 6664, "size": 1, "realsize": 0}, {"qname": "naval:KoninginRegentesClass", "name": "naval:KoninginRegentesClass", "objid": 6665, "size": 1, "realsize": 0}, {"qname": "naval:LionClass", "name": "naval:LionClass", "objid": 6666, "size": 1, "realsize": 0}, {"qname": "naval:LittorioClass", "name": "naval:LittorioClass", "objid": 6667, "size": 1, "realsize": 0}, {"qname": "naval:LordClydeClass", "name": "naval:LordClydeClass", "objid": 6668, "size": 1, "realsize": 0}, {"qname": "naval:MagentaClass", "name": "naval:MagentaClass", "objid": 6669, "size": 1, "realsize": 0}, {"qname": "naval:MarceauClass", "name": "naval:MarceauClass", "objid": 6670, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipClass", "name": "naval:MilitaryShipClass", "objid": 6671, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipFunction", "name": "naval:MilitaryShipFunction", "objid": 6672, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipType", "name": "naval:MilitaryShipType", "objid": 6673, "size": 1, "realsize": 0}, {"qname": "naval:MonarchClass", "name": "naval:MonarchClass", "objid": 6674, "size": 1, "realsize": 0}, {"qname": "naval:NelsonClass", "name": "naval:NelsonClass", "objid": 6675, "size": 1, "realsize": 0}, {"qname": "naval:NorthCarolinaClass", "name": "naval:NorthCarolinaClass", "objid": 6676, "size": 1, "realsize": 0}, {"qname": "naval:OdenClass", "name": "naval:OdenClass", "objid": 6677, "size": 1, "realsize": 0}, {"qname": "naval:OdinClass", "name": "naval:OdinClass", "objid": 6678, "size": 1, "realsize": 0}, {"qname": "naval:PreceededBy", "name": "naval:PreceededBy", "objid": 6680, "size": 1, "realsize": 0}, {"qname": "naval:PreussenClass", "name": "naval:PreussenClass", "objid": 6681, "size": 1, "realsize": 0}, {"qname": "naval:PrinceConsortClass", "name": "naval:PrinceConsortClass", "objid": 6682, "size": 1, "realsize": 0}, {"qname": "naval:RheinClass", "name": "naval:RheinClass", "objid": 6683, "size": 1, "realsize": 0}, {"qname": "naval:RichelieuClass", "name": "naval:RichelieuClass", "objid": 6684, "size": 1, "realsize": 0}, {"qname": "naval:SachsenClass", "name": "naval:SachsenClass", "objid": 6685, "size": 1, "realsize": 0}, {"qname": "naval:SailShip", "name": "naval:SailShip", "objid": 6686, "size": 1, "realsize": 0}, {"qname": "naval:Schooner", "name": "naval:Schooner", "objid": 6687, "size": 1, "realsize": 0}, {"qname": "naval:ScorpionClass", "name": "naval:ScorpionClass", "objid": 6688, "size": 1, "realsize": 0}, {"qname": "naval:Ship", "name": "naval:Ship", "objid": 6689, "size": 1, "realsize": 0}, {"qname": "naval:ShipClass", "name": "naval:ShipClass", "objid": 6690, "size": 1, "realsize": 0}, {"qname": "naval:ShipDesignation", "name": "naval:ShipDesignation", "objid": 6691, "size": 1, "realsize": 0}, {"qname": "naval:ShipFunction", "name": "naval:ShipFunction", "objid": 6692, "size": 1, "realsize": 0}, {"qname": "naval:ShipType", "name": "naval:ShipType", "objid": 6694, "size": 1, "realsize": 0}, {"qname": "naval:SiegfriedClass", "name": "naval:SiegfriedClass", "objid": 6695, "size": 1, "realsize": 0}, {"qname": "naval:SouthDakotaClass", "name": "naval:SouthDakotaClass", "objid": 6696, "size": 1, "realsize": 0}, {"qname": "naval:Submarine", "name": "naval:Submarine", "objid": 6697, "size": 1, "realsize": 0}, {"qname": "naval:SveaClass", "name": "naval:SveaClass", "objid": 6698, "size": 1, "realsize": 0}, {"qname": "naval:SverigeClass", "name": "naval:SverigeClass", "objid": 6699, "size": 1, "realsize": 0}, {"qname": "naval:SwiftsureClass", "name": "naval:SwiftsureClass", "objid": 6700, "size": 1, "realsize": 0}, {"qname": "naval:TordenskjoldClass", "name": "naval:TordenskjoldClass", "objid": 6701, "size": 1, "realsize": 0}, {"qname": "naval:TroopTransport", "name": "naval:TroopTransport", "objid": 6703, "size": 1, "realsize": 0}, {"qname": "naval:WarriorClass", "name": "naval:WarriorClass", "objid": 6704, "size": 1, "realsize": 0}, {"qname": "naval:Warship", "name": "naval:Warship", "objid": 6705, "size": 1, "realsize": 0}, {"qname": "naval:eniNumber", "name": "naval:eniNumber", "objid": 6706, "size": 1, "realsize": 0}, {"qname": "naval:hasAgencyService", "name": "naval:hasAgencyService", "objid": 6707, "size": 1, "realsize": 0}, {"qname": "naval:hasBallastTank", "name": "naval:hasBallastTank", "objid": 6708, "size": 1, "realsize": 0}, {"qname": "naval:hasBuilder", "name": "naval:hasBuilder", "objid": 6709, "size": 1, "realsize": 0}, {"qname": "naval:hasCallSign", "name": "naval:hasCallSign", "objid": 6710, "size": 1, "realsize": 0}, {"qname": "naval:hasCountryOfService", "name": "naval:hasCountryOfService", "objid": 6711, "size": 1, "realsize": 0}, {"qname": "naval:hasCrewSize", "name": "naval:hasCrewSize", "objid": 6712, "size": 1, "realsize": 0}, {"qname": "naval:hasDisplacement", "name": "naval:hasDisplacement", "objid": 6713, "size": 1, "realsize": 0}, {"qname": "naval:hasDraft", "name": "naval:hasDraft", "objid": 6714, "size": 1, "realsize": 0}, {"qname": "naval:hasFullLoadDisplacement", "name": "naval:hasFullLoadDisplacement", "objid": 6715, "size": 1, "realsize": 0}, {"qname": "naval:hasHeight", "name": "naval:hasHeight", "objid": 6716, "size": 1, "realsize": 0}, {"qname": "naval:hasHomePort", "name": "naval:hasHomePort", "objid": 6717, "size": 1, "realsize": 0}, {"qname": "naval:hasInstancesBuilt", "name": "naval:hasInstancesBuilt", "objid": 6718, "size": 1, "realsize": 0}, {"qname": "naval:hasMMSINumber", "name": "naval:hasMMSINumber", "objid": 6719, "size": 1, "realsize": 0}, {"qname": "naval:hasMaxDraft", "name": "naval:hasMaxDraft", "objid": 6720, "size": 1, "realsize": 0}, {"qname": "naval:hasMaxSpeed", "name": "naval:hasMaxSpeed", "objid": 6721, "size": 1, "realsize": 0}, {"qname": "naval:hasNATOReportingName", "name": "naval:hasNATOReportingName", "objid": 6722, "size": 1, "realsize": 0}, {"qname": "naval:hasPortOfRegistry", "name": "naval:hasPortOfRegistry", "objid": 6723, "size": 1, "realsize": 0}, {"qname": "naval:hasShipClass", "name": "naval:hasShipClass", "objid": 6724, "size": 1, "realsize": 0}, {"qname": "naval:hasShipFunction", "name": "naval:hasShipFunction", "objid": 6725, "size": 1, "realsize": 0}, {"qname": "naval:hasShipNamePrefix", "name": "naval:hasShipNamePrefix", "objid": 6726, "size": 1, "realsize": 0}, {"qname": "naval:hullNumber", "name": "naval:hullNumber", "objid": 6727, "size": 1, "realsize": 0}, {"qname": "naval:imoNumber", "name": "naval:imoNumber", "objid": 6728, "size": 1, "realsize": 0}, {"qname": "naval:nextShip", "name": "naval:nextShip", "objid": 6729, "size": 1, "realsize": 0}, {"qname": "naval:nomenclatureOf", "name": "naval:nomenclatureOf", "objid": 6730, "size": 1, "realsize": 0}, {"qname": "naval:ownedBy", "name": "naval:ownedBy", "objid": 6731, "size": 1, "realsize": 0}, {"qname": "naval:previousShip", "name": "naval:previousShip", "objid": 6732, "size": 1, "realsize": 0}, {"qname": "naval:rig", "name": "naval:rig", "objid": 6733, "size": 1, "realsize": 0}, {"qname": "naval:sailPlan", "name": "naval:sailPlan", "objid": 6734, "size": 1, "realsize": 0}, {"qname": "naval:shipUsedBy", "name": "naval:shipUsedBy", "objid": 6735, "size": 1, "realsize": 0}, {"qname": "naval:succeededBy", "name": "naval:succeededBy", "objid": 6736, "size": 1, "realsize": 0}], "name": "Concepts", "id": "None"}, "pack": {"children": [{"qname": "naval:AdmiralUshakovClass", "name": "naval:AdmiralUshakovClass", "objid": 6637, "size": 1, "realsize": 0}, {"qname": "naval:AeranClass", "name": "naval:AeranClass", "objid": 6638, "size": 1, "realsize": 0}, {"qname": "naval:AmiralBaudinClass", "name": "naval:AmiralBaudinClass", "objid": 6639, "size": 1, "realsize": 0}, {"qname": "naval:AudaciousClass", "name": "naval:AudaciousClass", "objid": 6640, "size": 1, "realsize": 0}, {"qname": "naval:BallastTank", "name": "naval:BallastTank", "objid": 6641, "size": 1, "realsize": 0}, {"qname": "naval:BattleShip", "name": "naval:BattleShip", "objid": 6642, "size": 12, "realsize": 7, "children": [{"qname": "naval:CoastalDefenceShip", "name": "naval:CoastalDefenceShip", "objid": 6646, "size": 1, "realsize": 0}, {"qname": "naval:Dreadnought", "name": "naval:Dreadnought", "objid": 6650, "size": 1, "realsize": 0}, {"qname": "naval:FastBattleship", "name": "naval:FastBattleship", "objid": 6654, "size": 1, "realsize": 0}, {"qname": "naval:IroncladWarship", "name": "naval:IroncladWarship", "objid": 6662, "size": 1, "realsize": 0}, {"qname": "naval:PreDreadnought", "name": "naval:PreDreadnought", "objid": 6679, "size": 1, "realsize": 0}, {"qname": "naval:ShipOfTheLine", "name": "naval:ShipOfTheLine", "objid": 6693, "size": 1, "realsize": 0}, {"qname": "naval:TreatyBattleship", "name": "naval:TreatyBattleship", "objid": 6702, "size": 1, "realsize": 0}]}, {"qname": "naval:BelleisleClass", "name": "naval:BelleisleClass", "objid": 6643, "size": 1, "realsize": 0}, {"qname": "naval:BjoergvinClass", "name": "naval:BjoergvinClass", "objid": 6644, "size": 1, "realsize": 0}, {"qname": "naval:CapitalShip", "name": "naval:CapitalShip", "objid": 6645, "size": 1, "realsize": 0}, {"qname": "naval:ColbertClass", "name": "naval:ColbertClass", "objid": 6647, "size": 1, "realsize": 0}, {"qname": "naval:DefenceClass", "name": "naval:DefenceClass", "objid": 6648, "size": 1, "realsize": 0}, {"qname": "naval:DoubleBottomBallastTank", "name": "naval:DoubleBottomBallastTank", "objid": 6649, "size": 1, "realsize": 0}, {"qname": "naval:DunkerqueClass", "name": "naval:DunkerqueClass", "objid": 6651, "size": 1, "realsize": 0}, {"qname": "naval:EidsvoldClass", "name": "naval:EidsvoldClass", "objid": 6652, "size": 1, "realsize": 0}, {"qname": "naval:EvertsenClass", "name": "naval:EvertsenClass", "objid": 6653, "size": 1, "realsize": 0}, {"qname": "naval:Frigate", "name": "naval:Frigate", "objid": 6655, "size": 1, "realsize": 0}, {"qname": "naval:HectorClass", "name": "naval:HectorClass", "objid": 6656, "size": 1, "realsize": 0}, {"qname": "naval:HerlufTrolleClass", "name": "naval:HerlufTrolleClass", "objid": 6657, "size": 1, "realsize": 0}, {"qname": "naval:HospitalShip", "name": "naval:HospitalShip", "objid": 6658, "size": 1, "realsize": 0}, {"qname": "naval:Hull", "name": "naval:Hull", "objid": 6659, "size": 1, "realsize": 0}, {"qname": "naval:HydraClass", "name": "naval:HydraClass", "objid": 6660, "size": 1, "realsize": 0}, {"qname": "naval:IowaClass", "name": "naval:IowaClass", "objid": 6661, "size": 1, "realsize": 0}, {"qname": "naval:KaiserClass", "name": "naval:KaiserClass", "objid": 6663, "size": 1, "realsize": 0}, {"qname": "naval:KingGeorgeVClass", "name": "naval:KingGeorgeVClass", "objid": 6664, "size": 1, "realsize": 0}, {"qname": "naval:KoninginRegentesClass", "name": "naval:KoninginRegentesClass", "objid": 6665, "size": 1, "realsize": 0}, {"qname": "naval:LionClass", "name": "naval:LionClass", "objid": 6666, "size": 1, "realsize": 0}, {"qname": "naval:LittorioClass", "name": "naval:LittorioClass", "objid": 6667, "size": 1, "realsize": 0}, {"qname": "naval:LordClydeClass", "name": "naval:LordClydeClass", "objid": 6668, "size": 1, "realsize": 0}, {"qname": "naval:MagentaClass", "name": "naval:MagentaClass", "objid": 6669, "size": 1, "realsize": 0}, {"qname": "naval:MarceauClass", "name": "naval:MarceauClass", "objid": 6670, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipClass", "name": "naval:MilitaryShipClass", "objid": 6671, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipFunction", "name": "naval:MilitaryShipFunction", "objid": 6672, "size": 1, "realsize": 0}, {"qname": "naval:MilitaryShipType", "name": "naval:MilitaryShipType", "objid": 6673, "size": 1, "realsize": 0}, {"qname": "naval:MonarchClass", "name": "naval:MonarchClass", "objid": 6674, "size": 1, "realsize": 0}, {"qname": "naval:NelsonClass", "name": "naval:NelsonClass", "objid": 6675, "size": 1, "realsize": 0}, {"qname": "naval:NorthCarolinaClass", "name": "naval:NorthCarolinaClass", "objid": 6676, "size": 1, "realsize": 0}, {"qname": "naval:OdenClass", "name": "naval:OdenClass", "objid": 6677, "size": 1, "realsize": 0}, {"qname": "naval:OdinClass", "name": "naval:OdinClass", "objid": 6678, "size": 1, "realsize": 0}, {"qname": "naval:PreceededBy", "name": "naval:PreceededBy", "objid": 6680, "size": 1, "realsize": 0}, {"qname": "naval:PreussenClass", "name": "naval:PreussenClass", "objid": 6681, "size": 1, "realsize": 0}, {"qname": "naval:PrinceConsortClass", "name": "naval:PrinceConsortClass", "objid": 6682, "size": 1, "realsize": 0}, {"qname": "naval:RheinClass", "name": "naval:RheinClass", "objid": 6683, "size": 1, "realsize": 0}, {"qname": "naval:RichelieuClass", "name": "naval:RichelieuClass", "objid": 6684, "size": 1, "realsize": 0}, {"qname": "naval:SachsenClass", "name": "naval:SachsenClass", "objid": 6685, "size": 1, "realsize": 0}, {"qname": "naval:SailShip", "name": "naval:SailShip", "objid": 6686, "size": 1, "realsize": 0}, {"qname": "naval:Schooner", "name": "naval:Schooner", "objid": 6687, "size": 1, "realsize": 0}, {"qname": "naval:ScorpionClass", "name": "naval:ScorpionClass", "objid": 6688, "size": 1, "realsize": 0}, {"qname": "naval:Ship", "name": "naval:Ship", "objid": 6689, "size": 1, "realsize": 0}, {"qname": "naval:ShipClass", "name": "naval:ShipClass", "objid": 6690, "size": 1, "realsize": 0}, {"qname": "naval:ShipDesignation", "name": "naval:ShipDesignation", "objid": 6691, "size": 1, "realsize": 0}, {"qname": "naval:ShipFunction", "name": "naval:ShipFunction", "objid": 6692, "size": 1, "realsize": 0}, {"qname": "naval:ShipType", "name": "naval:ShipType", "objid": 6694, "size": 1, "realsize": 0}, {"qname": "naval:SiegfriedClass", "name": "naval:SiegfriedClass", "objid": 6695, "size": 1, "realsize": 0}, {"qname": "naval:SouthDakotaClass", "name": "naval:SouthDakotaClass", "objid": 6696, "size": 1, "realsize": 0}, {"qname": "naval:Submarine", "name": "naval:Submarine", "objid": 6697, "size": 1, "realsize": 0}, {"qname": "naval:SveaClass", "name": "naval:SveaClass", "objid": 6698, "size": 1, "realsize": 0}, {"qname": "naval:SverigeClass", "name": "naval:SverigeClass", "objid": 6699, "size": 1, "realsize": 0}, {"qname": "naval:SwiftsureClass", "name": "naval:SwiftsureClass", "objid": 6700, "size": 1, "realsize": 0}, {"qname": "naval:TordenskjoldClass", "name": "naval:TordenskjoldClass", "objid": 6701, "size": 1, "realsize": 0}, {"qname": "naval:TroopTransport", "name": "naval:TroopTransport", "objid": 6703, "size": 1, "realsize": 0}, {"qname": "naval:WarriorClass", "name": "naval:WarriorClass", "objid": 6704, "size": 1, "realsize": 0}, {"qname": "naval:Warship", "name": "naval:Warship", "objid": 6705, "size": 1, "realsize": 0}, {"qname": "naval:eniNumber", "name": "naval:eniNumber", "objid": 6706, "size": 1, "realsize": 0}, {"qname": "naval:hasAgencyService", "name": "naval:hasAgencyService", "objid": 6707, "size": 1, "realsize": 0}, {"qname": "naval:hasBallastTank", "name": "naval:hasBallastTank", "objid": 6708, "size": 1, "realsize": 0}, {"qname": "naval:hasBuilder", "name": "naval:hasBuilder", "objid": 6709, "size": 1, "realsize": 0}, {"qname": "naval:hasCallSign", "name": "naval:hasCallSign", "objid": 6710, "size": 1, "realsize": 0}, {"qname": "naval:hasCountryOfService", "name": "naval:hasCountryOfService", "objid": 6711, "size": 1, "realsize": 0}, {"qname": "naval:hasCrewSize", "name": "naval:hasCrewSize", "objid": 6712, "size": 1, "realsize": 0}, {"qname": "naval:hasDisplacement", "name": "naval:hasDisplacement", "objid": 6713, "size": 1, "realsize": 0}, {"qname": "naval:hasDraft", "name": "naval:hasDraft", "objid": 6714, "size": 1, "realsize": 0}, {"qname": "naval:hasFullLoadDisplacement", "name": "naval:hasFullLoadDisplacement", "objid": 6715, "size": 1, "realsize": 0}, {"qname": "naval:hasHeight", "name": "naval:hasHeight", "objid": 6716, "size": 1, "realsize": 0}, {"qname": "naval:hasHomePort", "name": "naval:hasHomePort", "objid": 6717, "size": 1, "realsize": 0}, {"qname": "naval:hasInstancesBuilt", "name": "naval:hasInstancesBuilt", "objid": 6718, "size": 1, "realsize": 0}, {"qname": "naval:hasMMSINumber", "name": "naval:hasMMSINumber", "objid": 6719, "size": 1, "realsize": 0}, {"qname": "naval:hasMaxDraft", "name": "naval:hasMaxDraft", "objid": 6720, "size": 1, "realsize": 0}, {"qname": "naval:hasMaxSpeed", "name": "naval:hasMaxSpeed", "objid": 6721, "size": 1, "realsize": 0}, {"qname": "naval:hasNATOReportingName", "name": "naval:hasNATOReportingName", "objid": 6722, "size": 1, "realsize": 0}, {"qname": "naval:hasPortOfRegistry", "name": "naval:hasPortOfRegistry", "objid": 6723, "size": 1, "realsize": 0}, {"qname": "naval:hasShipClass", "name": "naval:hasShipClass", "objid": 6724, "size": 1, "realsize": 0}, {"qname": "naval:hasShipFunction", "name": "naval:hasShipFunction", "objid": 6725, "size": 1, "realsize": 0}, {"qname": "naval:hasShipNamePrefix", "name": "naval:hasShipNamePrefix", "objid": 6726, "size": 1, "realsize": 0}, {"qname": "naval:hullNumber", "name": "naval:hullNumber", "objid": 6727, "size": 1, "realsize": 0}, {"qname": "naval:imoNumber", "name": "naval:imoNumber", "objid": 6728, "size": 1, "realsize": 0}, {"qname": "naval:nextShip", "name": "naval:nextShip", "objid": 6729, "size": 1, "realsize": 0}, {"qname": "naval:nomenclatureOf", "name": "naval:nomenclatureOf", "objid": 6730, "size": 1, "realsize": 0}, {"qname": "naval:ownedBy", "name": "naval:ownedBy", "objid": 6731, "size": 1, "realsize": 0}, {"qname": "naval:previousShip", "name": "naval:previousShip", "objid": 6732, "size": 1, "realsize": 0}, {"qname": "naval:rig", "name": "naval:rig", "objid": 6733, "size": 1, "realsize": 0}, {"qname": "naval:sailPlan", "name": "naval:sailPlan", "objid": 6734, "size": 1, "realsize": 0}, {"qname": "naval:shipUsedBy", "name": "naval:shipUsedBy", "objid": 6735, "size": 1, "realsize": 0}, {"qname": "naval:succeededBy", "name": "naval:succeededBy", "objid": 6736, "size": 1, "realsize": 0}], "name": "Concepts", "id": "None"}, "pack_nodes": 101}};
+    var info = {"classes": {"6581": ["dbpedia:Country", "dbpedia:Country", "class-dbpediacountry", "", [], 0], "6582": ["dbpedia:ENI_number", "dbpedia:ENI_number", "class-dbpediaeni_number", "", [], 0], "6583": ["dbpedia:IMO_number", "dbpedia:IMO_number", "class-dbpediaimo_number", "", [], 0], "6584": ["dbpedia:Port", "dbpedia:Port", "class-dbpediaport", "", [], 0], "6585": ["dbpedia:Ship_prefix", "dbpedia:Ship_prefix", "class-dbpediaship_prefix", "", [], 0], "6586": ["naval:BallastTank", "naval:BallastTank", "class-navalballasttank", "", [], 0], "6587": ["naval:DoubleBottomBallastTank", "naval:DoubleBottomBallastTank", "class-navaldoublebottomballasttank", "", [], 0], "6588": ["naval:HospitalShip", "naval:HospitalShip", "class-navalhospitalship", "A hospital ship is a ship designated for primary function as a floating medical treatment facility or hospital. Most are operated by the military forces (mostly navies) of various countries, as they are intended to be used in or near war zones.", [], 0], "6589": ["naval:Hull", "naval:Hull", "class-navalhull", "", [], 0], "6590": ["naval:MilitaryShipClass", "naval:MilitaryShipClass", "class-navalmilitaryshipclass", "", [], 0], "6591": ["naval:MilitaryShipFunction", "naval:MilitaryShipFunction", "class-navalmilitaryshipfunction", "", [], 0], "6592": ["naval:MilitaryShipType", "naval:MilitaryShipType", "class-navalmilitaryshiptype", "", [], 0], "6593": ["naval:SailShip", "naval:SailShip", "class-navalsailship", "", [], 0], "6594": ["naval:Ship", "naval:Ship", "class-navalship", "", [], 0], "6595": ["naval:ShipClass", "naval:ShipClass", "class-navalshipclass", "", [], 0], "6596": ["naval:ShipDesignation", "naval:ShipDesignation", "class-navalshipdesignation", "", [], 0], "6597": ["naval:ShipFunction", "naval:ShipFunction", "class-navalshipfunction", "", [], 0], "6598": ["naval:ShipType", "naval:ShipType", "class-navalshiptype", "", [], 0], "6599": ["naval:Submarine", "naval:Submarine", "class-navalsubmarine", "", [], 0], "6600": ["naval:TroopTransport", "naval:TroopTransport", "class-navaltrooptransport", "", [], 0], "6601": ["naval:Warship", "naval:Warship", "class-navalwarship", "", [], 0], "6602": ["naval:sailPlan", "naval:sailPlan", "class-navalsailplan", "A sail plan is the configuration of the sails on a sailing ship.", [], 0], "6603": ["org:Country", "org:Country", "class-orgcountry", "", [], 0]}, "properties": {"6614": ["naval:PreceededBy", "naval:PreceededBy", "prop-navalpreceededby", "Use this to link Queen Marie 1 to Queen Marie 2, etc...", [], 0, [[6595, "naval:ShipClass"]], [[6595, "naval:ShipClass"]]], "6615": ["naval:eniNumber", "naval:eniNumber", "prop-navaleninumber", "", [], 0, [[6589, "naval:Hull"]], [[6582, "dbpedia:ENI_number"]]], "6616": ["naval:hasAgencyService", "naval:hasAgencyService", "prop-navalhasagencyservice", "Agency that the ship is serving eg: Coast Guard", [], 0, [[6594, "naval:Ship"]], []], "6617": ["naval:hasBallastTank", "naval:hasBallastTank", "prop-navalhasballasttank", "", [], 0, [[6594, "naval:Ship"]], [[6586, "naval:BallastTank"]]], "6604": ["naval:hasBeam", "naval:hasBeam", "prop-navalhasbeam", "Beam of ship or hull.", [], 0, [[6595, "naval:ShipClass"], [6589, "naval:Hull"], [6594, "naval:Ship"]], []], "6618": ["naval:hasBuilder", "naval:hasBuilder", "prop-navalhasbuilder", "The original shipbuilder of the hull or ship.", [], 0, [[6594, "naval:Ship"], [6589, "naval:Hull"]], []], "6619": ["naval:hasCallSign", "naval:hasCallSign", "prop-navalhascallsign", "", [], 0, [[6594, "naval:Ship"]], []], "6620": ["naval:hasCountryOfService", "naval:hasCountryOfService", "prop-navalhascountryofservice", "", [], 0, [[6594, "naval:Ship"]], [[6603, "org:Country"], [6581, "dbpedia:Country"]]], "6605": ["naval:hasCrewSize", "naval:hasCrewSize", "prop-navalhascrewsize", "The number of crewmen on board.", [], 0, [[6594, "naval:Ship"]], []], "6606": ["naval:hasDisplacement", "naval:hasDisplacement", "prop-navalhasdisplacement", "Displacement of ship, in unspecified condition (Metric Tonnes).", [], 0, [[6589, "naval:Hull"], [6594, "naval:Ship"]], []], "6607": ["naval:hasDraft", "naval:hasDraft", "prop-navalhasdraft", "Draft of ship or hull, in unspecified conditions.", [], 0, [[6595, "naval:ShipClass"], [6589, "naval:Hull"], [6594, "naval:Ship"]], []], "6608": ["naval:hasFullLoadDisplacement", "naval:hasFullLoadDisplacement", "prop-navalhasfullloaddisplacement", "Displacement of ship, under full load condition.", [], 0, [], []], "6609": ["naval:hasHeight", "naval:hasHeight", "prop-navalhasheight", "Height of ship.", [], 0, [[6595, "naval:ShipClass"], [6589, "naval:Hull"], [6594, "naval:Ship"]], []], "6621": ["naval:hasHomePort", "naval:hasHomePort", "prop-navalhashomeport", "", [], 0, [[6594, "naval:Ship"]], [[6584, "dbpedia:Port"]]], "6622": ["naval:hasInstancesBuilt", "naval:hasInstancesBuilt", "prop-navalhasinstancesbuilt", "", [], 0, [[6594, "naval:Ship"], [6589, "naval:Hull"]], [[6595, "naval:ShipClass"]]], "6610": ["naval:hasLenght", "naval:hasLenght", "prop-navalhaslenght", "Lenght of ship or hull.", [], 0, [[6589, "naval:Hull"], [6595, "naval:ShipClass"], [6594, "naval:Ship"]], []], "6623": ["naval:hasMMSINumber", "naval:hasMMSINumber", "prop-navalhasmmsinumber", "", [], 0, [[6594, "naval:Ship"]], []], "6611": ["naval:hasMaxDraft", "naval:hasMaxDraft", "prop-navalhasmaxdraft", "Maximum draft of ship or hull.", [], 0, [[6594, "naval:Ship"], [6589, "naval:Hull"]], []], "6612": ["naval:hasMaxSpeed", "naval:hasMaxSpeed", "prop-navalhasmaxspeed", "Beam of ship or hull.", [], 0, [[6594, "naval:Ship"], [6589, "naval:Hull"], [6595, "naval:ShipClass"]], []], "6613": ["naval:hasNATOReportingName", "naval:hasNATOReportingName", "prop-navalhasnatoreportingname", "", [], 0, [[6595, "naval:ShipClass"]], []], "6624": ["naval:hasPortOfRegistry", "naval:hasPortOfRegistry", "prop-navalhasportofregistry", "", [], 0, [[6594, "naval:Ship"]], [[6584, "dbpedia:Port"]]], "6625": ["naval:hasShipClass", "naval:hasShipClass", "prop-navalhasshipclass", "", [], 0, [[6589, "naval:Hull"], [6594, "naval:Ship"]], [[6595, "naval:ShipClass"]]], "6626": ["naval:hasShipFunction", "naval:hasShipFunction", "prop-navalhasshipfunction", "", [], 0, [[6594, "naval:Ship"], [6589, "naval:Hull"]], [[6597, "naval:ShipFunction"]]], "6627": ["naval:hasShipNamePrefix", "naval:hasShipNamePrefix", "prop-navalhasshipnameprefix", "", [], 0, [[6594, "naval:Ship"]], [[6585, "dbpedia:Ship_prefix"]]], "6628": ["naval:hullNumber", "naval:hullNumber", "prop-navalhullnumber", "", [], 0, [[6589, "naval:Hull"]], []], "6629": ["naval:imoNumber", "naval:imoNumber", "prop-navalimonumber", "", [], 0, [[6589, "naval:Hull"]], [[6583, "dbpedia:IMO_number"]]], "6630": ["naval:nextShip", "naval:nextShip", "prop-navalnextship", "Use this to link Queen Marie 1 to Queen Marie 2, etc...", [], 0, [[6594, "naval:Ship"]], [[6594, "naval:Ship"]]], "6631": ["naval:nomenclatureOf", "naval:nomenclatureOf", "prop-navalnomenclatureof", "", [], 0, [[6595, "naval:ShipClass"], [6597, "naval:ShipFunction"]], []], "6632": ["naval:ownedBy", "naval:ownedBy", "prop-navalownedby", "", [], 0, [[6589, "naval:Hull"], [6594, "naval:Ship"]], []], "6633": ["naval:previousShip", "naval:previousShip", "prop-navalpreviousship", "Use this to link Queen Marie 2 to Queen Marie 1, etc...", [], 0, [[6594, "naval:Ship"]], [[6594, "naval:Ship"]]], "6634": ["naval:rig", "naval:rig", "prop-navalrig", "The specific configuration of the sails on a sailing ship.", [], 0, [[6593, "naval:SailShip"]], [[6602, "naval:sailPlan"]]], "6635": ["naval:shipUsedBy", "naval:shipUsedBy", "prop-navalshipusedby", "", [], 0, [[6597, "naval:ShipFunction"], [6595, "naval:ShipClass"]], []], "6636": ["naval:succeededBy", "naval:succeededBy", "prop-navalsucceededby", "Use this to link Queen Marie 2 to Queen Marie 1, etc...", [], 0, [[6595, "naval:ShipClass"]], [[6595, "naval:ShipClass"]]]}, "concepts": {"6637": ["naval:AdmiralUshakovClass", "naval:AdmiralUshakovClass", "concept-navaladmiralushakovclass", "The Admiral Ushakov-class were coast defense battleships built for the Imperial Russian Navy during the 1890s to counter armored ships of the Swedish Navy. All three ships were stationed in the Baltic Sea when the Russo-Japanese war began and sailed with the Baltic Fleet around the Cape of Good…", [], 0], "6638": ["naval:AeranClass", "naval:AeranClass", "concept-navalaeranclass", "The Äran class was a class of coastal defence ships of the Swedish Navy. The class comprised Äran, Wasa, Tapperheten and Manligheten.", [], 0], "6639": ["naval:AmiralBaudinClass", "naval:AmiralBaudinClass", "concept-navalamiralbaudinclass", "The Amiral Baudin class was a type of ironclad battleships of the French Navy.", [], 0], "6640": ["naval:AudaciousClass", "naval:AudaciousClass", "concept-navalaudaciousclass", "The Audacious class battleships were designed by Sir Edward Reed at the request of the Board of Admiralty to serve as second-class battleships on distant foreign stations.", [], 0], "6641": ["naval:BallastTank", "naval:BallastTank", "concept-navalballasttank", "", [], 0], "6642": ["naval:BattleShip", "naval:BattleShip", "concept-navalbattleship", "A battleship is a large armored warship with a main battery consisting of heavy caliber guns. Battleships are larger, with better arms and armor, than cruisers and destroyers. As the largest armed ships in a fleet, battleships were used to attain command of the sea and represented the apex of a…", [], 7], "6643": ["naval:BelleisleClass", "naval:BelleisleClass", "concept-navalbelleisleclass", "The two ships of the Belleisle class, HMS Belleisle and HMS Orion, originally built in Britain for the Turkish Navy, were taken over by the Royal Navy in 1878. In 1878 Russia and Turkey were at war, and it was perceived by the British Government that Britain might be drawn into the conflict. This…", [], 0], "6644": ["naval:BjoergvinClass", "naval:BjoergvinClass", "concept-navalbjoergvinclass", "The Bjørgvin class coastal battleships were ordered by Norway in 1912 to supplement the older Eidsvold and Tordenskjold-class coastal defence ships. The two ships laid down were compulsorily purchased by the Royal Navy when World War I broke out, and classified as monitors. The British government…", [], 0], "6645": ["naval:CapitalShip", "naval:CapitalShip", "concept-navalcapitalship", "The capital ships of a navy are its most important warships; they generally possess the heaviest firepower and armor and are traditionally much larger than other naval vessels. A capital ship is generally a leading or a primary ship in a naval fleet.", [], 0], "6646": ["naval:CoastalDefenceShip", "naval:CoastalDefenceShip", "concept-navalcoastaldefenceship", "Coastal defence ships (sometimes called coastal battleships or coast defence ships) were warships built for the purpose of coastal defence, mostly during the period from 1860 to 1920. They were small, often cruiser-sized warships that sacrificed speed and range for armour and armament.", [6642], 0], "6647": ["naval:ColbertClass", "naval:ColbertClass", "concept-navalcolbertclass", "The Colbert class was a class of ironclad frigates of the", [], 0], "6648": ["naval:DefenceClass", "naval:DefenceClass", "concept-navaldefenceclass", "The Defence class of ironclad battleships were the class which historically immediately followed the first two British ironclads, HMS Warrior and HMS Black Prince. The class consisted of two ships, HMS Defence and HMS Resistance.", [], 0], "6649": ["naval:DoubleBottomBallastTank", "naval:DoubleBottomBallastTank", "concept-navaldoublebottomballasttank", "", [], 0], "6650": ["naval:Dreadnought", "naval:Dreadnought", "concept-navaldreadnought", "The dreadnought was the predominant type of battleship in the early 20th-century. The first of the kind, the Royal Navy's Dreadnought, had such an impact when launched in 1906 that similar battleships built after her were referred to as \"dreadnoughts\", and earlier battleships became known as…", [6642], 0], "6651": ["naval:DunkerqueClass", "naval:DunkerqueClass", "concept-navaldunkerqueclass", "The Dunkerque class battleship was a type of warship constructed for the French Navy in the 1930s. The Dunkerques were designed to counter the German Deutschland class pocket battleships. Their main armament were two quadruple 330 mm turrets forward, with a 225 mm (8.9 in) thick armoured belt. They…", [], 0], "6652": ["naval:EidsvoldClass", "naval:EidsvoldClass", "concept-navaleidsvoldclass", "The Eidsvold class was a class of coastal defence ships, two of which were built for the Royal Norwegian Navy in 1899 by Armstrong Whitworth. The class consisted of two ships, the HNoMS Eidsvold and HNoMS Norge. Locally they were referred to as panserskip .", [], 0], "6653": ["naval:EvertsenClass", "naval:EvertsenClass", "concept-navalevertsenclass", "The Evertsen class was a class of coastal defense ships of the Royal Netherlands Navy. The class comprised Evertsen, Piet Hein and Kortenaer.", [], 0], "6654": ["naval:FastBattleship", "naval:FastBattleship", "concept-navalfastbattleship", "A fast battleship was a battleship which emphasized speed without - in concept - undue compromise of either armor or armament. Most of the early WWI-era dreadnought battleships were typically built with low design speeds, so the term \"fast battleship\" is applied to a design which was considerably…", [6642], 0], "6655": ["naval:Frigate", "naval:Frigate", "concept-navalfrigate", "A frigate is any of several types of warship, the term having been used for ships of various sizes and roles over the last few centuries.", [], 0], "6656": ["naval:HectorClass", "naval:HectorClass", "concept-navalhectorclass", "The Hector class battleships, HMS Hector and HMS Valiant, laid down in 1861, were the class which immediately followed the Defence class into service with the Royal Navy. These two ships were classified at the time of their building as armoured frigates, and were essentially a repeat of the Defence…", [], 0], "6657": ["naval:HerlufTrolleClass", "naval:HerlufTrolleClass", "concept-navalherluftrolleclass", "The Herluf Trolle class was a class of coastal defence ships of the Royal Danish Navy. The class comprised Herluf Trolle, Olfert Fischer and Peder Skram.", [], 0], "6658": ["naval:HospitalShip", "naval:HospitalShip", "concept-navalhospitalship", "A hospital ship is a ship designated for primary function as a floating medical treatment facility or hospital. Most are operated by the military forces (mostly navies) of various countries, as they are intended to be used in or near war zones.", [], 0], "6659": ["naval:Hull", "naval:Hull", "concept-navalhull", "", [], 0], "6660": ["naval:HydraClass", "naval:HydraClass", "concept-navalhydraclass", "The Hydra class of ironclads composed three ships, Hydra, Spetsai, and Psara. The ships were ordered from France in 1885 during the premiership of Charilaos Trikoupis, as part of a wider reorganization and modernization of the Greek armed forces, which had proved themselves inadequate during the…", [], 0], "6661": ["naval:IowaClass", "naval:IowaClass", "concept-navaliowaclass", "The Iowa-class battleships were a class of fast battleships ordered by the United States Navy in 1939 and 1940 to escort the Fast Carrier Task Forces which would operate in the Pacific Theater of World War II. Six were ordered during the course of World War II, but only four were completed in time…", [], 0], "6662": ["naval:IroncladWarship", "naval:IroncladWarship", "concept-navalironcladwarship", "An ironclad was a steam-propelled warship in the early part of the second half of the 19th century, protected by iron or steel armor plates. The ironclad was developed as a result of the vulnerability of wooden warships to explosive or incendiary shells. The first ironclad battleship, La Gloire,…", [6642], 0], "6663": ["naval:KaiserClass", "naval:KaiserClass", "concept-navalkaiserclass", "The Kaiser class of ironclad warships was a pair of vessels built for the German Imperial Navy in the early 1870s. The lead ship, Kaiser, was laid down in 1871 and launched in 1874. Deutschland was laid down in 1872 and launched in 1874; both ships were built by the Samuda Brothers shipyard in…", [], 0], "6664": ["naval:KingGeorgeVClass", "naval:KingGeorgeVClass", "concept-navalkinggeorgevclass", "The King George V-class battleships were the most modern British battleships used during World War II. Five ships of this class were commissioned: King George V (1940), Prince of Wales (1941), Duke of York (1941), Howe (1942) and Anson (1942). The Washington Naval Treaty of 1922 limited all of the…", [], 0], "6665": ["naval:KoninginRegentesClass", "naval:KoninginRegentesClass", "concept-navalkoninginregentesclass", "The Koningin Regentes class was a class of coastal defence ships of the Royal Netherlands Navy. The class comprised Koningin Regentes, De Ruyter and Hertog Hendrik.", [], 0], "6666": ["naval:LionClass", "naval:LionClass", "concept-navallionclass", "The Lion class battleships were a class of six fast battleships designed for the Royal Navy in the late 1930s. They were a larger, improved version of the King George V class with 16-inch (406 mm) guns. Only two ships were laid down before World War II began in September 1939 and a third was…", [], 0], "6667": ["naval:LittorioClass", "naval:LittorioClass", "concept-navallittorioclass", "The Littorio class, also known as the Vittorio Veneto class, was a class of battleship of the Regia Marina, the Italian navy. The class was composed of four ships: Littorio, Vittorio Veneto, Roma, and Impero. Only the first three ships of the class were completed, however. Built between 1934 and…", [], 0], "6668": ["naval:LordClydeClass", "naval:LordClydeClass", "concept-navallordclydeclass", "The Lord Clyde class battleships, which consisted of HMS Lord Clyde and HMS Lord Warden, were wooden-hulled ironclad frigates, designed by Sir Edward Reed, and promoted by the Board of Admiralty for economic reasons, in order to make use of the large stocks of seasoned timber available in the…", [], 0], "6669": ["naval:MagentaClass", "naval:MagentaClass", "concept-navalmagentaclass", "The Magenta class was a class of broadside ironclads of the French Navy. The type was designed by Dupuy de Lôme. The ships carried 50 guns in broadside. They were the only ironclad two-deckers ever built, and the first ironclad to feature a naval ram", [], 0], "6670": ["naval:MarceauClass", "naval:MarceauClass", "concept-navalmarceauclass", "The Marceau class was class of ironclad battleships of the French Navy. They were the last barbette ships built in France. Marceau Builder: La Seyne-sur-Mer Ordered: 27 December 1880 Launched: 24 May 1887 Fate: Broken up in 1922 Magenta Builder: Toulon Ordered: 7 October 1880 Launched:19 April 1890…", [], 0], "6671": ["naval:MilitaryShipClass", "naval:MilitaryShipClass", "concept-navalmilitaryshipclass", "", [], 0], "6672": ["naval:MilitaryShipFunction", "naval:MilitaryShipFunction", "concept-navalmilitaryshipfunction", "", [], 0], "6673": ["naval:MilitaryShipType", "naval:MilitaryShipType", "concept-navalmilitaryshiptype", "", [], 0], "6674": ["naval:MonarchClass", "naval:MonarchClass", "concept-navalmonarchclass", "The Monarch class was a class of battleships, although resembling coastal defence ships, built by Austria-Hungary at the end of the 19th century. The Monarchs were the first ships of their type to utilize turrets. The class comprised three ships: Monarch, Wien, and Budapest, each armed with two 240…", [], 0], "6675": ["naval:NelsonClass", "naval:NelsonClass", "concept-navalnelsonclass", "The Nelson class was a class of two battleships of the British Royal Navy, built shortly after, and under the terms of, the Washington Naval Treaty of 1922. They were the only British battleships built between the Revenge class (ordered in 1913) and the King George V class, ordered in 1936. The…", [], 0], "6676": ["naval:NorthCarolinaClass", "naval:NorthCarolinaClass", "concept-navalnorthcarolinaclass", "The North Carolina class was a group of two fast battleships, North Carolina and Washington, built for the United States Navy in the late 1930s and early 1940s. The navy was originally uncertain whether the ships should be fast enough to counter the Japanese Kongō class, which was believed by the…", [], 0], "6677": ["naval:OdenClass", "naval:OdenClass", "concept-navalodenclass", "The Oden class was a class of coastal defence ships of the Swedish Navy. The class comprised Oden, Niord and Thor.", [], 0], "6678": ["naval:OdinClass", "naval:OdinClass", "concept-navalodinclass", "The Odin class was a pair of coastal defense ships built for the German Kaiserliche Marine in the late 19th century. The class comprised two ships: Odin, named after the Norse god Odin, and Ägir, named after the Norse god of the same name. The ships were very similar to the preceding…", [], 0], "6679": ["naval:PreDreadnought", "naval:PreDreadnought", "concept-navalpredreadnought", "Pre-dreadnought battleship is the general term for all of the types of sea-going battleships built between the mid- to late-1880s and 1905. Pre-dreadnoughts replaced the ironclad warships of the 1870s and 1880s. Built from steel, and protected by hardened steel armour, pre-dreadnought battleships…", [6642], 0], "6680": ["naval:PreceededBy", "naval:PreceededBy", "concept-navalpreceededby", "Use this to link Queen Marie 1 to Queen Marie 2, etc...", [], 0], "6681": ["naval:PreussenClass", "naval:PreussenClass", "concept-navalpreussenclass", "The Preussen class of armored frigates was a class of three ships built for the German Imperial Navy in the early 1870s. The lead ship, Preussen, was laid down in 1871 and launched in 1873. Friedrich der Grosse also was laid down in 1871 and launched in 1874. Grosser Kurfürst, although the first to…", [], 0], "6682": ["naval:PrinceConsortClass", "naval:PrinceConsortClass", "concept-navalprinceconsortclass", "The Prince Consort class of battleship were four Royal Navy wooden-hulled broadside ironclads: HMS Royal Oak, HMS Prince Consort, HMS Ocean, and HMS Caledonia. They were originally laid down as Bulwark-class battleships, but were converted to ironclads. Royal Oak was Britain's fifth ironclad…", [], 0], "6683": ["naval:RheinClass", "naval:RheinClass", "concept-navalrheinclass", "The Rhein class of ironclad monitors were a pair of ships built by the German Imperial Navy in the aftermath of the Franco-Prussian War. The class comprised two ships, Rhein and Moselle; both were built by the AG Weser shipyard in Bremen, in 1872–1874. They were armed with a pair of 12 cm (4.7 in)…", [], 0], "6684": ["naval:RichelieuClass", "naval:RichelieuClass", "concept-navalrichelieuclass", "The Richelieu class battleships were the last and largest battleships of the French Navy, staying in service into the 1960s. They still remain to this day the largest warships ever built by France.", [], 0], "6685": ["naval:SachsenClass", "naval:SachsenClass", "concept-navalsachsenclass", "The Sachsen class of armored frigates was a class of four ships built by the German Imperial Navy in the late 1870s to early 1880s. The ships—Sachsen, Bayern, Württemberg, and Baden—were designed to operate as part of an integrated coastal defense network. The ships were intended to sortie from…", [], 0], "6686": ["naval:SailShip", "naval:SailShip", "concept-navalsailship", "", [], 0], "6687": ["naval:Schooner", "naval:Schooner", "concept-navalschooner", "", [], 0], "6688": ["naval:ScorpionClass", "naval:ScorpionClass", "concept-navalscorpionclass", "The two Scorpion class ironclads, HMS Scorpion and HMS Wivern, were ordered by the Confederate States Navy in 1862 and seized in 1863 by the British to prevent their delivery. This would have violated the Foreign Enlistment Act, which forbade British subjects to build or arm any ships for…", [], 0], "6689": ["naval:Ship", "naval:Ship", "concept-navalship", "", [], 0], "6690": ["naval:ShipClass", "naval:ShipClass", "concept-navalshipclass", "", [], 0], "6691": ["naval:ShipDesignation", "naval:ShipDesignation", "concept-navalshipdesignation", "", [], 0], "6692": ["naval:ShipFunction", "naval:ShipFunction", "concept-navalshipfunction", "", [], 0], "6693": ["naval:ShipOfTheLine", "naval:ShipOfTheLine", "concept-navalshipoftheline", "A ship of the line was a type of naval warship constructed from the 17th through the mid-19th century to take part in the naval tactic known as the line of battle, in which two columns of opposing warships would manoeuvre to bring the greatest weight of broadside guns to bear. Since these…", [6642], 0], "6694": ["naval:ShipType", "naval:ShipType", "concept-navalshiptype", "", [], 0], "6695": ["naval:SiegfriedClass", "naval:SiegfriedClass", "concept-navalsiegfriedclass", "The Siegfried class was a group of six coastal defense ships built by the German Kaiserliche Marine (\"Imperial Navy\") in the late 19th century. The ships were intended to protect the German coastline from naval attacks. The class comprised the lead ship Siegfried, along with her sisters Beowulf,…", [], 0], "6696": ["naval:SouthDakotaClass", "naval:SouthDakotaClass", "concept-navalsouthdakotaclass", "The South Dakota-class was a group of four fast battleships built by the United States Navy. They were the second class of battleships to be named after the 40th State; the first class was designed in the 1920s and canceled under the terms of the Washington Naval Treaty. The class comprised four…", [], 0], "6697": ["naval:Submarine", "naval:Submarine", "concept-navalsubmarine", "", [], 0], "6698": ["naval:SveaClass", "naval:SveaClass", "concept-navalsveaclass", "The Svea class was a class of coastal defence ships of the Swedish Navy. The class comprised Svea, Göta and Thule.", [], 0], "6699": ["naval:SverigeClass", "naval:SverigeClass", "concept-navalsverigeclass", "The Sverige class coastal defence ships (sometimes incorrectly referred to as coastal battleships) were the largest ships to serve in the Swedish Navy until that point. Their design was completely new and was influenced by the ships of the time. Their armament consisted of four 28.3 cm Bofors guns…", [], 0], "6700": ["naval:SwiftsureClass", "naval:SwiftsureClass", "concept-navalswiftsureclass", "The Swiftsure class battleships of the late Victorian era were broadside ironclads designed and built specifically for service as Flagships on the Pacific station. In appearance the two ships of the class, HMS Swiftsure and HMS Triumph, were very similar to HMS Audacious; under water their hulls…", [], 0], "6701": ["naval:TordenskjoldClass", "naval:TordenskjoldClass", "concept-navaltordenskjoldclass", "The Tordenskjold class of coastal defence ships was ordered by Norway as part as the general rearmament in the time leading up to the events in 1905 - when Norway broke out of the union with Sweden - the two ships in the class remained the backbone (alongside the slightly newer Eidsvold class) of…", [], 0], "6702": ["naval:TreatyBattleship", "naval:TreatyBattleship", "concept-navaltreatybattleship", "A treaty battleship was a battleship built in the 1920s or 1930s under the terms of one of a number of international treaties governing warship construction. Many of these ships played an active role in the Second World War, but none survived long after it.", [6642], 0], "6703": ["naval:TroopTransport", "naval:TroopTransport", "concept-navaltrooptransport", "", [], 0], "6704": ["naval:WarriorClass", "naval:WarriorClass", "concept-navalwarriorclass", "The Warrior class ironclads were a class of two warships built for the Royal Navy between 1859 and 1862, the first ocean-going ironclads with iron hulls ever constructed. The ships were designed as armoured frigates in response to an invasion scare sparked by the launch of the French ironclad…", [], 0], "6705": ["naval:Warship", "naval:Warship", "concept-navalwarship", "", [], 0], "6706": ["naval:eniNumber", "naval:eniNumber", "concept-navaleninumber", "", [], 0], "6707": ["naval:hasAgencyService", "naval:hasAgencyService", "concept-navalhasagencyservice", "Agency that the ship is serving eg: Coast Guard", [], 0], "6708": ["naval:hasBallastTank", "naval:hasBallastTank", "concept-navalhasballasttank", "", [], 0], "6709": ["naval:hasBuilder", "naval:hasBuilder", "concept-navalhasbuilder", "The original shipbuilder of the hull or ship.", [], 0], "6710": ["naval:hasCallSign", "naval:hasCallSign", "concept-navalhascallsign", "", [], 0], "6711": ["naval:hasCountryOfService", "naval:hasCountryOfService", "concept-navalhascountryofservice", "", [], 0], "6712": ["naval:hasCrewSize", "naval:hasCrewSize", "concept-navalhascrewsize", "The number of crewmen on board.", [], 0], "6713": ["naval:hasDisplacement", "naval:hasDisplacement", "concept-navalhasdisplacement", "Displacement of ship, in unspecified condition (Metric Tonnes).", [], 0], "6714": ["naval:hasDraft", "naval:hasDraft", "concept-navalhasdraft", "Draft of ship or hull, in unspecified conditions.", [], 0], "6715": ["naval:hasFullLoadDisplacement", "naval:hasFullLoadDisplacement", "concept-navalhasfullloaddisplacement", "Displacement of ship, under full load condition.", [], 0], "6716": ["naval:hasHeight", "naval:hasHeight", "concept-navalhasheight", "Height of ship.", [], 0], "6717": ["naval:hasHomePort", "naval:hasHomePort", "concept-navalhashomeport", "", [], 0], "6718": ["naval:hasInstancesBuilt", "naval:hasInstancesBuilt", "concept-navalhasinstancesbuilt", "", [], 0], "6719": ["naval:hasMMSINumber", "naval:hasMMSINumber", "concept-navalhasmmsinumber", "", [], 0], "6720": ["naval:hasMaxDraft", "naval:hasMaxDraft", "concept-navalhasmaxdraft", "Maximum draft of ship or hull.", [], 0], "6721": ["naval:hasMaxSpeed", "naval:hasMaxSpeed", "concept-navalhasmaxspeed", "Beam of ship or hull.", [], 0], "6722": ["naval:hasNATOReportingName", "naval:hasNATOReportingName", "concept-navalhasnatoreportingname", "", [], 0], "6723": ["naval:hasPortOfRegistry", "naval:hasPortOfRegistry", "concept-navalhasportofregistry", "", [], 0], "6724": ["naval:hasShipClass", "naval:hasShipClass", "concept-navalhasshipclass", "", [], 0], "6725": ["naval:hasShipFunction", "naval:hasShipFunction", "concept-navalhasshipfunction", "", [], 0], "6726": ["naval:hasShipNamePrefix", "naval:hasShipNamePrefix", "concept-navalhasshipnameprefix", "", [], 0], "6727": ["naval:hullNumber", "naval:hullNumber", "concept-navalhullnumber", "", [], 0], "6728": ["naval:imoNumber", "naval:imoNumber", "concept-navalimonumber", "", [], 0], "6729": ["naval:nextShip", "naval:nextShip", "concept-navalnextship", "Use this to link Queen Marie 1 to Queen Marie 2, etc...", [], 0], "6730": ["naval:nomenclatureOf", "naval:nomenclatureOf", "concept-navalnomenclatureof", "", [], 0], "6731": ["naval:ownedBy", "naval:ownedBy", "concept-navalownedby", "", [], 0], "6732": ["naval:previousShip", "naval:previousShip", "concept-navalpreviousship", "Use this to link Queen Marie 2 to Queen Marie 1, etc...", [], 0], "6733": ["naval:rig", "naval:rig", "concept-navalrig", "The specific configuration of the sails on a sailing ship.", [], 0], "6734": ["naval:sailPlan", "naval:sailPlan", "concept-navalsailplan", "A sail plan is the configuration of the sails on a sailing ship.", [], 0], "6735": ["naval:shipUsedBy", "naval:shipUsedBy", "concept-navalshipusedby", "", [], 0], "6736": ["naval:succeededBy", "naval:succeededBy", "concept-navalsucceededby", "Use this to link Queen Marie 2 to Queen Marie 1, etc...", [], 0]}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -1065,393 +1246,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "dbpedia:Country", 
-                "dbpedia:ENI_number", 
-                "dbpedia:IMO_number", 
-                "dbpedia:Port", 
-                "dbpedia:Ship_prefix", 
-                "naval:BallastTank", 
-                "naval:DoubleBottomBallastTank", 
-                "naval:HospitalShip", 
-                "naval:Hull", 
-                "naval:MilitaryShipClass", 
-                "naval:MilitaryShipFunction", 
-                "naval:MilitaryShipType", 
-                "naval:SailShip", 
-                "naval:Ship", 
-                "naval:ShipClass", 
-                "naval:ShipDesignation", 
-                "naval:ShipFunction", 
-                "naval:ShipType", 
-                "naval:Submarine", 
-                "naval:TroopTransport", 
-                "naval:Warship", 
-                "naval:sailPlan", 
-                "org:Country"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-    var ctx2skos = document.getElementById("toplayerChartSKOS").getContext("2d");
-
-    var data2skos = {
-            datasets: [{
-                data: [
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    7, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0
-                    
-                ],
-                backgroundColor: [
-                    "#FF6384",
-                    "#4BC0C0",
-                    "#FFCE56",
-                    "#E7E9ED",
-                    "#36A2EB"
-                ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "naval:AdmiralUshakovClass", 
-                "naval:AeranClass", 
-                "naval:AmiralBaudinClass", 
-                "naval:AudaciousClass", 
-                "naval:BallastTank", 
-                "naval:BattleShip", 
-                "naval:BelleisleClass", 
-                "naval:BjoergvinClass", 
-                "naval:CapitalShip", 
-                "naval:ColbertClass", 
-                "naval:DefenceClass", 
-                "naval:DoubleBottomBallastTank", 
-                "naval:DunkerqueClass", 
-                "naval:EidsvoldClass", 
-                "naval:EvertsenClass", 
-                "naval:Frigate", 
-                "naval:HectorClass", 
-                "naval:HerlufTrolleClass", 
-                "naval:HospitalShip", 
-                "naval:Hull", 
-                "naval:HydraClass", 
-                "naval:IowaClass", 
-                "naval:KaiserClass", 
-                "naval:KingGeorgeVClass", 
-                "naval:KoninginRegentesClass", 
-                "naval:LionClass", 
-                "naval:LittorioClass", 
-                "naval:LordClydeClass", 
-                "naval:MagentaClass", 
-                "naval:MarceauClass", 
-                "naval:MilitaryShipClass", 
-                "naval:MilitaryShipFunction", 
-                "naval:MilitaryShipType", 
-                "naval:MonarchClass", 
-                "naval:NelsonClass", 
-                "naval:NorthCarolinaClass", 
-                "naval:OdenClass", 
-                "naval:OdinClass", 
-                "naval:PreceededBy", 
-                "naval:PreussenClass", 
-                "naval:PrinceConsortClass", 
-                "naval:RheinClass", 
-                "naval:RichelieuClass", 
-                "naval:SachsenClass", 
-                "naval:SailShip", 
-                "naval:Schooner", 
-                "naval:ScorpionClass", 
-                "naval:Ship", 
-                "naval:ShipClass", 
-                "naval:ShipDesignation", 
-                "naval:ShipFunction", 
-                "naval:ShipType", 
-                "naval:SiegfriedClass", 
-                "naval:SouthDakotaClass", 
-                "naval:Submarine", 
-                "naval:SveaClass", 
-                "naval:SverigeClass", 
-                "naval:SwiftsureClass", 
-                "naval:TordenskjoldClass", 
-                "naval:TroopTransport", 
-                "naval:WarriorClass", 
-                "naval:Warship", 
-                "naval:eniNumber", 
-                "naval:hasAgencyService", 
-                "naval:hasBallastTank", 
-                "naval:hasBuilder", 
-                "naval:hasCallSign", 
-                "naval:hasCountryOfService", 
-                "naval:hasCrewSize", 
-                "naval:hasDisplacement", 
-                "naval:hasDraft", 
-                "naval:hasFullLoadDisplacement", 
-                "naval:hasHeight", 
-                "naval:hasHomePort", 
-                "naval:hasInstancesBuilt", 
-                "naval:hasMMSINumber", 
-                "naval:hasMaxDraft", 
-                "naval:hasMaxSpeed", 
-                "naval:hasNATOReportingName", 
-                "naval:hasPortOfRegistry", 
-                "naval:hasShipClass", 
-                "naval:hasShipFunction", 
-                "naval:hasShipNamePrefix", 
-                "naval:hullNumber", 
-                "naval:imoNumber", 
-                "naval:nextShip", 
-                "naval:nomenclatureOf", 
-                "naval:ownedBy", 
-                "naval:previousShip", 
-                "naval:rig", 
-                "naval:sailPlan", 
-                "naval:shipUsedBy", 
-                "naval:succeededBy"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2skos, {
-    type: 'polarArea',
-    data: data2skos,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [1520],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

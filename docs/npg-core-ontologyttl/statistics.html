@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,430 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (50)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (50)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2633"><a  href="class-crme12_production.html">crm:E12_Production</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2584"><a  href="class-npgabstract.html">npg:Abstract</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2585"><a  href="class-npgagent.html">npg:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2586"><a  href="class-npgaggregationevent.html">npg:AggregationEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2587"><a  href="class-npgarticle.html">npg:Article</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2588"><a  href="class-npgarticletype.html">npg:ArticleType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2589"><a  href="class-npgasset.html">npg:Asset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2590"><a  href="class-npgbinaryasset.html">npg:BinaryAsset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2591"><a  href="class-npgblobasset.html">npg:BlobAsset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2592"><a  href="class-npgblog.html">npg:Blog</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2593"><a  href="class-npgblogpost.html">npg:BlogPost</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2594"><a  href="class-npgcollection.html">npg:Collection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2595"><a  href="class-npgcomponent.html">npg:Component</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2596"><a  href="class-npgconcept.html">npg:Concept</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2597"><a  href="class-npgcontributor.html">npg:Contributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2598"><a  href="class-npgdataset.html">npg:Dataset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2599"><a  href="class-npgdocument.html">npg:Document</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2600"><a  href="class-npgevent.html">npg:Event</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2601"><a  href="class-npgexternalarticle.html">npg:ExternalArticle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2602"><a  href="class-npgexternalcontributor.html">npg:ExternalContributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2603"><a  href="class-npgfigure.html">npg:Figure</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2604"><a  href="class-npggraph.html">npg:Graph</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2605"><a  href="class-npgillustration.html">npg:Illustration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2606"><a  href="class-npgimage.html">npg:Image</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2607"><a  href="class-npgimageasset.html">npg:ImageAsset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2608"><a  href="class-npgissue.html">npg:Issue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2609"><a  href="class-npgitem.html">npg:Item</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2610"><a  href="class-npgjournal.html">npg:Journal</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2611"><a  href="class-npgknowledgebase.html">npg:KnowledgeBase</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2612"><a  href="class-npgorganization.html">npg:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2613"><a  href="class-npgpdfasset.html">npg:PdfAsset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2614"><a  href="class-npgperson.html">npg:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2615"><a  href="class-npgpublication.html">npg:Publication</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2616"><a  href="class-npgpublicationevent.html">npg:PublicationEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2617"><a  href="class-npgpublicationstate.html">npg:PublicationState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2618"><a  href="class-npgpublishevent.html">npg:PublishEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2619"><a  href="class-npgpublishstate.html">npg:PublishState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2620"><a  href="class-npgpublisher.html">npg:Publisher</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2621"><a  href="class-npgreviewevent.html">npg:ReviewEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2622"><a  href="class-npgreviewstate.html">npg:ReviewState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2623"><a  href="class-npgsection.html">npg:Section</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2624"><a  href="class-npgserial.html">npg:Serial</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2625"><a  href="class-npgseveritylevel.html">npg:SeverityLevel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2626"><a  href="class-npgsubject.html">npg:Subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2627"><a  href="class-npgsummary.html">npg:Summary</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2628"><a  href="class-npgsummarytype.html">npg:SummaryType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2629"><a  href="class-npgthing.html">npg:Thing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2630"><a  href="class-npgtype.html">npg:Type</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2631"><a  href="class-npgwebsite.html">npg:Website</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2632"><a  href="class-npgxmlasset.html">npg:XmlAsset</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (140)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2642"><a   href="prop-npgassetfoldername.html">npg:assetFolderName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2643"><a   href="prop-npgassetversion.html">npg:assetVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2644"><a   href="prop-npgbaseuritemplate.html">npg:baseUriTemplate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2645"><a   href="prop-npgbody.html">npg:body</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2646"><a   href="prop-npgbodyxml.html">npg:bodyXml</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2647"><a   href="prop-npgcaption.html">npg:caption</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2648"><a   href="prop-npgcaptionxml.html">npg:captionXml</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2649"><a   href="prop-npgcitation.html">npg:citation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2650"><a   href="prop-npgcitationdata.html">npg:citationData</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2651"><a   href="prop-npgcitationxml.html">npg:citationXml</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2634"><a   href="prop-npgclass.html">npg:class</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2652"><a   href="prop-npgcode.html">npg:code</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2719"><a   href="prop-npgcontributorlist.html">npg:contributorList</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2720"><a   href="prop-npgcount.html">npg:count</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2653"><a   href="prop-npgcoverdate.html">npg:coverDate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2654"><a   href="prop-npgcoveryear.html">npg:coverYear</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2655"><a   href="prop-npgcoveryearmonth.html">npg:coverYearMonth</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2656"><a   href="prop-npgcredit.html">npg:credit</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2657"><a   href="prop-npgdate.html">npg:date</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2658"><a   href="prop-npgdateend.html">npg:dateEnd</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2659"><a   href="prop-npgdatestart.html">npg:dateStart</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2660"><a   href="prop-npgdatetime.html">npg:dateTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2635"><a   href="prop-npgdatetime-2.html">npg:datetime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2661"><a   href="prop-npgdoi.html">npg:doi</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2721"><a   href="prop-npgdoilink.html">npg:doiLink</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2662"><a   href="prop-npgeissn.html">npg:eissn</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2636"><a   href="prop-npgexample.html">npg:example</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2663"><a   href="prop-npgfamilyname.html">npg:familyName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2722"><a   href="prop-npgfigurelist.html">npg:figureList</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2664"><a   href="prop-npgfileextension.html">npg:fileExtension</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2665"><a   href="prop-npgfilename.html">npg:filename</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2666"><a   href="prop-npgfilesize.html">npg:filesize</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2667"><a   href="prop-npggivenname.html">npg:givenName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2637"><a   href="prop-npggraph.html">npg:graph</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2723"><a   href="prop-npghasabstract.html">npg:hasAbstract</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2724"><a   href="prop-npghasarticle.html">npg:hasArticle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2725"><a   href="prop-npghasarticletype.html">npg:hasArticleType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2726"><a   href="prop-npghasasset.html">npg:hasAsset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2727"><a   href="prop-npghasblog.html">npg:hasBlog</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2728"><a   href="prop-npghasbroadersubject.html">npg:hasBroaderSubject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2729"><a   href="prop-npghascollection.html">npg:hasCollection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2730"><a   href="prop-npghascontributor.html">npg:hasContributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2731"><a   href="prop-npghascorrespondingcontributor.html">npg:hasCorrespondingContributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2732"><a   href="prop-npghascurrentissue.html">npg:hasCurrentIssue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2733"><a   href="prop-npghasexternalarticle.html">npg:hasExternalArticle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2734"><a   href="prop-npghasexternalcontributor.html">npg:hasExternalContributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2735"><a   href="prop-npghasfigure.html">npg:hasFigure</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2736"><a   href="prop-npghasgraph.html">npg:hasGraph</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2737"><a   href="prop-npghasillustration.html">npg:hasIllustration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2738"><a   href="prop-npghasimage.html">npg:hasImage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2739"><a   href="prop-npghasimageasset.html">npg:hasImageAsset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2740"><a   href="prop-npghasissue.html">npg:hasIssue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2741"><a   href="prop-npghasitem.html">npg:hasItem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2742"><a   href="prop-npghasjournal.html">npg:hasJournal</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2743"><a   href="prop-npghasnextissue.html">npg:hasNextIssue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2744"><a   href="prop-npghaspdfasset.html">npg:hasPdfAsset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2745"><a   href="prop-npghaspreviousissue.html">npg:hasPreviousIssue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2746"><a   href="prop-npghasprimaryarticletype.html">npg:hasPrimaryArticleType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2747"><a   href="prop-npghaspublication.html">npg:hasPublication</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2748"><a   href="prop-npghaspublishevent.html">npg:hasPublishEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2749"><a   href="prop-npghaspublishstate.html">npg:hasPublishState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2750"><a   href="prop-npghaspublisher.html">npg:hasPublisher</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2751"><a   href="prop-npghasreviewevent.html">npg:hasReviewEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2752"><a   href="prop-npghasreviewstate.html">npg:hasReviewState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2753"><a   href="prop-npghasroot.html">npg:hasRoot</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2754"><a   href="prop-npghassection.html">npg:hasSection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2755"><a   href="prop-npghasserial.html">npg:hasSerial</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2756"><a   href="prop-npghassubject.html">npg:hasSubject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2757"><a   href="prop-npghassummary.html">npg:hasSummary</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2758"><a   href="prop-npghassummarytype.html">npg:hasSummaryType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2759"><a   href="prop-npghaswebsite.html">npg:hasWebsite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2760"><a   href="prop-npghasxmlasset.html">npg:hasXmlAsset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2668"><a   href="prop-npghash.html">npg:hash</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2669"><a   href="prop-npgid.html">npg:id</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2670"><a   href="prop-npgidhash.html">npg:idHash</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2761"><a   href="prop-npgimagelist.html">npg:imageList</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2762"><a   href="prop-npgisassetof.html">npg:isAssetOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2671"><a   href="prop-npgiscorresponding.html">npg:isCorresponding</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2672"><a   href="prop-npgiscurated.html">npg:isCurated</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2673"><a   href="prop-npgiseventworkflow.html">npg:isEventWorkflow</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2674"><a   href="prop-npgisgroup.html">npg:isGroup</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2675"><a   href="prop-npgisissuebased.html">npg:isIssueBased</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2676"><a   href="prop-npgisleaf.html">npg:isLeaf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2638"><a   href="prop-npgisnamedresource.html">npg:isNamedResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2677"><a   href="prop-npgisprimaryarticletype.html">npg:isPrimaryArticleType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2678"><a   href="prop-npgispublishready.html">npg:isPublishReady</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2639"><a   href="prop-npgisrepeatable.html">npg:isRepeatable</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2679"><a   href="prop-npgisroot.html">npg:isRoot</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2680"><a   href="prop-npgistestinstance.html">npg:isTestInstance</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2640"><a   href="prop-npgisvocabulary.html">npg:isVocabulary</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2681"><a   href="prop-npgissn.html">npg:issn</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2682"><a   href="prop-npgissue.html">npg:issue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2683"><a   href="prop-npgissueend.html">npg:issueEnd</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2684"><a   href="prop-npgissuestart.html">npg:issueStart</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2763"><a   href="prop-npgitemlist.html">npg:itemList</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2685"><a   href="prop-npgitemnumber.html">npg:itemNumber</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2764"><a   href="prop-npgitemreferencelist.html">npg:itemReferenceList</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2765"><a   href="prop-npgitemtype.html">npg:itemType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2766"><a   href="prop-npgmesh.html">npg:mesh</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2686"><a   href="prop-npgname.html">npg:name</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2767"><a   href="prop-npgnamespace.html">npg:namespace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2687"><a   href="prop-npgnumber.html">npg:number</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2768"><a   href="prop-npgorcid.html">npg:orcid</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2688"><a   href="prop-npgothercode.html">npg:otherCode</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2689"><a   href="prop-npgpageend.html">npg:pageEnd</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2690"><a   href="prop-npgpagestart.html">npg:pageStart</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2691"><a   href="prop-npgpages.html">npg:pages</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2692"><a   href="prop-npgpublicationdate.html">npg:publicationDate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2693"><a   href="prop-npgpublicationdatetime.html">npg:publicationDateTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2694"><a   href="prop-npgpublicationendyear.html">npg:publicationEndYear</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2695"><a   href="prop-npgpublicationendyearmonth.html">npg:publicationEndYearMonth</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2696"><a   href="prop-npgpublicationname.html">npg:publicationName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2697"><a   href="prop-npgpublicationstartyear.html">npg:publicationStartYear</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2698"><a   href="prop-npgpublicationstartyearmonth.html">npg:publicationStartYearMonth</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2699"><a   href="prop-npgpublicationyear.html">npg:publicationYear</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2700"><a   href="prop-npgpublicationyearmonth.html">npg:publicationYearMonth</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2769"><a   href="prop-npgrelation.html">npg:relation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2770"><a   href="prop-npgreplacedby.html">npg:replacedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2771"><a   href="prop-npgreplaces.html">npg:replaces</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2772"><a   href="prop-npgrepository.html">npg:repository</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2701"><a   href="prop-npgrepositoryid.html">npg:repositoryId</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2702"><a   href="prop-npgsectionlevel.html">npg:sectionLevel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2703"><a   href="prop-npgshorttitle.html">npg:shortTitle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2704"><a   href="prop-npgsortletter.html">npg:sortLetter</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2705"><a   href="prop-npgsortnumber.html">npg:sortNumber</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2706"><a   href="prop-npgstatus.html">npg:status</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2707"><a   href="prop-npgsubjectpath.html">npg:subjectPath</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2708"><a   href="prop-npgtest.html">npg:test</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2709"><a   href="prop-npgtimestamp.html">npg:timestamp</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2710"><a   href="prop-npgtitle.html">npg:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2711"><a   href="prop-npgtitlexml.html">npg:titleXml</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2712"><a   href="prop-npgtreedepth.html">npg:treeDepth</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2641"><a   href="prop-npgtype.html">npg:type</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2713"><a   href="prop-npgvolume.html">npg:volume</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2714"><a   href="prop-npgvolumeend.html">npg:volumeEnd</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2715"><a   href="prop-npgvolumestart.html">npg:volumeStart</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2773"><a   href="prop-npgwebpage.html">npg:webpage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2716"><a   href="prop-npgxmlid.html">npg:xmlId</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2717"><a   href="prop-npgyear.html">npg:year</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2718"><a   href="prop-npgyearmonth.html">npg:yearMonth</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (140)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -768,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 1112</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">1,112</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -905,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:28 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -958,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "crm:E12_Production", "name": "crm:E12_Production", "objid": 6857, "size": 6, "realsize": 1}, {"qname": "crm:E12_Production", "name": "crm:E12_Production", "objid": 6857, "children": [{"qname": "npg:PublicationEvent", "name": "npg:PublicationEvent", "objid": 6840, "size": 7, "realsize": 2}, {"qname": "npg:PublicationEvent", "name": "npg:PublicationEvent", "objid": 6840, "children": [{"qname": "npg:PublishEvent", "name": "npg:PublishEvent", "objid": 6842, "size": 1, "realsize": 0}, {"qname": "npg:ReviewEvent", "name": "npg:ReviewEvent", "objid": 6845, "size": 1, "realsize": 0}]}]}, {"qname": "npg:Thing", "name": "npg:Thing", "objid": 6853, "size": 9, "realsize": 4}, {"qname": "npg:Thing", "name": "npg:Thing", "objid": 6853, "children": [{"qname": "npg:Agent", "name": "npg:Agent", "objid": 6809, "size": 7, "realsize": 2}, {"qname": "npg:Agent", "name": "npg:Agent", "objid": 6809, "children": [{"qname": "npg:Organization", "name": "npg:Organization", "objid": 6836, "size": 6, "realsize": 1}, {"qname": "npg:Organization", "name": "npg:Organization", "objid": 6836, "children": [{"qname": "npg:Publisher", "name": "npg:Publisher", "objid": 6844, "size": 1, "realsize": 0}]}, {"qname": "npg:Person", "name": "npg:Person", "objid": 6838, "size": 1, "realsize": 0}]}, {"qname": "npg:Asset", "name": "npg:Asset", "objid": 6813, "size": 7, "realsize": 2}, {"qname": "npg:Asset", "name": "npg:Asset", "objid": 6813, "children": [{"qname": "npg:BlobAsset", "name": "npg:BlobAsset", "objid": 6815, "size": 8, "realsize": 3}, {"qname": "npg:BlobAsset", "name": "npg:BlobAsset", "objid": 6815, "children": [{"qname": "npg:BinaryAsset", "name": "npg:BinaryAsset", "objid": 6814, "size": 1, "realsize": 0}, {"qname": "npg:ImageAsset", "name": "npg:ImageAsset", "objid": 6831, "size": 1, "realsize": 0}, {"qname": "npg:PdfAsset", "name": "npg:PdfAsset", "objid": 6837, "size": 1, "realsize": 0}]}, {"qname": "npg:XmlAsset", "name": "npg:XmlAsset", "objid": 6856, "size": 1, "realsize": 0}]}, {"qname": "npg:Concept", "name": "npg:Concept", "objid": 6820, "size": 7, "realsize": 2}, {"qname": "npg:Concept", "name": "npg:Concept", "objid": 6820, "children": [{"qname": "npg:Publication", "name": "npg:Publication", "objid": 6839, "size": 10, "realsize": 5}, {"qname": "npg:Publication", "name": "npg:Publication", "objid": 6839, "children": [{"qname": "npg:Component", "name": "npg:Component", "objid": 6819, "size": 10, "realsize": 5}, {"qname": "npg:Component", "name": "npg:Component", "objid": 6819, "children": [{"qname": "npg:Abstract", "name": "npg:Abstract", "objid": 6808, "size": 1, "realsize": 0}, {"qname": "npg:Contributor", "name": "npg:Contributor", "objid": 6821, "size": 6, "realsize": 1}, {"qname": "npg:Contributor", "name": "npg:Contributor", "objid": 6821, "children": [{"qname": "npg:ExternalContributor", "name": "npg:ExternalContributor", "objid": 6826, "size": 1, "realsize": 0}]}, {"qname": "npg:Image", "name": "npg:Image", "objid": 6830, "size": 7, "realsize": 2}, {"qname": "npg:Image", "name": "npg:Image", "objid": 6830, "children": [{"qname": "npg:Figure", "name": "npg:Figure", "objid": 6827, "size": 1, "realsize": 0}, {"qname": "npg:Illustration", "name": "npg:Illustration", "objid": 6829, "size": 1, "realsize": 0}]}, {"qname": "npg:Section", "name": "npg:Section", "objid": 6847, "size": 1, "realsize": 0}, {"qname": "npg:Summary", "name": "npg:Summary", "objid": 6851, "size": 1, "realsize": 0}]}, {"qname": "npg:Dataset", "name": "npg:Dataset", "objid": 6822, "size": 7, "realsize": 2}, {"qname": "npg:Dataset", "name": "npg:Dataset", "objid": 6822, "children": [{"qname": "npg:Graph", "name": "npg:Graph", "objid": 6828, "size": 1, "realsize": 0}, {"qname": "npg:KnowledgeBase", "name": "npg:KnowledgeBase", "objid": 6835, "size": 1, "realsize": 0}]}, {"qname": "npg:Document", "name": "npg:Document", "objid": 6823, "size": 8, "realsize": 3}, {"qname": "npg:Document", "name": "npg:Document", "objid": 6823, "children": [{"qname": "npg:Article", "name": "npg:Article", "objid": 6811, "size": 6, "realsize": 1}, {"qname": "npg:Article", "name": "npg:Article", "objid": 6811, "children": [{"qname": "npg:ExternalArticle", "name": "npg:ExternalArticle", "objid": 6825, "size": 1, "realsize": 0}]}, {"qname": "npg:BlogPost", "name": "npg:BlogPost", "objid": 6817, "size": 1, "realsize": 0}, {"qname": "npg:Collection", "name": "npg:Collection", "objid": 6818, "size": 6, "realsize": 1}, {"qname": "npg:Collection", "name": "npg:Collection", "objid": 6818, "children": [{"qname": "npg:Issue", "name": "npg:Issue", "objid": 6832, "size": 1, "realsize": 0}]}]}, {"qname": "npg:Serial", "name": "npg:Serial", "objid": 6848, "size": 7, "realsize": 2}, {"qname": "npg:Serial", "name": "npg:Serial", "objid": 6848, "children": [{"qname": "npg:Blog", "name": "npg:Blog", "objid": 6816, "size": 1, "realsize": 0}, {"qname": "npg:Journal", "name": "npg:Journal", "objid": 6834, "size": 1, "realsize": 0}]}, {"qname": "npg:Website", "name": "npg:Website", "objid": 6855, "size": 1, "realsize": 0}]}, {"qname": "npg:Type", "name": "npg:Type", "objid": 6854, "size": 10, "realsize": 5}, {"qname": "npg:Type", "name": "npg:Type", "objid": 6854, "children": [{"qname": "npg:ArticleType", "name": "npg:ArticleType", "objid": 6812, "size": 1, "realsize": 0}, {"qname": "npg:PublicationState", "name": "npg:PublicationState", "objid": 6841, "size": 7, "realsize": 2}, {"qname": "npg:PublicationState", "name": "npg:PublicationState", "objid": 6841, "children": [{"qname": "npg:PublishState", "name": "npg:PublishState", "objid": 6843, "size": 1, "realsize": 0}, {"qname": "npg:ReviewState", "name": "npg:ReviewState", "objid": 6846, "size": 1, "realsize": 0}]}, {"qname": "npg:SeverityLevel", "name": "npg:SeverityLevel", "objid": 6849, "size": 1, "realsize": 0}, {"qname": "npg:Subject", "name": "npg:Subject", "objid": 6850, "size": 1, "realsize": 0}, {"qname": "npg:SummaryType", "name": "npg:SummaryType", "objid": 6852, "size": 1, "realsize": 0}]}]}, {"qname": "npg:Event", "name": "npg:Event", "objid": 6824, "size": 7, "realsize": 2}, {"qname": "npg:Event", "name": "npg:Event", "objid": 6824, "children": [{"qname": "npg:AggregationEvent", "name": "npg:AggregationEvent", "objid": 6810, "size": 6, "realsize": 1}, {"qname": "npg:AggregationEvent", "name": "npg:AggregationEvent", "objid": 6810, "children": [{"qname": "npg:Item", "name": "npg:Item", "objid": 6833, "size": 1, "realsize": 0}]}]}]}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "crm:E12_Production", "name": "crm:E12_Production", "objid": 6857, "size": 6, "realsize": 1, "children": [{"qname": "npg:PublicationEvent", "name": "npg:PublicationEvent", "objid": 6840, "size": 7, "realsize": 2, "children": [{"qname": "npg:PublishEvent", "name": "npg:PublishEvent", "objid": 6842, "size": 1, "realsize": 0}, {"qname": "npg:ReviewEvent", "name": "npg:ReviewEvent", "objid": 6845, "size": 1, "realsize": 0}]}]}, {"qname": "npg:Thing", "name": "npg:Thing", "objid": 6853, "size": 9, "realsize": 4, "children": [{"qname": "npg:Agent", "name": "npg:Agent", "objid": 6809, "size": 7, "realsize": 2, "children": [{"qname": "npg:Organization", "name": "npg:Organization", "objid": 6836, "size": 6, "realsize": 1, "children": [{"qname": "npg:Publisher", "name": "npg:Publisher", "objid": 6844, "size": 1, "realsize": 0}]}, {"qname": "npg:Person", "name": "npg:Person", "objid": 6838, "size": 1, "realsize": 0}]}, {"qname": "npg:Asset", "name": "npg:Asset", "objid": 6813, "size": 7, "realsize": 2, "children": [{"qname": "npg:BlobAsset", "name": "npg:BlobAsset", "objid": 6815, "size": 8, "realsize": 3, "children": [{"qname": "npg:BinaryAsset", "name": "npg:BinaryAsset", "objid": 6814, "size": 1, "realsize": 0}, {"qname": "npg:ImageAsset", "name": "npg:ImageAsset", "objid": 6831, "size": 1, "realsize": 0}, {"qname": "npg:PdfAsset", "name": "npg:PdfAsset", "objid": 6837, "size": 1, "realsize": 0}]}, {"qname": "npg:XmlAsset", "name": "npg:XmlAsset", "objid": 6856, "size": 1, "realsize": 0}]}, {"qname": "npg:Concept", "name": "npg:Concept", "objid": 6820, "size": 7, "realsize": 2, "children": [{"qname": "npg:Publication", "name": "npg:Publication", "objid": 6839, "size": 10, "realsize": 5, "children": [{"qname": "npg:Component", "name": "npg:Component", "objid": 6819, "size": 10, "realsize": 5, "children": [{"qname": "npg:Abstract", "name": "npg:Abstract", "objid": 6808, "size": 1, "realsize": 0}, {"qname": "npg:Contributor", "name": "npg:Contributor", "objid": 6821, "size": 6, "realsize": 1, "children": [{"qname": "npg:ExternalContributor", "name": "npg:ExternalContributor", "objid": 6826, "size": 1, "realsize": 0}]}, {"qname": "npg:Image", "name": "npg:Image", "objid": 6830, "size": 7, "realsize": 2, "children": [{"qname": "npg:Figure", "name": "npg:Figure", "objid": 6827, "size": 1, "realsize": 0}, {"qname": "npg:Illustration", "name": "npg:Illustration", "objid": 6829, "size": 1, "realsize": 0}]}, {"qname": "npg:Section", "name": "npg:Section", "objid": 6847, "size": 1, "realsize": 0}, {"qname": "npg:Summary", "name": "npg:Summary", "objid": 6851, "size": 1, "realsize": 0}]}, {"qname": "npg:Dataset", "name": "npg:Dataset", "objid": 6822, "size": 7, "realsize": 2, "children": [{"qname": "npg:Graph", "name": "npg:Graph", "objid": 6828, "size": 1, "realsize": 0}, {"qname": "npg:KnowledgeBase", "name": "npg:KnowledgeBase", "objid": 6835, "size": 1, "realsize": 0}]}, {"qname": "npg:Document", "name": "npg:Document", "objid": 6823, "size": 8, "realsize": 3, "children": [{"qname": "npg:Article", "name": "npg:Article", "objid": 6811, "size": 6, "realsize": 1, "children": [{"qname": "npg:ExternalArticle", "name": "npg:ExternalArticle", "objid": 6825, "size": 1, "realsize": 0}]}, {"qname": "npg:BlogPost", "name": "npg:BlogPost", "objid": 6817, "size": 1, "realsize": 0}, {"qname": "npg:Collection", "name": "npg:Collection", "objid": 6818, "size": 6, "realsize": 1, "children": [{"qname": "npg:Issue", "name": "npg:Issue", "objid": 6832, "size": 1, "realsize": 0}]}]}, {"qname": "npg:Serial", "name": "npg:Serial", "objid": 6848, "size": 7, "realsize": 2, "children": [{"qname": "npg:Blog", "name": "npg:Blog", "objid": 6816, "size": 1, "realsize": 0}, {"qname": "npg:Journal", "name": "npg:Journal", "objid": 6834, "size": 1, "realsize": 0}]}, {"qname": "npg:Website", "name": "npg:Website", "objid": 6855, "size": 1, "realsize": 0}]}, {"qname": "npg:Type", "name": "npg:Type", "objid": 6854, "size": 10, "realsize": 5, "children": [{"qname": "npg:ArticleType", "name": "npg:ArticleType", "objid": 6812, "size": 1, "realsize": 0}, {"qname": "npg:PublicationState", "name": "npg:PublicationState", "objid": 6841, "size": 7, "realsize": 2, "children": [{"qname": "npg:PublishState", "name": "npg:PublishState", "objid": 6843, "size": 1, "realsize": 0}, {"qname": "npg:ReviewState", "name": "npg:ReviewState", "objid": 6846, "size": 1, "realsize": 0}]}, {"qname": "npg:SeverityLevel", "name": "npg:SeverityLevel", "objid": 6849, "size": 1, "realsize": 0}, {"qname": "npg:Subject", "name": "npg:Subject", "objid": 6850, "size": 1, "realsize": 0}, {"qname": "npg:SummaryType", "name": "npg:SummaryType", "objid": 6852, "size": 1, "realsize": 0}]}]}, {"qname": "npg:Event", "name": "npg:Event", "objid": 6824, "size": 7, "realsize": 2, "children": [{"qname": "npg:AggregationEvent", "name": "npg:AggregationEvent", "objid": 6810, "size": 6, "realsize": 1, "children": [{"qname": "npg:Item", "name": "npg:Item", "objid": 6833, "size": 1, "realsize": 0}]}, {"qname": "npg:PublicationEvent", "name": "npg:PublicationEvent", "objid": 6840, "size": 7, "realsize": 2, "children": [{"qname": "npg:PublishEvent", "name": "npg:PublishEvent", "objid": 6842, "size": 1, "realsize": 0}, {"qname": "npg:ReviewEvent", "name": "npg:ReviewEvent", "objid": 6845, "size": 1, "realsize": 0}]}]}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 54}, "properties": {"bubble": {"children": [{"qname": "npg:assetFolderName", "name": "npg:assetFolderName", "objid": 6866, "size": 1, "realsize": 0}, {"qname": "npg:assetVersion", "name": "npg:assetVersion", "objid": 6867, "size": 1, "realsize": 0}, {"qname": "npg:baseUriTemplate", "name": "npg:baseUriTemplate", "objid": 6868, "size": 1, "realsize": 0}, {"qname": "npg:body", "name": "npg:body", "objid": 6869, "size": 1, "realsize": 0}, {"qname": "npg:bodyXml", "name": "npg:bodyXml", "objid": 6870, "size": 1, "realsize": 0}, {"qname": "npg:caption", "name": "npg:caption", "objid": 6871, "size": 1, "realsize": 0}, {"qname": "npg:captionXml", "name": "npg:captionXml", "objid": 6872, "size": 1, "realsize": 0}, {"qname": "npg:citation", "name": "npg:citation", "objid": 6873, "size": 1, "realsize": 0}, {"qname": "npg:citationData", "name": "npg:citationData", "objid": 6874, "size": 1, "realsize": 0}, {"qname": "npg:citationXml", "name": "npg:citationXml", "objid": 6875, "size": 1, "realsize": 0}, {"qname": "npg:class", "name": "npg:class", "objid": 6858, "size": 1, "realsize": 0}, {"qname": "npg:code", "name": "npg:code", "objid": 6876, "size": 1, "realsize": 0}, {"qname": "npg:contributorList", "name": "npg:contributorList", "objid": 6943, "size": 1, "realsize": 0}, {"qname": "npg:count", "name": "npg:count", "objid": 6944, "size": 1, "realsize": 0}, {"qname": "npg:coverDate", "name": "npg:coverDate", "objid": 6877, "size": 1, "realsize": 0}, {"qname": "npg:coverYear", "name": "npg:coverYear", "objid": 6878, "size": 1, "realsize": 0}, {"qname": "npg:coverYearMonth", "name": "npg:coverYearMonth", "objid": 6879, "size": 1, "realsize": 0}, {"qname": "npg:credit", "name": "npg:credit", "objid": 6880, "size": 1, "realsize": 0}, {"qname": "npg:date", "name": "npg:date", "objid": 6881, "size": 1, "realsize": 0}, {"qname": "npg:dateEnd", "name": "npg:dateEnd", "objid": 6882, "size": 1, "realsize": 0}, {"qname": "npg:dateStart", "name": "npg:dateStart", "objid": 6883, "size": 1, "realsize": 0}, {"qname": "npg:dateTime", "name": "npg:dateTime", "objid": 6884, "size": 1, "realsize": 0}, {"qname": "npg:datetime", "name": "npg:datetime", "objid": 6859, "size": 1, "realsize": 0}, {"qname": "npg:doi", "name": "npg:doi", "objid": 6885, "size": 1, "realsize": 0}, {"qname": "npg:doiLink", "name": "npg:doiLink", "objid": 6945, "size": 1, "realsize": 0}, {"qname": "npg:eissn", "name": "npg:eissn", "objid": 6886, "size": 1, "realsize": 0}, {"qname": "npg:example", "name": "npg:example", "objid": 6860, "size": 1, "realsize": 0}, {"qname": "npg:familyName", "name": "npg:familyName", "objid": 6887, "size": 1, "realsize": 0}, {"qname": "npg:figureList", "name": "npg:figureList", "objid": 6946, "size": 1, "realsize": 0}, {"qname": "npg:fileExtension", "name": "npg:fileExtension", "objid": 6888, "size": 1, "realsize": 0}, {"qname": "npg:filename", "name": "npg:filename", "objid": 6889, "size": 1, "realsize": 0}, {"qname": "npg:filesize", "name": "npg:filesize", "objid": 6890, "size": 1, "realsize": 0}, {"qname": "npg:givenName", "name": "npg:givenName", "objid": 6891, "size": 1, "realsize": 0}, {"qname": "npg:graph", "name": "npg:graph", "objid": 6861, "size": 1, "realsize": 0}, {"qname": "npg:hasAbstract", "name": "npg:hasAbstract", "objid": 6947, "size": 1, "realsize": 0}, {"qname": "npg:hasArticle", "name": "npg:hasArticle", "objid": 6948, "size": 1, "realsize": 0}, {"qname": "npg:hasArticleType", "name": "npg:hasArticleType", "objid": 6949, "size": 6, "realsize": 1}, {"qname": "npg:hasArticleType", "name": "npg:hasArticleType", "objid": 6949, "children": [{"qname": "npg:hasPrimaryArticleType", "name": "npg:hasPrimaryArticleType", "objid": 6970, "size": 1, "realsize": 0}]}, {"qname": "npg:hasAsset", "name": "npg:hasAsset", "objid": 6950, "size": 1, "realsize": 0}, {"qname": "npg:hasCollection", "name": "npg:hasCollection", "objid": 6953, "size": 1, "realsize": 0}, {"qname": "npg:hasContributor", "name": "npg:hasContributor", "objid": 6954, "size": 6, "realsize": 1}, {"qname": "npg:hasContributor", "name": "npg:hasContributor", "objid": 6954, "children": [{"qname": "npg:hasCorrespondingContributor", "name": "npg:hasCorrespondingContributor", "objid": 6955, "size": 1, "realsize": 0}]}, {"qname": "npg:hasExternalArticle", "name": "npg:hasExternalArticle", "objid": 6957, "size": 1, "realsize": 0}, {"qname": "npg:hasExternalContributor", "name": "npg:hasExternalContributor", "objid": 6958, "size": 1, "realsize": 0}, {"qname": "npg:hasFigure", "name": "npg:hasFigure", "objid": 6959, "size": 1, "realsize": 0}, {"qname": "npg:hasGraph", "name": "npg:hasGraph", "objid": 6960, "size": 1, "realsize": 0}, {"qname": "npg:hasIllustration", "name": "npg:hasIllustration", "objid": 6961, "size": 1, "realsize": 0}, {"qname": "npg:hasImage", "name": "npg:hasImage", "objid": 6962, "size": 1, "realsize": 0}, {"qname": "npg:hasImageAsset", "name": "npg:hasImageAsset", "objid": 6963, "size": 1, "realsize": 0}, {"qname": "npg:hasIssue", "name": "npg:hasIssue", "objid": 6964, "size": 8, "realsize": 3}, {"qname": "npg:hasIssue", "name": "npg:hasIssue", "objid": 6964, "children": [{"qname": "npg:hasCurrentIssue", "name": "npg:hasCurrentIssue", "objid": 6956, "size": 1, "realsize": 0}, {"qname": "npg:hasNextIssue", "name": "npg:hasNextIssue", "objid": 6967, "size": 1, "realsize": 0}, {"qname": "npg:hasPreviousIssue", "name": "npg:hasPreviousIssue", "objid": 6969, "size": 1, "realsize": 0}]}, {"qname": "npg:hasItem", "name": "npg:hasItem", "objid": 6965, "size": 1, "realsize": 0}, {"qname": "npg:hasPdfAsset", "name": "npg:hasPdfAsset", "objid": 6968, "size": 1, "realsize": 0}, {"qname": "npg:hasPublication", "name": "npg:hasPublication", "objid": 6971, "size": 1, "realsize": 0}, {"qname": "npg:hasPublishEvent", "name": "npg:hasPublishEvent", "objid": 6972, "size": 1, "realsize": 0}, {"qname": "npg:hasPublishState", "name": "npg:hasPublishState", "objid": 6973, "size": 1, "realsize": 0}, {"qname": "npg:hasPublisher", "name": "npg:hasPublisher", "objid": 6974, "size": 1, "realsize": 0}, {"qname": "npg:hasReviewEvent", "name": "npg:hasReviewEvent", "objid": 6975, "size": 1, "realsize": 0}, {"qname": "npg:hasReviewState", "name": "npg:hasReviewState", "objid": 6976, "size": 1, "realsize": 0}, {"qname": "npg:hasRoot", "name": "npg:hasRoot", "objid": 6977, "size": 1, "realsize": 0}, {"qname": "npg:hasSection", "name": "npg:hasSection", "objid": 6978, "size": 1, "realsize": 0}, {"qname": "npg:hasSerial", "name": "npg:hasSerial", "objid": 6979, "size": 7, "realsize": 2}, {"qname": "npg:hasSerial", "name": "npg:hasSerial", "objid": 6979, "children": [{"qname": "npg:hasBlog", "name": "npg:hasBlog", "objid": 6951, "size": 1, "realsize": 0}, {"qname": "npg:hasJournal", "name": "npg:hasJournal", "objid": 6966, "size": 1, "realsize": 0}]}, {"qname": "npg:hasSubject", "name": "npg:hasSubject", "objid": 6980, "size": 6, "realsize": 1}, {"qname": "npg:hasSubject", "name": "npg:hasSubject", "objid": 6980, "children": [{"qname": "npg:hasBroaderSubject", "name": "npg:hasBroaderSubject", "objid": 6952, "size": 1, "realsize": 0}]}, {"qname": "npg:hasSummary", "name": "npg:hasSummary", "objid": 6981, "size": 1, "realsize": 0}, {"qname": "npg:hasSummaryType", "name": "npg:hasSummaryType", "objid": 6982, "size": 1, "realsize": 0}, {"qname": "npg:hasWebsite", "name": "npg:hasWebsite", "objid": 6983, "size": 1, "realsize": 0}, {"qname": "npg:hasXmlAsset", "name": "npg:hasXmlAsset", "objid": 6984, "size": 1, "realsize": 0}, {"qname": "npg:hash", "name": "npg:hash", "objid": 6892, "size": 1, "realsize": 0}, {"qname": "npg:id", "name": "npg:id", "objid": 6893, "size": 1, "realsize": 0}, {"qname": "npg:idHash", "name": "npg:idHash", "objid": 6894, "size": 1, "realsize": 0}, {"qname": "npg:imageList", "name": "npg:imageList", "objid": 6985, "size": 1, "realsize": 0}, {"qname": "npg:isAssetOf", "name": "npg:isAssetOf", "objid": 6986, "size": 1, "realsize": 0}, {"qname": "npg:isCorresponding", "name": "npg:isCorresponding", "objid": 6895, "size": 1, "realsize": 0}, {"qname": "npg:isCurated", "name": "npg:isCurated", "objid": 6896, "size": 1, "realsize": 0}, {"qname": "npg:isEventWorkflow", "name": "npg:isEventWorkflow", "objid": 6897, "size": 1, "realsize": 0}, {"qname": "npg:isGroup", "name": "npg:isGroup", "objid": 6898, "size": 1, "realsize": 0}, {"qname": "npg:isIssueBased", "name": "npg:isIssueBased", "objid": 6899, "size": 1, "realsize": 0}, {"qname": "npg:isLeaf", "name": "npg:isLeaf", "objid": 6900, "size": 1, "realsize": 0}, {"qname": "npg:isNamedResource", "name": "npg:isNamedResource", "objid": 6862, "size": 1, "realsize": 0}, {"qname": "npg:isPrimaryArticleType", "name": "npg:isPrimaryArticleType", "objid": 6901, "size": 1, "realsize": 0}, {"qname": "npg:isPublishReady", "name": "npg:isPublishReady", "objid": 6902, "size": 1, "realsize": 0}, {"qname": "npg:isRepeatable", "name": "npg:isRepeatable", "objid": 6863, "size": 1, "realsize": 0}, {"qname": "npg:isRoot", "name": "npg:isRoot", "objid": 6903, "size": 1, "realsize": 0}, {"qname": "npg:isTestInstance", "name": "npg:isTestInstance", "objid": 6904, "size": 1, "realsize": 0}, {"qname": "npg:isVocabulary", "name": "npg:isVocabulary", "objid": 6864, "size": 1, "realsize": 0}, {"qname": "npg:issn", "name": "npg:issn", "objid": 6905, "size": 1, "realsize": 0}, {"qname": "npg:issue", "name": "npg:issue", "objid": 6906, "size": 1, "realsize": 0}, {"qname": "npg:issueEnd", "name": "npg:issueEnd", "objid": 6907, "size": 1, "realsize": 0}, {"qname": "npg:issueStart", "name": "npg:issueStart", "objid": 6908, "size": 1, "realsize": 0}, {"qname": "npg:itemList", "name": "npg:itemList", "objid": 6987, "size": 1, "realsize": 0}, {"qname": "npg:itemNumber", "name": "npg:itemNumber", "objid": 6909, "size": 1, "realsize": 0}, {"qname": "npg:itemReferenceList", "name": "npg:itemReferenceList", "objid": 6988, "size": 1, "realsize": 0}, {"qname": "npg:itemType", "name": "npg:itemType", "objid": 6989, "size": 1, "realsize": 0}, {"qname": "npg:mesh", "name": "npg:mesh", "objid": 6990, "size": 1, "realsize": 0}, {"qname": "npg:name", "name": "npg:name", "objid": 6910, "size": 1, "realsize": 0}, {"qname": "npg:namespace", "name": "npg:namespace", "objid": 6991, "size": 1, "realsize": 0}, {"qname": "npg:number", "name": "npg:number", "objid": 6911, "size": 1, "realsize": 0}, {"qname": "npg:orcid", "name": "npg:orcid", "objid": 6992, "size": 1, "realsize": 0}, {"qname": "npg:otherCode", "name": "npg:otherCode", "objid": 6912, "size": 1, "realsize": 0}, {"qname": "npg:pageEnd", "name": "npg:pageEnd", "objid": 6913, "size": 1, "realsize": 0}, {"qname": "npg:pageStart", "name": "npg:pageStart", "objid": 6914, "size": 1, "realsize": 0}, {"qname": "npg:pages", "name": "npg:pages", "objid": 6915, "size": 1, "realsize": 0}, {"qname": "npg:publicationDate", "name": "npg:publicationDate", "objid": 6916, "size": 1, "realsize": 0}, {"qname": "npg:publicationDateTime", "name": "npg:publicationDateTime", "objid": 6917, "size": 1, "realsize": 0}, {"qname": "npg:publicationEndYear", "name": "npg:publicationEndYear", "objid": 6918, "size": 1, "realsize": 0}, {"qname": "npg:publicationEndYearMonth", "name": "npg:publicationEndYearMonth", "objid": 6919, "size": 1, "realsize": 0}, {"qname": "npg:publicationName", "name": "npg:publicationName", "objid": 6920, "size": 1, "realsize": 0}, {"qname": "npg:publicationStartYear", "name": "npg:publicationStartYear", "objid": 6921, "size": 1, "realsize": 0}, {"qname": "npg:publicationStartYearMonth", "name": "npg:publicationStartYearMonth", "objid": 6922, "size": 1, "realsize": 0}, {"qname": "npg:publicationYear", "name": "npg:publicationYear", "objid": 6923, "size": 1, "realsize": 0}, {"qname": "npg:publicationYearMonth", "name": "npg:publicationYearMonth", "objid": 6924, "size": 1, "realsize": 0}, {"qname": "npg:relation", "name": "npg:relation", "objid": 6993, "size": 1, "realsize": 0}, {"qname": "npg:replacedBy", "name": "npg:replacedBy", "objid": 6994, "size": 1, "realsize": 0}, {"qname": "npg:replaces", "name": "npg:replaces", "objid": 6995, "size": 1, "realsize": 0}, {"qname": "npg:repository", "name": "npg:repository", "objid": 6996, "size": 1, "realsize": 0}, {"qname": "npg:repositoryId", "name": "npg:repositoryId", "objid": 6925, "size": 1, "realsize": 0}, {"qname": "npg:sectionLevel", "name": "npg:sectionLevel", "objid": 6926, "size": 1, "realsize": 0}, {"qname": "npg:shortTitle", "name": "npg:shortTitle", "objid": 6927, "size": 1, "realsize": 0}, {"qname": "npg:sortLetter", "name": "npg:sortLetter", "objid": 6928, "size": 1, "realsize": 0}, {"qname": "npg:sortNumber", "name": "npg:sortNumber", "objid": 6929, "size": 1, "realsize": 0}, {"qname": "npg:status", "name": "npg:status", "objid": 6930, "size": 1, "realsize": 0}, {"qname": "npg:subjectPath", "name": "npg:subjectPath", "objid": 6931, "size": 1, "realsize": 0}, {"qname": "npg:test", "name": "npg:test", "objid": 6932, "size": 1, "realsize": 0}, {"qname": "npg:timestamp", "name": "npg:timestamp", "objid": 6933, "size": 1, "realsize": 0}, {"qname": "npg:title", "name": "npg:title", "objid": 6934, "size": 1, "realsize": 0}, {"qname": "npg:titleXml", "name": "npg:titleXml", "objid": 6935, "size": 1, "realsize": 0}, {"qname": "npg:treeDepth", "name": "npg:treeDepth", "objid": 6936, "size": 1, "realsize": 0}, {"qname": "npg:type", "name": "npg:type", "objid": 6865, "size": 1, "realsize": 0}, {"qname": "npg:volume", "name": "npg:volume", "objid": 6937, "size": 1, "realsize": 0}, {"qname": "npg:volumeEnd", "name": "npg:volumeEnd", "objid": 6938, "size": 1, "realsize": 0}, {"qname": "npg:volumeStart", "name": "npg:volumeStart", "objid": 6939, "size": 1, "realsize": 0}, {"qname": "npg:webpage", "name": "npg:webpage", "objid": 6997, "size": 1, "realsize": 0}, {"qname": "npg:xmlId", "name": "npg:xmlId", "objid": 6940, "size": 1, "realsize": 0}, {"qname": "npg:year", "name": "npg:year", "objid": 6941, "size": 1, "realsize": 0}, {"qname": "npg:yearMonth", "name": "npg:yearMonth", "objid": 6942, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "npg:assetFolderName", "name": "npg:assetFolderName", "objid": 6866, "size": 1, "realsize": 0}, {"qname": "npg:assetVersion", "name": "npg:assetVersion", "objid": 6867, "size": 1, "realsize": 0}, {"qname": "npg:baseUriTemplate", "name": "npg:baseUriTemplate", "objid": 6868, "size": 1, "realsize": 0}, {"qname": "npg:body", "name": "npg:body", "objid": 6869, "size": 1, "realsize": 0}, {"qname": "npg:bodyXml", "name": "npg:bodyXml", "objid": 6870, "size": 1, "realsize": 0}, {"qname": "npg:caption", "name": "npg:caption", "objid": 6871, "size": 1, "realsize": 0}, {"qname": "npg:captionXml", "name": "npg:captionXml", "objid": 6872, "size": 1, "realsize": 0}, {"qname": "npg:citation", "name": "npg:citation", "objid": 6873, "size": 1, "realsize": 0}, {"qname": "npg:citationData", "name": "npg:citationData", "objid": 6874, "size": 1, "realsize": 0}, {"qname": "npg:citationXml", "name": "npg:citationXml", "objid": 6875, "size": 1, "realsize": 0}, {"qname": "npg:class", "name": "npg:class", "objid": 6858, "size": 1, "realsize": 0}, {"qname": "npg:code", "name": "npg:code", "objid": 6876, "size": 1, "realsize": 0}, {"qname": "npg:contributorList", "name": "npg:contributorList", "objid": 6943, "size": 1, "realsize": 0}, {"qname": "npg:count", "name": "npg:count", "objid": 6944, "size": 1, "realsize": 0}, {"qname": "npg:coverDate", "name": "npg:coverDate", "objid": 6877, "size": 1, "realsize": 0}, {"qname": "npg:coverYear", "name": "npg:coverYear", "objid": 6878, "size": 1, "realsize": 0}, {"qname": "npg:coverYearMonth", "name": "npg:coverYearMonth", "objid": 6879, "size": 1, "realsize": 0}, {"qname": "npg:credit", "name": "npg:credit", "objid": 6880, "size": 1, "realsize": 0}, {"qname": "npg:date", "name": "npg:date", "objid": 6881, "size": 1, "realsize": 0}, {"qname": "npg:dateEnd", "name": "npg:dateEnd", "objid": 6882, "size": 1, "realsize": 0}, {"qname": "npg:dateStart", "name": "npg:dateStart", "objid": 6883, "size": 1, "realsize": 0}, {"qname": "npg:dateTime", "name": "npg:dateTime", "objid": 6884, "size": 1, "realsize": 0}, {"qname": "npg:datetime", "name": "npg:datetime", "objid": 6859, "size": 1, "realsize": 0}, {"qname": "npg:doi", "name": "npg:doi", "objid": 6885, "size": 1, "realsize": 0}, {"qname": "npg:doiLink", "name": "npg:doiLink", "objid": 6945, "size": 1, "realsize": 0}, {"qname": "npg:eissn", "name": "npg:eissn", "objid": 6886, "size": 1, "realsize": 0}, {"qname": "npg:example", "name": "npg:example", "objid": 6860, "size": 1, "realsize": 0}, {"qname": "npg:familyName", "name": "npg:familyName", "objid": 6887, "size": 1, "realsize": 0}, {"qname": "npg:figureList", "name": "npg:figureList", "objid": 6946, "size": 1, "realsize": 0}, {"qname": "npg:fileExtension", "name": "npg:fileExtension", "objid": 6888, "size": 1, "realsize": 0}, {"qname": "npg:filename", "name": "npg:filename", "objid": 6889, "size": 1, "realsize": 0}, {"qname": "npg:filesize", "name": "npg:filesize", "objid": 6890, "size": 1, "realsize": 0}, {"qname": "npg:givenName", "name": "npg:givenName", "objid": 6891, "size": 1, "realsize": 0}, {"qname": "npg:graph", "name": "npg:graph", "objid": 6861, "size": 1, "realsize": 0}, {"qname": "npg:hasAbstract", "name": "npg:hasAbstract", "objid": 6947, "size": 1, "realsize": 0}, {"qname": "npg:hasArticle", "name": "npg:hasArticle", "objid": 6948, "size": 1, "realsize": 0}, {"qname": "npg:hasArticleType", "name": "npg:hasArticleType", "objid": 6949, "size": 6, "realsize": 1, "children": [{"qname": "npg:hasPrimaryArticleType", "name": "npg:hasPrimaryArticleType", "objid": 6970, "size": 1, "realsize": 0}]}, {"qname": "npg:hasAsset", "name": "npg:hasAsset", "objid": 6950, "size": 1, "realsize": 0}, {"qname": "npg:hasCollection", "name": "npg:hasCollection", "objid": 6953, "size": 1, "realsize": 0}, {"qname": "npg:hasContributor", "name": "npg:hasContributor", "objid": 6954, "size": 6, "realsize": 1, "children": [{"qname": "npg:hasCorrespondingContributor", "name": "npg:hasCorrespondingContributor", "objid": 6955, "size": 1, "realsize": 0}]}, {"qname": "npg:hasExternalArticle", "name": "npg:hasExternalArticle", "objid": 6957, "size": 1, "realsize": 0}, {"qname": "npg:hasExternalContributor", "name": "npg:hasExternalContributor", "objid": 6958, "size": 1, "realsize": 0}, {"qname": "npg:hasFigure", "name": "npg:hasFigure", "objid": 6959, "size": 1, "realsize": 0}, {"qname": "npg:hasGraph", "name": "npg:hasGraph", "objid": 6960, "size": 1, "realsize": 0}, {"qname": "npg:hasIllustration", "name": "npg:hasIllustration", "objid": 6961, "size": 1, "realsize": 0}, {"qname": "npg:hasImage", "name": "npg:hasImage", "objid": 6962, "size": 1, "realsize": 0}, {"qname": "npg:hasImageAsset", "name": "npg:hasImageAsset", "objid": 6963, "size": 1, "realsize": 0}, {"qname": "npg:hasIssue", "name": "npg:hasIssue", "objid": 6964, "size": 8, "realsize": 3, "children": [{"qname": "npg:hasCurrentIssue", "name": "npg:hasCurrentIssue", "objid": 6956, "size": 1, "realsize": 0}, {"qname": "npg:hasNextIssue", "name": "npg:hasNextIssue", "objid": 6967, "size": 1, "realsize": 0}, {"qname": "npg:hasPreviousIssue", "name": "npg:hasPreviousIssue", "objid": 6969, "size": 1, "realsize": 0}]}, {"qname": "npg:hasItem", "name": "npg:hasItem", "objid": 6965, "size": 1, "realsize": 0}, {"qname": "npg:hasPdfAsset", "name": "npg:hasPdfAsset", "objid": 6968, "size": 1, "realsize": 0}, {"qname": "npg:hasPublication", "name": "npg:hasPublication", "objid": 6971, "size": 1, "realsize": 0}, {"qname": "npg:hasPublishEvent", "name": "npg:hasPublishEvent", "objid": 6972, "size": 1, "realsize": 0}, {"qname": "npg:hasPublishState", "name": "npg:hasPublishState", "objid": 6973, "size": 1, "realsize": 0}, {"qname": "npg:hasPublisher", "name": "npg:hasPublisher", "objid": 6974, "size": 1, "realsize": 0}, {"qname": "npg:hasReviewEvent", "name": "npg:hasReviewEvent", "objid": 6975, "size": 1, "realsize": 0}, {"qname": "npg:hasReviewState", "name": "npg:hasReviewState", "objid": 6976, "size": 1, "realsize": 0}, {"qname": "npg:hasRoot", "name": "npg:hasRoot", "objid": 6977, "size": 1, "realsize": 0}, {"qname": "npg:hasSection", "name": "npg:hasSection", "objid": 6978, "size": 1, "realsize": 0}, {"qname": "npg:hasSerial", "name": "npg:hasSerial", "objid": 6979, "size": 7, "realsize": 2, "children": [{"qname": "npg:hasBlog", "name": "npg:hasBlog", "objid": 6951, "size": 1, "realsize": 0}, {"qname": "npg:hasJournal", "name": "npg:hasJournal", "objid": 6966, "size": 1, "realsize": 0}]}, {"qname": "npg:hasSubject", "name": "npg:hasSubject", "objid": 6980, "size": 6, "realsize": 1, "children": [{"qname": "npg:hasBroaderSubject", "name": "npg:hasBroaderSubject", "objid": 6952, "size": 1, "realsize": 0}]}, {"qname": "npg:hasSummary", "name": "npg:hasSummary", "objid": 6981, "size": 1, "realsize": 0}, {"qname": "npg:hasSummaryType", "name": "npg:hasSummaryType", "objid": 6982, "size": 1, "realsize": 0}, {"qname": "npg:hasWebsite", "name": "npg:hasWebsite", "objid": 6983, "size": 1, "realsize": 0}, {"qname": "npg:hasXmlAsset", "name": "npg:hasXmlAsset", "objid": 6984, "size": 1, "realsize": 0}, {"qname": "npg:hash", "name": "npg:hash", "objid": 6892, "size": 1, "realsize": 0}, {"qname": "npg:id", "name": "npg:id", "objid": 6893, "size": 1, "realsize": 0}, {"qname": "npg:idHash", "name": "npg:idHash", "objid": 6894, "size": 1, "realsize": 0}, {"qname": "npg:imageList", "name": "npg:imageList", "objid": 6985, "size": 1, "realsize": 0}, {"qname": "npg:isAssetOf", "name": "npg:isAssetOf", "objid": 6986, "size": 1, "realsize": 0}, {"qname": "npg:isCorresponding", "name": "npg:isCorresponding", "objid": 6895, "size": 1, "realsize": 0}, {"qname": "npg:isCurated", "name": "npg:isCurated", "objid": 6896, "size": 1, "realsize": 0}, {"qname": "npg:isEventWorkflow", "name": "npg:isEventWorkflow", "objid": 6897, "size": 1, "realsize": 0}, {"qname": "npg:isGroup", "name": "npg:isGroup", "objid": 6898, "size": 1, "realsize": 0}, {"qname": "npg:isIssueBased", "name": "npg:isIssueBased", "objid": 6899, "size": 1, "realsize": 0}, {"qname": "npg:isLeaf", "name": "npg:isLeaf", "objid": 6900, "size": 1, "realsize": 0}, {"qname": "npg:isNamedResource", "name": "npg:isNamedResource", "objid": 6862, "size": 1, "realsize": 0}, {"qname": "npg:isPrimaryArticleType", "name": "npg:isPrimaryArticleType", "objid": 6901, "size": 1, "realsize": 0}, {"qname": "npg:isPublishReady", "name": "npg:isPublishReady", "objid": 6902, "size": 1, "realsize": 0}, {"qname": "npg:isRepeatable", "name": "npg:isRepeatable", "objid": 6863, "size": 1, "realsize": 0}, {"qname": "npg:isRoot", "name": "npg:isRoot", "objid": 6903, "size": 1, "realsize": 0}, {"qname": "npg:isTestInstance", "name": "npg:isTestInstance", "objid": 6904, "size": 1, "realsize": 0}, {"qname": "npg:isVocabulary", "name": "npg:isVocabulary", "objid": 6864, "size": 1, "realsize": 0}, {"qname": "npg:issn", "name": "npg:issn", "objid": 6905, "size": 1, "realsize": 0}, {"qname": "npg:issue", "name": "npg:issue", "objid": 6906, "size": 1, "realsize": 0}, {"qname": "npg:issueEnd", "name": "npg:issueEnd", "objid": 6907, "size": 1, "realsize": 0}, {"qname": "npg:issueStart", "name": "npg:issueStart", "objid": 6908, "size": 1, "realsize": 0}, {"qname": "npg:itemList", "name": "npg:itemList", "objid": 6987, "size": 1, "realsize": 0}, {"qname": "npg:itemNumber", "name": "npg:itemNumber", "objid": 6909, "size": 1, "realsize": 0}, {"qname": "npg:itemReferenceList", "name": "npg:itemReferenceList", "objid": 6988, "size": 1, "realsize": 0}, {"qname": "npg:itemType", "name": "npg:itemType", "objid": 6989, "size": 1, "realsize": 0}, {"qname": "npg:mesh", "name": "npg:mesh", "objid": 6990, "size": 1, "realsize": 0}, {"qname": "npg:name", "name": "npg:name", "objid": 6910, "size": 1, "realsize": 0}, {"qname": "npg:namespace", "name": "npg:namespace", "objid": 6991, "size": 1, "realsize": 0}, {"qname": "npg:number", "name": "npg:number", "objid": 6911, "size": 1, "realsize": 0}, {"qname": "npg:orcid", "name": "npg:orcid", "objid": 6992, "size": 1, "realsize": 0}, {"qname": "npg:otherCode", "name": "npg:otherCode", "objid": 6912, "size": 1, "realsize": 0}, {"qname": "npg:pageEnd", "name": "npg:pageEnd", "objid": 6913, "size": 1, "realsize": 0}, {"qname": "npg:pageStart", "name": "npg:pageStart", "objid": 6914, "size": 1, "realsize": 0}, {"qname": "npg:pages", "name": "npg:pages", "objid": 6915, "size": 1, "realsize": 0}, {"qname": "npg:publicationDate", "name": "npg:publicationDate", "objid": 6916, "size": 1, "realsize": 0}, {"qname": "npg:publicationDateTime", "name": "npg:publicationDateTime", "objid": 6917, "size": 1, "realsize": 0}, {"qname": "npg:publicationEndYear", "name": "npg:publicationEndYear", "objid": 6918, "size": 1, "realsize": 0}, {"qname": "npg:publicationEndYearMonth", "name": "npg:publicationEndYearMonth", "objid": 6919, "size": 1, "realsize": 0}, {"qname": "npg:publicationName", "name": "npg:publicationName", "objid": 6920, "size": 1, "realsize": 0}, {"qname": "npg:publicationStartYear", "name": "npg:publicationStartYear", "objid": 6921, "size": 1, "realsize": 0}, {"qname": "npg:publicationStartYearMonth", "name": "npg:publicationStartYearMonth", "objid": 6922, "size": 1, "realsize": 0}, {"qname": "npg:publicationYear", "name": "npg:publicationYear", "objid": 6923, "size": 1, "realsize": 0}, {"qname": "npg:publicationYearMonth", "name": "npg:publicationYearMonth", "objid": 6924, "size": 1, "realsize": 0}, {"qname": "npg:relation", "name": "npg:relation", "objid": 6993, "size": 1, "realsize": 0}, {"qname": "npg:replacedBy", "name": "npg:replacedBy", "objid": 6994, "size": 1, "realsize": 0}, {"qname": "npg:replaces", "name": "npg:replaces", "objid": 6995, "size": 1, "realsize": 0}, {"qname": "npg:repository", "name": "npg:repository", "objid": 6996, "size": 1, "realsize": 0}, {"qname": "npg:repositoryId", "name": "npg:repositoryId", "objid": 6925, "size": 1, "realsize": 0}, {"qname": "npg:sectionLevel", "name": "npg:sectionLevel", "objid": 6926, "size": 1, "realsize": 0}, {"qname": "npg:shortTitle", "name": "npg:shortTitle", "objid": 6927, "size": 1, "realsize": 0}, {"qname": "npg:sortLetter", "name": "npg:sortLetter", "objid": 6928, "size": 1, "realsize": 0}, {"qname": "npg:sortNumber", "name": "npg:sortNumber", "objid": 6929, "size": 1, "realsize": 0}, {"qname": "npg:status", "name": "npg:status", "objid": 6930, "size": 1, "realsize": 0}, {"qname": "npg:subjectPath", "name": "npg:subjectPath", "objid": 6931, "size": 1, "realsize": 0}, {"qname": "npg:test", "name": "npg:test", "objid": 6932, "size": 1, "realsize": 0}, {"qname": "npg:timestamp", "name": "npg:timestamp", "objid": 6933, "size": 1, "realsize": 0}, {"qname": "npg:title", "name": "npg:title", "objid": 6934, "size": 1, "realsize": 0}, {"qname": "npg:titleXml", "name": "npg:titleXml", "objid": 6935, "size": 1, "realsize": 0}, {"qname": "npg:treeDepth", "name": "npg:treeDepth", "objid": 6936, "size": 1, "realsize": 0}, {"qname": "npg:type", "name": "npg:type", "objid": 6865, "size": 1, "realsize": 0}, {"qname": "npg:volume", "name": "npg:volume", "objid": 6937, "size": 1, "realsize": 0}, {"qname": "npg:volumeEnd", "name": "npg:volumeEnd", "objid": 6938, "size": 1, "realsize": 0}, {"qname": "npg:volumeStart", "name": "npg:volumeStart", "objid": 6939, "size": 1, "realsize": 0}, {"qname": "npg:webpage", "name": "npg:webpage", "objid": 6997, "size": 1, "realsize": 0}, {"qname": "npg:xmlId", "name": "npg:xmlId", "objid": 6940, "size": 1, "realsize": 0}, {"qname": "npg:year", "name": "npg:year", "objid": 6941, "size": 1, "realsize": 0}, {"qname": "npg:yearMonth", "name": "npg:yearMonth", "objid": 6942, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 141}};
+    var info = {"classes": {"6857": ["crm:E12_Production", "crm:E12_Production", "class-crme12_production", "", [], 1], "6808": ["npg:Abstract", "npg:Abstract", "class-npgabstract", "The :Abstract class represents a brief description of a scholarly work, usually author generated. Instances of :Abstract normally do not exist in isolation, but are linked to a :Document instance (of which they provide a summary).", [6819], 0], "6809": ["npg:Agent", "npg:Agent", "class-npgagent", "The :Agent class groups together all entities that can be the subject of an action. These can be single persons (:Person), or groups of people organised as a legal entity (:Organization).", [6853], 2], "6810": ["npg:AggregationEvent", "npg:AggregationEvent", "class-npgaggregationevent", "The :AggregationEvent class groups together all events related to the construction of a publication.", [6824], 1], "6811": ["npg:Article", "npg:Article", "class-npgarticle", "The :Article class represents a scholarly work normally published as an item of a serial publication. In particular, this concept refers to the abstract notion of an article, rather than any of its realisations after it becomes embodied via a physical medium.", [6823], 1], "6812": ["npg:ArticleType", "npg:ArticleType", "class-npgarticletype", "The :ArticleType class represents the various kinds of publication which can be used to index and group content published by Macmillan Science and Education. The instances of :ArticleType are organised hierarchically using the SKOS vocabulary.", [6854], 0], "6813": ["npg:Asset", "npg:Asset", "class-npgasset", "The :Asset class groups together all physical entities which can be stored in digital systems.", [6853], 2], "6814": ["npg:BinaryAsset", "npg:BinaryAsset", "class-npgbinaryasset", "The :BinaryAsset class represents the physical rendition of a generic binary object.", [6815], 0], "6815": ["npg:BlobAsset", "npg:BlobAsset", "class-npgblobasset", "The :BlobAsset class groups together all assets used to store blobs - i.e. documents, images, or other media objects - within digital systems.", [6813], 3], "6816": ["npg:Blog", "npg:Blog", "class-npgblog", "The :Blog class represents an informal serial publication.", [6848], 0], "6817": ["npg:BlogPost", "npg:BlogPost", "class-npgblogpost", "The :BlogPost class represents an informal work published as an item of a :Blog.", [6823], 0], "6818": ["npg:Collection", "npg:Collection", "class-npgcollection", "The :Collection class represents a group of documents which are published (or republished) as part of a new composite publication. Often these documents have been published elsewhere, but since they share a common theme or belong to an identifiable narrative it is of interest to publish them again…", [6823], 1], "6819": ["npg:Component", "npg:Component", "class-npgcomponent", "The :Component class groups together all individuals that normally come into existence as part of a :Document.", [6839], 5], "6820": ["npg:Concept", "npg:Concept", "class-npgconcept", "The :Concept class groups together all individuals which do not exist in the physical world (i.e. have no extension in spacetime).", [6853], 2], "6821": ["npg:Contributor", "npg:Contributor", "class-npgcontributor", "The :Contributor class represents a document component detailing a contributor (personal or corporate) to the work being published. This class is disjoint from the :Agent class. Hence a :Contributor instance can be described as the name used to refer to a person or organisation in the context of a…", [6819], 1], "6822": ["npg:Dataset", "npg:Dataset", "class-npgdataset", "The :Dataset class represents a collection of related sets of information modelled in a known way and stored in a computer system.", [6839], 2], "6823": ["npg:Document", "npg:Document", "class-npgdocument", "The :Document class groups together all publications which were created to be distributed and consumed as individual, self-contained entities.", [6839], 3], "6824": ["npg:Event", "npg:Event", "class-npgevent", "The :Event class groups together events of varying granularity. Events differ from :Concept entities because they have an extension in time; they differ from :Asset entities because they do not have an extension in space.", [6853], 2], "6825": ["npg:ExternalArticle", "npg:ExternalArticle", "class-npgexternalarticle", "The :ExternalArticle class represents an article which is externally published.", [6811], 0], "6826": ["npg:ExternalContributor", "npg:ExternalContributor", "class-npgexternalcontributor", "The :ExternalContributor class represents a contributor from an article which is externally published.", [6821], 0], "6827": ["npg:Figure", "npg:Figure", "class-npgfigure", "The :Figure class represents a numbered and captioned image within a publication. This image typically results as a direct outcome of the work described in the publication.", [6830], 0], "6828": ["npg:Graph", "npg:Graph", "class-npggraph", "The :Graph class represents a collection of related sets of information modelled in RDF and organized as a named graph.", [6822], 0], "6829": ["npg:Illustration", "npg:Illustration", "class-npgillustration", "The :Illustration class represents a numbered and captioned image within a publication. This image typically illustrates a point about the work described in the publication.", [6830], 0], "6830": ["npg:Image", "npg:Image", "class-npgimage", "The :Image class represents a graphical element within a publication.", [6819], 2], "6831": ["npg:ImageAsset", "npg:ImageAsset", "class-npgimageasset", "The :ImageAsset class represents the physical rendition of an image asset in an encoded format.", [6815], 0], "6832": ["npg:Issue", "npg:Issue", "class-npgissue", "The :Issue class represents an aggregate object which is published periodically as part of a :Serial and is normally composed by one or more articles. (See also :Collection.)", [6818], 0], "6833": ["npg:Item", "npg:Item", "class-npgitem", "The :Item class represents the state of a document after this has been added to a :Collection by someone, at a specific time, and within a specific sequence.", [6810], 0], "6834": ["npg:Journal", "npg:Journal", "class-npgjournal", "The :Journal class represents a scholarly serial publication, considered from both the scholarly and the commercial perspectives. Thus a journal is more than the sum of its publications (i.e. the set of all the :Issue instances it has published); it is an entity characterised by many properties,…", [6848], 0], "6835": ["npg:KnowledgeBase", "npg:KnowledgeBase", "class-npgknowledgebase", "The :KnowledgeBase class represents a collection of related sets of information modelled in RDF and consisting of various objects, e.g. one or more graphs, other RDF datasets etc.", [6822], 0], "6836": ["npg:Organization", "npg:Organization", "class-npgorganization", "The :Organization class represents an organised body of people normally having a legal status.", [6809], 1], "6837": ["npg:PdfAsset", "npg:PdfAsset", "class-npgpdfasset", "The :PdfAsset class represents the physical rendition of a document asset in PDF format.", [6815], 0], "6838": ["npg:Person", "npg:Person", "class-npgperson", "The :Person class represents a single person entity.", [6809], 0], "6839": ["npg:Publication", "npg:Publication", "class-npgpublication", "The :Publication class groups together all individuals (or part of) created as the result of the publishing process. Note that we are not referring here to the physical artefacts, but just their abstract counterparts.", [6820], 5], "6840": ["npg:PublicationEvent", "npg:PublicationEvent", "class-npgpublicationevent", "The :PublicationEvent class groups together events that happen within the publishing process, broadly conceived. For example, the submission of an article, or the acceptance of a paper.", [6824, 6857], 2], "6841": ["npg:PublicationState", "npg:PublicationState", "class-npgpublicationstate", "The :PublicationState class groups together publish-state and review-state individuals.", [6854], 2], "6842": ["npg:PublishEvent", "npg:PublishEvent", "class-npgpublishevent", "The :PublishEvent class represents events related to the publication of a document. This is intended in a strict sense, i.e. the time when a publication is made 'public'.", [6840], 0], "6843": ["npg:PublishState", "npg:PublishState", "class-npgpublishstate", "The :PublishState class provides a categorisation of the possible states a document may have after it has been published. For example, whether it’s an 'Advanced online publication' or an 'Issue publication'. This categorisation is implemented as a SKOS vocabulary.", [6841], 0], "6844": ["npg:Publisher", "npg:Publisher", "class-npgpublisher", "The :Publisher class represents organizations involved in the publishing business.", [6836], 0], "6845": ["npg:ReviewEvent", "npg:ReviewEvent", "class-npgreviewevent", "The :ReviewEvent class models events related to the reviewing of a document (before its publication). In order to differentiate these events further, the :ReviewState vocabulary is used.", [6840], 0], "6846": ["npg:ReviewState", "npg:ReviewState", "class-npgreviewstate", "The :ReviewState class provides a categorisation of the possible states a document may have as a result of a reviewing process. For example, whether it’s been 'Received' or 'Accepted'. This categorisation is implemented as a SKOS vocabulary.", [6841], 0], "6847": ["npg:Section", "npg:Section", "class-npgsection", "The :Section class represents a part of a document.", [6819], 0], "6848": ["npg:Serial", "npg:Serial", "class-npgserial", "The :Serial class represents publications which appear in a new edition on a regular schedule. For example, a journal, a magazine or a blog. The :PublishEvent class is used to provide more details about the time, place and other contextual information relevant to when a new edition gets published.", [6839], 2], "6849": ["npg:SeverityLevel", "npg:SeverityLevel", "class-npgseveritylevel", "The :SeverityLevel class represents a system status. The syslog standard (RFC 5424) for computer message logging is used to provide a reference set of states. This categorisation is implemented as a SKOS concept scheme.", [6854], 0], "6850": ["npg:Subject", "npg:Subject", "class-npgsubject", "The :Subject class represents a topic, field of study or research area which can be used to categorise the contents of a publication. The instances of :Subject are organised hierarchically using the SKOS vocabulary.", [6854], 0], "6851": ["npg:Summary", "npg:Summary", "class-npgsummary", "The :Summary class represents a brief description of a scholarly work, usually editorially generated.", [6819], 0], "6852": ["npg:SummaryType", "npg:SummaryType", "class-npgsummarytype", "The :SummaryType class represents an instance from a categorisation of types of :Summary. For example, 'Long Summary', 'Short Summary', etc. This categorisation is implemented as a SKOS concept scheme.", [6854], 0], "6853": ["npg:Thing", "npg:Thing", "class-npgthing", "The :Thing class groups together all individuals used by Macmillan Science and Education within the NPG publishing world.", [], 4], "6854": ["npg:Type", "npg:Type", "class-npgtype", "The :Type class groups together all domain-specific categorisations relevant to the NPG publishing world.", [6820], 5], "6855": ["npg:Website", "npg:Website", "class-npgwebsite", "The :Website class represents a site that maintains one or more pages on the Web.", [6839], 0], "6856": ["npg:XmlAsset", "npg:XmlAsset", "class-npgxmlasset", "The :XmlAsset class represents the physical rendition of a document asset in XML format.", [6813], 0]}, "properties": {"6866": ["npg:assetFolderName", "npg:assetFolderName", "prop-npgassetfoldername", "The :assetFolderName property specifies a folder name for file storage assets.", [], 0, [[6834, "npg:Journal"]], [[6998, "rdfs:Literal"]]], "6867": ["npg:assetVersion", "npg:assetVersion", "prop-npgassetversion", "The :assetVersion property specifies the version of an :Asset associated with a :PublishEvent.", [], 0, [[6813, "npg:Asset"]], [[6999, "rdfs:Literal"]]], "6868": ["npg:baseUriTemplate", "npg:baseUriTemplate", "prop-npgbaseuritemplate", "The :baseUriTemplate property specifies a string template for an asset base URI.", [], 0, [], [[7000, "rdfs:Literal"]]], "6869": ["npg:body", "npg:body", "prop-npgbody", "The :body property specifies the main body content of a publication as a string.", [], 0, [[6839, "npg:Publication"]], [[7001, "rdfs:Literal"]]], "6870": ["npg:bodyXml", "npg:bodyXml", "prop-npgbodyxml", "The :bodyXml property specifies the main body content of a publication as an XML string.", [], 0, [[6839, "npg:Publication"]], [[7002, "rdfs:Literal"]]], "6871": ["npg:caption", "npg:caption", "prop-npgcaption", "The :caption property specifies the caption of a figure or illustration as a string.", [], 0, [[6830, "npg:Image"]], [[7003, "rdfs:Literal"]]], "6872": ["npg:captionXml", "npg:captionXml", "prop-npgcaptionxml", "The :captionXml property specifies the caption of a figure or illustration as an XML string.", [], 0, [[6830, "npg:Image"]], [[7004, "rdfs:Literal"]]], "6873": ["npg:citation", "npg:citation", "prop-npgcitation", "The :citation property specifies the full citation of a publication as a single string for reference purposes.", [], 0, [[6839, "npg:Publication"]], [[7005, "rdfs:Literal"]]], "6874": ["npg:citationData", "npg:citationData", "prop-npgcitationdata", "The :citationData property specifies the full citation of a publication as a single string for machine use.", [], 0, [[6839, "npg:Publication"]], [[7006, "rdfs:Literal"]]], "6875": ["npg:citationXml", "npg:citationXml", "prop-npgcitationxml", "The :citationXML property specifies the full citation of a publication as a single string containing XML for user presentation.", [], 0, [[6839, "npg:Publication"]], [[7007, "rdfs:Literal"]]], "6858": ["npg:class", "npg:class", "prop-npgclass", "The :class property specifies the class a domain model refers to.", [], 0, [], []], "6876": ["npg:code", "npg:code", "prop-npgcode", "The :code property specifies an integer number representing an internal ID for an object.", [], 0, [[6854, "npg:Type"]], [[7008, "xsd:integer"]]], "6943": ["npg:contributorList", "npg:contributorList", "prop-npgcontributorlist", "The :contributorList property specifies an ordered list of contributors.", [], 0, [[6839, "npg:Publication"]], [[7074, "rdf:List"]]], "6944": ["npg:count", "npg:count", "prop-npgcount", "The :count property specifies a map which records the number of instances of an entity.", [], 0, [], []], "6877": ["npg:coverDate", "npg:coverDate", "prop-npgcoverdate", "The :coverDate property specifies the full date of a publication as it is displayed on its cover.", [], 0, [[6839, "npg:Publication"]], [[7009, "xsd:date"]]], "6878": ["npg:coverYear", "npg:coverYear", "prop-npgcoveryear", "The :coverDate property specifies the year date of a publication as it is displayed on its cover.", [], 0, [[6839, "npg:Publication"]], [[7010, "xsd:gYear"]]], "6879": ["npg:coverYearMonth", "npg:coverYearMonth", "prop-npgcoveryearmonth", "The :coverDate property specifies the year and month date of a publication as it is displayed on its cover.", [], 0, [[6839, "npg:Publication"]], [[7011, "xsd:gYearMonth"]]], "6880": ["npg:credit", "npg:credit", "prop-npgcredit", "The :credit property specifies the photographer, illustrator, or copyright holder for an image in a publication.", [], 0, [[6830, "npg:Image"]], [[7012, "rdfs:Literal"]]], "6881": ["npg:date", "npg:date", "prop-npgdate", "The :date property specifies the full date of an event as a string.", [], 0, [[6824, "npg:Event"]], [[7013, "xsd:date"]]], "6882": ["npg:dateEnd", "npg:dateEnd", "prop-npgdateend", "The :dateEnd property specifies the end date for a serial publication. Note that this date relates to the publisher holdings which may not be the same as the actual publication end date.", [], 0, [[6848, "npg:Serial"]], [[7014, "rdfs:Literal"]]], "6883": ["npg:dateStart", "npg:dateStart", "prop-npgdatestart", "The :dateStart property specifies the start date for a serial publication. Note that this date relates to the publisher holdings which may not be the same as the actual publication start date.", [], 0, [[6848, "npg:Serial"]], [[7015, "rdfs:Literal"]]], "6884": ["npg:dateTime", "npg:dateTime", "prop-npgdatetime", "The :dateTime property specifies the full date of an event as a string, including a time component.", [], 0, [[6824, "npg:Event"]], [[7016, "xsd:dateTime"]]], "6859": ["npg:datetime", "npg:datetime", "prop-npgdatetime-2", "The :datetime property specifies a system-generated datetime for an entity.", [], 0, [], []], "6885": ["npg:doi", "npg:doi", "prop-npgdoi", "The :doi property specifies a DOI number for a publication.", [], 0, [[6839, "npg:Publication"]], [[7017, "rdfs:Literal"]]], "6945": ["npg:doiLink", "npg:doiLink", "prop-npgdoilink", "The :doiLink property relates a publication to the URI minted from the DOI.", [], 0, [[6839, "npg:Publication"]], []], "6886": ["npg:eissn", "npg:eissn", "prop-npgeissn", "The :eissn property specifies an E-ISSN number for a serial.", [], 0, [[6848, "npg:Serial"]], [[7018, "rdfs:Literal"]]], "6860": ["npg:example", "npg:example", "prop-npgexample", "The :example property specifies an example of an entity.", [], 0, [], []], "6887": ["npg:familyName", "npg:familyName", "prop-npgfamilyname", "The :familyName property specifies the family name of a person.", [], 0, [[6821, "npg:Contributor"]], [[7019, "rdfs:Literal"]]], "6946": ["npg:figureList", "npg:figureList", "prop-npgfigurelist", "The :figureList property specifies an ordered list of figures for a publication.", [], 0, [[6839, "npg:Publication"]], [[7075, "rdf:List"]]], "6888": ["npg:fileExtension", "npg:fileExtension", "prop-npgfileextension", "The :fileExtension property specifies the extension part of the filename of an asset.", [], 0, [[6813, "npg:Asset"]], [[7020, "rdfs:Literal"]]], "6889": ["npg:filename", "npg:filename", "prop-npgfilename", "The :filename property specifies the filename of an asset.", [], 0, [[6813, "npg:Asset"]], [[7021, "rdfs:Literal"]]], "6890": ["npg:filesize", "npg:filesize", "prop-npgfilesize", "The :filesize property specifies an integer value for the size (in bytes) of an asset.", [], 0, [[6813, "npg:Asset"]], [[7022, "rdfs:Literal"]]], "6891": ["npg:givenName", "npg:givenName", "prop-npggivenname", "The :givenName property specifies the given name of a person.", [], 0, [[6821, "npg:Contributor"]], [[7023, "rdfs:Literal"]]], "6861": ["npg:graph", "npg:graph", "prop-npggraph", "The :graph property specifies the full URI of any graph.", [], 0, [], []], "6947": ["npg:hasAbstract", "npg:hasAbstract", "prop-npghasabstract", "The :hasAbstract property relates an article to the abstract for an article.", [], 0, [[6811, "npg:Article"]], [[6808, "npg:Abstract"]]], "6948": ["npg:hasArticle", "npg:hasArticle", "prop-npghasarticle", "The :hasArticle property relates a publication-event to an article.", [], 0, [[6840, "npg:PublicationEvent"]], [[6811, "npg:Article"]]], "6949": ["npg:hasArticleType", "npg:hasArticleType", "prop-npghasarticletype", "The :hasArticleType relates an article to an article-type.", [], 1, [[6811, "npg:Article"]], [[6812, "npg:ArticleType"]]], "6950": ["npg:hasAsset", "npg:hasAsset", "prop-npghasasset", "The :hasAsset property relates a publication to an asset.", [], 0, [[6839, "npg:Publication"]], [[6813, "npg:Asset"]]], "6951": ["npg:hasBlog", "npg:hasBlog", "prop-npghasblog", "The :hasBlog property relates a serial to a blog associated with it.", [6979], 0, [], [[6816, "npg:Blog"]]], "6952": ["npg:hasBroaderSubject", "npg:hasBroaderSubject", "prop-npghasbroadersubject", "The :hasBroaderSubject property relates a publication to a broader subject term than it is actually classified with.", [6980], 0, [[6839, "npg:Publication"]], [[6850, "npg:Subject"]]], "6953": ["npg:hasCollection", "npg:hasCollection", "prop-npghascollection", "The :hasCollection property relates a publication-event to a collection.", [], 0, [[6840, "npg:PublicationEvent"]], [[6818, "npg:Collection"]]], "6954": ["npg:hasContributor", "npg:hasContributor", "prop-npghascontributor", "The :hasContributor property relates a publication to a string containing the name of one of the authors of that publication.", [], 1, [[6823, "npg:Document"]], [[6821, "npg:Contributor"]]], "6955": ["npg:hasCorrespondingContributor", "npg:hasCorrespondingContributor", "prop-npghascorrespondingcontributor", "The :hasCorrespondingContributor property relates an article to the name of its corresponding author.", [6954], 0, [[6811, "npg:Article"]], [[6821, "npg:Contributor"]]], "6956": ["npg:hasCurrentIssue", "npg:hasCurrentIssue", "prop-npghascurrentissue", "The :hasCurrentIssue property relates a publication to the current issue.", [6964], 0, [[6839, "npg:Publication"]], [[6832, "npg:Issue"]]], "6957": ["npg:hasExternalArticle", "npg:hasExternalArticle", "prop-npghasexternalarticle", "The :hasExternalArticle property relates an article to an external article.", [], 0, [[6811, "npg:Article"]], [[6825, "npg:ExternalArticle"]]], "6958": ["npg:hasExternalContributor", "npg:hasExternalContributor", "prop-npghasexternalcontributor", "The :hasExternalArticle property relates an article to an external contributor.", [], 0, [[6811, "npg:Article"]], [[6826, "npg:ExternalContributor"]]], "6959": ["npg:hasFigure", "npg:hasFigure", "prop-npghasfigure", "The :hasFigure property relates a publication to a figure.", [], 0, [[6839, "npg:Publication"]], [[6827, "npg:Figure"]]], "6960": ["npg:hasGraph", "npg:hasGraph", "prop-npghasgraph", "The :hasGraph property relates an entity to the RDF named graph associated with it.", [], 0, [], [[6828, "npg:Graph"]]], "6961": ["npg:hasIllustration", "npg:hasIllustration", "prop-npghasillustration", "The :hasIllustration property relates a publication to an illustration.", [], 0, [[6839, "npg:Publication"]], [[6829, "npg:Illustration"]]], "6962": ["npg:hasImage", "npg:hasImage", "prop-npghasimage", "The :hasImage property relates a publication to an image.", [], 0, [[6839, "npg:Publication"]], [[6830, "npg:Image"]]], "6963": ["npg:hasImageAsset", "npg:hasImageAsset", "prop-npghasimageasset", "The :hasImageAsset property relates an image to an image-asset.", [], 0, [[6830, "npg:Image"]], [[6831, "npg:ImageAsset"]]], "6964": ["npg:hasIssue", "npg:hasIssue", "prop-npghasissue", "The :hasIssue property relates a publication-event to an issue.", [], 3, [[6840, "npg:PublicationEvent"]], [[6832, "npg:Issue"]]], "6965": ["npg:hasItem", "npg:hasItem", "prop-npghasitem", "The :hasItem property relates a publication to an item.", [], 0, [[6839, "npg:Publication"]], [[6833, "npg:Item"]]], "6966": ["npg:hasJournal", "npg:hasJournal", "prop-npghasjournal", "The :hasJournal property relates a publication to a journal.", [6979], 0, [], [[6834, "npg:Journal"]]], "6967": ["npg:hasNextIssue", "npg:hasNextIssue", "prop-npghasnextissue", "The :hasNextIssue property relates a publication to the next issue.", [6964], 0, [[6839, "npg:Publication"]], [[6832, "npg:Issue"]]], "6968": ["npg:hasPdfAsset", "npg:hasPdfAsset", "prop-npghaspdfasset", "The :hasPdfAsset property relates a publication to a pdf-asset.", [], 0, [[6839, "npg:Publication"]], [[6837, "npg:PdfAsset"]]], "6969": ["npg:hasPreviousIssue", "npg:hasPreviousIssue", "prop-npghaspreviousissue", "The :hasPreviousIssue property relates a publication to the previous issue.", [6964], 0, [[6839, "npg:Publication"]], [[6832, "npg:Issue"]]], "6970": ["npg:hasPrimaryArticleType", "npg:hasPrimaryArticleType", "prop-npghasprimaryarticletype", "The :hasPrimaryArticleType property relates an article to an article-type that can be used for grouping purposes.", [6949], 0, [[6811, "npg:Article"]], [[6812, "npg:ArticleType"]]], "6971": ["npg:hasPublication", "npg:hasPublication", "prop-npghaspublication", "The :hasPublication property relates a publication-event to a publication.", [], 0, [[6840, "npg:PublicationEvent"]], [[6839, "npg:Publication"]]], "6972": ["npg:hasPublishEvent", "npg:hasPublishEvent", "prop-npghaspublishevent", "The :hasPublishEvent property relates a publication to a publish-event that describes some recognized change in the status of a publication's publish history.", [], 0, [[6839, "npg:Publication"]], [[6842, "npg:PublishEvent"]]], "6973": ["npg:hasPublishState", "npg:hasPublishState", "prop-npghaspublishstate", "The :hasPublishState property relates a publish-event to a publish-state that describes some recognized change in the status of a publication's publish history.", [], 0, [[6842, "npg:PublishEvent"]], [[6843, "npg:PublishState"]]], "6974": ["npg:hasPublisher", "npg:hasPublisher", "prop-npghaspublisher", "The :hasPublisher property relates a publication to the organization that publishes it.", [], 0, [[6839, "npg:Publication"]], [[6844, "npg:Publisher"]]], "6975": ["npg:hasReviewEvent", "npg:hasReviewEvent", "prop-npghasreviewevent", "The :hasReviewEvent property relates a publication to a review-event that describes some recognized change in the status of a publication's review history.", [], 0, [[6839, "npg:Publication"]], [[6845, "npg:ReviewEvent"]]], "6976": ["npg:hasReviewState", "npg:hasReviewState", "prop-npghasreviewstate", "The :hasReviewState property relates a review-event to a review-state that describes some recognized change in the status of a publication's review history.", [], 0, [[6845, "npg:ReviewEvent"]], [[6846, "npg:ReviewState"]]], "6977": ["npg:hasRoot", "npg:hasRoot", "prop-npghasroot", "The :hasRoot property relates a :Type instance to a toplevel :Type instance within the same domain model.", [], 0, [[6854, "npg:Type"]], [[6854, "npg:Type"]]], "6978": ["npg:hasSection", "npg:hasSection", "prop-npghassection", "The :hasSection property relates an item to a section component.", [], 0, [[6833, "npg:Item"]], [[6847, "npg:Section"]]], "6979": ["npg:hasSerial", "npg:hasSerial", "prop-npghasserial", "The :hasSerial property relates a publication to a serial.", [], 2, [[6839, "npg:Publication"]], [[6848, "npg:Serial"]]], "6980": ["npg:hasSubject", "npg:hasSubject", "prop-npghassubject", "The :hasSubject property relates a publication to a subject term which describes one of the main topics the publication is about.", [], 1, [[6839, "npg:Publication"]], [[6850, "npg:Subject"]]], "6981": ["npg:hasSummary", "npg:hasSummary", "prop-npghassummary", "The :hasSummary property relates an article to an article summary.", [], 0, [[6811, "npg:Article"]], [[6851, "npg:Summary"]]], "6982": ["npg:hasSummaryType", "npg:hasSummaryType", "prop-npghassummarytype", "The :hasSummaryType property relates a summary to a summary-type classification.", [], 0, [[6851, "npg:Summary"]], [[6852, "npg:SummaryType"]]], "6983": ["npg:hasWebsite", "npg:hasWebsite", "prop-npghaswebsite", "The :hasWebsite property relates a publication to a website.", [], 0, [[6839, "npg:Publication"]], [[6855, "npg:Website"]]], "6984": ["npg:hasXmlAsset", "npg:hasXmlAsset", "prop-npghasxmlasset", "The :hasXmlAsset property relates a publication to an xml-asset.", [], 0, [[6839, "npg:Publication"]], [[6856, "npg:XmlAsset"]]], "6892": ["npg:hash", "npg:hash", "prop-npghash", "The :hash property specifies a hash value over an entity URI used as a data integrity check.", [], 0, [], [[7024, "rdfs:Literal"]]], "6893": ["npg:id", "npg:id", "prop-npgid", "The :id property provides a unique ID for a thing.", [], 0, [], [[7025, "rdfs:Literal"]]], "6894": ["npg:idHash", "npg:idHash", "prop-npgidhash", "The :idHash property specifies a string hash value for an ID.", [], 0, [], [[7026, "rdfs:Literal"]]], "6985": ["npg:imageList", "npg:imageList", "prop-npgimagelist", "The :imageList property specifies an ordered list of images for a publication.", [], 0, [[6839, "npg:Publication"]], [[7076, "rdf:List"]]], "6986": ["npg:isAssetOf", "npg:isAssetOf", "prop-npgisassetof", "The :isAssetOf property relates an asset to the publication it represents.", [], 0, [[6813, "npg:Asset"]], [[6839, "npg:Publication"]]], "6895": ["npg:isCorresponding", "npg:isCorresponding", "prop-npgiscorresponding", "The :isCorresponding property marks whether a contributor is a corresponding author.", [], 0, [[6821, "npg:Contributor"]], [[7027, "xsd:boolean"]]], "6896": ["npg:isCurated", "npg:isCurated", "prop-npgiscurated", "The :isCurated property marks whether an image is editiorially managed.", [], 0, [[6830, "npg:Image"]], [[7028, "xsd:boolean"]]], "6897": ["npg:isEventWorkflow", "npg:isEventWorkflow", "prop-npgiseventworkflow", "The :isEventWorkflow property marks whether a publication is in the new metadata-based (event) workflow.", [], 0, [[6839, "npg:Publication"]], [[7029, "xsd:boolean"]]], "6898": ["npg:isGroup", "npg:isGroup", "prop-npgisgroup", "The :isGroup property marks whether a contributor name refers to a collective agent, i.e. a group of people or an institution.", [], 0, [[6821, "npg:Contributor"]], [[7030, "xsd:boolean"]]], "6899": ["npg:isIssueBased", "npg:isIssueBased", "prop-npgisissuebased", "The :isIssueBased property marks whether a journal publishes issues.", [], 0, [[6834, "npg:Journal"]], [[7031, "xsd:boolean"]]], "6900": ["npg:isLeaf", "npg:isLeaf", "prop-npgisleaf", "The :isLeaf property marks whether a SKOS concept is a leaf SKOS concept.", [], 0, [[6854, "npg:Type"]], [[7032, "xsd:boolean"]]], "6862": ["npg:isNamedResource", "npg:isNamedResource", "prop-npgisnamedresource", "The :isNamedResource property marks whether an object resource is named or is unnamed (i.e. a blank node).", [], 0, [], []], "6901": ["npg:isPrimaryArticleType", "npg:isPrimaryArticleType", "prop-npgisprimaryarticletype", "The :isPrimaryArticleType property marks whether an article-type can be used for grouping purposes.", [], 0, [[6812, "npg:ArticleType"]], [[7033, "xsd:boolean"]]], "6902": ["npg:isPublishReady", "npg:isPublishReady", "prop-npgispublishready", "The :isPublishReady property marks whether a type is ready for publishing.", [], 0, [[6854, "npg:Type"]], [[7034, "xsd:boolean"]]], "6863": ["npg:isRepeatable", "npg:isRepeatable", "prop-npgisrepeatable", "The :isRepeatable property marks whether a property can be repeated.", [], 0, [], []], "6903": ["npg:isRoot", "npg:isRoot", "prop-npgisroot", "The :isRoot property marks whether a SKOS concept is a SKOS top concept.", [], 0, [[6854, "npg:Type"]], [[7035, "xsd:boolean"]]], "6904": ["npg:isTestInstance", "npg:isTestInstance", "prop-npgistestinstance", "The :isTestInstance property marks whether a resource is to be used for test purposes only.", [], 0, [], [[7036, "xsd:boolean"]]], "6864": ["npg:isVocabulary", "npg:isVocabulary", "prop-npgisvocabulary", "The :isVocabulary property marks whether a class is used for a controlled vocabulary.", [], 0, [], []], "6905": ["npg:issn", "npg:issn", "prop-npgissn", "The :issn property specifies an ISSN number for a serial.", [], 0, [[6848, "npg:Serial"]], [[7037, "rdfs:Literal"]]], "6906": ["npg:issue", "npg:issue", "prop-npgissue", "The :issue property specifies an issue label for a journal.", [], 0, [[6834, "npg:Journal"]], [[7038, "rdfs:Literal"]]], "6907": ["npg:issueEnd", "npg:issueEnd", "prop-npgissueend", "The :issueEnd property specifies the end issue for a serial publication. Note that this :issueEnd property relates to the publisher holdings which may not be the same as the actual publication issue end.", [], 0, [[6848, "npg:Serial"]], [[7039, "rdfs:Literal"]]], "6908": ["npg:issueStart", "npg:issueStart", "prop-npgissuestart", "The :issueStart property specifies the start issue for a serial publication. Note that this :issueStart property relates to the publisher holdings which may not be the same as the actual publication issue start.", [], 0, [[6848, "npg:Serial"]], [[7040, "rdfs:Literal"]]], "6987": ["npg:itemList", "npg:itemList", "prop-npgitemlist", "The :itemList property specifies an ordered list of items.", [], 0, [[6818, "npg:Collection"]], [[7077, "rdf:List"]]], "6909": ["npg:itemNumber", "npg:itemNumber", "prop-npgitemnumber", "The :itemNumber property specifies the number of an item within a collection.", [], 0, [[6833, "npg:Item"]], [[7041, "xsd:integer"]]], "6988": ["npg:itemReferenceList", "npg:itemReferenceList", "prop-npgitemreferencelist", "The :itemReferenceList property specifies an ordered list of item references.", [], 0, [[6818, "npg:Collection"]], [[7078, "rdf:List"]]], "6989": ["npg:itemType", "npg:itemType", "prop-npgitemtype", "The :itemType property specifies the type of an item.", [], 0, [[6833, "npg:Item"]], []], "6990": ["npg:mesh", "npg:mesh", "prop-npgmesh", "The :mesh property relates a concept to a Medical Subject Heading (MeSH) term as a resource.", [], 0, [[6820, "npg:Concept"]], []], "6910": ["npg:name", "npg:name", "prop-npgname", "The :name property specifies the full name for a thing.", [], 0, [[6821, "npg:Contributor"]], [[7042, "rdfs:Literal"]]], "6991": ["npg:namespace", "npg:namespace", "prop-npgnamespace", "The :namespace property provides the RDF namespace used in creating instances of a class.", [], 0, [[7079, "owl:Class"]], []], "6911": ["npg:number", "npg:number", "prop-npgnumber", "The :number property specifies a sequence number for a component such as a figure.", [], 0, [[6819, "npg:Component"]], [[7043, "xsd:integer"]]], "6992": ["npg:orcid", "npg:orcid", "prop-npgorcid", "The :orcid property relates a publication to an ORCID record.", [], 0, [[6839, "npg:Publication"]], []], "6912": ["npg:otherCode", "npg:otherCode", "prop-npgothercode", "The :otherCode property specifies a number or string used by external applications as an ID for an entity.", [], 0, [[6854, "npg:Type"]], [[7044, "rdfs:Literal"]]], "6913": ["npg:pageEnd", "npg:pageEnd", "prop-npgpageend", "The :pageEnd property specifies an ending page number for a document.", [], 0, [[6823, "npg:Document"]], [[7045, "rdfs:Literal"]]], "6914": ["npg:pageStart", "npg:pageStart", "prop-npgpagestart", "The :pageStart property specifies a starting page number for a document.", [], 0, [[6823, "npg:Document"]], [[7046, "rdfs:Literal"]]], "6915": ["npg:pages", "npg:pages", "prop-npgpages", "The :pages property specifies a page range numbering for a document.", [], 0, [[6823, "npg:Document"]], [[7047, "rdfs:Literal"]]], "6916": ["npg:publicationDate", "npg:publicationDate", "prop-npgpublicationdate", "The :publicationDate property specifies the full date of a publication as a string.", [], 0, [[6839, "npg:Publication"]], [[7048, "xsd:date"]]], "6917": ["npg:publicationDateTime", "npg:publicationDateTime", "prop-npgpublicationdatetime", "The :publicationDateTime property specifies the full date of a publication as a string, including the time of publication.", [], 0, [[6839, "npg:Publication"]], [[7049, "xsd:dateTime"]]], "6918": ["npg:publicationEndYear", "npg:publicationEndYear", "prop-npgpublicationendyear", "The :publicationEndYear property specifies the year date of a publication's end as a string. Note that this date relates to the publisher holdings which may not be the same as the actual publication end date.", [], 0, [[6839, "npg:Publication"]], [[7050, "xsd:gYear"]]], "6919": ["npg:publicationEndYearMonth", "npg:publicationEndYearMonth", "prop-npgpublicationendyearmonth", "The :publicationEndYearMonth property specifies the year and month date of a publication's end as a string. Note that this date relates to the publisher holdings which may not be the same as the actual publication end date.", [], 0, [[6839, "npg:Publication"]], [[7051, "xsd:gYearMonth"]]], "6920": ["npg:publicationName", "npg:publicationName", "prop-npgpublicationname", "The :publicationName property specifies a string name for an external publication.", [], 0, [[6839, "npg:Publication"]], [[7052, "rdfs:Literal"]]], "6921": ["npg:publicationStartYear", "npg:publicationStartYear", "prop-npgpublicationstartyear", "The :publicationStartYear property specifies the year date of a publication's start as a string. Note that this date relates to the publisher holdings which may not be the same as the actual publication start date.", [], 0, [[6839, "npg:Publication"]], [[7053, "xsd:gYear"]]], "6922": ["npg:publicationStartYearMonth", "npg:publicationStartYearMonth", "prop-npgpublicationstartyearmonth", "The :publicationStartYearMonth property specifies the year and month date of a publication's start as a string. Note that this date relates to the publisher holdings which may not be the same as the actual publication start date.", [], 0, [[6839, "npg:Publication"]], [[7054, "xsd:gYearMonth"]]], "6923": ["npg:publicationYear", "npg:publicationYear", "prop-npgpublicationyear", "The :publicationYear property specifies the year date of a publication as a string.", [], 0, [[6839, "npg:Publication"]], [[7055, "xsd:gYear"]]], "6924": ["npg:publicationYearMonth", "npg:publicationYearMonth", "prop-npgpublicationyearmonth", "The :publicationYearMonth property specifies the year and month date of a publication as a string.", [], 0, [[6839, "npg:Publication"]], [[7056, "xsd:gYearMonth"]]], "6993": ["npg:relation", "npg:relation", "prop-npgrelation", "The :relation property relates a publication to a publication.", [], 0, [[6839, "npg:Publication"]], [[6839, "npg:Publication"]]], "6994": ["npg:replacedBy", "npg:replacedBy", "prop-npgreplacedby", "The :replacedBy property relates a publication to another publication that replaces it.", [], 0, [[6839, "npg:Publication"]], [[6839, "npg:Publication"]]], "6995": ["npg:replaces", "npg:replaces", "prop-npgreplaces", "The :replaces property relates a publication to another publication that it replaces.", [], 0, [[6839, "npg:Publication"]], [[6839, "npg:Publication"]]], "6996": ["npg:repository", "npg:repository", "prop-npgrepository", "The :repository property relates an asset to a storage repository.", [], 0, [[6813, "npg:Asset"]], []], "6925": ["npg:repositoryId", "npg:repositoryId", "prop-npgrepositoryid", "The :repositoryId property specifies a (local) repository ID for an asset.", [], 0, [[6813, "npg:Asset"]], [[7057, "rdfs:Literal"]]], "6926": ["npg:sectionLevel", "npg:sectionLevel", "prop-npgsectionlevel", "The :sectionLevel property specifies the level number of a section.", [], 0, [[6847, "npg:Section"]], [[7058, "xsd:integer"]]], "6927": ["npg:shortTitle", "npg:shortTitle", "prop-npgshorttitle", "The :shortTitle property specifies an abbreviated title for a publication.", [], 0, [[6839, "npg:Publication"]], [[7059, "rdfs:Literal"]]], "6928": ["npg:sortLetter", "npg:sortLetter", "prop-npgsortletter", "The :sortLetter property specifies the initial letter of an entity name to facilitate sort operations.", [], 0, [[6854, "npg:Type"]], [[7060, "rdfs:Literal"]]], "6929": ["npg:sortNumber", "npg:sortNumber", "prop-npgsortnumber", "The :sortLetter property specifies the sequence number of an entity to facilitate sort operations.", [], 0, [[6854, "npg:Type"]], [[7061, "xsd:integer"]]], "6930": ["npg:status", "npg:status", "prop-npgstatus", "The :status property specifies a status string for an ontology term.", [], 0, [], [[7062, "rdfs:Literal"]]], "6931": ["npg:subjectPath", "npg:subjectPath", "prop-npgsubjectpath", "The :subjectPath property specifies the position of a term within the subjects taxonomy by providing a path with the IDs of its successors.", [], 0, [[6834, "npg:Journal"]], [[7063, "rdfs:Literal"]]], "6932": ["npg:test", "npg:test", "prop-npgtest", "The :test property specifies a general string test property.", [], 0, [], []], "6933": ["npg:timestamp", "npg:timestamp", "prop-npgtimestamp", "The :timestamp property specifies a generic timestamp for an object.", [], 0, [], [[7064, "rdfs:Literal"]]], "6934": ["npg:title", "npg:title", "prop-npgtitle", "The :title property specifies a title to the main body content of a publication as a string.", [], 0, [[6839, "npg:Publication"]], [[7065, "rdfs:Literal"]]], "6935": ["npg:titleXml", "npg:titleXml", "prop-npgtitlexml", "The :titleXml property specifies a title to the main body content of a publication as an XML string.", [], 0, [[6839, "npg:Publication"]], [[7066, "rdfs:Literal"]]], "6936": ["npg:treeDepth", "npg:treeDepth", "prop-npgtreedepth", "The :treeDepth property specifies the depth of a term within a taxonomy tree.", [], 0, [[6854, "npg:Type"]], [[7067, "xsd:integer"]]], "6865": ["npg:type", "npg:type", "prop-npgtype", "The :type property specifies the local name of the graph namespace used for instances of a class.", [], 0, [], []], "6937": ["npg:volume", "npg:volume", "prop-npgvolume", "The :volume property specifies a volume label for a journal.", [], 0, [[6834, "npg:Journal"]], [[7068, "rdfs:Literal"]]], "6938": ["npg:volumeEnd", "npg:volumeEnd", "prop-npgvolumeend", "The :volumeEnd property specifies the end volume for a serial publication. Note that this :volumeEnd property relates to the publisher holdings which may not be the same as the actual publication volume end.", [], 0, [[6848, "npg:Serial"]], [[7069, "rdfs:Literal"]]], "6939": ["npg:volumeStart", "npg:volumeStart", "prop-npgvolumestart", "The :volumeStart property specifies the start volume for a serial publication. Note that this :volumeStart property relates to the publisher holdings which may not be the same as the actual publication volume start.", [], 0, [[6848, "npg:Serial"]], [[7070, "rdfs:Literal"]]], "6997": ["npg:webpage", "npg:webpage", "prop-npgwebpage", "The :webpage property relates a publication to a page on the web that describes it.", [], 0, [[6839, "npg:Publication"]], []], "6940": ["npg:xmlId", "npg:xmlId", "prop-npgxmlid", "The :xmlId property specifies an ID assigned to an XML element.", [], 0, [], [[7071, "rdfs:Literal"]]], "6941": ["npg:year", "npg:year", "prop-npgyear", "The :date property specifies the year date of an event as a string.", [], 0, [[6824, "npg:Event"]], [[7072, "xsd:gYear"]]], "6942": ["npg:yearMonth", "npg:yearMonth", "prop-npgyearmonth", "The :date property specifies the year and month date of an event as a string.", [], 0, [[6824, "npg:Event"]], [[7073, "xsd:gYearMonth"]]]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -1099,143 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    3, 
-                    48, 
-                    2, 
-                    3, 
-                    5, 
-                    31, 
-                    5
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "crm:E12_Production", 
-                "npg:Thing", 
-                "npg:PublicationEvent", 
-                "npg:Agent", 
-                "npg:Asset", 
-                "npg:Concept", 
-                "npg:Event"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [1112],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

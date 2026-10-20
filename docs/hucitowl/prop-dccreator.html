@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -311,112 +313,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="dc:creator">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (10)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (10)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2324"><a  href="class-hucitcanonicalcitation.html">hucit:CanonicalCitation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2325"><a  href="class-hucitcanonicaltextstructure.html">hucit:CanonicalTextStructure</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2326"><a  href="class-hucitcitation.html">hucit:Citation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2327"><a  href="class-hucitcitationstyle.html">hucit:CitationStyle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2328"><a  href="class-hucitconceptualobject.html">hucit:ConceptualObject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2329"><a  href="class-hucitexpression.html">hucit:Expression</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2330"><a  href="class-hucitselfcontainedexpression.html">hucit:SelfContainedExpression</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2331"><a  href="class-hucittextelement.html">hucit:TextElement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2332"><a  href="class-hucittextstructure.html">hucit:TextStructure</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2333"><a  href="class-hucitwork.html">hucit:Work</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (21)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2334"><a class="active"  href="prop-dccreator.html">dc:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2335"><a   href="prop-dcdescription.html">dc:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2340"><a   href="prop-hucitelement_part_of.html">hucit:element_part_of</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2348"><a   href="prop-hucitfollows.html">hucit:follows</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2349"><a   href="prop-hucithas_canonical_structure.html">hucit:has_canonical_structure</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2341"><a   href="prop-hucithas_content.html">hucit:has_content</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2342"><a   href="prop-hucithas_element.html">hucit:has_element</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2343"><a   href="prop-hucithas_form.html">hucit:has_form</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2350"><a   href="prop-hucithas_part.html">hucit:has_part</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2344"><a   href="prop-hucithas_structure.html">hucit:has_structure</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2351"><a   href="prop-hucitis_canonical_structure_of.html">hucit:is_canonical_structure_of</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2345"><a   href="prop-hucitis_identified_by.html">hucit:is_identified_by</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2352"><a   href="prop-hucitis_part_of.html">hucit:is_part_of</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2346"><a   href="prop-hucitis_structure_of.html">hucit:is_structure_of</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2353"><a   href="prop-hucitprecedes.html">hucit:precedes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2347"><a   href="prop-hucitresolves_to.html">hucit:resolves_to</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2338"><a   href="prop-owldeprecated.html">owl:deprecated</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2354"><a   href="prop-owltopobjectproperty.html">owl:topObjectProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2339"><a   href="prop-owlversioninfo.html">owl:versionInfo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2336"><a   href="prop-rdfscomment.html">rdfs:comment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2337"><a   href="prop-rdfslabel.html">rdfs:label</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (21)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -703,7 +658,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:31 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -753,22 +708,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_2334").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

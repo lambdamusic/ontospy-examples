@@ -58,6 +58,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -314,160 +316,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
   
     
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="dcat:Distribution">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (16)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (16)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_706"><a  href="class-dcatcatalog.html">dcat:Catalog</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_707"><a  href="class-dcatcatalogrecord.html">dcat:CatalogRecord</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_708"><a  href="class-dcatdataservice.html">dcat:DataService</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_709"><a  href="class-dcatdataset.html">dcat:Dataset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_710"><a  href="class-dcatdatasetseries.html">dcat:DatasetSeries</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_711"><a class="active" href="class-dcatdistribution.html">dcat:Distribution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_712"><a  href="class-dcatrelationship.html">dcat:Relationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_713"><a  href="class-dcatresource.html">dcat:Resource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_714"><a  href="class-dcatrole.html">dcat:Role</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_701"><a  href="class-dctermslocation.html">dcterms:Location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_702"><a  href="class-dctermsmediatype.html">dcterms:MediaType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_703"><a  href="class-dctermsperiodoftime.html">dcterms:PeriodOfTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_700"><a  href="class-dctypeservice.html">dctype:Service</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_715"><a  href="class-foafdocument.html">foaf:Document</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_704"><a  href="class-skosconcept.html">skos:Concept</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_705"><a  href="class-vcardkind.html">vcard:Kind</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (39)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_716"><a   href="prop-dcataccessservice.html">dcat:accessService</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_717"><a   href="prop-dcataccessurl.html">dcat:accessURL</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_718"><a   href="prop-dcatbbox.html">dcat:bbox</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_719"><a   href="prop-dcatbytesize.html">dcat:byteSize</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_720"><a   href="prop-dcatcatalog.html">dcat:catalog</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_721"><a   href="prop-dcatcentroid.html">dcat:centroid</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_722"><a   href="prop-dcatcompressformat.html">dcat:compressFormat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_723"><a   href="prop-dcatcontactpoint.html">dcat:contactPoint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_724"><a   href="prop-dcatdataset.html">dcat:dataset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_725"><a   href="prop-dcatdistribution.html">dcat:distribution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_726"><a   href="prop-dcatdownloadurl.html">dcat:downloadURL</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_727"><a   href="prop-dcatenddate.html">dcat:endDate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_728"><a   href="prop-dcatendpointdescription.html">dcat:endpointDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_729"><a   href="prop-dcatendpointurl.html">dcat:endpointURL</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_730"><a   href="prop-dcatfirst.html">dcat:first</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_731"><a   href="prop-dcathadrole.html">dcat:hadRole</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_732"><a   href="prop-dcathascurrentversion.html">dcat:hasCurrentVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_733"><a   href="prop-dcathasversion.html">dcat:hasVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_734"><a   href="prop-dcatinseries.html">dcat:inSeries</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_735"><a   href="prop-dcatkeyword.html">dcat:keyword</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_736"><a   href="prop-dcatlandingpage.html">dcat:landingPage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_737"><a   href="prop-dcatlast.html">dcat:last</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_738"><a   href="prop-dcatmediatype.html">dcat:mediaType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_739"><a   href="prop-dcatpackageformat.html">dcat:packageFormat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_740"><a   href="prop-dcatprev.html">dcat:prev</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_741"><a   href="prop-dcatpreviousversion.html">dcat:previousVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_742"><a   href="prop-dcatqualifiedrelation.html">dcat:qualifiedRelation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_743"><a   href="prop-dcatrecord.html">dcat:record</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_744"><a   href="prop-dcatresource.html">dcat:resource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_745"><a   href="prop-dcatservesdataset.html">dcat:servesDataset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_746"><a   href="prop-dcatservice.html">dcat:service</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_747"><a   href="prop-dcatspatialresolutioninmeters.html">dcat:spatialResolutionInMeters</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_748"><a   href="prop-dcatstartdate.html">dcat:startDate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_749"><a   href="prop-dcattemporalresolution.html">dcat:temporalResolution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_750"><a   href="prop-dcattheme.html">dcat:theme</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_751"><a   href="prop-dcatthemetaxonomy.html">dcat:themeTaxonomy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_752"><a   href="prop-dcatversion.html">dcat:version</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_753"><a   href="prop-foafhomepage.html">foaf:homepage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_754"><a   href="prop-foafprimarytopic.html">foaf:primaryTopic</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (39)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
   
 
@@ -669,500 +576,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             </div>
             <div class="panel-body" style="overflow: auto;">
               <p>Instances of dcat:Distribution can have the following properties:</p>
+              <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="4935 4922">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="dcat:Distribution" href="class-dcatdistribution.html" class="fromclass_link">dcat:Distribution</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:accessURL" href="prop-dcataccessurl.html">dcat:accessURL</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A URL of a resource that gives access to a distribution of the dataset. E.g. landing page, feed, SPARQL endpoint. Use for all cases except a simple download link, in which case downloadURL is preferred.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdfs:Resource</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:byteSize" href="prop-dcatbytesize.html">dcat:byteSize</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The size of a distribution in bytes.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdfs:Literal</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:compressFormat" href="prop-dcatcompressformat.html">dcat:compressFormat</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The compression format of the distribution in which the data is contained in a compressed form, e.g. to reduce the size of the downloadable file.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="dcterms:MediaType" href="class-dctermsmediatype.html" class="rdfclass">dcterms:MediaType</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:downloadURL" href="prop-dcatdownloadurl.html">dcat:downloadURL</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The URL of the downloadable file in a given format. E.g. CSV file or RDF file. The format is indicated by the distribution&#39;s dcterms:format and/or dcat:mediaType.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdfs:Resource</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:mediaType" href="prop-dcatmediatype.html">dcat:mediaType</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The media type of the distribution as defined by IANA</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="dcterms:MediaType" href="class-dctermsmediatype.html" class="rdfclass">dcterms:MediaType</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:packageFormat" href="prop-dcatpackageformat.html">dcat:packageFormat</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The package format of the distribution in which one or more data files are grouped together, e.g. to enable a set of related files to be downloaded together.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="dcterms:MediaType" href="class-dctermsmediatype.html" class="rdfclass">dcterms:MediaType</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="owl:Thing" href="class-owlthing.html" class="fromclass_link">owl:Thing</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:accessService" href="prop-dcataccessservice.html">dcat:accessService</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A site or end-point that gives access to the distribution of the dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="dcat:DataService" href="class-dcatdataservice.html" class="rdfclass">dcat:DataService</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:contactPoint" href="prop-dcatcontactpoint.html">dcat:contactPoint</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Relevant contact information for the catalogued resource. Use of vCard is recommended.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="vcard:Kind" href="class-vcardkind.html" class="rdfclass">vcard:Kind</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:first" href="prop-dcatfirst.html">dcat:first</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The first resource in an ordered collection or series of resources, to which the current resource belongs.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:hasCurrentVersion" href="prop-dcathascurrentversion.html">dcat:hasCurrentVersion</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>This resource has a more specific, versioned resource with equivalent content [PAV].</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:hasVersion" href="prop-dcathasversion.html">dcat:hasVersion</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>This resource has a more specific, versioned resource [PAV].</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:inSeries" href="prop-dcatinseries.html">dcat:inSeries</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A dataset series of which the dataset is part.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:keyword" href="prop-dcatkeyword.html">dcat:keyword</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A keyword or tag describing a resource.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdfs:Literal</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:landingPage" href="prop-dcatlandingpage.html">dcat:landingPage</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A Web page that can be navigated to in a Web browser to gain access to the catalog, a dataset, its distributions and/or additional information.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="foaf:Document" href="class-foafdocument.html" class="rdfclass">foaf:Document</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:last" href="prop-dcatlast.html">dcat:last</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The last resource in an ordered collection or series of resources, to which the current resource belongs.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:prev" href="prop-dcatprev.html">dcat:prev</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The previous resource (before the current one) in an ordered collection or series of resources.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:previousVersion" href="prop-dcatpreviousversion.html">dcat:previousVersion</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The previous version of a resource in a lineage [PAV].</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:spatialResolutionInMeters" href="prop-dcatspatialresolutioninmeters.html">dcat:spatialResolutionInMeters</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>mindste geografiske afstand som kan erkendes i et datasæt, målt i meter. - minimum spatial separation resolvable in a dataset, measured in metres. - mínima separacíon espacial disponible en un conjunto de datos, medida en metros. - separazione spaziale minima risolvibile in un set di dati, misurata in metri. - minimum spatial separation resolvable in a dataset, measured in meters. - minimální prostorový rozestup rozeznatelný v datové sadě, měřeno v metrech.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:decimal</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:temporalResolution" href="prop-dcattemporalresolution.html">dcat:temporalResolution</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>minimum time period resolvable in a dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:duration</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:theme" href="prop-dcattheme.html">dcat:theme</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A main category of the resource. A resource can have multiple themes.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="dcat:version" href="prop-dcatversion.html">dcat:version</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The version indicator (name or identifier) of a resource.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="foaf:homepage" href="prop-foafhomepage.html">foaf:homepage</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>This axiom needed so that Protege loads DCAT 3 without errors.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="foaf:primaryTopic" href="prop-foafprimarytopic.html">foaf:primaryTopic</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>This axiom needed so that Protege loads DCAT 3 without errors.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
             </table>
           </div>
         </div>
       </div>
+      <script src="usage.js"></script>
+      <script src="../static/custom/js/usage.js"></script>
     
 
 
@@ -1255,7 +680,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:23 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -1305,22 +730,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_711").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

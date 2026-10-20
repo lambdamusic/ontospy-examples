@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -316,114 +318,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="void:classPartition">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (5)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (5)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5165"><a  href="class-foafdocument.html">foaf:Document</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5161"><a  href="class-voiddataset.html">void:Dataset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5162"><a  href="class-voiddatasetdescription.html">void:DatasetDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5163"><a  href="class-voidlinkset.html">void:Linkset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5164"><a  href="class-voidtechnicalfeature.html">void:TechnicalFeature</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (27)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5166"><a   href="prop-voidclass.html">void:class</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5167"><a class="active"  href="prop-voidclasspartition.html">void:classPartition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5168"><a   href="prop-voidclasses.html">void:classes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5169"><a   href="prop-voiddatadump.html">void:dataDump</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5170"><a   href="prop-voiddistinctobjects.html">void:distinctObjects</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5171"><a   href="prop-voiddistinctsubjects.html">void:distinctSubjects</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5172"><a   href="prop-voiddocuments.html">void:documents</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5173"><a   href="prop-voidentities.html">void:entities</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5174"><a   href="prop-voidexampleresource.html">void:exampleResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5175"><a   href="prop-voidfeature.html">void:feature</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5176"><a   href="prop-voidindataset.html">void:inDataset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5177"><a   href="prop-voidlinkpredicate.html">void:linkPredicate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5178"><a   href="prop-voidobjectstarget.html">void:objectsTarget</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5179"><a   href="prop-voidopensearchdescription.html">void:openSearchDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5180"><a   href="prop-voidproperties.html">void:properties</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5181"><a   href="prop-voidproperty.html">void:property</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5182"><a   href="prop-voidpropertypartition.html">void:propertyPartition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5183"><a   href="prop-voidrootresource.html">void:rootResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5184"><a   href="prop-voidsparqlendpoint.html">void:sparqlEndpoint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5185"><a   href="prop-voidsubjectstarget.html">void:subjectsTarget</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5186"><a   href="prop-voidsubset.html">void:subset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5187"><a   href="prop-voidtarget.html">void:target</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5188"><a   href="prop-voidtriples.html">void:triples</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5189"><a   href="prop-voidurilookupendpoint.html">void:uriLookupEndpoint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5190"><a   href="prop-voiduriregexpattern.html">void:uriRegexPattern</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5191"><a   href="prop-voidurispace.html">void:uriSpace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5192"><a   href="prop-voidvocabulary.html">void:vocabulary</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (27)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -642,11 +595,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                       <h3 class="panel-title">Inherits from</h3>
                     </div>
                     <div class="panel-body">
+                      <ul class="entity-list">
 
                     
                             <li><a href="prop-voidsubset.html" title="http://rdfs.org/ns/void#subset">void:subset</a></li>
                     
 
+                      </ul>
                     </div>
                   </div>
                    </div></div>
@@ -763,7 +718,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:34 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -813,22 +768,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_5167").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

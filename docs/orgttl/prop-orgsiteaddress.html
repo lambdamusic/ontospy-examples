@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -311,150 +313,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="org:siteAddress">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (15)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (15)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3248"><a  href="class-foafagent.html">foaf:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3249"><a  href="class-foaforganization.html">foaf:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3250"><a  href="class-foafperson.html">foaf:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3236"><a  href="class-grbusinessentity.html">gr:BusinessEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3238"><a  href="class-orgchangeevent.html">org:ChangeEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3239"><a  href="class-orgformalorganization.html">org:FormalOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3240"><a  href="class-orgmembership.html">org:Membership</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3241"><a  href="class-orgorganization.html">org:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3242"><a  href="class-orgorganizationalcollaboration.html">org:OrganizationalCollaboration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3243"><a  href="class-orgorganizationalunit.html">org:OrganizationalUnit</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3244"><a  href="class-orgpost.html">org:Post</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3245"><a  href="class-orgrole.html">org:Role</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3246"><a  href="class-orgsite.html">org:Site</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3247"><a  href="class-provactivity.html">prov:Activity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3237"><a  href="class-skosconcept.html">skos:Concept</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (35)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3251"><a   href="prop-orgbasedat.html">org:basedAt</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3252"><a   href="prop-orgchangedby.html">org:changedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3253"><a   href="prop-orgclassification.html">org:classification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3254"><a   href="prop-orghasmember.html">org:hasMember</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3255"><a   href="prop-orghasmembership.html">org:hasMembership</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3256"><a   href="prop-orghaspost.html">org:hasPost</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3257"><a   href="prop-orghasprimarysite.html">org:hasPrimarySite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3258"><a   href="prop-orghasregisteredsite.html">org:hasRegisteredSite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3259"><a   href="prop-orghassite.html">org:hasSite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3260"><a   href="prop-orghassuborganization.html">org:hasSubOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3261"><a   href="prop-orghasunit.html">org:hasUnit</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3262"><a   href="prop-orgheadof.html">org:headOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3263"><a   href="prop-orgheldby.html">org:heldBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3264"><a   href="prop-orgholds.html">org:holds</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3265"><a   href="prop-orgidentifier.html">org:identifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3266"><a   href="prop-orglinkedto.html">org:linkedTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3267"><a   href="prop-orglocation.html">org:location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3268"><a   href="prop-orgmember.html">org:member</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3269"><a   href="prop-orgmemberduring.html">org:memberDuring</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3270"><a   href="prop-orgmemberof.html">org:memberOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3271"><a   href="prop-orgorganization.html">org:organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3272"><a   href="prop-orgoriginalorganization.html">org:originalOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3273"><a   href="prop-orgpostin.html">org:postIn</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3274"><a   href="prop-orgpurpose.html">org:purpose</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3275"><a   href="prop-orgremuneration.html">org:remuneration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3276"><a   href="prop-orgreportsto.html">org:reportsTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3277"><a   href="prop-orgresultedfrom.html">org:resultedFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3278"><a   href="prop-orgresultingorganization.html">org:resultingOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3279"><a   href="prop-orgrole.html">org:role</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3280"><a   href="prop-orgroleproperty.html">org:roleProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3281"><a class="active"  href="prop-orgsiteaddress.html">org:siteAddress</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3282"><a   href="prop-orgsiteof.html">org:siteOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3283"><a   href="prop-orgsuborganizationof.html">org:subOrganizationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3284"><a   href="prop-orgtransitivesuborganizationof.html">org:transitiveSubOrganizationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3285"><a   href="prop-orgunitof.html">org:unitOf</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (35)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -773,7 +690,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:30 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -823,22 +740,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_3281").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

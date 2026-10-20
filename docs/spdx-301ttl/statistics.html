@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -243,548 +245,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (90)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (90)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4636"><a  href="class-aiaipackage.html">ai:AIPackage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4637"><a  href="class-aienergyconsumption.html">ai:EnergyConsumption</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4638"><a  href="class-aienergyconsumptiondescription.html">ai:EnergyConsumptionDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4639"><a  href="class-aienergyunittype.html">ai:EnergyUnitType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4640"><a  href="class-aisafetyriskassessmenttype.html">ai:SafetyRiskAssessmentType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4641"><a  href="class-buildbuild.html">build:Build</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4642"><a  href="class-coreagent.html">core:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4643"><a  href="class-coreannotation.html">core:Annotation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4644"><a  href="class-coreannotationtype.html">core:AnnotationType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4645"><a  href="class-coreartifact.html">core:Artifact</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4646"><a  href="class-corebom.html">core:Bom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4647"><a  href="class-corebundle.html">core:Bundle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4648"><a  href="class-corecreationinfo.html">core:CreationInfo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4649"><a  href="class-coredictionaryentry.html">core:DictionaryEntry</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4650"><a  href="class-coreelement.html">core:Element</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4651"><a  href="class-coreelementcollection.html">core:ElementCollection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4652"><a  href="class-coreexternalidentifier.html">core:ExternalIdentifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4653"><a  href="class-coreexternalidentifiertype.html">core:ExternalIdentifierType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4654"><a  href="class-coreexternalmap.html">core:ExternalMap</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4655"><a  href="class-coreexternalref.html">core:ExternalRef</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4656"><a  href="class-coreexternalreftype.html">core:ExternalRefType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4657"><a  href="class-corehash.html">core:Hash</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4658"><a  href="class-corehashalgorithm.html">core:HashAlgorithm</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4659"><a  href="class-coreindividualelement.html">core:IndividualElement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4660"><a  href="class-coreintegritymethod.html">core:IntegrityMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4661"><a  href="class-corelifecyclescopetype.html">core:LifecycleScopeType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4662"><a  href="class-corelifecyclescopedrelationship.html">core:LifecycleScopedRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4663"><a  href="class-corenamespacemap.html">core:NamespaceMap</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4664"><a  href="class-coreorganization.html">core:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4665"><a  href="class-corepackageverificationcode.html">core:PackageVerificationCode</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4666"><a  href="class-coreperson.html">core:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4667"><a  href="class-corepositiveintegerrange.html">core:PositiveIntegerRange</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4668"><a  href="class-corepresencetype.html">core:PresenceType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4669"><a  href="class-coreprofileidentifiertype.html">core:ProfileIdentifierType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4670"><a  href="class-corerelationship.html">core:Relationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4671"><a  href="class-corerelationshipcompleteness.html">core:RelationshipCompleteness</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4672"><a  href="class-corerelationshiptype.html">core:RelationshipType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4673"><a  href="class-coresoftwareagent.html">core:SoftwareAgent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4674"><a  href="class-corespdxdocument.html">core:SpdxDocument</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4675"><a  href="class-coresupporttype.html">core:SupportType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4676"><a  href="class-coretool.html">core:Tool</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4677"><a  href="class-datasetconfidentialityleveltype.html">dataset:ConfidentialityLevelType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4678"><a  href="class-datasetdatasetavailabilitytype.html">dataset:DatasetAvailabilityType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4679"><a  href="class-datasetdatasetpackage.html">dataset:DatasetPackage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4680"><a  href="class-datasetdatasettype.html">dataset:DatasetType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4681"><a  href="class-expandedlicensingconjunctivelicenseset.html">expandedlicensing:ConjunctiveLicenseSet</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4682"><a  href="class-expandedlicensingcustomlicense.html">expandedlicensing:CustomLicense</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4683"><a  href="class-expandedlicensingcustomlicenseaddition.html">expandedlicensing:CustomLicenseAddition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4684"><a  href="class-expandedlicensingdisjunctivelicenseset.html">expandedlicensing:DisjunctiveLicenseSet</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4685"><a  href="class-expandedlicensingextendablelicense.html">expandedlicensing:ExtendableLicense</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4686"><a  href="class-expandedlicensingindividuallicensinginfo.html">expandedlicensing:IndividualLicensingInfo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4687"><a  href="class-expandedlicensinglicense.html">expandedlicensing:License</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4688"><a  href="class-expandedlicensinglicenseaddition.html">expandedlicensing:LicenseAddition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4689"><a  href="class-expandedlicensinglistedlicense.html">expandedlicensing:ListedLicense</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4690"><a  href="class-expandedlicensinglistedlicenseexception.html">expandedlicensing:ListedLicenseException</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4691"><a  href="class-expandedlicensingorlateroperator.html">expandedlicensing:OrLaterOperator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4692"><a  href="class-expandedlicensingwithadditionoperator.html">expandedlicensing:WithAdditionOperator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4693"><a  href="class-extensioncdxpropertiesextension.html">extension:CdxPropertiesExtension</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4694"><a  href="class-extensioncdxpropertyentry.html">extension:CdxPropertyEntry</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4695"><a  href="class-extensionextension.html">extension:Extension</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4696"><a  href="class-securitycvssseveritytype.html">security:CvssSeverityType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4697"><a  href="class-securitycvssv2vulnassessmentrelationship.html">security:CvssV2VulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4698"><a  href="class-securitycvssv3vulnassessmentrelationship.html">security:CvssV3VulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4699"><a  href="class-securitycvssv4vulnassessmentrelationship.html">security:CvssV4VulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4700"><a  href="class-securityepssvulnassessmentrelationship.html">security:EpssVulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4701"><a  href="class-securityexploitcatalogtype.html">security:ExploitCatalogType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4702"><a  href="class-securityexploitcatalogvulnassessmentrelationship.html">security:ExploitCatalogVulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4703"><a  href="class-securityssvcdecisiontype.html">security:SsvcDecisionType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4704"><a  href="class-securityssvcvulnassessmentrelationship.html">security:SsvcVulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4705"><a  href="class-securityvexaffectedvulnassessmentrelationship.html">security:VexAffectedVulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4706"><a  href="class-securityvexfixedvulnassessmentrelationship.html">security:VexFixedVulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4707"><a  href="class-securityvexjustificationtype.html">security:VexJustificationType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4708"><a  href="class-securityvexnotaffectedvulnassessmentrelationship.html">security:VexNotAffectedVulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4709"><a  href="class-securityvexunderinvestigationvulnassessmentrelationship.html">security:VexUnderInvestigationVulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4710"><a  href="class-securityvexvulnassessmentrelationship.html">security:VexVulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4711"><a  href="class-securityvulnassessmentrelationship.html">security:VulnAssessmentRelationship</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4712"><a  href="class-securityvulnerability.html">security:Vulnerability</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4713"><a  href="class-simplelicensinganylicenseinfo.html">simplelicensing:AnyLicenseInfo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4714"><a  href="class-simplelicensinglicenseexpression.html">simplelicensing:LicenseExpression</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4715"><a  href="class-simplelicensingsimplelicensingtext.html">simplelicensing:SimpleLicensingText</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4716"><a  href="class-softwarecontentidentifier.html">software:ContentIdentifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4717"><a  href="class-softwarecontentidentifiertype.html">software:ContentIdentifierType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4718"><a  href="class-softwarefile.html">software:File</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4719"><a  href="class-softwarefilekindtype.html">software:FileKindType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4720"><a  href="class-softwarepackage.html">software:Package</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4721"><a  href="class-softwaresbom.html">software:Sbom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4722"><a  href="class-softwaresbomtype.html">software:SbomType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4723"><a  href="class-softwaresnippet.html">software:Snippet</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4724"><a  href="class-softwaresoftwareartifact.html">software:SoftwareArtifact</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4725"><a  href="class-softwaresoftwarepurpose.html">software:SoftwarePurpose</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (159)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4822"><a   href="prop-aiautonomytype.html">ai:autonomyType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4726"><a   href="prop-aidomain.html">ai:domain</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4823"><a   href="prop-aienergyconsumption.html">ai:energyConsumption</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4727"><a   href="prop-aienergyquantity.html">ai:energyQuantity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4824"><a   href="prop-aienergyunit.html">ai:energyUnit</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4825"><a   href="prop-aifinetuningenergyconsumption.html">ai:finetuningEnergyConsumption</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4826"><a   href="prop-aihyperparameter.html">ai:hyperparameter</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4827"><a   href="prop-aiinferenceenergyconsumption.html">ai:inferenceEnergyConsumption</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4728"><a   href="prop-aiinformationaboutapplication.html">ai:informationAboutApplication</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4729"><a   href="prop-aiinformationabouttraining.html">ai:informationAboutTraining</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4730"><a   href="prop-ailimitation.html">ai:limitation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4828"><a   href="prop-aimetric.html">ai:metric</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4829"><a   href="prop-aimetricdecisionthreshold.html">ai:metricDecisionThreshold</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4731"><a   href="prop-aimodeldatapreprocessing.html">ai:modelDataPreprocessing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4732"><a   href="prop-aimodelexplainability.html">ai:modelExplainability</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4830"><a   href="prop-aisafetyriskassessment.html">ai:safetyRiskAssessment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4733"><a   href="prop-aistandardcompliance.html">ai:standardCompliance</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4831"><a   href="prop-aitrainingenergyconsumption.html">ai:trainingEnergyConsumption</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4734"><a   href="prop-aitypeofmodel.html">ai:typeOfModel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4832"><a   href="prop-aiusesensitivepersonalinformation.html">ai:useSensitivePersonalInformation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4735"><a   href="prop-buildbuildendtime.html">build:buildEndTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4736"><a   href="prop-buildbuildid.html">build:buildId</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4737"><a   href="prop-buildbuildstarttime.html">build:buildStartTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4738"><a   href="prop-buildbuildtype.html">build:buildType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4833"><a   href="prop-buildconfigsourcedigest.html">build:configSourceDigest</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4739"><a   href="prop-buildconfigsourceentrypoint.html">build:configSourceEntrypoint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4740"><a   href="prop-buildconfigsourceuri.html">build:configSourceUri</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4834"><a   href="prop-buildenvironment.html">build:environment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4835"><a   href="prop-buildparameter.html">build:parameter</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4836"><a   href="prop-corealgorithm.html">core:algorithm</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4837"><a   href="prop-coreannotationtype.html">core:annotationType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4741"><a   href="prop-corebeginintegerrange.html">core:beginIntegerRange</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4742"><a   href="prop-corebuilttime.html">core:builtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4743"><a   href="prop-corecomment.html">core:comment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4838"><a   href="prop-corecompleteness.html">core:completeness</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4744"><a   href="prop-corecontenttype.html">core:contentType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4745"><a   href="prop-corecontext.html">core:context</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4746"><a   href="prop-corecreated.html">core:created</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4839"><a   href="prop-corecreatedby.html">core:createdBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4840"><a   href="prop-corecreatedusing.html">core:createdUsing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4841"><a   href="prop-corecreationinfo.html">core:creationInfo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4842"><a   href="prop-coredatalicense.html">core:dataLicense</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4843"><a   href="prop-coredefiningartifact.html">core:definingArtifact</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4747"><a   href="prop-coredescription.html">core:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4844"><a   href="prop-coreelement.html">core:element</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4748"><a   href="prop-coreendintegerrange.html">core:endIntegerRange</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4749"><a   href="prop-coreendtime.html">core:endTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4845"><a   href="prop-coreextension.html">core:extension</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4846"><a   href="prop-coreexternalidentifier.html">core:externalIdentifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4847"><a   href="prop-coreexternalidentifiertype.html">core:externalIdentifierType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4848"><a   href="prop-coreexternalref.html">core:externalRef</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4849"><a   href="prop-coreexternalreftype.html">core:externalRefType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4750"><a   href="prop-coreexternalspdxid.html">core:externalSpdxId</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4850"><a   href="prop-corefrom.html">core:from</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4751"><a   href="prop-corehashvalue.html">core:hashValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4752"><a   href="prop-coreidentifier.html">core:identifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4753"><a   href="prop-coreidentifierlocator.html">core:identifierLocator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4851"><a   href="prop-coreimport.html">core:import</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4754"><a   href="prop-coreissuingauthority.html">core:issuingAuthority</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4755"><a   href="prop-corekey.html">core:key</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4756"><a   href="prop-corelocationhint.html">core:locationHint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4757"><a   href="prop-corelocator.html">core:locator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4758"><a   href="prop-corename.html">core:name</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4759"><a   href="prop-corenamespace.html">core:namespace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4852"><a   href="prop-corenamespacemap.html">core:namespaceMap</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4853"><a   href="prop-coreoriginatedby.html">core:originatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4760"><a   href="prop-corepackageverificationcodeexcludedfile.html">core:packageVerificationCodeExcludedFile</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4761"><a   href="prop-coreprefix.html">core:prefix</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4854"><a   href="prop-coreprofileconformance.html">core:profileConformance</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4855"><a   href="prop-corerelationshiptype.html">core:relationshipType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4762"><a   href="prop-corereleasetime.html">core:releaseTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4856"><a   href="prop-corerootelement.html">core:rootElement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4857"><a   href="prop-corescope.html">core:scope</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4763"><a   href="prop-corespecversion.html">core:specVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4764"><a   href="prop-corestandardname.html">core:standardName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4765"><a   href="prop-corestarttime.html">core:startTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4766"><a   href="prop-corestatement.html">core:statement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4858"><a   href="prop-coresubject.html">core:subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4767"><a   href="prop-coresummary.html">core:summary</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4859"><a   href="prop-coresuppliedby.html">core:suppliedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4860"><a   href="prop-coresupportlevel.html">core:supportLevel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4861"><a   href="prop-coreto.html">core:to</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4768"><a   href="prop-corevaliduntiltime.html">core:validUntilTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4769"><a   href="prop-corevalue.html">core:value</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4862"><a   href="prop-coreverifiedusing.html">core:verifiedUsing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4770"><a   href="prop-datasetanonymizationmethodused.html">dataset:anonymizationMethodUsed</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4863"><a   href="prop-datasetconfidentialitylevel.html">dataset:confidentialityLevel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4771"><a   href="prop-datasetdatacollectionprocess.html">dataset:dataCollectionProcess</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4772"><a   href="prop-datasetdatapreprocessing.html">dataset:dataPreprocessing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4864"><a   href="prop-datasetdatasetavailability.html">dataset:datasetAvailability</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4773"><a   href="prop-datasetdatasetnoise.html">dataset:datasetNoise</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4774"><a   href="prop-datasetdatasetsize.html">dataset:datasetSize</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4865"><a   href="prop-datasetdatasettype.html">dataset:datasetType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4775"><a   href="prop-datasetdatasetupdatemechanism.html">dataset:datasetUpdateMechanism</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4866"><a   href="prop-datasethassensitivepersonalinformation.html">dataset:hasSensitivePersonalInformation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4776"><a   href="prop-datasetintendeduse.html">dataset:intendedUse</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4777"><a   href="prop-datasetknownbias.html">dataset:knownBias</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4867"><a   href="prop-datasetsensor.html">dataset:sensor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4778"><a   href="prop-expandedlicensingadditiontext.html">expandedlicensing:additionText</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4779"><a   href="prop-expandedlicensingdeprecatedversion.html">expandedlicensing:deprecatedVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4780"><a   href="prop-expandedlicensingisdeprecatedadditionid.html">expandedlicensing:isDeprecatedAdditionId</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4781"><a   href="prop-expandedlicensingisdeprecatedlicenseid.html">expandedlicensing:isDeprecatedLicenseId</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4782"><a   href="prop-expandedlicensingisfsflibre.html">expandedlicensing:isFsfLibre</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4783"><a   href="prop-expandedlicensingisosiapproved.html">expandedlicensing:isOsiApproved</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4784"><a   href="prop-expandedlicensinglicensexml.html">expandedlicensing:licenseXml</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4785"><a   href="prop-expandedlicensinglistversionadded.html">expandedlicensing:listVersionAdded</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4868"><a   href="prop-expandedlicensingmember.html">expandedlicensing:member</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4786"><a   href="prop-expandedlicensingobsoletedby.html">expandedlicensing:obsoletedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4787"><a   href="prop-expandedlicensingseealso.html">expandedlicensing:seeAlso</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4788"><a   href="prop-expandedlicensingstandardadditiontemplate.html">expandedlicensing:standardAdditionTemplate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4789"><a   href="prop-expandedlicensingstandardlicenseheader.html">expandedlicensing:standardLicenseHeader</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4790"><a   href="prop-expandedlicensingstandardlicensetemplate.html">expandedlicensing:standardLicenseTemplate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4869"><a   href="prop-expandedlicensingsubjectaddition.html">expandedlicensing:subjectAddition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4870"><a   href="prop-expandedlicensingsubjectextendablelicense.html">expandedlicensing:subjectExtendableLicense</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4871"><a   href="prop-expandedlicensingsubjectlicense.html">expandedlicensing:subjectLicense</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4791"><a   href="prop-extensioncdxpropname.html">extension:cdxPropName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4792"><a   href="prop-extensioncdxpropvalue.html">extension:cdxPropValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4872"><a   href="prop-extensioncdxproperty.html">extension:cdxProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4793"><a   href="prop-securityactionstatement.html">security:actionStatement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4794"><a   href="prop-securityactionstatementtime.html">security:actionStatementTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4873"><a   href="prop-securityassessedelement.html">security:assessedElement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4874"><a   href="prop-securitycatalogtype.html">security:catalogType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4875"><a   href="prop-securitydecisiontype.html">security:decisionType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4795"><a   href="prop-securityexploited.html">security:exploited</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4796"><a   href="prop-securityimpactstatement.html">security:impactStatement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4797"><a   href="prop-securityimpactstatementtime.html">security:impactStatementTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4876"><a   href="prop-securityjustificationtype.html">security:justificationType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4798"><a   href="prop-securitylocator.html">security:locator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4799"><a   href="prop-securitymodifiedtime.html">security:modifiedTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4800"><a   href="prop-securitypercentile.html">security:percentile</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4801"><a   href="prop-securityprobability.html">security:probability</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4802"><a   href="prop-securitypublishedtime.html">security:publishedTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4803"><a   href="prop-securityscore.html">security:score</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4877"><a   href="prop-securityseverity.html">security:severity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4804"><a   href="prop-securitystatusnotes.html">security:statusNotes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4805"><a   href="prop-securityvectorstring.html">security:vectorString</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4806"><a   href="prop-securityvexversion.html">security:vexVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4807"><a   href="prop-securitywithdrawntime.html">security:withdrawnTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4878"><a   href="prop-simplelicensingcustomidtouri.html">simplelicensing:customIdToUri</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4808"><a   href="prop-simplelicensinglicenseexpression.html">simplelicensing:licenseExpression</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4809"><a   href="prop-simplelicensinglicenselistversion.html">simplelicensing:licenseListVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4810"><a   href="prop-simplelicensinglicensetext.html">simplelicensing:licenseText</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4879"><a   href="prop-softwareadditionalpurpose.html">software:additionalPurpose</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4811"><a   href="prop-softwareattributiontext.html">software:attributionText</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4812"><a   href="prop-softwarebyterange.html">software:byteRange</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4813"><a   href="prop-softwarecontentidentifier.html">software:contentIdentifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4880"><a   href="prop-softwarecontentidentifiertype.html">software:contentIdentifierType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4814"><a   href="prop-softwarecontentidentifiervalue.html">software:contentIdentifierValue</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4815"><a   href="prop-softwarecopyrighttext.html">software:copyrightText</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4816"><a   href="prop-softwaredownloadlocation.html">software:downloadLocation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4881"><a   href="prop-softwarefilekind.html">software:fileKind</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4817"><a   href="prop-softwarehomepage.html">software:homePage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4818"><a   href="prop-softwarelinerange.html">software:lineRange</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4819"><a   href="prop-softwarepackageurl.html">software:packageUrl</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4820"><a   href="prop-softwarepackageversion.html">software:packageVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4882"><a   href="prop-softwareprimarypurpose.html">software:primaryPurpose</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4883"><a   href="prop-softwaresbomtype.html">software:sbomType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4884"><a   href="prop-softwaresnippetfromfile.html">software:snippetFromFile</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4821"><a   href="prop-softwaresourceinfo.html">software:sourceInfo</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (159)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -888,114 +407,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 3735</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">3,735</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -1025,7 +540,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:40 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -1078,6 +593,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "ai:EnergyConsumption", "name": "ai:EnergyConsumption", "objid": 11594, "size": 1, "realsize": 0}, {"qname": "ai:EnergyConsumptionDescription", "name": "ai:EnergyConsumptionDescription", "objid": 11595, "size": 1, "realsize": 0}, {"qname": "ai:EnergyUnitType", "name": "ai:EnergyUnitType", "objid": 11596, "size": 1, "realsize": 0}, {"qname": "ai:SafetyRiskAssessmentType", "name": "ai:SafetyRiskAssessmentType", "objid": 11597, "size": 1, "realsize": 0}, {"qname": "core:AnnotationType", "name": "core:AnnotationType", "objid": 11601, "size": 1, "realsize": 0}, {"qname": "core:CreationInfo", "name": "core:CreationInfo", "objid": 11605, "size": 1, "realsize": 0}, {"qname": "core:DictionaryEntry", "name": "core:DictionaryEntry", "objid": 11606, "size": 1, "realsize": 0}, {"qname": "core:Element", "name": "core:Element", "objid": 11607, "size": 16, "realsize": 11}, {"qname": "core:Element", "name": "core:Element", "objid": 11607, "children": [{"qname": "build:Build", "name": "build:Build", "objid": 11598, "size": 1, "realsize": 0}, {"qname": "core:Agent", "name": "core:Agent", "objid": 11599, "size": 8, "realsize": 3}, {"qname": "core:Agent", "name": "core:Agent", "objid": 11599, "children": [{"qname": "core:Organization", "name": "core:Organization", "objid": 11621, "size": 1, "realsize": 0}, {"qname": "core:Person", "name": "core:Person", "objid": 11623, "size": 1, "realsize": 0}, {"qname": "core:SoftwareAgent", "name": "core:SoftwareAgent", "objid": 11630, "size": 1, "realsize": 0}]}, {"qname": "core:Annotation", "name": "core:Annotation", "objid": 11600, "size": 1, "realsize": 0}, {"qname": "core:Artifact", "name": "core:Artifact", "objid": 11602, "size": 7, "realsize": 2}, {"qname": "core:Artifact", "name": "core:Artifact", "objid": 11602, "children": [{"qname": "security:Vulnerability", "name": "security:Vulnerability", "objid": 11669, "size": 1, "realsize": 0}, {"qname": "software:SoftwareArtifact", "name": "software:SoftwareArtifact", "objid": 11681, "size": 8, "realsize": 3}, {"qname": "software:SoftwareArtifact", "name": "software:SoftwareArtifact", "objid": 11681, "children": [{"qname": "software:File", "name": "software:File", "objid": 11675, "size": 1, "realsize": 0}, {"qname": "software:Package", "name": "software:Package", "objid": 11677, "size": 7, "realsize": 2}, {"qname": "software:Package", "name": "software:Package", "objid": 11677, "children": [{"qname": "ai:AIPackage", "name": "ai:AIPackage", "objid": 11593, "size": 1, "realsize": 0}, {"qname": "dataset:DatasetPackage", "name": "dataset:DatasetPackage", "objid": 11636, "size": 1, "realsize": 0}]}, {"qname": "software:Snippet", "name": "software:Snippet", "objid": 11680, "size": 1, "realsize": 0}]}]}, {"qname": "core:ElementCollection", "name": "core:ElementCollection", "objid": 11608, "size": 7, "realsize": 2}, {"qname": "core:ElementCollection", "name": "core:ElementCollection", "objid": 11608, "children": [{"qname": "core:Bundle", "name": "core:Bundle", "objid": 11604, "size": 6, "realsize": 1}, {"qname": "core:Bundle", "name": "core:Bundle", "objid": 11604, "children": [{"qname": "core:Bom", "name": "core:Bom", "objid": 11603, "size": 6, "realsize": 1}, {"qname": "core:Bom", "name": "core:Bom", "objid": 11603, "children": [{"qname": "software:Sbom", "name": "software:Sbom", "objid": 11678, "size": 1, "realsize": 0}]}]}, {"qname": "core:SpdxDocument", "name": "core:SpdxDocument", "objid": 11631, "size": 1, "realsize": 0}]}, {"qname": "core:IndividualElement", "name": "core:IndividualElement", "objid": 11616, "size": 1, "realsize": 0}, {"qname": "core:Relationship", "name": "core:Relationship", "objid": 11627, "size": 7, "realsize": 2}, {"qname": "core:Relationship", "name": "core:Relationship", "objid": 11627, "children": [{"qname": "core:LifecycleScopedRelationship", "name": "core:LifecycleScopedRelationship", "objid": 11619, "size": 1, "realsize": 0}, {"qname": "security:VulnAssessmentRelationship", "name": "security:VulnAssessmentRelationship", "objid": 11668, "size": 12, "realsize": 7}, {"qname": "security:VulnAssessmentRelationship", "name": "security:VulnAssessmentRelationship", "objid": 11668, "children": [{"qname": "security:CvssV2VulnAssessmentRelationship", "name": "security:CvssV2VulnAssessmentRelationship", "objid": 11654, "size": 1, "realsize": 0}, {"qname": "security:CvssV3VulnAssessmentRelationship", "name": "security:CvssV3VulnAssessmentRelationship", "objid": 11655, "size": 1, "realsize": 0}, {"qname": "security:CvssV4VulnAssessmentRelationship", "name": "security:CvssV4VulnAssessmentRelationship", "objid": 11656, "size": 1, "realsize": 0}, {"qname": "security:EpssVulnAssessmentRelationship", "name": "security:EpssVulnAssessmentRelationship", "objid": 11657, "size": 1, "realsize": 0}, {"qname": "security:ExploitCatalogVulnAssessmentRelationship", "name": "security:ExploitCatalogVulnAssessmentRelationship", "objid": 11659, "size": 1, "realsize": 0}, {"qname": "security:SsvcVulnAssessmentRelationship", "name": "security:SsvcVulnAssessmentRelationship", "objid": 11661, "size": 1, "realsize": 0}, {"qname": "security:VexVulnAssessmentRelationship", "name": "security:VexVulnAssessmentRelationship", "objid": 11667, "size": 9, "realsize": 4}, {"qname": "security:VexVulnAssessmentRelationship", "name": "security:VexVulnAssessmentRelationship", "objid": 11667, "children": [{"qname": "security:VexAffectedVulnAssessmentRelationship", "name": "security:VexAffectedVulnAssessmentRelationship", "objid": 11662, "size": 1, "realsize": 0}, {"qname": "security:VexFixedVulnAssessmentRelationship", "name": "security:VexFixedVulnAssessmentRelationship", "objid": 11663, "size": 1, "realsize": 0}, {"qname": "security:VexNotAffectedVulnAssessmentRelationship", "name": "security:VexNotAffectedVulnAssessmentRelationship", "objid": 11665, "size": 1, "realsize": 0}, {"qname": "security:VexUnderInvestigationVulnAssessmentRelationship", "name": "security:VexUnderInvestigationVulnAssessmentRelationship", "objid": 11666, "size": 1, "realsize": 0}]}]}]}, {"qname": "core:Tool", "name": "core:Tool", "objid": 11633, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:LicenseAddition", "name": "expandedlicensing:LicenseAddition", "objid": 11645, "size": 7, "realsize": 2}, {"qname": "expandedlicensing:LicenseAddition", "name": "expandedlicensing:LicenseAddition", "objid": 11645, "children": [{"qname": "expandedlicensing:CustomLicenseAddition", "name": "expandedlicensing:CustomLicenseAddition", "objid": 11640, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:ListedLicenseException", "name": "expandedlicensing:ListedLicenseException", "objid": 11647, "size": 1, "realsize": 0}]}, {"qname": "simplelicensing:AnyLicenseInfo", "name": "simplelicensing:AnyLicenseInfo", "objid": 11670, "size": 11, "realsize": 6}, {"qname": "simplelicensing:AnyLicenseInfo", "name": "simplelicensing:AnyLicenseInfo", "objid": 11670, "children": [{"qname": "expandedlicensing:ConjunctiveLicenseSet", "name": "expandedlicensing:ConjunctiveLicenseSet", "objid": 11638, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:DisjunctiveLicenseSet", "name": "expandedlicensing:DisjunctiveLicenseSet", "objid": 11641, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:ExtendableLicense", "name": "expandedlicensing:ExtendableLicense", "objid": 11642, "size": 7, "realsize": 2}, {"qname": "expandedlicensing:ExtendableLicense", "name": "expandedlicensing:ExtendableLicense", "objid": 11642, "children": [{"qname": "expandedlicensing:License", "name": "expandedlicensing:License", "objid": 11644, "size": 7, "realsize": 2}, {"qname": "expandedlicensing:License", "name": "expandedlicensing:License", "objid": 11644, "children": [{"qname": "expandedlicensing:CustomLicense", "name": "expandedlicensing:CustomLicense", "objid": 11639, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:ListedLicense", "name": "expandedlicensing:ListedLicense", "objid": 11646, "size": 1, "realsize": 0}]}, {"qname": "expandedlicensing:OrLaterOperator", "name": "expandedlicensing:OrLaterOperator", "objid": 11648, "size": 1, "realsize": 0}]}, {"qname": "expandedlicensing:IndividualLicensingInfo", "name": "expandedlicensing:IndividualLicensingInfo", "objid": 11643, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:WithAdditionOperator", "name": "expandedlicensing:WithAdditionOperator", "objid": 11649, "size": 1, "realsize": 0}, {"qname": "simplelicensing:LicenseExpression", "name": "simplelicensing:LicenseExpression", "objid": 11671, "size": 1, "realsize": 0}]}, {"qname": "simplelicensing:SimpleLicensingText", "name": "simplelicensing:SimpleLicensingText", "objid": 11672, "size": 1, "realsize": 0}]}, {"qname": "core:ExternalIdentifier", "name": "core:ExternalIdentifier", "objid": 11609, "size": 1, "realsize": 0}, {"qname": "core:ExternalIdentifierType", "name": "core:ExternalIdentifierType", "objid": 11610, "size": 1, "realsize": 0}, {"qname": "core:ExternalMap", "name": "core:ExternalMap", "objid": 11611, "size": 1, "realsize": 0}, {"qname": "core:ExternalRef", "name": "core:ExternalRef", "objid": 11612, "size": 1, "realsize": 0}, {"qname": "core:ExternalRefType", "name": "core:ExternalRefType", "objid": 11613, "size": 1, "realsize": 0}, {"qname": "core:HashAlgorithm", "name": "core:HashAlgorithm", "objid": 11615, "size": 1, "realsize": 0}, {"qname": "core:IntegrityMethod", "name": "core:IntegrityMethod", "objid": 11617, "size": 8, "realsize": 3}, {"qname": "core:IntegrityMethod", "name": "core:IntegrityMethod", "objid": 11617, "children": [{"qname": "core:Hash", "name": "core:Hash", "objid": 11614, "size": 1, "realsize": 0}, {"qname": "core:PackageVerificationCode", "name": "core:PackageVerificationCode", "objid": 11622, "size": 1, "realsize": 0}, {"qname": "software:ContentIdentifier", "name": "software:ContentIdentifier", "objid": 11673, "size": 1, "realsize": 0}]}, {"qname": "core:LifecycleScopeType", "name": "core:LifecycleScopeType", "objid": 11618, "size": 1, "realsize": 0}, {"qname": "core:NamespaceMap", "name": "core:NamespaceMap", "objid": 11620, "size": 1, "realsize": 0}, {"qname": "core:PositiveIntegerRange", "name": "core:PositiveIntegerRange", "objid": 11624, "size": 1, "realsize": 0}, {"qname": "core:PresenceType", "name": "core:PresenceType", "objid": 11625, "size": 1, "realsize": 0}, {"qname": "core:ProfileIdentifierType", "name": "core:ProfileIdentifierType", "objid": 11626, "size": 1, "realsize": 0}, {"qname": "core:RelationshipCompleteness", "name": "core:RelationshipCompleteness", "objid": 11628, "size": 1, "realsize": 0}, {"qname": "core:RelationshipType", "name": "core:RelationshipType", "objid": 11629, "size": 1, "realsize": 0}, {"qname": "core:SupportType", "name": "core:SupportType", "objid": 11632, "size": 1, "realsize": 0}, {"qname": "dataset:ConfidentialityLevelType", "name": "dataset:ConfidentialityLevelType", "objid": 11634, "size": 1, "realsize": 0}, {"qname": "dataset:DatasetAvailabilityType", "name": "dataset:DatasetAvailabilityType", "objid": 11635, "size": 1, "realsize": 0}, {"qname": "dataset:DatasetType", "name": "dataset:DatasetType", "objid": 11637, "size": 1, "realsize": 0}, {"qname": "extension:CdxPropertyEntry", "name": "extension:CdxPropertyEntry", "objid": 11651, "size": 1, "realsize": 0}, {"qname": "extension:Extension", "name": "extension:Extension", "objid": 11652, "size": 6, "realsize": 1}, {"qname": "extension:Extension", "name": "extension:Extension", "objid": 11652, "children": [{"qname": "extension:CdxPropertiesExtension", "name": "extension:CdxPropertiesExtension", "objid": 11650, "size": 1, "realsize": 0}]}, {"qname": "security:CvssSeverityType", "name": "security:CvssSeverityType", "objid": 11653, "size": 1, "realsize": 0}, {"qname": "security:ExploitCatalogType", "name": "security:ExploitCatalogType", "objid": 11658, "size": 1, "realsize": 0}, {"qname": "security:SsvcDecisionType", "name": "security:SsvcDecisionType", "objid": 11660, "size": 1, "realsize": 0}, {"qname": "security:VexJustificationType", "name": "security:VexJustificationType", "objid": 11664, "size": 1, "realsize": 0}, {"qname": "software:ContentIdentifierType", "name": "software:ContentIdentifierType", "objid": 11674, "size": 1, "realsize": 0}, {"qname": "software:FileKindType", "name": "software:FileKindType", "objid": 11676, "size": 1, "realsize": 0}, {"qname": "software:SbomType", "name": "software:SbomType", "objid": 11679, "size": 1, "realsize": 0}, {"qname": "software:SoftwarePurpose", "name": "software:SoftwarePurpose", "objid": 11682, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "ai:EnergyConsumption", "name": "ai:EnergyConsumption", "objid": 11594, "size": 1, "realsize": 0}, {"qname": "ai:EnergyConsumptionDescription", "name": "ai:EnergyConsumptionDescription", "objid": 11595, "size": 1, "realsize": 0}, {"qname": "ai:EnergyUnitType", "name": "ai:EnergyUnitType", "objid": 11596, "size": 1, "realsize": 0}, {"qname": "ai:SafetyRiskAssessmentType", "name": "ai:SafetyRiskAssessmentType", "objid": 11597, "size": 1, "realsize": 0}, {"qname": "core:AnnotationType", "name": "core:AnnotationType", "objid": 11601, "size": 1, "realsize": 0}, {"qname": "core:CreationInfo", "name": "core:CreationInfo", "objid": 11605, "size": 1, "realsize": 0}, {"qname": "core:DictionaryEntry", "name": "core:DictionaryEntry", "objid": 11606, "size": 1, "realsize": 0}, {"qname": "core:Element", "name": "core:Element", "objid": 11607, "size": 16, "realsize": 11, "children": [{"qname": "build:Build", "name": "build:Build", "objid": 11598, "size": 1, "realsize": 0}, {"qname": "core:Agent", "name": "core:Agent", "objid": 11599, "size": 8, "realsize": 3, "children": [{"qname": "core:Organization", "name": "core:Organization", "objid": 11621, "size": 1, "realsize": 0}, {"qname": "core:Person", "name": "core:Person", "objid": 11623, "size": 1, "realsize": 0}, {"qname": "core:SoftwareAgent", "name": "core:SoftwareAgent", "objid": 11630, "size": 1, "realsize": 0}]}, {"qname": "core:Annotation", "name": "core:Annotation", "objid": 11600, "size": 1, "realsize": 0}, {"qname": "core:Artifact", "name": "core:Artifact", "objid": 11602, "size": 7, "realsize": 2, "children": [{"qname": "security:Vulnerability", "name": "security:Vulnerability", "objid": 11669, "size": 1, "realsize": 0}, {"qname": "software:SoftwareArtifact", "name": "software:SoftwareArtifact", "objid": 11681, "size": 8, "realsize": 3, "children": [{"qname": "software:File", "name": "software:File", "objid": 11675, "size": 1, "realsize": 0}, {"qname": "software:Package", "name": "software:Package", "objid": 11677, "size": 7, "realsize": 2, "children": [{"qname": "ai:AIPackage", "name": "ai:AIPackage", "objid": 11593, "size": 1, "realsize": 0}, {"qname": "dataset:DatasetPackage", "name": "dataset:DatasetPackage", "objid": 11636, "size": 1, "realsize": 0}]}, {"qname": "software:Snippet", "name": "software:Snippet", "objid": 11680, "size": 1, "realsize": 0}]}]}, {"qname": "core:ElementCollection", "name": "core:ElementCollection", "objid": 11608, "size": 7, "realsize": 2, "children": [{"qname": "core:Bundle", "name": "core:Bundle", "objid": 11604, "size": 6, "realsize": 1, "children": [{"qname": "core:Bom", "name": "core:Bom", "objid": 11603, "size": 6, "realsize": 1, "children": [{"qname": "software:Sbom", "name": "software:Sbom", "objid": 11678, "size": 1, "realsize": 0}]}]}, {"qname": "core:SpdxDocument", "name": "core:SpdxDocument", "objid": 11631, "size": 1, "realsize": 0}]}, {"qname": "core:IndividualElement", "name": "core:IndividualElement", "objid": 11616, "size": 1, "realsize": 0}, {"qname": "core:Relationship", "name": "core:Relationship", "objid": 11627, "size": 7, "realsize": 2, "children": [{"qname": "core:LifecycleScopedRelationship", "name": "core:LifecycleScopedRelationship", "objid": 11619, "size": 1, "realsize": 0}, {"qname": "security:VulnAssessmentRelationship", "name": "security:VulnAssessmentRelationship", "objid": 11668, "size": 12, "realsize": 7, "children": [{"qname": "security:CvssV2VulnAssessmentRelationship", "name": "security:CvssV2VulnAssessmentRelationship", "objid": 11654, "size": 1, "realsize": 0}, {"qname": "security:CvssV3VulnAssessmentRelationship", "name": "security:CvssV3VulnAssessmentRelationship", "objid": 11655, "size": 1, "realsize": 0}, {"qname": "security:CvssV4VulnAssessmentRelationship", "name": "security:CvssV4VulnAssessmentRelationship", "objid": 11656, "size": 1, "realsize": 0}, {"qname": "security:EpssVulnAssessmentRelationship", "name": "security:EpssVulnAssessmentRelationship", "objid": 11657, "size": 1, "realsize": 0}, {"qname": "security:ExploitCatalogVulnAssessmentRelationship", "name": "security:ExploitCatalogVulnAssessmentRelationship", "objid": 11659, "size": 1, "realsize": 0}, {"qname": "security:SsvcVulnAssessmentRelationship", "name": "security:SsvcVulnAssessmentRelationship", "objid": 11661, "size": 1, "realsize": 0}, {"qname": "security:VexVulnAssessmentRelationship", "name": "security:VexVulnAssessmentRelationship", "objid": 11667, "size": 9, "realsize": 4, "children": [{"qname": "security:VexAffectedVulnAssessmentRelationship", "name": "security:VexAffectedVulnAssessmentRelationship", "objid": 11662, "size": 1, "realsize": 0}, {"qname": "security:VexFixedVulnAssessmentRelationship", "name": "security:VexFixedVulnAssessmentRelationship", "objid": 11663, "size": 1, "realsize": 0}, {"qname": "security:VexNotAffectedVulnAssessmentRelationship", "name": "security:VexNotAffectedVulnAssessmentRelationship", "objid": 11665, "size": 1, "realsize": 0}, {"qname": "security:VexUnderInvestigationVulnAssessmentRelationship", "name": "security:VexUnderInvestigationVulnAssessmentRelationship", "objid": 11666, "size": 1, "realsize": 0}]}]}]}, {"qname": "core:Tool", "name": "core:Tool", "objid": 11633, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:LicenseAddition", "name": "expandedlicensing:LicenseAddition", "objid": 11645, "size": 7, "realsize": 2, "children": [{"qname": "expandedlicensing:CustomLicenseAddition", "name": "expandedlicensing:CustomLicenseAddition", "objid": 11640, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:ListedLicenseException", "name": "expandedlicensing:ListedLicenseException", "objid": 11647, "size": 1, "realsize": 0}]}, {"qname": "simplelicensing:AnyLicenseInfo", "name": "simplelicensing:AnyLicenseInfo", "objid": 11670, "size": 11, "realsize": 6, "children": [{"qname": "expandedlicensing:ConjunctiveLicenseSet", "name": "expandedlicensing:ConjunctiveLicenseSet", "objid": 11638, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:DisjunctiveLicenseSet", "name": "expandedlicensing:DisjunctiveLicenseSet", "objid": 11641, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:ExtendableLicense", "name": "expandedlicensing:ExtendableLicense", "objid": 11642, "size": 7, "realsize": 2, "children": [{"qname": "expandedlicensing:License", "name": "expandedlicensing:License", "objid": 11644, "size": 7, "realsize": 2, "children": [{"qname": "expandedlicensing:CustomLicense", "name": "expandedlicensing:CustomLicense", "objid": 11639, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:ListedLicense", "name": "expandedlicensing:ListedLicense", "objid": 11646, "size": 1, "realsize": 0}]}, {"qname": "expandedlicensing:OrLaterOperator", "name": "expandedlicensing:OrLaterOperator", "objid": 11648, "size": 1, "realsize": 0}]}, {"qname": "expandedlicensing:IndividualLicensingInfo", "name": "expandedlicensing:IndividualLicensingInfo", "objid": 11643, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:WithAdditionOperator", "name": "expandedlicensing:WithAdditionOperator", "objid": 11649, "size": 1, "realsize": 0}, {"qname": "simplelicensing:LicenseExpression", "name": "simplelicensing:LicenseExpression", "objid": 11671, "size": 1, "realsize": 0}]}, {"qname": "simplelicensing:SimpleLicensingText", "name": "simplelicensing:SimpleLicensingText", "objid": 11672, "size": 1, "realsize": 0}]}, {"qname": "core:ExternalIdentifier", "name": "core:ExternalIdentifier", "objid": 11609, "size": 1, "realsize": 0}, {"qname": "core:ExternalIdentifierType", "name": "core:ExternalIdentifierType", "objid": 11610, "size": 1, "realsize": 0}, {"qname": "core:ExternalMap", "name": "core:ExternalMap", "objid": 11611, "size": 1, "realsize": 0}, {"qname": "core:ExternalRef", "name": "core:ExternalRef", "objid": 11612, "size": 1, "realsize": 0}, {"qname": "core:ExternalRefType", "name": "core:ExternalRefType", "objid": 11613, "size": 1, "realsize": 0}, {"qname": "core:HashAlgorithm", "name": "core:HashAlgorithm", "objid": 11615, "size": 1, "realsize": 0}, {"qname": "core:IntegrityMethod", "name": "core:IntegrityMethod", "objid": 11617, "size": 8, "realsize": 3, "children": [{"qname": "core:Hash", "name": "core:Hash", "objid": 11614, "size": 1, "realsize": 0}, {"qname": "core:PackageVerificationCode", "name": "core:PackageVerificationCode", "objid": 11622, "size": 1, "realsize": 0}, {"qname": "software:ContentIdentifier", "name": "software:ContentIdentifier", "objid": 11673, "size": 1, "realsize": 0}]}, {"qname": "core:LifecycleScopeType", "name": "core:LifecycleScopeType", "objid": 11618, "size": 1, "realsize": 0}, {"qname": "core:NamespaceMap", "name": "core:NamespaceMap", "objid": 11620, "size": 1, "realsize": 0}, {"qname": "core:PositiveIntegerRange", "name": "core:PositiveIntegerRange", "objid": 11624, "size": 1, "realsize": 0}, {"qname": "core:PresenceType", "name": "core:PresenceType", "objid": 11625, "size": 1, "realsize": 0}, {"qname": "core:ProfileIdentifierType", "name": "core:ProfileIdentifierType", "objid": 11626, "size": 1, "realsize": 0}, {"qname": "core:RelationshipCompleteness", "name": "core:RelationshipCompleteness", "objid": 11628, "size": 1, "realsize": 0}, {"qname": "core:RelationshipType", "name": "core:RelationshipType", "objid": 11629, "size": 1, "realsize": 0}, {"qname": "core:SupportType", "name": "core:SupportType", "objid": 11632, "size": 1, "realsize": 0}, {"qname": "dataset:ConfidentialityLevelType", "name": "dataset:ConfidentialityLevelType", "objid": 11634, "size": 1, "realsize": 0}, {"qname": "dataset:DatasetAvailabilityType", "name": "dataset:DatasetAvailabilityType", "objid": 11635, "size": 1, "realsize": 0}, {"qname": "dataset:DatasetType", "name": "dataset:DatasetType", "objid": 11637, "size": 1, "realsize": 0}, {"qname": "extension:CdxPropertyEntry", "name": "extension:CdxPropertyEntry", "objid": 11651, "size": 1, "realsize": 0}, {"qname": "extension:Extension", "name": "extension:Extension", "objid": 11652, "size": 6, "realsize": 1, "children": [{"qname": "extension:CdxPropertiesExtension", "name": "extension:CdxPropertiesExtension", "objid": 11650, "size": 1, "realsize": 0}]}, {"qname": "security:CvssSeverityType", "name": "security:CvssSeverityType", "objid": 11653, "size": 1, "realsize": 0}, {"qname": "security:ExploitCatalogType", "name": "security:ExploitCatalogType", "objid": 11658, "size": 1, "realsize": 0}, {"qname": "security:SsvcDecisionType", "name": "security:SsvcDecisionType", "objid": 11660, "size": 1, "realsize": 0}, {"qname": "security:VexJustificationType", "name": "security:VexJustificationType", "objid": 11664, "size": 1, "realsize": 0}, {"qname": "software:ContentIdentifierType", "name": "software:ContentIdentifierType", "objid": 11674, "size": 1, "realsize": 0}, {"qname": "software:FileKindType", "name": "software:FileKindType", "objid": 11676, "size": 1, "realsize": 0}, {"qname": "software:SbomType", "name": "software:SbomType", "objid": 11679, "size": 1, "realsize": 0}, {"qname": "software:SoftwarePurpose", "name": "software:SoftwarePurpose", "objid": 11682, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 91}, "properties": {"bubble": {"children": [{"qname": "ai:autonomyType", "name": "ai:autonomyType", "objid": 11779, "size": 1, "realsize": 0}, {"qname": "ai:domain", "name": "ai:domain", "objid": 11683, "size": 1, "realsize": 0}, {"qname": "ai:energyConsumption", "name": "ai:energyConsumption", "objid": 11780, "size": 1, "realsize": 0}, {"qname": "ai:energyQuantity", "name": "ai:energyQuantity", "objid": 11684, "size": 1, "realsize": 0}, {"qname": "ai:energyUnit", "name": "ai:energyUnit", "objid": 11781, "size": 1, "realsize": 0}, {"qname": "ai:finetuningEnergyConsumption", "name": "ai:finetuningEnergyConsumption", "objid": 11782, "size": 1, "realsize": 0}, {"qname": "ai:hyperparameter", "name": "ai:hyperparameter", "objid": 11783, "size": 1, "realsize": 0}, {"qname": "ai:inferenceEnergyConsumption", "name": "ai:inferenceEnergyConsumption", "objid": 11784, "size": 1, "realsize": 0}, {"qname": "ai:informationAboutApplication", "name": "ai:informationAboutApplication", "objid": 11685, "size": 1, "realsize": 0}, {"qname": "ai:informationAboutTraining", "name": "ai:informationAboutTraining", "objid": 11686, "size": 1, "realsize": 0}, {"qname": "ai:limitation", "name": "ai:limitation", "objid": 11687, "size": 1, "realsize": 0}, {"qname": "ai:metric", "name": "ai:metric", "objid": 11785, "size": 1, "realsize": 0}, {"qname": "ai:metricDecisionThreshold", "name": "ai:metricDecisionThreshold", "objid": 11786, "size": 1, "realsize": 0}, {"qname": "ai:modelDataPreprocessing", "name": "ai:modelDataPreprocessing", "objid": 11688, "size": 1, "realsize": 0}, {"qname": "ai:modelExplainability", "name": "ai:modelExplainability", "objid": 11689, "size": 1, "realsize": 0}, {"qname": "ai:safetyRiskAssessment", "name": "ai:safetyRiskAssessment", "objid": 11787, "size": 1, "realsize": 0}, {"qname": "ai:standardCompliance", "name": "ai:standardCompliance", "objid": 11690, "size": 1, "realsize": 0}, {"qname": "ai:trainingEnergyConsumption", "name": "ai:trainingEnergyConsumption", "objid": 11788, "size": 1, "realsize": 0}, {"qname": "ai:typeOfModel", "name": "ai:typeOfModel", "objid": 11691, "size": 1, "realsize": 0}, {"qname": "ai:useSensitivePersonalInformation", "name": "ai:useSensitivePersonalInformation", "objid": 11789, "size": 1, "realsize": 0}, {"qname": "build:buildEndTime", "name": "build:buildEndTime", "objid": 11692, "size": 1, "realsize": 0}, {"qname": "build:buildId", "name": "build:buildId", "objid": 11693, "size": 1, "realsize": 0}, {"qname": "build:buildStartTime", "name": "build:buildStartTime", "objid": 11694, "size": 1, "realsize": 0}, {"qname": "build:buildType", "name": "build:buildType", "objid": 11695, "size": 1, "realsize": 0}, {"qname": "build:configSourceDigest", "name": "build:configSourceDigest", "objid": 11790, "size": 1, "realsize": 0}, {"qname": "build:configSourceEntrypoint", "name": "build:configSourceEntrypoint", "objid": 11696, "size": 1, "realsize": 0}, {"qname": "build:configSourceUri", "name": "build:configSourceUri", "objid": 11697, "size": 1, "realsize": 0}, {"qname": "build:environment", "name": "build:environment", "objid": 11791, "size": 1, "realsize": 0}, {"qname": "build:parameter", "name": "build:parameter", "objid": 11792, "size": 1, "realsize": 0}, {"qname": "core:algorithm", "name": "core:algorithm", "objid": 11793, "size": 1, "realsize": 0}, {"qname": "core:annotationType", "name": "core:annotationType", "objid": 11794, "size": 1, "realsize": 0}, {"qname": "core:beginIntegerRange", "name": "core:beginIntegerRange", "objid": 11698, "size": 1, "realsize": 0}, {"qname": "core:builtTime", "name": "core:builtTime", "objid": 11699, "size": 1, "realsize": 0}, {"qname": "core:comment", "name": "core:comment", "objid": 11700, "size": 1, "realsize": 0}, {"qname": "core:completeness", "name": "core:completeness", "objid": 11795, "size": 1, "realsize": 0}, {"qname": "core:contentType", "name": "core:contentType", "objid": 11701, "size": 1, "realsize": 0}, {"qname": "core:context", "name": "core:context", "objid": 11702, "size": 1, "realsize": 0}, {"qname": "core:created", "name": "core:created", "objid": 11703, "size": 1, "realsize": 0}, {"qname": "core:createdBy", "name": "core:createdBy", "objid": 11796, "size": 1, "realsize": 0}, {"qname": "core:createdUsing", "name": "core:createdUsing", "objid": 11797, "size": 1, "realsize": 0}, {"qname": "core:creationInfo", "name": "core:creationInfo", "objid": 11798, "size": 1, "realsize": 0}, {"qname": "core:dataLicense", "name": "core:dataLicense", "objid": 11799, "size": 1, "realsize": 0}, {"qname": "core:definingArtifact", "name": "core:definingArtifact", "objid": 11800, "size": 1, "realsize": 0}, {"qname": "core:description", "name": "core:description", "objid": 11704, "size": 1, "realsize": 0}, {"qname": "core:element", "name": "core:element", "objid": 11801, "size": 1, "realsize": 0}, {"qname": "core:endIntegerRange", "name": "core:endIntegerRange", "objid": 11705, "size": 1, "realsize": 0}, {"qname": "core:endTime", "name": "core:endTime", "objid": 11706, "size": 1, "realsize": 0}, {"qname": "core:extension", "name": "core:extension", "objid": 11802, "size": 1, "realsize": 0}, {"qname": "core:externalIdentifier", "name": "core:externalIdentifier", "objid": 11803, "size": 1, "realsize": 0}, {"qname": "core:externalIdentifierType", "name": "core:externalIdentifierType", "objid": 11804, "size": 1, "realsize": 0}, {"qname": "core:externalRef", "name": "core:externalRef", "objid": 11805, "size": 1, "realsize": 0}, {"qname": "core:externalRefType", "name": "core:externalRefType", "objid": 11806, "size": 1, "realsize": 0}, {"qname": "core:externalSpdxId", "name": "core:externalSpdxId", "objid": 11707, "size": 1, "realsize": 0}, {"qname": "core:from", "name": "core:from", "objid": 11807, "size": 1, "realsize": 0}, {"qname": "core:hashValue", "name": "core:hashValue", "objid": 11708, "size": 1, "realsize": 0}, {"qname": "core:identifier", "name": "core:identifier", "objid": 11709, "size": 1, "realsize": 0}, {"qname": "core:identifierLocator", "name": "core:identifierLocator", "objid": 11710, "size": 1, "realsize": 0}, {"qname": "core:import", "name": "core:import", "objid": 11808, "size": 1, "realsize": 0}, {"qname": "core:issuingAuthority", "name": "core:issuingAuthority", "objid": 11711, "size": 1, "realsize": 0}, {"qname": "core:key", "name": "core:key", "objid": 11712, "size": 1, "realsize": 0}, {"qname": "core:locationHint", "name": "core:locationHint", "objid": 11713, "size": 1, "realsize": 0}, {"qname": "core:locator", "name": "core:locator", "objid": 11714, "size": 1, "realsize": 0}, {"qname": "core:name", "name": "core:name", "objid": 11715, "size": 1, "realsize": 0}, {"qname": "core:namespace", "name": "core:namespace", "objid": 11716, "size": 1, "realsize": 0}, {"qname": "core:namespaceMap", "name": "core:namespaceMap", "objid": 11809, "size": 1, "realsize": 0}, {"qname": "core:originatedBy", "name": "core:originatedBy", "objid": 11810, "size": 1, "realsize": 0}, {"qname": "core:packageVerificationCodeExcludedFile", "name": "core:packageVerificationCodeExcludedFile", "objid": 11717, "size": 1, "realsize": 0}, {"qname": "core:prefix", "name": "core:prefix", "objid": 11718, "size": 1, "realsize": 0}, {"qname": "core:profileConformance", "name": "core:profileConformance", "objid": 11811, "size": 1, "realsize": 0}, {"qname": "core:relationshipType", "name": "core:relationshipType", "objid": 11812, "size": 1, "realsize": 0}, {"qname": "core:releaseTime", "name": "core:releaseTime", "objid": 11719, "size": 1, "realsize": 0}, {"qname": "core:rootElement", "name": "core:rootElement", "objid": 11813, "size": 1, "realsize": 0}, {"qname": "core:scope", "name": "core:scope", "objid": 11814, "size": 1, "realsize": 0}, {"qname": "core:specVersion", "name": "core:specVersion", "objid": 11720, "size": 1, "realsize": 0}, {"qname": "core:standardName", "name": "core:standardName", "objid": 11721, "size": 1, "realsize": 0}, {"qname": "core:startTime", "name": "core:startTime", "objid": 11722, "size": 1, "realsize": 0}, {"qname": "core:statement", "name": "core:statement", "objid": 11723, "size": 1, "realsize": 0}, {"qname": "core:subject", "name": "core:subject", "objid": 11815, "size": 1, "realsize": 0}, {"qname": "core:summary", "name": "core:summary", "objid": 11724, "size": 1, "realsize": 0}, {"qname": "core:suppliedBy", "name": "core:suppliedBy", "objid": 11816, "size": 1, "realsize": 0}, {"qname": "core:supportLevel", "name": "core:supportLevel", "objid": 11817, "size": 1, "realsize": 0}, {"qname": "core:to", "name": "core:to", "objid": 11818, "size": 1, "realsize": 0}, {"qname": "core:validUntilTime", "name": "core:validUntilTime", "objid": 11725, "size": 1, "realsize": 0}, {"qname": "core:value", "name": "core:value", "objid": 11726, "size": 1, "realsize": 0}, {"qname": "core:verifiedUsing", "name": "core:verifiedUsing", "objid": 11819, "size": 1, "realsize": 0}, {"qname": "dataset:anonymizationMethodUsed", "name": "dataset:anonymizationMethodUsed", "objid": 11727, "size": 1, "realsize": 0}, {"qname": "dataset:confidentialityLevel", "name": "dataset:confidentialityLevel", "objid": 11820, "size": 1, "realsize": 0}, {"qname": "dataset:dataCollectionProcess", "name": "dataset:dataCollectionProcess", "objid": 11728, "size": 1, "realsize": 0}, {"qname": "dataset:dataPreprocessing", "name": "dataset:dataPreprocessing", "objid": 11729, "size": 1, "realsize": 0}, {"qname": "dataset:datasetAvailability", "name": "dataset:datasetAvailability", "objid": 11821, "size": 1, "realsize": 0}, {"qname": "dataset:datasetNoise", "name": "dataset:datasetNoise", "objid": 11730, "size": 1, "realsize": 0}, {"qname": "dataset:datasetSize", "name": "dataset:datasetSize", "objid": 11731, "size": 1, "realsize": 0}, {"qname": "dataset:datasetType", "name": "dataset:datasetType", "objid": 11822, "size": 1, "realsize": 0}, {"qname": "dataset:datasetUpdateMechanism", "name": "dataset:datasetUpdateMechanism", "objid": 11732, "size": 1, "realsize": 0}, {"qname": "dataset:hasSensitivePersonalInformation", "name": "dataset:hasSensitivePersonalInformation", "objid": 11823, "size": 1, "realsize": 0}, {"qname": "dataset:intendedUse", "name": "dataset:intendedUse", "objid": 11733, "size": 1, "realsize": 0}, {"qname": "dataset:knownBias", "name": "dataset:knownBias", "objid": 11734, "size": 1, "realsize": 0}, {"qname": "dataset:sensor", "name": "dataset:sensor", "objid": 11824, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:additionText", "name": "expandedlicensing:additionText", "objid": 11735, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:deprecatedVersion", "name": "expandedlicensing:deprecatedVersion", "objid": 11736, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:isDeprecatedAdditionId", "name": "expandedlicensing:isDeprecatedAdditionId", "objid": 11737, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:isDeprecatedLicenseId", "name": "expandedlicensing:isDeprecatedLicenseId", "objid": 11738, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:isFsfLibre", "name": "expandedlicensing:isFsfLibre", "objid": 11739, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:isOsiApproved", "name": "expandedlicensing:isOsiApproved", "objid": 11740, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:licenseXml", "name": "expandedlicensing:licenseXml", "objid": 11741, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:listVersionAdded", "name": "expandedlicensing:listVersionAdded", "objid": 11742, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:member", "name": "expandedlicensing:member", "objid": 11825, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:obsoletedBy", "name": "expandedlicensing:obsoletedBy", "objid": 11743, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:seeAlso", "name": "expandedlicensing:seeAlso", "objid": 11744, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:standardAdditionTemplate", "name": "expandedlicensing:standardAdditionTemplate", "objid": 11745, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:standardLicenseHeader", "name": "expandedlicensing:standardLicenseHeader", "objid": 11746, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:standardLicenseTemplate", "name": "expandedlicensing:standardLicenseTemplate", "objid": 11747, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:subjectAddition", "name": "expandedlicensing:subjectAddition", "objid": 11826, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:subjectExtendableLicense", "name": "expandedlicensing:subjectExtendableLicense", "objid": 11827, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:subjectLicense", "name": "expandedlicensing:subjectLicense", "objid": 11828, "size": 1, "realsize": 0}, {"qname": "extension:cdxPropName", "name": "extension:cdxPropName", "objid": 11748, "size": 1, "realsize": 0}, {"qname": "extension:cdxPropValue", "name": "extension:cdxPropValue", "objid": 11749, "size": 1, "realsize": 0}, {"qname": "extension:cdxProperty", "name": "extension:cdxProperty", "objid": 11829, "size": 1, "realsize": 0}, {"qname": "security:actionStatement", "name": "security:actionStatement", "objid": 11750, "size": 1, "realsize": 0}, {"qname": "security:actionStatementTime", "name": "security:actionStatementTime", "objid": 11751, "size": 1, "realsize": 0}, {"qname": "security:assessedElement", "name": "security:assessedElement", "objid": 11830, "size": 1, "realsize": 0}, {"qname": "security:catalogType", "name": "security:catalogType", "objid": 11831, "size": 1, "realsize": 0}, {"qname": "security:decisionType", "name": "security:decisionType", "objid": 11832, "size": 1, "realsize": 0}, {"qname": "security:exploited", "name": "security:exploited", "objid": 11752, "size": 1, "realsize": 0}, {"qname": "security:impactStatement", "name": "security:impactStatement", "objid": 11753, "size": 1, "realsize": 0}, {"qname": "security:impactStatementTime", "name": "security:impactStatementTime", "objid": 11754, "size": 1, "realsize": 0}, {"qname": "security:justificationType", "name": "security:justificationType", "objid": 11833, "size": 1, "realsize": 0}, {"qname": "security:locator", "name": "security:locator", "objid": 11755, "size": 1, "realsize": 0}, {"qname": "security:modifiedTime", "name": "security:modifiedTime", "objid": 11756, "size": 1, "realsize": 0}, {"qname": "security:percentile", "name": "security:percentile", "objid": 11757, "size": 1, "realsize": 0}, {"qname": "security:probability", "name": "security:probability", "objid": 11758, "size": 1, "realsize": 0}, {"qname": "security:publishedTime", "name": "security:publishedTime", "objid": 11759, "size": 1, "realsize": 0}, {"qname": "security:score", "name": "security:score", "objid": 11760, "size": 1, "realsize": 0}, {"qname": "security:severity", "name": "security:severity", "objid": 11834, "size": 1, "realsize": 0}, {"qname": "security:statusNotes", "name": "security:statusNotes", "objid": 11761, "size": 1, "realsize": 0}, {"qname": "security:vectorString", "name": "security:vectorString", "objid": 11762, "size": 1, "realsize": 0}, {"qname": "security:vexVersion", "name": "security:vexVersion", "objid": 11763, "size": 1, "realsize": 0}, {"qname": "security:withdrawnTime", "name": "security:withdrawnTime", "objid": 11764, "size": 1, "realsize": 0}, {"qname": "simplelicensing:customIdToUri", "name": "simplelicensing:customIdToUri", "objid": 11835, "size": 1, "realsize": 0}, {"qname": "simplelicensing:licenseExpression", "name": "simplelicensing:licenseExpression", "objid": 11765, "size": 1, "realsize": 0}, {"qname": "simplelicensing:licenseListVersion", "name": "simplelicensing:licenseListVersion", "objid": 11766, "size": 1, "realsize": 0}, {"qname": "simplelicensing:licenseText", "name": "simplelicensing:licenseText", "objid": 11767, "size": 1, "realsize": 0}, {"qname": "software:additionalPurpose", "name": "software:additionalPurpose", "objid": 11836, "size": 1, "realsize": 0}, {"qname": "software:attributionText", "name": "software:attributionText", "objid": 11768, "size": 1, "realsize": 0}, {"qname": "software:byteRange", "name": "software:byteRange", "objid": 11769, "size": 1, "realsize": 0}, {"qname": "software:contentIdentifier", "name": "software:contentIdentifier", "objid": 11770, "size": 1, "realsize": 0}, {"qname": "software:contentIdentifierType", "name": "software:contentIdentifierType", "objid": 11837, "size": 1, "realsize": 0}, {"qname": "software:contentIdentifierValue", "name": "software:contentIdentifierValue", "objid": 11771, "size": 1, "realsize": 0}, {"qname": "software:copyrightText", "name": "software:copyrightText", "objid": 11772, "size": 1, "realsize": 0}, {"qname": "software:downloadLocation", "name": "software:downloadLocation", "objid": 11773, "size": 1, "realsize": 0}, {"qname": "software:fileKind", "name": "software:fileKind", "objid": 11838, "size": 1, "realsize": 0}, {"qname": "software:homePage", "name": "software:homePage", "objid": 11774, "size": 1, "realsize": 0}, {"qname": "software:lineRange", "name": "software:lineRange", "objid": 11775, "size": 1, "realsize": 0}, {"qname": "software:packageUrl", "name": "software:packageUrl", "objid": 11776, "size": 1, "realsize": 0}, {"qname": "software:packageVersion", "name": "software:packageVersion", "objid": 11777, "size": 1, "realsize": 0}, {"qname": "software:primaryPurpose", "name": "software:primaryPurpose", "objid": 11839, "size": 1, "realsize": 0}, {"qname": "software:sbomType", "name": "software:sbomType", "objid": 11840, "size": 1, "realsize": 0}, {"qname": "software:snippetFromFile", "name": "software:snippetFromFile", "objid": 11841, "size": 1, "realsize": 0}, {"qname": "software:sourceInfo", "name": "software:sourceInfo", "objid": 11778, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "ai:autonomyType", "name": "ai:autonomyType", "objid": 11779, "size": 1, "realsize": 0}, {"qname": "ai:domain", "name": "ai:domain", "objid": 11683, "size": 1, "realsize": 0}, {"qname": "ai:energyConsumption", "name": "ai:energyConsumption", "objid": 11780, "size": 1, "realsize": 0}, {"qname": "ai:energyQuantity", "name": "ai:energyQuantity", "objid": 11684, "size": 1, "realsize": 0}, {"qname": "ai:energyUnit", "name": "ai:energyUnit", "objid": 11781, "size": 1, "realsize": 0}, {"qname": "ai:finetuningEnergyConsumption", "name": "ai:finetuningEnergyConsumption", "objid": 11782, "size": 1, "realsize": 0}, {"qname": "ai:hyperparameter", "name": "ai:hyperparameter", "objid": 11783, "size": 1, "realsize": 0}, {"qname": "ai:inferenceEnergyConsumption", "name": "ai:inferenceEnergyConsumption", "objid": 11784, "size": 1, "realsize": 0}, {"qname": "ai:informationAboutApplication", "name": "ai:informationAboutApplication", "objid": 11685, "size": 1, "realsize": 0}, {"qname": "ai:informationAboutTraining", "name": "ai:informationAboutTraining", "objid": 11686, "size": 1, "realsize": 0}, {"qname": "ai:limitation", "name": "ai:limitation", "objid": 11687, "size": 1, "realsize": 0}, {"qname": "ai:metric", "name": "ai:metric", "objid": 11785, "size": 1, "realsize": 0}, {"qname": "ai:metricDecisionThreshold", "name": "ai:metricDecisionThreshold", "objid": 11786, "size": 1, "realsize": 0}, {"qname": "ai:modelDataPreprocessing", "name": "ai:modelDataPreprocessing", "objid": 11688, "size": 1, "realsize": 0}, {"qname": "ai:modelExplainability", "name": "ai:modelExplainability", "objid": 11689, "size": 1, "realsize": 0}, {"qname": "ai:safetyRiskAssessment", "name": "ai:safetyRiskAssessment", "objid": 11787, "size": 1, "realsize": 0}, {"qname": "ai:standardCompliance", "name": "ai:standardCompliance", "objid": 11690, "size": 1, "realsize": 0}, {"qname": "ai:trainingEnergyConsumption", "name": "ai:trainingEnergyConsumption", "objid": 11788, "size": 1, "realsize": 0}, {"qname": "ai:typeOfModel", "name": "ai:typeOfModel", "objid": 11691, "size": 1, "realsize": 0}, {"qname": "ai:useSensitivePersonalInformation", "name": "ai:useSensitivePersonalInformation", "objid": 11789, "size": 1, "realsize": 0}, {"qname": "build:buildEndTime", "name": "build:buildEndTime", "objid": 11692, "size": 1, "realsize": 0}, {"qname": "build:buildId", "name": "build:buildId", "objid": 11693, "size": 1, "realsize": 0}, {"qname": "build:buildStartTime", "name": "build:buildStartTime", "objid": 11694, "size": 1, "realsize": 0}, {"qname": "build:buildType", "name": "build:buildType", "objid": 11695, "size": 1, "realsize": 0}, {"qname": "build:configSourceDigest", "name": "build:configSourceDigest", "objid": 11790, "size": 1, "realsize": 0}, {"qname": "build:configSourceEntrypoint", "name": "build:configSourceEntrypoint", "objid": 11696, "size": 1, "realsize": 0}, {"qname": "build:configSourceUri", "name": "build:configSourceUri", "objid": 11697, "size": 1, "realsize": 0}, {"qname": "build:environment", "name": "build:environment", "objid": 11791, "size": 1, "realsize": 0}, {"qname": "build:parameter", "name": "build:parameter", "objid": 11792, "size": 1, "realsize": 0}, {"qname": "core:algorithm", "name": "core:algorithm", "objid": 11793, "size": 1, "realsize": 0}, {"qname": "core:annotationType", "name": "core:annotationType", "objid": 11794, "size": 1, "realsize": 0}, {"qname": "core:beginIntegerRange", "name": "core:beginIntegerRange", "objid": 11698, "size": 1, "realsize": 0}, {"qname": "core:builtTime", "name": "core:builtTime", "objid": 11699, "size": 1, "realsize": 0}, {"qname": "core:comment", "name": "core:comment", "objid": 11700, "size": 1, "realsize": 0}, {"qname": "core:completeness", "name": "core:completeness", "objid": 11795, "size": 1, "realsize": 0}, {"qname": "core:contentType", "name": "core:contentType", "objid": 11701, "size": 1, "realsize": 0}, {"qname": "core:context", "name": "core:context", "objid": 11702, "size": 1, "realsize": 0}, {"qname": "core:created", "name": "core:created", "objid": 11703, "size": 1, "realsize": 0}, {"qname": "core:createdBy", "name": "core:createdBy", "objid": 11796, "size": 1, "realsize": 0}, {"qname": "core:createdUsing", "name": "core:createdUsing", "objid": 11797, "size": 1, "realsize": 0}, {"qname": "core:creationInfo", "name": "core:creationInfo", "objid": 11798, "size": 1, "realsize": 0}, {"qname": "core:dataLicense", "name": "core:dataLicense", "objid": 11799, "size": 1, "realsize": 0}, {"qname": "core:definingArtifact", "name": "core:definingArtifact", "objid": 11800, "size": 1, "realsize": 0}, {"qname": "core:description", "name": "core:description", "objid": 11704, "size": 1, "realsize": 0}, {"qname": "core:element", "name": "core:element", "objid": 11801, "size": 1, "realsize": 0}, {"qname": "core:endIntegerRange", "name": "core:endIntegerRange", "objid": 11705, "size": 1, "realsize": 0}, {"qname": "core:endTime", "name": "core:endTime", "objid": 11706, "size": 1, "realsize": 0}, {"qname": "core:extension", "name": "core:extension", "objid": 11802, "size": 1, "realsize": 0}, {"qname": "core:externalIdentifier", "name": "core:externalIdentifier", "objid": 11803, "size": 1, "realsize": 0}, {"qname": "core:externalIdentifierType", "name": "core:externalIdentifierType", "objid": 11804, "size": 1, "realsize": 0}, {"qname": "core:externalRef", "name": "core:externalRef", "objid": 11805, "size": 1, "realsize": 0}, {"qname": "core:externalRefType", "name": "core:externalRefType", "objid": 11806, "size": 1, "realsize": 0}, {"qname": "core:externalSpdxId", "name": "core:externalSpdxId", "objid": 11707, "size": 1, "realsize": 0}, {"qname": "core:from", "name": "core:from", "objid": 11807, "size": 1, "realsize": 0}, {"qname": "core:hashValue", "name": "core:hashValue", "objid": 11708, "size": 1, "realsize": 0}, {"qname": "core:identifier", "name": "core:identifier", "objid": 11709, "size": 1, "realsize": 0}, {"qname": "core:identifierLocator", "name": "core:identifierLocator", "objid": 11710, "size": 1, "realsize": 0}, {"qname": "core:import", "name": "core:import", "objid": 11808, "size": 1, "realsize": 0}, {"qname": "core:issuingAuthority", "name": "core:issuingAuthority", "objid": 11711, "size": 1, "realsize": 0}, {"qname": "core:key", "name": "core:key", "objid": 11712, "size": 1, "realsize": 0}, {"qname": "core:locationHint", "name": "core:locationHint", "objid": 11713, "size": 1, "realsize": 0}, {"qname": "core:locator", "name": "core:locator", "objid": 11714, "size": 1, "realsize": 0}, {"qname": "core:name", "name": "core:name", "objid": 11715, "size": 1, "realsize": 0}, {"qname": "core:namespace", "name": "core:namespace", "objid": 11716, "size": 1, "realsize": 0}, {"qname": "core:namespaceMap", "name": "core:namespaceMap", "objid": 11809, "size": 1, "realsize": 0}, {"qname": "core:originatedBy", "name": "core:originatedBy", "objid": 11810, "size": 1, "realsize": 0}, {"qname": "core:packageVerificationCodeExcludedFile", "name": "core:packageVerificationCodeExcludedFile", "objid": 11717, "size": 1, "realsize": 0}, {"qname": "core:prefix", "name": "core:prefix", "objid": 11718, "size": 1, "realsize": 0}, {"qname": "core:profileConformance", "name": "core:profileConformance", "objid": 11811, "size": 1, "realsize": 0}, {"qname": "core:relationshipType", "name": "core:relationshipType", "objid": 11812, "size": 1, "realsize": 0}, {"qname": "core:releaseTime", "name": "core:releaseTime", "objid": 11719, "size": 1, "realsize": 0}, {"qname": "core:rootElement", "name": "core:rootElement", "objid": 11813, "size": 1, "realsize": 0}, {"qname": "core:scope", "name": "core:scope", "objid": 11814, "size": 1, "realsize": 0}, {"qname": "core:specVersion", "name": "core:specVersion", "objid": 11720, "size": 1, "realsize": 0}, {"qname": "core:standardName", "name": "core:standardName", "objid": 11721, "size": 1, "realsize": 0}, {"qname": "core:startTime", "name": "core:startTime", "objid": 11722, "size": 1, "realsize": 0}, {"qname": "core:statement", "name": "core:statement", "objid": 11723, "size": 1, "realsize": 0}, {"qname": "core:subject", "name": "core:subject", "objid": 11815, "size": 1, "realsize": 0}, {"qname": "core:summary", "name": "core:summary", "objid": 11724, "size": 1, "realsize": 0}, {"qname": "core:suppliedBy", "name": "core:suppliedBy", "objid": 11816, "size": 1, "realsize": 0}, {"qname": "core:supportLevel", "name": "core:supportLevel", "objid": 11817, "size": 1, "realsize": 0}, {"qname": "core:to", "name": "core:to", "objid": 11818, "size": 1, "realsize": 0}, {"qname": "core:validUntilTime", "name": "core:validUntilTime", "objid": 11725, "size": 1, "realsize": 0}, {"qname": "core:value", "name": "core:value", "objid": 11726, "size": 1, "realsize": 0}, {"qname": "core:verifiedUsing", "name": "core:verifiedUsing", "objid": 11819, "size": 1, "realsize": 0}, {"qname": "dataset:anonymizationMethodUsed", "name": "dataset:anonymizationMethodUsed", "objid": 11727, "size": 1, "realsize": 0}, {"qname": "dataset:confidentialityLevel", "name": "dataset:confidentialityLevel", "objid": 11820, "size": 1, "realsize": 0}, {"qname": "dataset:dataCollectionProcess", "name": "dataset:dataCollectionProcess", "objid": 11728, "size": 1, "realsize": 0}, {"qname": "dataset:dataPreprocessing", "name": "dataset:dataPreprocessing", "objid": 11729, "size": 1, "realsize": 0}, {"qname": "dataset:datasetAvailability", "name": "dataset:datasetAvailability", "objid": 11821, "size": 1, "realsize": 0}, {"qname": "dataset:datasetNoise", "name": "dataset:datasetNoise", "objid": 11730, "size": 1, "realsize": 0}, {"qname": "dataset:datasetSize", "name": "dataset:datasetSize", "objid": 11731, "size": 1, "realsize": 0}, {"qname": "dataset:datasetType", "name": "dataset:datasetType", "objid": 11822, "size": 1, "realsize": 0}, {"qname": "dataset:datasetUpdateMechanism", "name": "dataset:datasetUpdateMechanism", "objid": 11732, "size": 1, "realsize": 0}, {"qname": "dataset:hasSensitivePersonalInformation", "name": "dataset:hasSensitivePersonalInformation", "objid": 11823, "size": 1, "realsize": 0}, {"qname": "dataset:intendedUse", "name": "dataset:intendedUse", "objid": 11733, "size": 1, "realsize": 0}, {"qname": "dataset:knownBias", "name": "dataset:knownBias", "objid": 11734, "size": 1, "realsize": 0}, {"qname": "dataset:sensor", "name": "dataset:sensor", "objid": 11824, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:additionText", "name": "expandedlicensing:additionText", "objid": 11735, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:deprecatedVersion", "name": "expandedlicensing:deprecatedVersion", "objid": 11736, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:isDeprecatedAdditionId", "name": "expandedlicensing:isDeprecatedAdditionId", "objid": 11737, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:isDeprecatedLicenseId", "name": "expandedlicensing:isDeprecatedLicenseId", "objid": 11738, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:isFsfLibre", "name": "expandedlicensing:isFsfLibre", "objid": 11739, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:isOsiApproved", "name": "expandedlicensing:isOsiApproved", "objid": 11740, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:licenseXml", "name": "expandedlicensing:licenseXml", "objid": 11741, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:listVersionAdded", "name": "expandedlicensing:listVersionAdded", "objid": 11742, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:member", "name": "expandedlicensing:member", "objid": 11825, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:obsoletedBy", "name": "expandedlicensing:obsoletedBy", "objid": 11743, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:seeAlso", "name": "expandedlicensing:seeAlso", "objid": 11744, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:standardAdditionTemplate", "name": "expandedlicensing:standardAdditionTemplate", "objid": 11745, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:standardLicenseHeader", "name": "expandedlicensing:standardLicenseHeader", "objid": 11746, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:standardLicenseTemplate", "name": "expandedlicensing:standardLicenseTemplate", "objid": 11747, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:subjectAddition", "name": "expandedlicensing:subjectAddition", "objid": 11826, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:subjectExtendableLicense", "name": "expandedlicensing:subjectExtendableLicense", "objid": 11827, "size": 1, "realsize": 0}, {"qname": "expandedlicensing:subjectLicense", "name": "expandedlicensing:subjectLicense", "objid": 11828, "size": 1, "realsize": 0}, {"qname": "extension:cdxPropName", "name": "extension:cdxPropName", "objid": 11748, "size": 1, "realsize": 0}, {"qname": "extension:cdxPropValue", "name": "extension:cdxPropValue", "objid": 11749, "size": 1, "realsize": 0}, {"qname": "extension:cdxProperty", "name": "extension:cdxProperty", "objid": 11829, "size": 1, "realsize": 0}, {"qname": "security:actionStatement", "name": "security:actionStatement", "objid": 11750, "size": 1, "realsize": 0}, {"qname": "security:actionStatementTime", "name": "security:actionStatementTime", "objid": 11751, "size": 1, "realsize": 0}, {"qname": "security:assessedElement", "name": "security:assessedElement", "objid": 11830, "size": 1, "realsize": 0}, {"qname": "security:catalogType", "name": "security:catalogType", "objid": 11831, "size": 1, "realsize": 0}, {"qname": "security:decisionType", "name": "security:decisionType", "objid": 11832, "size": 1, "realsize": 0}, {"qname": "security:exploited", "name": "security:exploited", "objid": 11752, "size": 1, "realsize": 0}, {"qname": "security:impactStatement", "name": "security:impactStatement", "objid": 11753, "size": 1, "realsize": 0}, {"qname": "security:impactStatementTime", "name": "security:impactStatementTime", "objid": 11754, "size": 1, "realsize": 0}, {"qname": "security:justificationType", "name": "security:justificationType", "objid": 11833, "size": 1, "realsize": 0}, {"qname": "security:locator", "name": "security:locator", "objid": 11755, "size": 1, "realsize": 0}, {"qname": "security:modifiedTime", "name": "security:modifiedTime", "objid": 11756, "size": 1, "realsize": 0}, {"qname": "security:percentile", "name": "security:percentile", "objid": 11757, "size": 1, "realsize": 0}, {"qname": "security:probability", "name": "security:probability", "objid": 11758, "size": 1, "realsize": 0}, {"qname": "security:publishedTime", "name": "security:publishedTime", "objid": 11759, "size": 1, "realsize": 0}, {"qname": "security:score", "name": "security:score", "objid": 11760, "size": 1, "realsize": 0}, {"qname": "security:severity", "name": "security:severity", "objid": 11834, "size": 1, "realsize": 0}, {"qname": "security:statusNotes", "name": "security:statusNotes", "objid": 11761, "size": 1, "realsize": 0}, {"qname": "security:vectorString", "name": "security:vectorString", "objid": 11762, "size": 1, "realsize": 0}, {"qname": "security:vexVersion", "name": "security:vexVersion", "objid": 11763, "size": 1, "realsize": 0}, {"qname": "security:withdrawnTime", "name": "security:withdrawnTime", "objid": 11764, "size": 1, "realsize": 0}, {"qname": "simplelicensing:customIdToUri", "name": "simplelicensing:customIdToUri", "objid": 11835, "size": 1, "realsize": 0}, {"qname": "simplelicensing:licenseExpression", "name": "simplelicensing:licenseExpression", "objid": 11765, "size": 1, "realsize": 0}, {"qname": "simplelicensing:licenseListVersion", "name": "simplelicensing:licenseListVersion", "objid": 11766, "size": 1, "realsize": 0}, {"qname": "simplelicensing:licenseText", "name": "simplelicensing:licenseText", "objid": 11767, "size": 1, "realsize": 0}, {"qname": "software:additionalPurpose", "name": "software:additionalPurpose", "objid": 11836, "size": 1, "realsize": 0}, {"qname": "software:attributionText", "name": "software:attributionText", "objid": 11768, "size": 1, "realsize": 0}, {"qname": "software:byteRange", "name": "software:byteRange", "objid": 11769, "size": 1, "realsize": 0}, {"qname": "software:contentIdentifier", "name": "software:contentIdentifier", "objid": 11770, "size": 1, "realsize": 0}, {"qname": "software:contentIdentifierType", "name": "software:contentIdentifierType", "objid": 11837, "size": 1, "realsize": 0}, {"qname": "software:contentIdentifierValue", "name": "software:contentIdentifierValue", "objid": 11771, "size": 1, "realsize": 0}, {"qname": "software:copyrightText", "name": "software:copyrightText", "objid": 11772, "size": 1, "realsize": 0}, {"qname": "software:downloadLocation", "name": "software:downloadLocation", "objid": 11773, "size": 1, "realsize": 0}, {"qname": "software:fileKind", "name": "software:fileKind", "objid": 11838, "size": 1, "realsize": 0}, {"qname": "software:homePage", "name": "software:homePage", "objid": 11774, "size": 1, "realsize": 0}, {"qname": "software:lineRange", "name": "software:lineRange", "objid": 11775, "size": 1, "realsize": 0}, {"qname": "software:packageUrl", "name": "software:packageUrl", "objid": 11776, "size": 1, "realsize": 0}, {"qname": "software:packageVersion", "name": "software:packageVersion", "objid": 11777, "size": 1, "realsize": 0}, {"qname": "software:primaryPurpose", "name": "software:primaryPurpose", "objid": 11839, "size": 1, "realsize": 0}, {"qname": "software:sbomType", "name": "software:sbomType", "objid": 11840, "size": 1, "realsize": 0}, {"qname": "software:snippetFromFile", "name": "software:snippetFromFile", "objid": 11841, "size": 1, "realsize": 0}, {"qname": "software:sourceInfo", "name": "software:sourceInfo", "objid": 11778, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 160}};
+    var info = {"classes": {"11593": ["ai:AIPackage", "ai:AIPackage", "class-aiaipackage", "Specifies an AI package and its associated information.", [11677], 0], "11594": ["ai:EnergyConsumption", "ai:EnergyConsumption", "class-aienergyconsumption", "A class for describing the energy consumption incurred by an AI model in different stages of its lifecycle.", [], 0], "11595": ["ai:EnergyConsumptionDescription", "ai:EnergyConsumptionDescription", "class-aienergyconsumptiondescription", "The class that helps note down the quantity of energy consumption and the unit used for measurement.", [], 0], "11596": ["ai:EnergyUnitType", "ai:EnergyUnitType", "class-aienergyunittype", "Specifies the unit of energy consumption.", [], 0], "11597": ["ai:SafetyRiskAssessmentType", "ai:SafetyRiskAssessmentType", "class-aisafetyriskassessmenttype", "Specifies the safety risk level.", [], 0], "11598": ["build:Build", "build:Build", "class-buildbuild", "Class that describes a build instance of software/artifacts.", [11607], 0], "11599": ["core:Agent", "core:Agent", "class-coreagent", "Agent represents anything with the potential to act on a system.", [11607], 3], "11600": ["core:Annotation", "core:Annotation", "class-coreannotation", "An assertion made in relation to one or more elements.", [11607], 0], "11601": ["core:AnnotationType", "core:AnnotationType", "class-coreannotationtype", "Specifies the type of an annotation.", [], 0], "11602": ["core:Artifact", "core:Artifact", "class-coreartifact", "A distinct article or unit within the digital domain.", [11607], 2], "11603": ["core:Bom", "core:Bom", "class-corebom", "A container for a grouping of SPDX-3.0 content characterizing details (provenence, composition, licensing, etc.) about a product.", [11604], 1], "11604": ["core:Bundle", "core:Bundle", "class-corebundle", "A collection of Elements that have a shared context.", [11608], 1], "11605": ["core:CreationInfo", "core:CreationInfo", "class-corecreationinfo", "Provides information about the creation of the Element.", [], 0], "11606": ["core:DictionaryEntry", "core:DictionaryEntry", "class-coredictionaryentry", "A key with an associated value.", [], 0], "11607": ["core:Element", "core:Element", "class-coreelement", "Base domain class from which all other SPDX-3.0 domain classes derive.", [], 11], "11608": ["core:ElementCollection", "core:ElementCollection", "class-coreelementcollection", "A collection of Elements, not necessarily with unifying context.", [11607], 2], "11609": ["core:ExternalIdentifier", "core:ExternalIdentifier", "class-coreexternalidentifier", "A reference to a resource identifier defined outside the scope of SPDX-3.0 content that uniquely identifies an Element.", [], 0], "11610": ["core:ExternalIdentifierType", "core:ExternalIdentifierType", "class-coreexternalidentifiertype", "Specifies the type of an external identifier.", [], 0], "11611": ["core:ExternalMap", "core:ExternalMap", "class-coreexternalmap", "A map of Element identifiers that are used within an SpdxDocument but defined external to that SpdxDocument.", [], 0], "11612": ["core:ExternalRef", "core:ExternalRef", "class-coreexternalref", "A reference to a resource outside the scope of SPDX-3.0 content related to an Element.", [], 0], "11613": ["core:ExternalRefType", "core:ExternalRefType", "class-coreexternalreftype", "Specifies the type of an external reference.", [], 0], "11614": ["core:Hash", "core:Hash", "class-corehash", "A mathematically calculated representation of a grouping of data.", [11617], 0], "11615": ["core:HashAlgorithm", "core:HashAlgorithm", "class-corehashalgorithm", "A mathematical algorithm that maps data of arbitrary size to a bit string.", [], 0], "11616": ["core:IndividualElement", "core:IndividualElement", "class-coreindividualelement", "A concrete subclass of Element used by Individuals in the Core profile.", [11607], 0], "11617": ["core:IntegrityMethod", "core:IntegrityMethod", "class-coreintegritymethod", "Provides an independently reproducible mechanism that permits verification of a specific Element.", [], 3], "11618": ["core:LifecycleScopeType", "core:LifecycleScopeType", "class-corelifecyclescopetype", "Provide an enumerated set of lifecycle phases that can provide context to relationships.", [], 0], "11619": ["core:LifecycleScopedRelationship", "core:LifecycleScopedRelationship", "class-corelifecyclescopedrelationship", "Provide context for a relationship that occurs in the lifecycle.", [11627], 0], "11620": ["core:NamespaceMap", "core:NamespaceMap", "class-corenamespacemap", "A mapping between prefixes and namespace partial URIs.", [], 0], "11621": ["core:Organization", "core:Organization", "class-coreorganization", "A group of people who work together in an organized way for a shared purpose.", [11599], 0], "11622": ["core:PackageVerificationCode", "core:PackageVerificationCode", "class-corepackageverificationcode", "An SPDX version 2.X compatible verification method for software packages.", [11617], 0], "11623": ["core:Person", "core:Person", "class-coreperson", "An individual human being.", [11599], 0], "11624": ["core:PositiveIntegerRange", "core:PositiveIntegerRange", "class-corepositiveintegerrange", "A tuple of two positive integers that define a range.", [], 0], "11625": ["core:PresenceType", "core:PresenceType", "class-corepresencetype", "Categories of presence or absence.", [], 0], "11626": ["core:ProfileIdentifierType", "core:ProfileIdentifierType", "class-coreprofileidentifiertype", "Enumeration of the valid profiles.", [], 0], "11627": ["core:Relationship", "core:Relationship", "class-corerelationship", "Describes a relationship between one or more elements.", [11607], 2], "11628": ["core:RelationshipCompleteness", "core:RelationshipCompleteness", "class-corerelationshipcompleteness", "Indicates whether a relationship is known to be complete, incomplete, or if no assertion is made with respect to relationship completeness.", [], 0], "11629": ["core:RelationshipType", "core:RelationshipType", "class-corerelationshiptype", "Information about the relationship between two Elements.", [], 0], "11630": ["core:SoftwareAgent", "core:SoftwareAgent", "class-coresoftwareagent", "A software agent.", [11599], 0], "11631": ["core:SpdxDocument", "core:SpdxDocument", "class-corespdxdocument", "A collection of SPDX Elements that could potentially be serialized.", [11608], 0], "11632": ["core:SupportType", "core:SupportType", "class-coresupporttype", "Indicates the type of support that is associated with an artifact.", [], 0], "11633": ["core:Tool", "core:Tool", "class-coretool", "An element of hardware and/or software utilized to carry out a particular function.", [11607], 0], "11634": ["dataset:ConfidentialityLevelType", "dataset:ConfidentialityLevelType", "class-datasetconfidentialityleveltype", "Categories of confidentiality level.", [], 0], "11635": ["dataset:DatasetAvailabilityType", "dataset:DatasetAvailabilityType", "class-datasetdatasetavailabilitytype", "Availability of dataset.", [], 0], "11636": ["dataset:DatasetPackage", "dataset:DatasetPackage", "class-datasetdatasetpackage", "Specifies a data package and its associated information.", [11677], 0], "11637": ["dataset:DatasetType", "dataset:DatasetType", "class-datasetdatasettype", "Enumeration of dataset types.", [], 0], "11638": ["expandedlicensing:ConjunctiveLicenseSet", "expandedlicensing:ConjunctiveLicenseSet", "class-expandedlicensingconjunctivelicenseset", "Portion of an AnyLicenseInfo representing a set of licensing information where all elements apply.", [11670], 0], "11639": ["expandedlicensing:CustomLicense", "expandedlicensing:CustomLicense", "class-expandedlicensingcustomlicense", "A license that is not listed on the SPDX License List.", [11644], 0], "11640": ["expandedlicensing:CustomLicenseAddition", "expandedlicensing:CustomLicenseAddition", "class-expandedlicensingcustomlicenseaddition", "A license addition that is not listed on the SPDX Exceptions List.", [11645], 0], "11641": ["expandedlicensing:DisjunctiveLicenseSet", "expandedlicensing:DisjunctiveLicenseSet", "class-expandedlicensingdisjunctivelicenseset", "Portion of an AnyLicenseInfo representing a set of licensing information where only one of the elements applies.", [11670], 0], "11642": ["expandedlicensing:ExtendableLicense", "expandedlicensing:ExtendableLicense", "class-expandedlicensingextendablelicense", "Abstract class representing a License or an OrLaterOperator.", [11670], 2], "11643": ["expandedlicensing:IndividualLicensingInfo", "expandedlicensing:IndividualLicensingInfo", "class-expandedlicensingindividuallicensinginfo", "A concrete subclass of AnyLicenseInfo used by Individuals in the ExpandedLicensing profile.", [11670], 0], "11644": ["expandedlicensing:License", "expandedlicensing:License", "class-expandedlicensinglicense", "Abstract class for the portion of an AnyLicenseInfo representing a license.", [11642], 2], "11645": ["expandedlicensing:LicenseAddition", "expandedlicensing:LicenseAddition", "class-expandedlicensinglicenseaddition", "Abstract class for additional text intended to be added to a License, but which is not itself a standalone License.", [11607], 2], "11646": ["expandedlicensing:ListedLicense", "expandedlicensing:ListedLicense", "class-expandedlicensinglistedlicense", "A license that is listed on the SPDX License List.", [11644], 0], "11647": ["expandedlicensing:ListedLicenseException", "expandedlicensing:ListedLicenseException", "class-expandedlicensinglistedlicenseexception", "A license exception that is listed on the SPDX Exceptions list.", [11645], 0], "11648": ["expandedlicensing:OrLaterOperator", "expandedlicensing:OrLaterOperator", "class-expandedlicensingorlateroperator", "Portion of an AnyLicenseInfo representing this version, or any later version, of the indicated License.", [11642], 0], "11649": ["expandedlicensing:WithAdditionOperator", "expandedlicensing:WithAdditionOperator", "class-expandedlicensingwithadditionoperator", "Portion of an AnyLicenseInfo representing a License which has additional text applied to it.", [11670], 0], "11650": ["extension:CdxPropertiesExtension", "extension:CdxPropertiesExtension", "class-extensioncdxpropertiesextension", "A type of extension consisting of a list of name value pairs.", [11652], 0], "11651": ["extension:CdxPropertyEntry", "extension:CdxPropertyEntry", "class-extensioncdxpropertyentry", "A property name with an associated value.", [], 0], "11652": ["extension:Extension", "extension:Extension", "class-extensionextension", "A characterization of some aspect of an Element that is associated with the Element in a generalized fashion.", [], 1], "11653": ["security:CvssSeverityType", "security:CvssSeverityType", "class-securitycvssseveritytype", "Specifies the CVSS base, temporal, threat, or environmental severity type.", [], 0], "11654": ["security:CvssV2VulnAssessmentRelationship", "security:CvssV2VulnAssessmentRelationship", "class-securitycvssv2vulnassessmentrelationship", "Provides a CVSS version 2.0 assessment for a vulnerability.", [11668], 0], "11655": ["security:CvssV3VulnAssessmentRelationship", "security:CvssV3VulnAssessmentRelationship", "class-securitycvssv3vulnassessmentrelationship", "Provides a CVSS version 3 assessment for a vulnerability.", [11668], 0], "11656": ["security:CvssV4VulnAssessmentRelationship", "security:CvssV4VulnAssessmentRelationship", "class-securitycvssv4vulnassessmentrelationship", "Provides a CVSS version 4 assessment for a vulnerability.", [11668], 0], "11657": ["security:EpssVulnAssessmentRelationship", "security:EpssVulnAssessmentRelationship", "class-securityepssvulnassessmentrelationship", "Provides an EPSS assessment for a vulnerability.", [11668], 0], "11658": ["security:ExploitCatalogType", "security:ExploitCatalogType", "class-securityexploitcatalogtype", "Specifies the exploit catalog type.", [], 0], "11659": ["security:ExploitCatalogVulnAssessmentRelationship", "security:ExploitCatalogVulnAssessmentRelationship", "class-securityexploitcatalogvulnassessmentrelationship", "Provides an exploit assessment of a vulnerability.", [11668], 0], "11660": ["security:SsvcDecisionType", "security:SsvcDecisionType", "class-securityssvcdecisiontype", "Specifies the SSVC decision type.", [], 0], "11661": ["security:SsvcVulnAssessmentRelationship", "security:SsvcVulnAssessmentRelationship", "class-securityssvcvulnassessmentrelationship", "Provides an SSVC assessment for a vulnerability.", [11668], 0], "11662": ["security:VexAffectedVulnAssessmentRelationship", "security:VexAffectedVulnAssessmentRelationship", "class-securityvexaffectedvulnassessmentrelationship", "Connects a vulnerability and an element designating the element as a product affected by the vulnerability.", [11667], 0], "11663": ["security:VexFixedVulnAssessmentRelationship", "security:VexFixedVulnAssessmentRelationship", "class-securityvexfixedvulnassessmentrelationship", "Links a vulnerability and elements representing products (in the VEX sense) where a fix has been applied and are no longer affected.", [11667], 0], "11664": ["security:VexJustificationType", "security:VexJustificationType", "class-securityvexjustificationtype", "Specifies the VEX justification type.", [], 0], "11665": ["security:VexNotAffectedVulnAssessmentRelationship", "security:VexNotAffectedVulnAssessmentRelationship", "class-securityvexnotaffectedvulnassessmentrelationship", "Links a vulnerability and one or more elements designating the latter as products not affected by the vulnerability.", [11667], 0], "11666": ["security:VexUnderInvestigationVulnAssessmentRelationship", "security:VexUnderInvestigationVulnAssessmentRelationship", "class-securityvexunderinvestigationvulnassessmentrelationship", "Designates elements as products where the impact of a vulnerability is being investigated.", [11667], 0], "11667": ["security:VexVulnAssessmentRelationship", "security:VexVulnAssessmentRelationship", "class-securityvexvulnassessmentrelationship", "Abstract ancestor class for all VEX relationships", [11668], 4], "11668": ["security:VulnAssessmentRelationship", "security:VulnAssessmentRelationship", "class-securityvulnassessmentrelationship", "Abstract ancestor class for all vulnerability assessments", [11627], 7], "11669": ["security:Vulnerability", "security:Vulnerability", "class-securityvulnerability", "Specifies a vulnerability and its associated information.", [11602], 0], "11670": ["simplelicensing:AnyLicenseInfo", "simplelicensing:AnyLicenseInfo", "class-simplelicensinganylicenseinfo", "Abstract class representing a license combination consisting of one or more licenses.", [11607], 6], "11671": ["simplelicensing:LicenseExpression", "simplelicensing:LicenseExpression", "class-simplelicensinglicenseexpression", "An SPDX Element containing an SPDX license expression string.", [11670], 0], "11672": ["simplelicensing:SimpleLicensingText", "simplelicensing:SimpleLicensingText", "class-simplelicensingsimplelicensingtext", "A license or addition that is not listed on the SPDX License List.", [11607], 0], "11673": ["software:ContentIdentifier", "software:ContentIdentifier", "class-softwarecontentidentifier", "A canonical, unique, immutable identifier", [11617], 0], "11674": ["software:ContentIdentifierType", "software:ContentIdentifierType", "class-softwarecontentidentifiertype", "Specifies the type of a content identifier.", [], 0], "11675": ["software:File", "software:File", "class-softwarefile", "Refers to any object that stores content on a computer.", [11681], 0], "11676": ["software:FileKindType", "software:FileKindType", "class-softwarefilekindtype", "Enumeration of the different kinds of SPDX file.", [], 0], "11677": ["software:Package", "software:Package", "class-softwarepackage", "Refers to any unit of content that can be associated with a distribution of software.", [11681], 2], "11678": ["software:Sbom", "software:Sbom", "class-softwaresbom", "A collection of SPDX Elements describing a single package.", [11603], 0], "11679": ["software:SbomType", "software:SbomType", "class-softwaresbomtype", "Provides a set of values to be used to describe the common types of SBOMs that tools may create.", [], 0], "11680": ["software:Snippet", "software:Snippet", "class-softwaresnippet", "Describes a certain part of a file.", [11681], 0], "11681": ["software:SoftwareArtifact", "software:SoftwareArtifact", "class-softwaresoftwareartifact", "A distinct article or unit related to Software.", [11602], 3], "11682": ["software:SoftwarePurpose", "software:SoftwarePurpose", "class-softwaresoftwarepurpose", "Provides information about the primary purpose of an Element.", [], 0]}, "properties": {"11779": ["ai:autonomyType", "ai:autonomyType", "prop-aiautonomytype", "Indicates whether the system can perform a decision or action without human involvement or guidance.", [], 0, [], [[11625, "core:PresenceType"]]], "11683": ["ai:domain", "ai:domain", "prop-aidomain", "Captures the domain in which the AI package can be used.", [], 0, [], [[11842, "xsd:string"]]], "11780": ["ai:energyConsumption", "ai:energyConsumption", "prop-aienergyconsumption", "Indicates the amount of energy consumption incurred by an AI model.", [], 0, [], [[11594, "ai:EnergyConsumption"]]], "11684": ["ai:energyQuantity", "ai:energyQuantity", "prop-aienergyquantity", "Represents the energy quantity.", [], 0, [], [[11843, "xsd:decimal"]]], "11781": ["ai:energyUnit", "ai:energyUnit", "prop-aienergyunit", "Specifies the unit in which energy is measured.", [], 0, [], [[11596, "ai:EnergyUnitType"]]], "11782": ["ai:finetuningEnergyConsumption", "ai:finetuningEnergyConsumption", "prop-aifinetuningenergyconsumption", "Specifies the amount of energy consumed when finetuning the AI model that is being used in the AI system.", [], 0, [], [[11595, "ai:EnergyConsumptionDescription"]]], "11783": ["ai:hyperparameter", "ai:hyperparameter", "prop-aihyperparameter", "Records a hyperparameter used to build the AI model contained in the AI package.", [], 0, [], [[11606, "core:DictionaryEntry"]]], "11784": ["ai:inferenceEnergyConsumption", "ai:inferenceEnergyConsumption", "prop-aiinferenceenergyconsumption", "Specifies the amount of energy consumed during inference time by an AI model that is being used in the AI system.", [], 0, [], [[11595, "ai:EnergyConsumptionDescription"]]], "11685": ["ai:informationAboutApplication", "ai:informationAboutApplication", "prop-aiinformationaboutapplication", "Provides relevant information about the AI software, not including the model description.", [], 0, [], [[11844, "xsd:string"]]], "11686": ["ai:informationAboutTraining", "ai:informationAboutTraining", "prop-aiinformationabouttraining", "Describes relevant information about different steps of the training process.", [], 0, [], [[11845, "xsd:string"]]], "11687": ["ai:limitation", "ai:limitation", "prop-ailimitation", "Captures a limitation of the AI software.", [], 0, [], [[11846, "xsd:string"]]], "11785": ["ai:metric", "ai:metric", "prop-aimetric", "Records the measurement of prediction quality of the AI model.", [], 0, [], [[11606, "core:DictionaryEntry"]]], "11786": ["ai:metricDecisionThreshold", "ai:metricDecisionThreshold", "prop-aimetricdecisionthreshold", "Captures the threshold that was used for computation of a metric described in the metric field.", [], 0, [], [[11606, "core:DictionaryEntry"]]], "11688": ["ai:modelDataPreprocessing", "ai:modelDataPreprocessing", "prop-aimodeldatapreprocessing", "Describes all the preprocessing steps applied to the training data before the model training.", [], 0, [], [[11847, "xsd:string"]]], "11689": ["ai:modelExplainability", "ai:modelExplainability", "prop-aimodelexplainability", "Describes methods that can be used to explain the results from the AI model.", [], 0, [], [[11848, "xsd:string"]]], "11787": ["ai:safetyRiskAssessment", "ai:safetyRiskAssessment", "prop-aisafetyriskassessment", "Records the results of general safety risk assessment of the AI system.", [], 0, [], [[11597, "ai:SafetyRiskAssessmentType"]]], "11690": ["ai:standardCompliance", "ai:standardCompliance", "prop-aistandardcompliance", "Captures a standard that is being complied with.", [], 0, [], [[11849, "xsd:string"]]], "11788": ["ai:trainingEnergyConsumption", "ai:trainingEnergyConsumption", "prop-aitrainingenergyconsumption", "Specifies the amount of energy consumed when training the AI model that is being used in the AI system.", [], 0, [], [[11595, "ai:EnergyConsumptionDescription"]]], "11691": ["ai:typeOfModel", "ai:typeOfModel", "prop-aitypeofmodel", "Records the type of the model used in the AI software.", [], 0, [], [[11850, "xsd:string"]]], "11789": ["ai:useSensitivePersonalInformation", "ai:useSensitivePersonalInformation", "prop-aiusesensitivepersonalinformation", "Records if sensitive personal information is used during model training or could be used during the inference.", [], 0, [], [[11625, "core:PresenceType"]]], "11692": ["build:buildEndTime", "build:buildEndTime", "prop-buildbuildendtime", "Property that describes the time at which a build stops.", [], 0, [], [[11851, "xsd:dateTimeStamp"]]], "11693": ["build:buildId", "build:buildId", "prop-buildbuildid", "A buildId is a locally unique identifier used by a builder to identify a unique instance of a build produced by it.", [], 0, [], [[11852, "xsd:string"]]], "11694": ["build:buildStartTime", "build:buildStartTime", "prop-buildbuildstarttime", "Property describing the start time of a build.", [], 0, [], [[11853, "xsd:dateTimeStamp"]]], "11695": ["build:buildType", "build:buildType", "prop-buildbuildtype", "A buildType is a hint that is used to indicate the toolchain, platform, or infrastructure that the build was invoked on.", [], 0, [], [[11854, "xsd:anyURI"]]], "11790": ["build:configSourceDigest", "build:configSourceDigest", "prop-buildconfigsourcedigest", "Property that describes the digest of the build configuration file used to invoke a build.", [], 0, [], [[11614, "core:Hash"]]], "11696": ["build:configSourceEntrypoint", "build:configSourceEntrypoint", "prop-buildconfigsourceentrypoint", "Property describes the invocation entrypoint of a build.", [], 0, [], [[11855, "xsd:string"]]], "11697": ["build:configSourceUri", "build:configSourceUri", "prop-buildconfigsourceuri", "Property that describes the URI of the build configuration source file.", [], 0, [], [[11856, "xsd:anyURI"]]], "11791": ["build:environment", "build:environment", "prop-buildenvironment", "Property describing the session in which a build is invoked.", [], 0, [], [[11606, "core:DictionaryEntry"]]], "11792": ["build:parameter", "build:parameter", "prop-buildparameter", "Property describing a parameter used in an instance of a build.", [], 0, [], [[11606, "core:DictionaryEntry"]]], "11793": ["core:algorithm", "core:algorithm", "prop-corealgorithm", "Specifies the algorithm used for calculating the hash value.", [], 0, [], [[11615, "core:HashAlgorithm"]]], "11794": ["core:annotationType", "core:annotationType", "prop-coreannotationtype", "Describes the type of annotation.", [], 0, [], [[11601, "core:AnnotationType"]]], "11698": ["core:beginIntegerRange", "core:beginIntegerRange", "prop-corebeginintegerrange", "Defines the beginning of a range.", [], 0, [], [[11857, "xsd:positiveInteger"]]], "11699": ["core:builtTime", "core:builtTime", "prop-corebuilttime", "Specifies the time an artifact was built.", [], 0, [], [[11858, "xsd:dateTimeStamp"]]], "11700": ["core:comment", "core:comment", "prop-corecomment", "Provide consumers with comments by the creator of the Element about the Element.", [], 0, [], [[11859, "xsd:string"]]], "11795": ["core:completeness", "core:completeness", "prop-corecompleteness", "Provides information about the completeness of relationships.", [], 0, [], [[11628, "core:RelationshipCompleteness"]]], "11701": ["core:contentType", "core:contentType", "prop-corecontenttype", "Provides information about the content type of an Element or a Property.", [], 0, [], [[11860, "xsd:string"]]], "11702": ["core:context", "core:context", "prop-corecontext", "Gives information about the circumstances or unifying properties that Elements of the bundle have been assembled under.", [], 0, [], [[11861, "xsd:string"]]], "11703": ["core:created", "core:created", "prop-corecreated", "Identifies when the Element was originally created.", [], 0, [], [[11862, "xsd:dateTimeStamp"]]], "11796": ["core:createdBy", "core:createdBy", "prop-corecreatedby", "Identifies who or what created the Element.", [], 0, [], [[11599, "core:Agent"]]], "11797": ["core:createdUsing", "core:createdUsing", "prop-corecreatedusing", "Identifies the tooling that was used during the creation of the Element.", [], 0, [], [[11633, "core:Tool"]]], "11798": ["core:creationInfo", "core:creationInfo", "prop-corecreationinfo", "Provides information about the creation of the Element.", [], 0, [], [[11605, "core:CreationInfo"]]], "11799": ["core:dataLicense", "core:dataLicense", "prop-coredatalicense", "Provides the license under which the SPDX documentation of the Element can be used.", [], 0, [], [[11670, "simplelicensing:AnyLicenseInfo"]]], "11800": ["core:definingArtifact", "core:definingArtifact", "prop-coredefiningartifact", "Artifact representing a serialization instance of SPDX data containing the definition of a particular Element.", [], 0, [], [[11602, "core:Artifact"]]], "11704": ["core:description", "core:description", "prop-coredescription", "Provides a detailed description of the Element.", [], 0, [], [[11863, "xsd:string"]]], "11801": ["core:element", "core:element", "prop-coreelement", "Refers to one or more Elements that are part of an ElementCollection.", [], 0, [], [[11607, "core:Element"]]], "11705": ["core:endIntegerRange", "core:endIntegerRange", "prop-coreendintegerrange", "Defines the end of a range.", [], 0, [], [[11864, "xsd:positiveInteger"]]], "11706": ["core:endTime", "core:endTime", "prop-coreendtime", "Specifies the time from which an element is no longer applicable / valid.", [], 0, [], [[11865, "xsd:dateTimeStamp"]]], "11802": ["core:extension", "core:extension", "prop-coreextension", "Specifies an Extension characterization of some aspect of an Element.", [], 0, [], [[11652, "extension:Extension"]]], "11803": ["core:externalIdentifier", "core:externalIdentifier", "prop-coreexternalidentifier", "Provides a reference to a resource outside the scope of SPDX-3.0 content that uniquely identifies an Element.", [], 0, [], [[11609, "core:ExternalIdentifier"]]], "11804": ["core:externalIdentifierType", "core:externalIdentifierType", "prop-coreexternalidentifiertype", "Specifies the type of the external identifier.", [], 0, [], [[11610, "core:ExternalIdentifierType"]]], "11805": ["core:externalRef", "core:externalRef", "prop-coreexternalref", "Points to a resource outside the scope of the SPDX-3.0 content that provides additional characteristics of an Element.", [], 0, [], [[11612, "core:ExternalRef"]]], "11806": ["core:externalRefType", "core:externalRefType", "prop-coreexternalreftype", "Specifies the type of the external reference.", [], 0, [], [[11613, "core:ExternalRefType"]]], "11707": ["core:externalSpdxId", "core:externalSpdxId", "prop-coreexternalspdxid", "Identifies an external Element used within an SpdxDocument but defined external to that SpdxDocument.", [], 0, [], [[11866, "xsd:anyURI"]]], "11807": ["core:from", "core:from", "prop-corefrom", "References the Element on the left-hand side of a relationship.", [], 0, [], [[11607, "core:Element"]]], "11708": ["core:hashValue", "core:hashValue", "prop-corehashvalue", "The result of applying a hash algorithm to an Element.", [], 0, [], [[11867, "xsd:string"]]], "11709": ["core:identifier", "core:identifier", "prop-coreidentifier", "Uniquely identifies an external element.", [], 0, [], [[11868, "xsd:string"]]], "11710": ["core:identifierLocator", "core:identifierLocator", "prop-coreidentifierlocator", "Provides the location for more information regarding an external identifier.", [], 0, [], [[11869, "xsd:anyURI"]]], "11808": ["core:import", "core:import", "prop-coreimport", "Provides an ExternalMap of Element identifiers.", [], 0, [], [[11611, "core:ExternalMap"]]], "11711": ["core:issuingAuthority", "core:issuingAuthority", "prop-coreissuingauthority", "An entity that is authorized to issue identification credentials.", [], 0, [], [[11870, "xsd:string"]]], "11712": ["core:key", "core:key", "prop-corekey", "A key used in a generic key-value pair.", [], 0, [], [[11871, "xsd:string"]]], "11713": ["core:locationHint", "core:locationHint", "prop-corelocationhint", "Provides an indication of where to retrieve an external Element.", [], 0, [], [[11872, "xsd:anyURI"]]], "11714": ["core:locator", "core:locator", "prop-corelocator", "Provides the location of an external reference.", [], 0, [], [[11873, "xsd:string"]]], "11715": ["core:name", "core:name", "prop-corename", "Identifies the name of an Element as designated by the creator.", [], 0, [], [[11874, "xsd:string"]]], "11716": ["core:namespace", "core:namespace", "prop-corenamespace", "Provides an unambiguous mechanism for conveying a URI fragment portion of an Element ID.", [], 0, [], [[11875, "xsd:anyURI"]]], "11809": ["core:namespaceMap", "core:namespaceMap", "prop-corenamespacemap", "Provides a NamespaceMap of prefixes and associated namespace partial URIs applicable to an SpdxDocument and independent of any specific serialization format or instance.", [], 0, [], [[11620, "core:NamespaceMap"]]], "11810": ["core:originatedBy", "core:originatedBy", "prop-coreoriginatedby", "Identifies from where or whom the Element originally came.", [], 0, [], [[11599, "core:Agent"]]], "11717": ["core:packageVerificationCodeExcludedFile", "core:packageVerificationCodeExcludedFile", "prop-corepackageverificationcodeexcludedfile", "The relative file name of a file to be excluded from the `PackageVerificationCode`.", [], 0, [], [[11876, "xsd:string"]]], "11718": ["core:prefix", "core:prefix", "prop-coreprefix", "A substitute for a URI.", [], 0, [], [[11877, "xsd:string"]]], "11811": ["core:profileConformance", "core:profileConformance", "prop-coreprofileconformance", "Describes one a profile which the creator of this ElementCollection intends to conform to.", [], 0, [], [[11626, "core:ProfileIdentifierType"]]], "11812": ["core:relationshipType", "core:relationshipType", "prop-corerelationshiptype", "Information about the relationship between two Elements.", [], 0, [], [[11629, "core:RelationshipType"]]], "11719": ["core:releaseTime", "core:releaseTime", "prop-corereleasetime", "Specifies the time an artifact was released.", [], 0, [], [[11878, "xsd:dateTimeStamp"]]], "11813": ["core:rootElement", "core:rootElement", "prop-corerootelement", "This property is used to denote the root Element(s) of a tree of elements contained in a BOM.", [], 0, [], [[11607, "core:Element"]]], "11814": ["core:scope", "core:scope", "prop-corescope", "Capture the scope of information about a specific relationship between elements.", [], 0, [], [[11618, "core:LifecycleScopeType"]]], "11720": ["core:specVersion", "core:specVersion", "prop-corespecversion", "Provides a reference number that can be used to understand how to parse and interpret an Element.", [], 0, [], [[11879, "xsd:string"]]], "11721": ["core:standardName", "core:standardName", "prop-corestandardname", "The name of a relevant standard that may apply to an artifact.", [], 0, [], [[11880, "xsd:string"]]], "11722": ["core:startTime", "core:startTime", "prop-corestarttime", "Specifies the time from which an element is applicable / valid.", [], 0, [], [[11881, "xsd:dateTimeStamp"]]], "11723": ["core:statement", "core:statement", "prop-corestatement", "Commentary on an assertion that an annotator has made.", [], 0, [], [[11882, "xsd:string"]]], "11815": ["core:subject", "core:subject", "prop-coresubject", "An Element an annotator has made an assertion about.", [], 0, [], [[11607, "core:Element"]]], "11724": ["core:summary", "core:summary", "prop-coresummary", "A short description of an Element.", [], 0, [], [[11883, "xsd:string"]]], "11816": ["core:suppliedBy", "core:suppliedBy", "prop-coresuppliedby", "Identifies who or what supplied the artifact or VulnAssessmentRelationship referenced by the Element.", [], 0, [], [[11599, "core:Agent"]]], "11817": ["core:supportLevel", "core:supportLevel", "prop-coresupportlevel", "Specifies the level of support associated with an artifact.", [], 0, [], [[11632, "core:SupportType"]]], "11818": ["core:to", "core:to", "prop-coreto", "References an Element on the right-hand side of a relationship.", [], 0, [], [[11607, "core:Element"]]], "11725": ["core:validUntilTime", "core:validUntilTime", "prop-corevaliduntiltime", "Specifies until when the artifact can be used before its usage needs to be reassessed.", [], 0, [], [[11884, "xsd:dateTimeStamp"]]], "11726": ["core:value", "core:value", "prop-corevalue", "A value used in a generic key-value pair.", [], 0, [], [[11885, "xsd:string"]]], "11819": ["core:verifiedUsing", "core:verifiedUsing", "prop-coreverifiedusing", "Provides an IntegrityMethod with which the integrity of an Element can be asserted.", [], 0, [], [[11617, "core:IntegrityMethod"]]], "11727": ["dataset:anonymizationMethodUsed", "dataset:anonymizationMethodUsed", "prop-datasetanonymizationmethodused", "Describes the anonymization methods used.", [], 0, [], [[11886, "xsd:string"]]], "11820": ["dataset:confidentialityLevel", "dataset:confidentialityLevel", "prop-datasetconfidentialitylevel", "Describes the confidentiality level of the data points contained in the dataset.", [], 0, [], [[11634, "dataset:ConfidentialityLevelType"]]], "11728": ["dataset:dataCollectionProcess", "dataset:dataCollectionProcess", "prop-datasetdatacollectionprocess", "Describes how the dataset was collected.", [], 0, [], [[11887, "xsd:string"]]], "11729": ["dataset:dataPreprocessing", "dataset:dataPreprocessing", "prop-datasetdatapreprocessing", "Describes the preprocessing steps that were applied to the raw data to create the given dataset.", [], 0, [], [[11888, "xsd:string"]]], "11821": ["dataset:datasetAvailability", "dataset:datasetAvailability", "prop-datasetdatasetavailability", "The field describes the availability of a dataset.", [], 0, [], [[11635, "dataset:DatasetAvailabilityType"]]], "11730": ["dataset:datasetNoise", "dataset:datasetNoise", "prop-datasetdatasetnoise", "Describes potentially noisy elements of the dataset.", [], 0, [], [[11889, "xsd:string"]]], "11731": ["dataset:datasetSize", "dataset:datasetSize", "prop-datasetdatasetsize", "Captures the size of the dataset.", [], 0, [], [[11890, "xsd:nonNegativeInteger"]]], "11822": ["dataset:datasetType", "dataset:datasetType", "prop-datasetdatasettype", "Describes the type of the given dataset.", [], 0, [], [[11637, "dataset:DatasetType"]]], "11732": ["dataset:datasetUpdateMechanism", "dataset:datasetUpdateMechanism", "prop-datasetdatasetupdatemechanism", "Describes a mechanism to update the dataset.", [], 0, [], [[11891, "xsd:string"]]], "11823": ["dataset:hasSensitivePersonalInformation", "dataset:hasSensitivePersonalInformation", "prop-datasethassensitivepersonalinformation", "Describes if any sensitive personal information is present in the dataset.", [], 0, [], [[11625, "core:PresenceType"]]], "11733": ["dataset:intendedUse", "dataset:intendedUse", "prop-datasetintendeduse", "Describes what the given dataset should be used for.", [], 0, [], [[11892, "xsd:string"]]], "11734": ["dataset:knownBias", "dataset:knownBias", "prop-datasetknownbias", "Records the biases that the dataset is known to encompass.", [], 0, [], [[11893, "xsd:string"]]], "11824": ["dataset:sensor", "dataset:sensor", "prop-datasetsensor", "Describes a sensor used for collecting the data.", [], 0, [], [[11606, "core:DictionaryEntry"]]], "11735": ["expandedlicensing:additionText", "expandedlicensing:additionText", "prop-expandedlicensingadditiontext", "Identifies the full text of a LicenseAddition.", [], 0, [], [[11894, "xsd:string"]]], "11736": ["expandedlicensing:deprecatedVersion", "expandedlicensing:deprecatedVersion", "prop-expandedlicensingdeprecatedversion", "Specifies the SPDX License List version in which this license or exception identifier was deprecated.", [], 0, [], [[11895, "xsd:string"]]], "11737": ["expandedlicensing:isDeprecatedAdditionId", "expandedlicensing:isDeprecatedAdditionId", "prop-expandedlicensingisdeprecatedadditionid", "Specifies whether an additional text identifier has been marked as deprecated.", [], 0, [], [[11896, "xsd:boolean"]]], "11738": ["expandedlicensing:isDeprecatedLicenseId", "expandedlicensing:isDeprecatedLicenseId", "prop-expandedlicensingisdeprecatedlicenseid", "Specifies whether a license or additional text identifier has been marked as deprecated.", [], 0, [], [[11897, "xsd:boolean"]]], "11739": ["expandedlicensing:isFsfLibre", "expandedlicensing:isFsfLibre", "prop-expandedlicensingisfsflibre", "Specifies whether the License is listed as free by the Free Software Foundation (FSF).", [], 0, [], [[11898, "xsd:boolean"]]], "11740": ["expandedlicensing:isOsiApproved", "expandedlicensing:isOsiApproved", "prop-expandedlicensingisosiapproved", "Specifies whether the License is listed as approved by the Open Source Initiative (OSI).", [], 0, [], [[11899, "xsd:boolean"]]], "11741": ["expandedlicensing:licenseXml", "expandedlicensing:licenseXml", "prop-expandedlicensinglicensexml", "Identifies all the text and metadata associated with a license in the license XML format.", [], 0, [], [[11900, "xsd:string"]]], "11742": ["expandedlicensing:listVersionAdded", "expandedlicensing:listVersionAdded", "prop-expandedlicensinglistversionadded", "Specifies the SPDX License List version in which this ListedLicense or ListedLicenseException identifier was first added.", [], 0, [], [[11901, "xsd:string"]]], "11825": ["expandedlicensing:member", "expandedlicensing:member", "prop-expandedlicensingmember", "A license expression participating in a license set.", [], 0, [], [[11670, "simplelicensing:AnyLicenseInfo"]]], "11743": ["expandedlicensing:obsoletedBy", "expandedlicensing:obsoletedBy", "prop-expandedlicensingobsoletedby", "Specifies the licenseId that is preferred to be used in place of a deprecated License or LicenseAddition.", [], 0, [], [[11902, "xsd:string"]]], "11744": ["expandedlicensing:seeAlso", "expandedlicensing:seeAlso", "prop-expandedlicensingseealso", "Contains a URL where the License or LicenseAddition can be found in use.", [], 0, [], [[11903, "xsd:anyURI"]]], "11745": ["expandedlicensing:standardAdditionTemplate", "expandedlicensing:standardAdditionTemplate", "prop-expandedlicensingstandardadditiontemplate", "Identifies the full text of a LicenseAddition, in SPDX templating format.", [], 0, [], [[11904, "xsd:string"]]], "11746": ["expandedlicensing:standardLicenseHeader", "expandedlicensing:standardLicenseHeader", "prop-expandedlicensingstandardlicenseheader", "Provides a License author's preferred text to indicate that a file is covered by the License.", [], 0, [], [[11905, "xsd:string"]]], "11747": ["expandedlicensing:standardLicenseTemplate", "expandedlicensing:standardLicenseTemplate", "prop-expandedlicensingstandardlicensetemplate", "Identifies the full text of a License, in SPDX templating format.", [], 0, [], [[11906, "xsd:string"]]], "11826": ["expandedlicensing:subjectAddition", "expandedlicensing:subjectAddition", "prop-expandedlicensingsubjectaddition", "A LicenseAddition participating in a 'with addition' model.", [], 0, [], [[11645, "expandedlicensing:LicenseAddition"]]], "11827": ["expandedlicensing:subjectExtendableLicense", "expandedlicensing:subjectExtendableLicense", "prop-expandedlicensingsubjectextendablelicense", "A License participating in a 'with addition' model.", [], 0, [], [[11642, "expandedlicensing:ExtendableLicense"]]], "11828": ["expandedlicensing:subjectLicense", "expandedlicensing:subjectLicense", "prop-expandedlicensingsubjectlicense", "A License participating in an 'or later' model.", [], 0, [], [[11644, "expandedlicensing:License"]]], "11748": ["extension:cdxPropName", "extension:cdxPropName", "prop-extensioncdxpropname", "A name used in a CdxPropertyEntry name-value pair.", [], 0, [], [[11907, "xsd:string"]]], "11749": ["extension:cdxPropValue", "extension:cdxPropValue", "prop-extensioncdxpropvalue", "A value used in a CdxPropertyEntry name-value pair.", [], 0, [], [[11908, "xsd:string"]]], "11829": ["extension:cdxProperty", "extension:cdxProperty", "prop-extensioncdxproperty", "Provides a map of a property names to a values.", [], 0, [], [[11651, "extension:CdxPropertyEntry"]]], "11750": ["security:actionStatement", "security:actionStatement", "prop-securityactionstatement", "Provides advise on how to mitigate or remediate a vulnerability when a VEX product is affected by it.", [], 0, [], [[11909, "xsd:string"]]], "11751": ["security:actionStatementTime", "security:actionStatementTime", "prop-securityactionstatementtime", "Records the time when a recommended action was communicated in a VEX statement to mitigate a vulnerability.", [], 0, [], [[11910, "xsd:dateTimeStamp"]]], "11830": ["security:assessedElement", "security:assessedElement", "prop-securityassessedelement", "Specifies an Element contained in a piece of software where a vulnerability was found.", [], 0, [], [[11681, "software:SoftwareArtifact"]]], "11831": ["security:catalogType", "security:catalogType", "prop-securitycatalogtype", "Specifies the exploit catalog type.", [], 0, [], [[11658, "security:ExploitCatalogType"]]], "11832": ["security:decisionType", "security:decisionType", "prop-securitydecisiontype", "Provide the enumeration of possible decisions in the [Stakeholder-Specific Vulnerability Categorization (SSVC) decision tree](https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc).", [], 0, [], [[11660, "security:SsvcDecisionType"]]], "11752": ["security:exploited", "security:exploited", "prop-securityexploited", "Describe that a CVE is known to have an exploit because it's been listed in an exploit catalog.", [], 0, [], [[11911, "xsd:boolean"]]], "11753": ["security:impactStatement", "security:impactStatement", "prop-securityimpactstatement", "Explains why a VEX product is not affected by a vulnerability. It is an alternative in VexNotAffectedVulnAssessmentRelationship to the machine-readable justification label.", [], 0, [], [[11912, "xsd:string"]]], "11754": ["security:impactStatementTime", "security:impactStatementTime", "prop-securityimpactstatementtime", "Timestamp of impact statement.", [], 0, [], [[11913, "xsd:dateTimeStamp"]]], "11833": ["security:justificationType", "security:justificationType", "prop-securityjustificationtype", "Impact justification label to be used when linking a vulnerability to an element representing a VEX product with a VexNotAffectedVulnAssessmentRelationship relationship.", [], 0, [], [[11664, "security:VexJustificationType"]]], "11755": ["security:locator", "security:locator", "prop-securitylocator", "Provides the location of an exploit catalog.", [], 0, [], [[11914, "xsd:anyURI"]]], "11756": ["security:modifiedTime", "security:modifiedTime", "prop-securitymodifiedtime", "Specifies a time when a vulnerability assessment was modified", [], 0, [], [[11915, "xsd:dateTimeStamp"]]], "11757": ["security:percentile", "security:percentile", "prop-securitypercentile", "The percentile of the current probability score.", [], 0, [], [[11916, "xsd:decimal"]]], "11758": ["security:probability", "security:probability", "prop-securityprobability", "A probability score between 0 and 1 of a vulnerability being exploited.", [], 0, [], [[11917, "xsd:decimal"]]], "11759": ["security:publishedTime", "security:publishedTime", "prop-securitypublishedtime", "Specifies the time when a vulnerability was published.", [], 0, [], [[11918, "xsd:dateTimeStamp"]]], "11760": ["security:score", "security:score", "prop-securityscore", "Provides a numerical (0-10) representation of the severity of a vulnerability.", [], 0, [], [[11919, "xsd:decimal"]]], "11834": ["security:severity", "security:severity", "prop-securityseverity", "Specifies the CVSS qualitative severity rating of a vulnerability in relation to a piece of software.", [], 0, [], [[11653, "security:CvssSeverityType"]]], "11761": ["security:statusNotes", "security:statusNotes", "prop-securitystatusnotes", "Conveys information about how VEX status was determined.", [], 0, [], [[11920, "xsd:string"]]], "11762": ["security:vectorString", "security:vectorString", "prop-securityvectorstring", "Specifies the CVSS vector string for a vulnerability.", [], 0, [], [[11921, "xsd:string"]]], "11763": ["security:vexVersion", "security:vexVersion", "prop-securityvexversion", "Specifies the version of a VEX statement.", [], 0, [], [[11922, "xsd:string"]]], "11764": ["security:withdrawnTime", "security:withdrawnTime", "prop-securitywithdrawntime", "Specified the time and date when a vulnerability was withdrawn.", [], 0, [], [[11923, "xsd:dateTimeStamp"]]], "11835": ["simplelicensing:customIdToUri", "simplelicensing:customIdToUri", "prop-simplelicensingcustomidtouri", "Maps a LicenseRef or AdditionRef string for a Custom License or a Custom License Addition to its URI ID.", [], 0, [], [[11606, "core:DictionaryEntry"]]], "11765": ["simplelicensing:licenseExpression", "simplelicensing:licenseExpression", "prop-simplelicensinglicenseexpression", "A string in the license expression format.", [], 0, [], [[11924, "xsd:string"]]], "11766": ["simplelicensing:licenseListVersion", "simplelicensing:licenseListVersion", "prop-simplelicensinglicenselistversion", "The version of the SPDX License List used in the license expression.", [], 0, [], [[11925, "xsd:string"]]], "11767": ["simplelicensing:licenseText", "simplelicensing:licenseText", "prop-simplelicensinglicensetext", "Identifies the full text of a License or Addition.", [], 0, [], [[11926, "xsd:string"]]], "11836": ["software:additionalPurpose", "software:additionalPurpose", "prop-softwareadditionalpurpose", "Provides additional purpose information of the software artifact.", [], 0, [], [[11682, "software:SoftwarePurpose"]]], "11768": ["software:attributionText", "software:attributionText", "prop-softwareattributiontext", "Provides a place for the SPDX data creator to record acknowledgement text for a software Package, File or Snippet.", [], 0, [], [[11927, "xsd:string"]]], "11769": ["software:byteRange", "software:byteRange", "prop-softwarebyterange", "Defines the byte range in the original host file that the snippet information applies to.", [], 0, [], [[11624, "core:PositiveIntegerRange"]]], "11770": ["software:contentIdentifier", "software:contentIdentifier", "prop-softwarecontentidentifier", "A canonical, unique, immutable identifier of the artifact content, that may be used for verifying its identity and/or integrity.", [], 0, [], [[11673, "software:ContentIdentifier"]]], "11837": ["software:contentIdentifierType", "software:contentIdentifierType", "prop-softwarecontentidentifiertype", "Specifies the type of the content identifier.", [], 0, [], [[11674, "software:ContentIdentifierType"]]], "11771": ["software:contentIdentifierValue", "software:contentIdentifierValue", "prop-softwarecontentidentifiervalue", "Specifies the value of the content identifier.", [], 0, [], [[11928, "xsd:anyURI"]]], "11772": ["software:copyrightText", "software:copyrightText", "prop-softwarecopyrighttext", "Identifies the text of one or more copyright notices for a software Package, File or Snippet, if any.", [], 0, [], [[11929, "xsd:string"]]], "11773": ["software:downloadLocation", "software:downloadLocation", "prop-softwaredownloadlocation", "Identifies the download Uniform Resource Identifier for the package at the time that the document was created.", [], 0, [], [[11930, "xsd:anyURI"]]], "11838": ["software:fileKind", "software:fileKind", "prop-softwarefilekind", "Describes if a given file is a directory or non-directory kind of file.", [], 0, [], [[11676, "software:FileKindType"]]], "11774": ["software:homePage", "software:homePage", "prop-softwarehomepage", "A place for the SPDX document creator to record a website that serves as the package's home page.", [], 0, [], [[11931, "xsd:anyURI"]]], "11775": ["software:lineRange", "software:lineRange", "prop-softwarelinerange", "Defines the line range in the original host file that the snippet information applies to.", [], 0, [], [[11624, "core:PositiveIntegerRange"]]], "11776": ["software:packageUrl", "software:packageUrl", "prop-softwarepackageurl", "Provides a place for the SPDX data creator to record the package URL string (in accordance with the Package URL specification) for a software Package.", [], 0, [], [[11932, "xsd:anyURI"]]], "11777": ["software:packageVersion", "software:packageVersion", "prop-softwarepackageversion", "Identify the version of a package.", [], 0, [], [[11933, "xsd:string"]]], "11839": ["software:primaryPurpose", "software:primaryPurpose", "prop-softwareprimarypurpose", "Provides information about the primary purpose of the software artifact.", [], 0, [], [[11682, "software:SoftwarePurpose"]]], "11840": ["software:sbomType", "software:sbomType", "prop-softwaresbomtype", "Provides information about the type of an SBOM.", [], 0, [], [[11679, "software:SbomType"]]], "11841": ["software:snippetFromFile", "software:snippetFromFile", "prop-softwaresnippetfromfile", "Defines the original host file that the snippet information applies to.", [], 0, [], [[11675, "software:File"]]], "11778": ["software:sourceInfo", "software:sourceInfo", "prop-softwaresourceinfo", "Records any relevant background information or additional comments about the origin of the package.", [], 0, [], [[11934, "xsd:string"]]]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -1219,201 +1235,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    50, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    3, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    1, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "ai:EnergyConsumption", 
-                "ai:EnergyConsumptionDescription", 
-                "ai:EnergyUnitType", 
-                "ai:SafetyRiskAssessmentType", 
-                "core:AnnotationType", 
-                "core:CreationInfo", 
-                "core:DictionaryEntry", 
-                "core:Element", 
-                "core:ExternalIdentifier", 
-                "core:ExternalIdentifierType", 
-                "core:ExternalMap", 
-                "core:ExternalRef", 
-                "core:ExternalRefType", 
-                "core:HashAlgorithm", 
-                "core:IntegrityMethod", 
-                "core:LifecycleScopeType", 
-                "core:NamespaceMap", 
-                "core:PositiveIntegerRange", 
-                "core:PresenceType", 
-                "core:ProfileIdentifierType", 
-                "core:RelationshipCompleteness", 
-                "core:RelationshipType", 
-                "core:SupportType", 
-                "dataset:ConfidentialityLevelType", 
-                "dataset:DatasetAvailabilityType", 
-                "dataset:DatasetType", 
-                "extension:CdxPropertyEntry", 
-                "extension:Extension", 
-                "security:CvssSeverityType", 
-                "security:ExploitCatalogType", 
-                "security:SsvcDecisionType", 
-                "security:VexJustificationType", 
-                "software:ContentIdentifierType", 
-                "software:FileKindType", 
-                "software:SbomType", 
-                "software:SoftwarePurpose"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [3735],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

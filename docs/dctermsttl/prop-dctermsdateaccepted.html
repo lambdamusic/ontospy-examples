@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -311,206 +313,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="dcterms:dateAccepted">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (23)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_772"><a  href="class-dcmitypecollection.html">dcmitype:Collection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_773"><a  href="class-dctermsagent.html">dcterms:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_774"><a  href="class-dctermsagentclass.html">dcterms:AgentClass</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_775"><a  href="class-dctermsbibliographicresource.html">dcterms:BibliographicResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_776"><a  href="class-dctermsfileformat.html">dcterms:FileFormat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_777"><a  href="class-dctermsfrequency.html">dcterms:Frequency</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_778"><a  href="class-dctermsjurisdiction.html">dcterms:Jurisdiction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_779"><a  href="class-dctermslicensedocument.html">dcterms:LicenseDocument</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_780"><a  href="class-dctermslinguisticsystem.html">dcterms:LinguisticSystem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_781"><a  href="class-dctermslocation.html">dcterms:Location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_782"><a  href="class-dctermslocationperiodorjurisdiction.html">dcterms:LocationPeriodOrJurisdiction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_783"><a  href="class-dctermsmediatype.html">dcterms:MediaType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_784"><a  href="class-dctermsmediatypeorextent.html">dcterms:MediaTypeOrExtent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_785"><a  href="class-dctermsmethodofaccrual.html">dcterms:MethodOfAccrual</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_786"><a  href="class-dctermsmethodofinstruction.html">dcterms:MethodOfInstruction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_787"><a  href="class-dctermsperiodoftime.html">dcterms:PeriodOfTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_788"><a  href="class-dctermsphysicalmedium.html">dcterms:PhysicalMedium</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_789"><a  href="class-dctermsphysicalresource.html">dcterms:PhysicalResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_790"><a  href="class-dctermspolicy.html">dcterms:Policy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_791"><a  href="class-dctermsprovenancestatement.html">dcterms:ProvenanceStatement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_792"><a  href="class-dctermsrightsstatement.html">dcterms:RightsStatement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_793"><a  href="class-dctermssizeorduration.html">dcterms:SizeOrDuration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_794"><a  href="class-dctermsstandard.html">dcterms:Standard</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (55)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_795"><a   href="prop-dctermsabstract.html">dcterms:abstract</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_796"><a   href="prop-dctermsaccessrights.html">dcterms:accessRights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_797"><a   href="prop-dctermsaccrualmethod.html">dcterms:accrualMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_798"><a   href="prop-dctermsaccrualperiodicity.html">dcterms:accrualPeriodicity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_799"><a   href="prop-dctermsaccrualpolicy.html">dcterms:accrualPolicy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_800"><a   href="prop-dctermsalternative.html">dcterms:alternative</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_801"><a   href="prop-dctermsaudience.html">dcterms:audience</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_802"><a   href="prop-dctermsavailable.html">dcterms:available</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_803"><a   href="prop-dctermsbibliographiccitation.html">dcterms:bibliographicCitation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_804"><a   href="prop-dctermsconformsto.html">dcterms:conformsTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_805"><a   href="prop-dctermscontributor.html">dcterms:contributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_806"><a   href="prop-dctermscoverage.html">dcterms:coverage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_807"><a   href="prop-dctermscreated.html">dcterms:created</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_808"><a   href="prop-dctermscreator.html">dcterms:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_809"><a   href="prop-dctermsdate.html">dcterms:date</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_810"><a class="active"  href="prop-dctermsdateaccepted.html">dcterms:dateAccepted</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_811"><a   href="prop-dctermsdatecopyrighted.html">dcterms:dateCopyrighted</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_812"><a   href="prop-dctermsdatesubmitted.html">dcterms:dateSubmitted</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_813"><a   href="prop-dctermsdescription.html">dcterms:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_814"><a   href="prop-dctermseducationlevel.html">dcterms:educationLevel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_815"><a   href="prop-dctermsextent.html">dcterms:extent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_816"><a   href="prop-dctermsformat.html">dcterms:format</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_817"><a   href="prop-dctermshasformat.html">dcterms:hasFormat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_818"><a   href="prop-dctermshaspart.html">dcterms:hasPart</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_819"><a   href="prop-dctermshasversion.html">dcterms:hasVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_820"><a   href="prop-dctermsidentifier.html">dcterms:identifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_821"><a   href="prop-dctermsinstructionalmethod.html">dcterms:instructionalMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_822"><a   href="prop-dctermsisformatof.html">dcterms:isFormatOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_823"><a   href="prop-dctermsispartof.html">dcterms:isPartOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_824"><a   href="prop-dctermsisreferencedby.html">dcterms:isReferencedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_825"><a   href="prop-dctermsisreplacedby.html">dcterms:isReplacedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_826"><a   href="prop-dctermsisrequiredby.html">dcterms:isRequiredBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_827"><a   href="prop-dctermsisversionof.html">dcterms:isVersionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_828"><a   href="prop-dctermsissued.html">dcterms:issued</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_829"><a   href="prop-dctermslanguage.html">dcterms:language</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_830"><a   href="prop-dctermslicense.html">dcterms:license</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_831"><a   href="prop-dctermsmediator.html">dcterms:mediator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_832"><a   href="prop-dctermsmedium.html">dcterms:medium</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_833"><a   href="prop-dctermsmodified.html">dcterms:modified</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_834"><a   href="prop-dctermsprovenance.html">dcterms:provenance</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_835"><a   href="prop-dctermspublisher.html">dcterms:publisher</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_836"><a   href="prop-dctermsreferences.html">dcterms:references</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_837"><a   href="prop-dctermsrelation.html">dcterms:relation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_838"><a   href="prop-dctermsreplaces.html">dcterms:replaces</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_839"><a   href="prop-dctermsrequires.html">dcterms:requires</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_840"><a   href="prop-dctermsrights.html">dcterms:rights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_841"><a   href="prop-dctermsrightsholder.html">dcterms:rightsHolder</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_842"><a   href="prop-dctermssource.html">dcterms:source</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_843"><a   href="prop-dctermsspatial.html">dcterms:spatial</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_844"><a   href="prop-dctermssubject.html">dcterms:subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_845"><a   href="prop-dctermstableofcontents.html">dcterms:tableOfContents</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_846"><a   href="prop-dctermstemporal.html">dcterms:temporal</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_847"><a   href="prop-dctermstitle.html">dcterms:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_848"><a   href="prop-dctermstype.html">dcterms:type</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_849"><a   href="prop-dctermsvalid.html">dcterms:valid</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (55)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -729,11 +590,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                       <h3 class="panel-title">Inherits from</h3>
                     </div>
                     <div class="panel-body">
+                      <ul class="entity-list">
 
                     
                             <li><a href="prop-dctermsdate.html" title="http://purl.org/dc/terms/date">dcterms:date</a></li>
                     
 
+                      </ul>
                     </div>
                   </div>
                    </div></div>
@@ -849,7 +712,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:24 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -899,22 +762,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_810").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

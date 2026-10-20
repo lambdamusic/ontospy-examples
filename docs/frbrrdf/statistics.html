@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,194 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (13)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (13)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1896"><a  href="class-coreconcept.html">core:Concept</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1897"><a  href="class-corecorporatebody.html">core:CorporateBody</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1898"><a  href="class-coreendeavour.html">core:Endeavour</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1899"><a  href="class-coreevent.html">core:Event</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1900"><a  href="class-coreexpression.html">core:Expression</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1901"><a  href="class-coreitem.html">core:Item</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1902"><a  href="class-coremanifestation.html">core:Manifestation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1903"><a  href="class-coreobject.html">core:Object</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1904"><a  href="class-coreperson.html">core:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1905"><a  href="class-coreplace.html">core:Place</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1906"><a  href="class-coreresponsibleentity.html">core:ResponsibleEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1907"><a  href="class-coresubject.html">core:Subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1908"><a  href="class-corework.html">core:Work</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (59)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1920"><a   href="prop-coreabridgement.html">core:abridgement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1921"><a   href="prop-coreabridgementof.html">core:abridgementOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1922"><a   href="prop-coreadaption.html">core:adaption</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1923"><a   href="prop-coreadaptionof.html">core:adaptionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1924"><a   href="prop-corealternate.html">core:alternate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1925"><a   href="prop-corealternateof.html">core:alternateOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1926"><a   href="prop-corearrangement.html">core:arrangement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1927"><a   href="prop-corearrangementof.html">core:arrangementOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1928"><a   href="prop-corecomplement.html">core:complement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1929"><a   href="prop-corecomplementof.html">core:complementOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1930"><a   href="prop-corecreator.html">core:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1931"><a   href="prop-corecreatorof.html">core:creatorOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1932"><a   href="prop-coreembodiment.html">core:embodiment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1933"><a   href="prop-coreembodimentof.html">core:embodimentOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1934"><a   href="prop-coreexemplar.html">core:exemplar</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1918"><a   href="prop-coreexemplarof.html">core:exemplarOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1935"><a   href="prop-coreimitation.html">core:imitation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1936"><a   href="prop-coreimitationof.html">core:imitationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1937"><a   href="prop-coreowner.html">core:owner</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1938"><a   href="prop-coreownerof.html">core:ownerOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1939"><a   href="prop-corepart.html">core:part</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1940"><a   href="prop-corepartof.html">core:partOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1941"><a   href="prop-coreproducer.html">core:producer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1942"><a   href="prop-coreproducerof.html">core:producerOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1943"><a   href="prop-corerealization.html">core:realization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1919"><a   href="prop-corerealizationof.html">core:realizationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1944"><a   href="prop-corerealizer.html">core:realizer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1945"><a   href="prop-corerealizerof.html">core:realizerOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1946"><a   href="prop-corereconfiguration.html">core:reconfiguration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1947"><a   href="prop-corereconfigurationof.html">core:reconfigurationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1948"><a   href="prop-corerelatedendeavour.html">core:relatedEndeavour</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1949"><a   href="prop-corereproduction.html">core:reproduction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1950"><a   href="prop-corereproductionof.html">core:reproductionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1951"><a   href="prop-coreresponsibleentity.html">core:responsibleEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1952"><a   href="prop-coreresponsibleentityof.html">core:responsibleEntityOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1953"><a   href="prop-corerevision.html">core:revision</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1954"><a   href="prop-corerevisionof.html">core:revisionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1955"><a   href="prop-coresubject.html">core:subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1956"><a   href="prop-coresubjectof.html">core:subjectOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1957"><a   href="prop-coresuccessor.html">core:successor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1958"><a   href="prop-coresuccessorof.html">core:successorOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1959"><a   href="prop-coresummarization.html">core:summarization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1960"><a   href="prop-coresummarizationof.html">core:summarizationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1961"><a   href="prop-coresupplement.html">core:supplement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1962"><a   href="prop-coresupplementof.html">core:supplementOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1963"><a   href="prop-coretransformation.html">core:transformation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1964"><a   href="prop-coretransformationof.html">core:transformationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1965"><a   href="prop-coretranslation.html">core:translation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1966"><a   href="prop-coretranslationof.html">core:translationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1909"><a   href="prop-dccreator.html">dc:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1910"><a   href="prop-dcdate.html">dc:date</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1911"><a   href="prop-dcdescription.html">dc:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1912"><a   href="prop-dcrights.html">dc:rights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1913"><a   href="prop-dctitle.html">dc:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1967"><a   href="prop-owltopobjectproperty.html">owl:topObjectProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1914"><a   href="prop-rdfscomment.html">rdfs:comment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1915"><a   href="prop-rdfsisdefinedby.html">rdfs:isDefinedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1916"><a   href="prop-rdfslabel.html">rdfs:label</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1917"><a   href="prop-skosnote.html">skos:note</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (59)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -532,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 909</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">909</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -669,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:30 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -722,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "core:Endeavour", "name": "core:Endeavour", "objid": 6122, "size": 1, "realsize": 0}, {"qname": "core:Expression", "name": "core:Expression", "objid": 6124, "size": 1, "realsize": 0}, {"qname": "core:Item", "name": "core:Item", "objid": 6125, "size": 1, "realsize": 0}, {"qname": "core:Manifestation", "name": "core:Manifestation", "objid": 6126, "size": 1, "realsize": 0}, {"qname": "core:ResponsibleEntity", "name": "core:ResponsibleEntity", "objid": 6130, "size": 7, "realsize": 2}, {"qname": "core:ResponsibleEntity", "name": "core:ResponsibleEntity", "objid": 6130, "children": [{"qname": "core:CorporateBody", "name": "core:CorporateBody", "objid": 6121, "size": 1, "realsize": 0}, {"qname": "core:Person", "name": "core:Person", "objid": 6128, "size": 1, "realsize": 0}]}, {"qname": "core:Subject", "name": "core:Subject", "objid": 6131, "size": 9, "realsize": 4}, {"qname": "core:Subject", "name": "core:Subject", "objid": 6131, "children": [{"qname": "core:Concept", "name": "core:Concept", "objid": 6120, "size": 1, "realsize": 0}, {"qname": "core:Event", "name": "core:Event", "objid": 6123, "size": 1, "realsize": 0}, {"qname": "core:Object", "name": "core:Object", "objid": 6127, "size": 1, "realsize": 0}, {"qname": "core:Place", "name": "core:Place", "objid": 6129, "size": 1, "realsize": 0}]}, {"qname": "core:Work", "name": "core:Work", "objid": 6132, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "core:Endeavour", "name": "core:Endeavour", "objid": 6122, "size": 1, "realsize": 0}, {"qname": "core:Expression", "name": "core:Expression", "objid": 6124, "size": 1, "realsize": 0}, {"qname": "core:Item", "name": "core:Item", "objid": 6125, "size": 1, "realsize": 0}, {"qname": "core:Manifestation", "name": "core:Manifestation", "objid": 6126, "size": 1, "realsize": 0}, {"qname": "core:ResponsibleEntity", "name": "core:ResponsibleEntity", "objid": 6130, "size": 7, "realsize": 2, "children": [{"qname": "core:CorporateBody", "name": "core:CorporateBody", "objid": 6121, "size": 1, "realsize": 0}, {"qname": "core:Person", "name": "core:Person", "objid": 6128, "size": 1, "realsize": 0}]}, {"qname": "core:Subject", "name": "core:Subject", "objid": 6131, "size": 9, "realsize": 4, "children": [{"qname": "core:Concept", "name": "core:Concept", "objid": 6120, "size": 1, "realsize": 0}, {"qname": "core:Event", "name": "core:Event", "objid": 6123, "size": 1, "realsize": 0}, {"qname": "core:Object", "name": "core:Object", "objid": 6127, "size": 1, "realsize": 0}, {"qname": "core:Place", "name": "core:Place", "objid": 6129, "size": 1, "realsize": 0}]}, {"qname": "core:Work", "name": "core:Work", "objid": 6132, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 14}, "properties": {"bubble": {"children": [{"qname": "core:relatedEndeavour", "name": "core:relatedEndeavour", "objid": 6172, "size": 41, "realsize": 36}, {"qname": "core:relatedEndeavour", "name": "core:relatedEndeavour", "objid": 6172, "children": [{"qname": "core:exemplarOf", "name": "core:exemplarOf", "objid": 6142, "size": 1, "realsize": 0}, {"qname": "core:realizationOf", "name": "core:realizationOf", "objid": 6143, "size": 1, "realsize": 0}, {"qname": "core:abridgement", "name": "core:abridgement", "objid": 6144, "size": 1, "realsize": 0}, {"qname": "core:abridgementOf", "name": "core:abridgementOf", "objid": 6145, "size": 1, "realsize": 0}, {"qname": "core:adaption", "name": "core:adaption", "objid": 6146, "size": 1, "realsize": 0}, {"qname": "core:adaptionOf", "name": "core:adaptionOf", "objid": 6147, "size": 1, "realsize": 0}, {"qname": "core:alternate", "name": "core:alternate", "objid": 6148, "size": 1, "realsize": 0}, {"qname": "core:alternateOf", "name": "core:alternateOf", "objid": 6149, "size": 1, "realsize": 0}, {"qname": "core:arrangement", "name": "core:arrangement", "objid": 6150, "size": 1, "realsize": 0}, {"qname": "core:arrangementOf", "name": "core:arrangementOf", "objid": 6151, "size": 1, "realsize": 0}, {"qname": "core:complement", "name": "core:complement", "objid": 6152, "size": 1, "realsize": 0}, {"qname": "core:complementOf", "name": "core:complementOf", "objid": 6153, "size": 1, "realsize": 0}, {"qname": "core:embodiment", "name": "core:embodiment", "objid": 6156, "size": 1, "realsize": 0}, {"qname": "core:embodimentOf", "name": "core:embodimentOf", "objid": 6157, "size": 1, "realsize": 0}, {"qname": "core:exemplar", "name": "core:exemplar", "objid": 6158, "size": 1, "realsize": 0}, {"qname": "core:imitation", "name": "core:imitation", "objid": 6159, "size": 1, "realsize": 0}, {"qname": "core:imitationOf", "name": "core:imitationOf", "objid": 6160, "size": 1, "realsize": 0}, {"qname": "core:part", "name": "core:part", "objid": 6163, "size": 1, "realsize": 0}, {"qname": "core:partOf", "name": "core:partOf", "objid": 6164, "size": 1, "realsize": 0}, {"qname": "core:realization", "name": "core:realization", "objid": 6167, "size": 1, "realsize": 0}, {"qname": "core:reconfiguration", "name": "core:reconfiguration", "objid": 6170, "size": 1, "realsize": 0}, {"qname": "core:reconfigurationOf", "name": "core:reconfigurationOf", "objid": 6171, "size": 1, "realsize": 0}, {"qname": "core:reproduction", "name": "core:reproduction", "objid": 6173, "size": 1, "realsize": 0}, {"qname": "core:reproductionOf", "name": "core:reproductionOf", "objid": 6174, "size": 1, "realsize": 0}, {"qname": "core:revision", "name": "core:revision", "objid": 6177, "size": 1, "realsize": 0}, {"qname": "core:revisionOf", "name": "core:revisionOf", "objid": 6178, "size": 1, "realsize": 0}, {"qname": "core:successor", "name": "core:successor", "objid": 6181, "size": 1, "realsize": 0}, {"qname": "core:successorOf", "name": "core:successorOf", "objid": 6182, "size": 1, "realsize": 0}, {"qname": "core:summarization", "name": "core:summarization", "objid": 6183, "size": 1, "realsize": 0}, {"qname": "core:summarizationOf", "name": "core:summarizationOf", "objid": 6184, "size": 1, "realsize": 0}, {"qname": "core:supplement", "name": "core:supplement", "objid": 6185, "size": 1, "realsize": 0}, {"qname": "core:supplementOf", "name": "core:supplementOf", "objid": 6186, "size": 1, "realsize": 0}, {"qname": "core:transformation", "name": "core:transformation", "objid": 6187, "size": 1, "realsize": 0}, {"qname": "core:transformationOf", "name": "core:transformationOf", "objid": 6188, "size": 1, "realsize": 0}, {"qname": "core:translation", "name": "core:translation", "objid": 6189, "size": 1, "realsize": 0}, {"qname": "core:translationOf", "name": "core:translationOf", "objid": 6190, "size": 1, "realsize": 0}]}, {"qname": "dc:creator", "name": "dc:creator", "objid": 6133, "size": 1, "realsize": 0}, {"qname": "dc:date", "name": "dc:date", "objid": 6134, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 6135, "size": 1, "realsize": 0}, {"qname": "dc:rights", "name": "dc:rights", "objid": 6136, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 6137, "size": 1, "realsize": 0}, {"qname": "owl:topObjectProperty", "name": "owl:topObjectProperty", "objid": 6191, "size": 9, "realsize": 4}, {"qname": "owl:topObjectProperty", "name": "owl:topObjectProperty", "objid": 6191, "children": [{"qname": "core:responsibleEntity", "name": "core:responsibleEntity", "objid": 6175, "size": 9, "realsize": 4}, {"qname": "core:responsibleEntity", "name": "core:responsibleEntity", "objid": 6175, "children": [{"qname": "core:creator", "name": "core:creator", "objid": 6154, "size": 1, "realsize": 0}, {"qname": "core:owner", "name": "core:owner", "objid": 6161, "size": 1, "realsize": 0}, {"qname": "core:producer", "name": "core:producer", "objid": 6165, "size": 1, "realsize": 0}, {"qname": "core:realizer", "name": "core:realizer", "objid": 6168, "size": 1, "realsize": 0}]}, {"qname": "core:responsibleEntityOf", "name": "core:responsibleEntityOf", "objid": 6176, "size": 9, "realsize": 4}, {"qname": "core:responsibleEntityOf", "name": "core:responsibleEntityOf", "objid": 6176, "children": [{"qname": "core:creatorOf", "name": "core:creatorOf", "objid": 6155, "size": 1, "realsize": 0}, {"qname": "core:ownerOf", "name": "core:ownerOf", "objid": 6162, "size": 1, "realsize": 0}, {"qname": "core:producerOf", "name": "core:producerOf", "objid": 6166, "size": 1, "realsize": 0}, {"qname": "core:realizerOf", "name": "core:realizerOf", "objid": 6169, "size": 1, "realsize": 0}]}, {"qname": "core:subject", "name": "core:subject", "objid": 6179, "size": 1, "realsize": 0}, {"qname": "core:subjectOf", "name": "core:subjectOf", "objid": 6180, "size": 1, "realsize": 0}]}, {"qname": "rdfs:comment", "name": "rdfs:comment", "objid": 6138, "size": 1, "realsize": 0}, {"qname": "rdfs:isDefinedBy", "name": "rdfs:isDefinedBy", "objid": 6139, "size": 1, "realsize": 0}, {"qname": "rdfs:label", "name": "rdfs:label", "objid": 6140, "size": 1, "realsize": 0}, {"qname": "skos:note", "name": "skos:note", "objid": 6141, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "core:relatedEndeavour", "name": "core:relatedEndeavour", "objid": 6172, "size": 41, "realsize": 36, "children": [{"qname": "core:exemplarOf", "name": "core:exemplarOf", "objid": 6142, "size": 1, "realsize": 0}, {"qname": "core:realizationOf", "name": "core:realizationOf", "objid": 6143, "size": 1, "realsize": 0}, {"qname": "core:abridgement", "name": "core:abridgement", "objid": 6144, "size": 1, "realsize": 0}, {"qname": "core:abridgementOf", "name": "core:abridgementOf", "objid": 6145, "size": 1, "realsize": 0}, {"qname": "core:adaption", "name": "core:adaption", "objid": 6146, "size": 1, "realsize": 0}, {"qname": "core:adaptionOf", "name": "core:adaptionOf", "objid": 6147, "size": 1, "realsize": 0}, {"qname": "core:alternate", "name": "core:alternate", "objid": 6148, "size": 1, "realsize": 0}, {"qname": "core:alternateOf", "name": "core:alternateOf", "objid": 6149, "size": 1, "realsize": 0}, {"qname": "core:arrangement", "name": "core:arrangement", "objid": 6150, "size": 1, "realsize": 0}, {"qname": "core:arrangementOf", "name": "core:arrangementOf", "objid": 6151, "size": 1, "realsize": 0}, {"qname": "core:complement", "name": "core:complement", "objid": 6152, "size": 1, "realsize": 0}, {"qname": "core:complementOf", "name": "core:complementOf", "objid": 6153, "size": 1, "realsize": 0}, {"qname": "core:embodiment", "name": "core:embodiment", "objid": 6156, "size": 1, "realsize": 0}, {"qname": "core:embodimentOf", "name": "core:embodimentOf", "objid": 6157, "size": 1, "realsize": 0}, {"qname": "core:exemplar", "name": "core:exemplar", "objid": 6158, "size": 1, "realsize": 0}, {"qname": "core:imitation", "name": "core:imitation", "objid": 6159, "size": 1, "realsize": 0}, {"qname": "core:imitationOf", "name": "core:imitationOf", "objid": 6160, "size": 1, "realsize": 0}, {"qname": "core:part", "name": "core:part", "objid": 6163, "size": 1, "realsize": 0}, {"qname": "core:partOf", "name": "core:partOf", "objid": 6164, "size": 1, "realsize": 0}, {"qname": "core:realization", "name": "core:realization", "objid": 6167, "size": 1, "realsize": 0}, {"qname": "core:reconfiguration", "name": "core:reconfiguration", "objid": 6170, "size": 1, "realsize": 0}, {"qname": "core:reconfigurationOf", "name": "core:reconfigurationOf", "objid": 6171, "size": 1, "realsize": 0}, {"qname": "core:reproduction", "name": "core:reproduction", "objid": 6173, "size": 1, "realsize": 0}, {"qname": "core:reproductionOf", "name": "core:reproductionOf", "objid": 6174, "size": 1, "realsize": 0}, {"qname": "core:revision", "name": "core:revision", "objid": 6177, "size": 1, "realsize": 0}, {"qname": "core:revisionOf", "name": "core:revisionOf", "objid": 6178, "size": 1, "realsize": 0}, {"qname": "core:successor", "name": "core:successor", "objid": 6181, "size": 1, "realsize": 0}, {"qname": "core:successorOf", "name": "core:successorOf", "objid": 6182, "size": 1, "realsize": 0}, {"qname": "core:summarization", "name": "core:summarization", "objid": 6183, "size": 1, "realsize": 0}, {"qname": "core:summarizationOf", "name": "core:summarizationOf", "objid": 6184, "size": 1, "realsize": 0}, {"qname": "core:supplement", "name": "core:supplement", "objid": 6185, "size": 1, "realsize": 0}, {"qname": "core:supplementOf", "name": "core:supplementOf", "objid": 6186, "size": 1, "realsize": 0}, {"qname": "core:transformation", "name": "core:transformation", "objid": 6187, "size": 1, "realsize": 0}, {"qname": "core:transformationOf", "name": "core:transformationOf", "objid": 6188, "size": 1, "realsize": 0}, {"qname": "core:translation", "name": "core:translation", "objid": 6189, "size": 1, "realsize": 0}, {"qname": "core:translationOf", "name": "core:translationOf", "objid": 6190, "size": 1, "realsize": 0}]}, {"qname": "dc:creator", "name": "dc:creator", "objid": 6133, "size": 1, "realsize": 0}, {"qname": "dc:date", "name": "dc:date", "objid": 6134, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 6135, "size": 1, "realsize": 0}, {"qname": "dc:rights", "name": "dc:rights", "objid": 6136, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 6137, "size": 1, "realsize": 0}, {"qname": "owl:topObjectProperty", "name": "owl:topObjectProperty", "objid": 6191, "size": 9, "realsize": 4, "children": [{"qname": "core:responsibleEntity", "name": "core:responsibleEntity", "objid": 6175, "size": 9, "realsize": 4, "children": [{"qname": "core:creator", "name": "core:creator", "objid": 6154, "size": 1, "realsize": 0}, {"qname": "core:owner", "name": "core:owner", "objid": 6161, "size": 1, "realsize": 0}, {"qname": "core:producer", "name": "core:producer", "objid": 6165, "size": 1, "realsize": 0}, {"qname": "core:realizer", "name": "core:realizer", "objid": 6168, "size": 1, "realsize": 0}]}, {"qname": "core:responsibleEntityOf", "name": "core:responsibleEntityOf", "objid": 6176, "size": 9, "realsize": 4, "children": [{"qname": "core:creatorOf", "name": "core:creatorOf", "objid": 6155, "size": 1, "realsize": 0}, {"qname": "core:ownerOf", "name": "core:ownerOf", "objid": 6162, "size": 1, "realsize": 0}, {"qname": "core:producerOf", "name": "core:producerOf", "objid": 6166, "size": 1, "realsize": 0}, {"qname": "core:realizerOf", "name": "core:realizerOf", "objid": 6169, "size": 1, "realsize": 0}]}, {"qname": "core:subject", "name": "core:subject", "objid": 6179, "size": 1, "realsize": 0}, {"qname": "core:subjectOf", "name": "core:subjectOf", "objid": 6180, "size": 1, "realsize": 0}]}, {"qname": "rdfs:comment", "name": "rdfs:comment", "objid": 6138, "size": 1, "realsize": 0}, {"qname": "rdfs:isDefinedBy", "name": "rdfs:isDefinedBy", "objid": 6139, "size": 1, "realsize": 0}, {"qname": "rdfs:label", "name": "rdfs:label", "objid": 6140, "size": 1, "realsize": 0}, {"qname": "skos:note", "name": "skos:note", "objid": 6141, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 60}};
+    var info = {"classes": {"6120": ["core:Concept", "core:Concept", "class-coreconcept", "An abstract notion or idea. The entity defined as concept encompasses a comprehensive range of abstractions that may be the subject of a work: fields of knowledge, disciplines, schools of thought (philosophies, religions, political ideologies, etc.), theories, processes, techniques, practices, etc.…", [6131], 0], "6121": ["core:CorporateBody", "core:CorporateBody", "class-corecorporatebody", "An organization or group of individuals and/or organizations acting as a unit. The entity defined as corporate body encompasses organizations and groups of individuals and/or organizations that are identified by a particular name, including occasional groups and groups that are constituted as…", [6130], 0], "6122": ["core:Endeavour", "core:Endeavour", "class-coreendeavour", "It describes different aspects of user interests in the products of intellectual or artistic artifact.", [], 0], "6123": ["core:Event", "core:Event", "class-coreevent", "An action or occurrence. The entity defined as event encompasses a comprehensive range of actions and occurrences that may be the subject of a work: historical events, epochs, periods of time, etc.", [6131], 0], "6124": ["core:Expression", "core:Expression", "class-coreexpression", "The intellectual or artistic realization of a work in the form of alpha-numeric, musical, or choreographic notation, sound, image, object, movement, etc., or any combination of such forms. An expression is the specific intellectual or artistic form that a work takes each time it is \"realized.\"…", [], 0], "6125": ["core:Item", "core:Item", "class-coreitem", "A single exemplar of a manifestation. The entity defined as item is a concrete entity. It is in many instances a single physical object (e.g., a copy of a one-volume monograph, a single audio cassette, etc.). There are instances, however, where the entity defined as item comprises more than one…", [], 0], "6126": ["core:Manifestation", "core:Manifestation", "class-coremanifestation", "The physical embodiment of an expression of a work. The entity defined as manifestation encompasses a wide range of materials and formats. As an entity, manifestation represents all the physical objects that bear the same characteristics, in respect to both intellectual content and physical form.", [], 0], "6127": ["core:Object", "core:Object", "class-coreobject", "A material thing. The entity defined as object encompasses a comprehensive range of material things that may be the subject of a work: animate and inanimate objects occurring in nature; fixed, movable, and moving objects that are the product of human creation; objects that no longer exist.", [6131], 0], "6128": ["core:Person", "core:Person", "class-coreperson", "An individual. The entity defined as person encompasses individuals that are deceased as well as those that are living.", [6130], 0], "6129": ["core:Place", "core:Place", "class-coreplace", "A location. The entity defined as place encompasses a comprehensive range of locations: terrestrial and extra-terrestrial; historical and contemporary; geographic features and geo-political jurisdictions.", [6131], 0], "6130": ["core:ResponsibleEntity", "core:ResponsibleEntity", "class-coreresponsibleentity", "It represents those responsible for the intellectual or artistic content, the physical production and dissemination, or the custodianship of any endeavour.", [], 2], "6131": ["core:Subject", "core:Subject", "class-coresubject", "It represents an additional set of entities that serve as the subjects of works.", [], 4], "6132": ["core:Work", "core:Work", "class-corework", "A distinct intellectual or artistic creation. A work is an abstract entity; there is no single material object one can point to as the work. We recognize the work through individual realizations or expressions of the work, but the work itself exists only in the commonality of content between and…", [], 0]}, "properties": {"6144": ["core:abridgement", "core:abridgement", "prop-coreabridgement", "An expression abridged in another one. In the abridged expression some content of the previous expression is removed, but the result does not alter the content to the extent that it becomes a new work. The expressions resulting from such modification are generally autonomous in nature (i.e., they…", [6172], 0, [[6124, "core:Expression"]], [[6124, "core:Expression"]]], "6145": ["core:abridgementOf", "core:abridgementOf", "prop-coreabridgementof", "It identifies the entire expression of an abridged one.", [6172], 0, [], []], "6146": ["core:adaption", "core:adaption", "prop-coreadaption", "A work/expression adapted in another one. This property describe the modification of an original work that is sufficient in degree to warrant their being considered as new works, rather than simply different expressions of the same work. If there exists a relation of this kind among two different…", [6172], 0, [[6192, "N1c8d6229e9ee4d8d8707b9fe34e9bb08"]], [[6193, "Ndd41c74e916a46439fbd28af246c2ab7"]]], "6147": ["core:adaptionOf", "core:adaptionOf", "prop-coreadaptionof", "It identifies the work/expression of an adapted one.", [6172], 0, [], []], "6148": ["core:alternate", "core:alternate", "prop-corealternate", "A manifestation having another one as alternate. The alternate relationship involves manifestations that effectively serve as alternates for each other. The alternate relationship obtains, for example, when a publication, sound recording, video, etc. is issued in more than one format or when it is…", [6172], 0, [[6126, "core:Manifestation"]], [[6126, "core:Manifestation"]]], "6149": ["core:alternateOf", "core:alternateOf", "prop-corealternateof", "It identifies the manifestation of an alternative one.", [6172], 0, [], []], "6150": ["core:arrangement", "core:arrangement", "prop-corearrangement", "An expression arranged in another one. In the arranged expression some content of the previous expression is changed in some way, but the result does not alter the content to the extent that it becomes a new work. The expressions resulting from such modification are generally autonomous in nature…", [6172], 0, [[6124, "core:Expression"]], [[6124, "core:Expression"]]], "6151": ["core:arrangementOf", "core:arrangementOf", "prop-corearrangementof", "It identifies the original expression of an arranged one.", [6172], 0, [], []], "6152": ["core:complement", "core:complement", "prop-corecomplement", "An expression work/expression having another one as complement. This property describes works that are intended to be combined with or inserted into the related work. In other words, they are intended to be integrated in some way with the other work, but were not part of the original conception of…", [6172], 0, [[6194, "N2b4781ca13db419cbe6e1e5887c0ef5a"]], [[6195, "N2aada3cb824841fdab1448e7421f60ed"]]], "6153": ["core:complementOf", "core:complementOf", "prop-corecomplementof", "It identifies the work/expression of that is a complement of another one.", [6172], 0, [], []], "6154": ["core:creator", "core:creator", "prop-corecreator", "A work linked to its creator.", [6175], 0, [[6132, "core:Work"]], []], "6155": ["core:creatorOf", "core:creatorOf", "prop-corecreatorof", "The creator of a particular work.", [6176], 0, [], []], "6156": ["core:embodiment", "core:embodiment", "prop-coreembodiment", "An expression embodied in a manifestation.", [6172], 0, [[6124, "core:Expression"]], [[6126, "core:Manifestation"]]], "6157": ["core:embodimentOf", "core:embodimentOf", "prop-coreembodimentof", "A manifestation that embodies an expression.", [6172], 0, [], []], "6158": ["core:exemplar", "core:exemplar", "prop-coreexemplar", "A manifestation exemplified in an item.", [6172], 0, [[6126, "core:Manifestation"]], [[6125, "core:Item"]]], "6142": ["core:exemplarOf", "core:exemplarOf", "prop-coreexemplarof", "An item that exemplifies a manifestation.", [6172], 0, [], []], "6159": ["core:imitation", "core:imitation", "prop-coreimitation", "An work/expression imitated in another one. This property describes works that are intended to be an imitation another original work that is sufficient in degree to warrant their being considered as new works, rather than simply different expressions of the same work. If there exists a relation of…", [6172], 0, [[6196, "Nab65045b118e43f483ae150b4b2d6c99"]], [[6197, "N5a084ce1c88846b185c1d2a4cb033a04"]]], "6160": ["core:imitationOf", "core:imitationOf", "prop-coreimitationof", "It identifies the work/expression of an imitated one.", [6172], 0, [], []], "6161": ["core:owner", "core:owner", "prop-coreowner", "An item linked to its owner.", [6175], 0, [[6125, "core:Item"]], []], "6162": ["core:ownerOf", "core:ownerOf", "prop-coreownerof", "The owner of a particular item.", [6176], 0, [], []], "6163": ["core:part", "core:part", "prop-corepart", "A part of an endeavour.", [6172], 0, [], []], "6164": ["core:partOf", "core:partOf", "prop-corepartof", "An endeavour incorporating another endeavour.", [6172], 0, [], []], "6165": ["core:producer", "core:producer", "prop-coreproducer", "A manifestation linked to its prodecer.", [6175], 0, [[6126, "core:Manifestation"]], []], "6166": ["core:producerOf", "core:producerOf", "prop-coreproducerof", "The producer of a particular manifestation.", [6176], 0, [], []], "6167": ["core:realization", "core:realization", "prop-corerealization", "A work realized through an expression.", [6172], 0, [[6132, "core:Work"]], [[6124, "core:Expression"]]], "6143": ["core:realizationOf", "core:realizationOf", "prop-corerealizationof", "An expression that realizes a work.", [6172], 0, [], []], "6168": ["core:realizer", "core:realizer", "prop-corerealizer", "An expression linked to its realizer.", [6175], 0, [[6124, "core:Expression"]], []], "6169": ["core:realizerOf", "core:realizerOf", "prop-corerealizerof", "The realizer of a particular expression.", [6176], 0, [], []], "6170": ["core:reconfiguration", "core:reconfiguration", "prop-corereconfiguration", "An item reconfigured in another one. The reconfiguration relationship is one in which one or more items are changed in such a way that a new item or items result. Most commonly, an item of one manifestation is bound with an item of a different manifestation to make a new item.", [6172], 0, [[6125, "core:Item"]], [[6125, "core:Item"]]], "6171": ["core:reconfigurationOf", "core:reconfigurationOf", "prop-corereconfigurationof", "It identifies the manifestation of a reconfigured one.", [6172], 0, [], []], "6172": ["core:relatedEndeavour", "core:relatedEndeavour", "prop-corerelatedendeavour", "", [], 36, [[6122, "core:Endeavour"]], [[6122, "core:Endeavour"]]], "6173": ["core:reproduction", "core:reproduction", "prop-corereproduction", "A manifestation/item reproduced in another one. A reproduction indicates the relationship as it would be drawn from the first manifestation/item in the relationship to the second manifestation/item in the relationship.", [6172], 0, [[6198, "N895c2ed442414b46a51afb9e2e2f0925"]], [[6199, "Nc3243389fd21459c8d55462f54d2ba7a"]]], "6174": ["core:reproductionOf", "core:reproductionOf", "prop-corereproductionof", "It identifies the manifestation/item of a reproduced one.", [6172], 0, [], []], "6175": ["core:responsibleEntity", "core:responsibleEntity", "prop-coreresponsibleentity", "Any endeavour having a particular entity that is responsible of it.", [6191], 4, [[6122, "core:Endeavour"]], [[6130, "core:ResponsibleEntity"]]], "6176": ["core:responsibleEntityOf", "core:responsibleEntityOf", "prop-coreresponsibleentityof", "An entity that is resposible for a particular endeavour.", [6191], 4, [], []], "6177": ["core:revision", "core:revision", "prop-corerevision", "An expression revised in another one. A revision has the intent to alter or update the content of the prior expression, but without changing the content so much that it becomes a new work.", [6172], 0, [[6124, "core:Expression"]], [[6124, "core:Expression"]]], "6178": ["core:revisionOf", "core:revisionOf", "prop-corerevisionof", "It identifies the previous expression of a revised one.", [6172], 0, [], []], "6179": ["core:subject", "core:subject", "prop-coresubject", "A work linked to a particular subject it is talking about.", [6191], 0, [[6132, "core:Work"]], [[6200, "Ne13ce2d42ad744249ea7f2ecaa337c87"]]], "6180": ["core:subjectOf", "core:subjectOf", "prop-coresubjectof", "A subject a work talks abbout.", [6191], 0, [], []], "6181": ["core:successor", "core:successor", "prop-coresuccessor", "An expression work/expression having another one as successor. The successor type of relationship involves a kind of linear progression of content from one work/expression to the other. In some cases, the content of the successor may be closely connected to the content of the preceding work, which…", [6172], 0, [[6201, "N5b79baa67b204b85ab06ebbf43d46117"]], [[6202, "N7da01b343f4940d0b267c477d6456a1b"]]], "6182": ["core:successorOf", "core:successorOf", "prop-coresuccessorof", "It identifies the previous work/expression of a succeeded one.", [6172], 0, [], []], "6183": ["core:summarization", "core:summarization", "prop-coresummarization", "A work/expression summarized in another one. This property describe the summarization of an original work that is sufficient in degree to warrant their being considered as new works, rather than simply different expressions of the same work. If there exists a relation of this kind among two…", [6172], 0, [[6203, "Nd74cbbe93bb043cc8942f80edbb0d907"]], [[6204, "Na04b438d8f8345d8a551df36e10fa666"]]], "6184": ["core:summarizationOf", "core:summarizationOf", "prop-coresummarizationof", "It identifies the original work/expression of a summarized one.", [6172], 0, [], []], "6185": ["core:supplement", "core:supplement", "prop-coresupplement", "An expression work/expression having another one as supplement. The supplement relationship type involves works/expressions that are intended to be used in conjunction with another work/expression. Some of these, such as indices, concordances, teachers' guides, glosses, and instruction manuals for…", [6172], 0, [[6205, "Na83639deb918442b920069d966e7bdc8"]], [[6206, "Nb1953851477b4d55ae5da3abe32cb750"]]], "6186": ["core:supplementOf", "core:supplementOf", "prop-coresupplementof", "It identifies the work/expression of a particular supplement of it.", [6172], 0, [], []], "6187": ["core:transformation", "core:transformation", "prop-coretransformation", "An work/expression transformed in another one. This property describes works that are intended to be a trasformation another original work that is sufficient in degree to warrant their being considered as new works, rather than simply different expressions of the same work. If there exists a…", [6172], 0, [[6207, "N8822d66ee30844ea8c279000ab0ffd29"]], [[6208, "N283c8f15a51347a4a0084924edb76d6e"]]], "6188": ["core:transformationOf", "core:transformationOf", "prop-coretransformationof", "It identifies the original work/expression of a trasformed one.", [6172], 0, [], []], "6189": ["core:translation", "core:translation", "prop-coretranslation", "An expression translated in another one. It allows to refer to a literal translation, in which the intent is to render the intellectual content of the previous expression as accurately as possible.", [6172], 0, [[6124, "core:Expression"]], [[6124, "core:Expression"]]], "6190": ["core:translationOf", "core:translationOf", "prop-coretranslationof", "It identifies the original expression of a translated one.", [6172], 0, [], []], "6133": ["dc:creator", "dc:creator", "prop-dccreator", "", [], 0, [], []], "6134": ["dc:date", "dc:date", "prop-dcdate", "", [], 0, [], []], "6135": ["dc:description", "dc:description", "prop-dcdescription", "", [], 0, [], []], "6136": ["dc:rights", "dc:rights", "prop-dcrights", "", [], 0, [], []], "6137": ["dc:title", "dc:title", "prop-dctitle", "", [], 0, [], []], "6191": ["owl:topObjectProperty", "owl:topObjectProperty", "prop-owltopobjectproperty", "", [], 4, [], []], "6138": ["rdfs:comment", "rdfs:comment", "prop-rdfscomment", "", [], 0, [], []], "6139": ["rdfs:isDefinedBy", "rdfs:isDefinedBy", "prop-rdfsisdefinedby", "", [], 0, [], []], "6140": ["rdfs:label", "rdfs:label", "prop-rdfslabel", "", [], 0, [], []], "6141": ["skos:note", "skos:note", "prop-skosnote", "", [], 0, [], []]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -863,143 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    2, 
-                    4, 
-                    0
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "core:Endeavour", 
-                "core:Expression", 
-                "core:Item", 
-                "core:Manifestation", 
-                "core:ResponsibleEntity", 
-                "core:Subject", 
-                "core:Work"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [909],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

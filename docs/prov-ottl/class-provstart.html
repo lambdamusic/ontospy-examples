@@ -58,6 +58,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -314,250 +316,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
   
     
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="prov:Start">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (30)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (30)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3403"><a  href="class-provactivity.html">prov:Activity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3404"><a  href="class-provactivityinfluence.html">prov:ActivityInfluence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3405"><a  href="class-provagent.html">prov:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3406"><a  href="class-provagentinfluence.html">prov:AgentInfluence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3407"><a  href="class-provassociation.html">prov:Association</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3408"><a  href="class-provattribution.html">prov:Attribution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3409"><a  href="class-provbundle.html">prov:Bundle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3410"><a  href="class-provcollection.html">prov:Collection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3411"><a  href="class-provcommunication.html">prov:Communication</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3412"><a  href="class-provdelegation.html">prov:Delegation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3413"><a  href="class-provderivation.html">prov:Derivation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3414"><a  href="class-provemptycollection.html">prov:EmptyCollection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3415"><a  href="class-provend.html">prov:End</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3416"><a  href="class-proventity.html">prov:Entity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3417"><a  href="class-proventityinfluence.html">prov:EntityInfluence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3418"><a  href="class-provgeneration.html">prov:Generation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3419"><a  href="class-provinfluence.html">prov:Influence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3420"><a  href="class-provinstantaneousevent.html">prov:InstantaneousEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3421"><a  href="class-provinvalidation.html">prov:Invalidation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3422"><a  href="class-provlocation.html">prov:Location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3423"><a  href="class-provorganization.html">prov:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3424"><a  href="class-provperson.html">prov:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3425"><a  href="class-provplan.html">prov:Plan</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3426"><a  href="class-provprimarysource.html">prov:PrimarySource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3427"><a  href="class-provquotation.html">prov:Quotation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3428"><a  href="class-provrevision.html">prov:Revision</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3429"><a  href="class-provrole.html">prov:Role</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3430"><a  href="class-provsoftwareagent.html">prov:SoftwareAgent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3431"><a class="active" href="class-provstart.html">prov:Start</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3432"><a  href="class-provusage.html">prov:Usage</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (70)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3437"><a   href="prop-owlversioninfo.html">owl:versionInfo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3461"><a   href="prop-provactedonbehalfof.html">prov:actedOnBehalfOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3462"><a   href="prop-provactivity.html">prov:activity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3463"><a   href="prop-provagent.html">prov:agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3464"><a   href="prop-provalternateof.html">prov:alternateOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3438"><a   href="prop-provaq.html">prov:aq</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3465"><a   href="prop-provatlocation.html">prov:atLocation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3455"><a   href="prop-provattime.html">prov:atTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3439"><a   href="prop-provcategory.html">prov:category</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3440"><a   href="prop-provcomponent.html">prov:component</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3441"><a   href="prop-provconstraints.html">prov:constraints</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3442"><a   href="prop-provdefinition.html">prov:definition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3443"><a   href="prop-provdm.html">prov:dm</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3444"><a   href="prop-proveditorialnote.html">prov:editorialNote</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3445"><a   href="prop-proveditorsdefinition.html">prov:editorsDefinition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3456"><a   href="prop-provendedattime.html">prov:endedAtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3466"><a   href="prop-proventity.html">prov:entity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3467"><a   href="prop-provgenerated.html">prov:generated</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3457"><a   href="prop-provgeneratedattime.html">prov:generatedAtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3468"><a   href="prop-provhadactivity.html">prov:hadActivity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3469"><a   href="prop-provhadgeneration.html">prov:hadGeneration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3470"><a   href="prop-provhadmember.html">prov:hadMember</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3471"><a   href="prop-provhadplan.html">prov:hadPlan</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3472"><a   href="prop-provhadprimarysource.html">prov:hadPrimarySource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3473"><a   href="prop-provhadrole.html">prov:hadRole</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3474"><a   href="prop-provhadusage.html">prov:hadUsage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3475"><a   href="prop-provinfluenced.html">prov:influenced</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3476"><a   href="prop-provinfluencer.html">prov:influencer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3477"><a   href="prop-provinvalidated.html">prov:invalidated</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3458"><a   href="prop-provinvalidatedattime.html">prov:invalidatedAtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3446"><a   href="prop-provinverse.html">prov:inverse</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3447"><a   href="prop-provn.html">prov:n</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3448"><a   href="prop-provorder.html">prov:order</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3478"><a   href="prop-provqualifiedassociation.html">prov:qualifiedAssociation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3479"><a   href="prop-provqualifiedattribution.html">prov:qualifiedAttribution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3480"><a   href="prop-provqualifiedcommunication.html">prov:qualifiedCommunication</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3481"><a   href="prop-provqualifieddelegation.html">prov:qualifiedDelegation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3482"><a   href="prop-provqualifiedderivation.html">prov:qualifiedDerivation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3483"><a   href="prop-provqualifiedend.html">prov:qualifiedEnd</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3449"><a   href="prop-provqualifiedform.html">prov:qualifiedForm</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3484"><a   href="prop-provqualifiedgeneration.html">prov:qualifiedGeneration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3485"><a   href="prop-provqualifiedinfluence.html">prov:qualifiedInfluence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3486"><a   href="prop-provqualifiedinvalidation.html">prov:qualifiedInvalidation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3487"><a   href="prop-provqualifiedprimarysource.html">prov:qualifiedPrimarySource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3488"><a   href="prop-provqualifiedquotation.html">prov:qualifiedQuotation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3489"><a   href="prop-provqualifiedrevision.html">prov:qualifiedRevision</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3490"><a   href="prop-provqualifiedstart.html">prov:qualifiedStart</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3491"><a   href="prop-provqualifiedusage.html">prov:qualifiedUsage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3450"><a   href="prop-provsharesdefinitionwith.html">prov:sharesDefinitionWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3451"><a   href="prop-provspecializationof.html">prov:specializationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3459"><a   href="prop-provstartedattime.html">prov:startedAtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3452"><a   href="prop-provtodo.html">prov:todo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3453"><a   href="prop-provunqualifiedform.html">prov:unqualifiedForm</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3492"><a   href="prop-provused.html">prov:used</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3460"><a   href="prop-provvalue.html">prov:value</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3493"><a   href="prop-provwasassociatedwith.html">prov:wasAssociatedWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3494"><a   href="prop-provwasattributedto.html">prov:wasAttributedTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3495"><a   href="prop-provwasderivedfrom.html">prov:wasDerivedFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3496"><a   href="prop-provwasendedby.html">prov:wasEndedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3497"><a   href="prop-provwasgeneratedby.html">prov:wasGeneratedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3498"><a   href="prop-provwasinfluencedby.html">prov:wasInfluencedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3499"><a   href="prop-provwasinformedby.html">prov:wasInformedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3500"><a   href="prop-provwasinvalidatedby.html">prov:wasInvalidatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3501"><a   href="prop-provwasquotedfrom.html">prov:wasQuotedFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3454"><a   href="prop-provwasrevisionof.html">prov:wasRevisionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3502"><a   href="prop-provwasstartedby.html">prov:wasStartedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3433"><a   href="prop-rdfscomment.html">rdfs:comment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3434"><a   href="prop-rdfsisdefinedby.html">rdfs:isDefinedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3435"><a   href="prop-rdfslabel.html">rdfs:label</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3436"><a   href="prop-rdfsseealso.html">rdfs:seeAlso</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (70)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
   
 
@@ -758,6 +575,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Superclasses (3)</h3>
             </div>
             <div class="panel-body">
+              <ul class="entity-list">
               
                 
                   <li><a href="class-proventityinfluence.html" title="http://www.w3.org/ns/prov#EntityInfluence">prov:EntityInfluence</a></li>
@@ -767,6 +585,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                   <li><a href="class-provinstantaneousevent.html" title="http://www.w3.org/ns/prov#InstantaneousEvent">prov:InstantaneousEvent</a></li>
                 
               
+              </ul>
             </div>
           </div>
         </div>
@@ -792,570 +611,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             </div>
             <div class="panel-body" style="overflow: auto;">
               <p>Instances of prov:Start can have the following properties:</p>
+              <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7641 7643 7644 7624">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
-              
-                
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="prov:EntityInfluence" href="class-proventityinfluence.html" class="fromclass_link">prov:EntityInfluence</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:entity" href="prop-proventity.html">prov:entity</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="prov:Entity" href="class-proventity.html" class="rdfclass">prov:Entity</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="prov:Influence" href="class-provinfluence.html" class="fromclass_link">prov:Influence</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:hadActivity" href="prop-provhadactivity.html">prov:hadActivity</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The _optional_ Activity of an Influence, which used, generated, invalidated, or was the responsibility of some Entity. This property is _not_ used by ActivityInfluence (use prov:activity instead).</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="prov:Activity" href="class-provactivity.html" class="rdfclass">prov:Activity</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:hadRole" href="prop-provhadrole.html">prov:hadRole</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The _optional_ Role that an Entity assumed in the context of an Activity. For example, :baking prov:used :spoon; prov:qualified [ a prov:Usage; prov:entity :spoon; prov:hadRole roles:mixing_implement ].</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="prov:Role" href="class-provrole.html" class="rdfclass">prov:Role</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:influencer" href="prop-provinfluencer.html">prov:influencer</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Subproperties of prov:influencer are used to cite the object of an unqualified PROV-O triple whose predicate is a subproperty of prov:wasInfluencedBy (e.g. prov:used, prov:wasGeneratedBy). prov:influencer is used much like rdf:object is used.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>owl:Thing</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="prov:InstantaneousEvent" href="class-provinstantaneousevent.html" class="fromclass_link">prov:InstantaneousEvent</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:atTime" href="prop-provattime.html">prov:atTime</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The time at which an InstantaneousEvent occurred, in the form of xsd:dateTime.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:dateTime</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="owl:Thing" href="class-owlthing.html" class="fromclass_link">owl:Thing</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="owl:versionInfo" href="prop-owlversioninfo.html">owl:versionInfo</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:aq" href="prop-provaq.html">prov:aq</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:category" href="prop-provcategory.html">prov:category</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Classify prov-o terms into three categories, including &#39;starting-point&#39;, &#39;qualifed&#39;, and &#39;extended&#39;. This classification is used by the prov-o html document to gently introduce prov-o terms to its users. </span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:component" href="prop-provcomponent.html">prov:component</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Classify prov-o terms into six components according to prov-dm, including &#39;agents-responsibility&#39;, &#39;alternate&#39;, &#39;annotations&#39;, &#39;collections&#39;, &#39;derivations&#39;, and &#39;entities-activities&#39;. This classification is used so that readers of prov-o specification can find its correspondence with the prov-dm specification.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:constraints" href="prop-provconstraints.html">prov:constraints</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A reference to the principal section of the PROV-CONSTRAINTS document that describes this concept.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:definition" href="prop-provdefinition.html">prov:definition</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A definition quoted from PROV-DM or PROV-CONSTRAINTS that describes the concept expressed with this OWL term.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:dm" href="prop-provdm.html">prov:dm</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A reference to the principal section of the PROV-DM document that describes this concept.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:editorialNote" href="prop-proveditorialnote.html">prov:editorialNote</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A note by the OWL development team about how this term expresses the PROV-DM concept, or how it should be used in context of semantic web or linked data.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:editorsDefinition" href="prop-proveditorsdefinition.html">prov:editorsDefinition</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>When the prov-o term does not have a definition drawn from prov-dm, and the prov-o editor provides one.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:influenced" href="prop-provinfluenced.html">prov:influenced</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:inverse" href="prop-provinverse.html">prov:inverse</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>PROV-O does not define all property inverses. The directionalities defined in PROV-O should be given preference over those not defined. However, if users wish to name the inverse of a PROV-O property, the local name given by prov:inverse should be used.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:n" href="prop-provn.html">prov:n</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A reference to the principal section of the PROV-DM document that describes this concept.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:order" href="prop-provorder.html">prov:order</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The position that this OWL term should be listed within documentation. The scope of the documentation (e.g., among all terms, among terms within a prov:category, among properties applying to a particular class, etc.) is unspecified.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:qualifiedForm" href="prop-provqualifiedform.html">prov:qualifiedForm</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>This annotation property links a subproperty of prov:wasInfluencedBy with the subclass of prov:Influence and the qualifying property that are used to qualify it. 
-
-Example annotation:
-
-    prov:wasGeneratedBy prov:qualifiedForm prov:qualifiedGeneration, prov:Generation .
-
-Then this unqualified assertion:
-
-    :entity1 prov:wasGeneratedBy :activity1 .
-
-can be qualified by adding:
-
-   :entity1 prov:qualifiedGeneration :entity1Gen .
-   :entity1Gen 
-       a prov:Generation, prov:Influence;
-       prov:activity :activity1;
-       :customValue 1337 .
-
-Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1) is mirrored as the value of the prov:activity (or prov:entity, or prov:agent) property on the influence class.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:sharesDefinitionWith" href="prop-provsharesdefinitionwith.html">prov:sharesDefinitionWith</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:todo" href="prop-provtodo.html">prov:todo</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="prov:unqualifiedForm" href="prop-provunqualifiedform.html">prov:unqualifiedForm</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Classes and properties used to qualify relationships are annotated with prov:unqualifiedForm to indicate the property used to assert an unqualified provenance relation.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="rdfs:comment" href="prop-rdfscomment.html">rdfs:comment</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="rdfs:isDefinedBy" href="prop-rdfsisdefinedby.html">rdfs:isDefinedBy</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="rdfs:label" href="prop-rdfslabel.html">rdfs:label</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="rdfs:seeAlso" href="prop-rdfsseealso.html">rdfs:seeAlso</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:AnnotationProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
             </table>
           </div>
         </div>
       </div>
+      <script src="usage.js"></script>
+      <script src="../static/custom/js/usage.js"></script>
     
 
 
@@ -1419,7 +686,7 @@ Note how the value of the unqualified influence (prov:wasGeneratedBy :activity1)
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:30 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -1469,22 +736,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_3431").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

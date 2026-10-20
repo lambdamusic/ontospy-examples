@@ -58,6 +58,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -314,150 +316,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
   
     
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="org:OrganizationalCollaboration">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (15)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (15)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3248"><a  href="class-foafagent.html">foaf:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3249"><a  href="class-foaforganization.html">foaf:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3250"><a  href="class-foafperson.html">foaf:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3236"><a  href="class-grbusinessentity.html">gr:BusinessEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3238"><a  href="class-orgchangeevent.html">org:ChangeEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3239"><a  href="class-orgformalorganization.html">org:FormalOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3240"><a  href="class-orgmembership.html">org:Membership</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3241"><a  href="class-orgorganization.html">org:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3242"><a class="active" href="class-orgorganizationalcollaboration.html">org:OrganizationalCollaboration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3243"><a  href="class-orgorganizationalunit.html">org:OrganizationalUnit</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3244"><a  href="class-orgpost.html">org:Post</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3245"><a  href="class-orgrole.html">org:Role</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3246"><a  href="class-orgsite.html">org:Site</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3247"><a  href="class-provactivity.html">prov:Activity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3237"><a  href="class-skosconcept.html">skos:Concept</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (35)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3251"><a   href="prop-orgbasedat.html">org:basedAt</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3252"><a   href="prop-orgchangedby.html">org:changedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3253"><a   href="prop-orgclassification.html">org:classification</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3254"><a   href="prop-orghasmember.html">org:hasMember</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3255"><a   href="prop-orghasmembership.html">org:hasMembership</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3256"><a   href="prop-orghaspost.html">org:hasPost</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3257"><a   href="prop-orghasprimarysite.html">org:hasPrimarySite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3258"><a   href="prop-orghasregisteredsite.html">org:hasRegisteredSite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3259"><a   href="prop-orghassite.html">org:hasSite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3260"><a   href="prop-orghassuborganization.html">org:hasSubOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3261"><a   href="prop-orghasunit.html">org:hasUnit</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3262"><a   href="prop-orgheadof.html">org:headOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3263"><a   href="prop-orgheldby.html">org:heldBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3264"><a   href="prop-orgholds.html">org:holds</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3265"><a   href="prop-orgidentifier.html">org:identifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3266"><a   href="prop-orglinkedto.html">org:linkedTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3267"><a   href="prop-orglocation.html">org:location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3268"><a   href="prop-orgmember.html">org:member</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3269"><a   href="prop-orgmemberduring.html">org:memberDuring</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3270"><a   href="prop-orgmemberof.html">org:memberOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3271"><a   href="prop-orgorganization.html">org:organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3272"><a   href="prop-orgoriginalorganization.html">org:originalOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3273"><a   href="prop-orgpostin.html">org:postIn</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3274"><a   href="prop-orgpurpose.html">org:purpose</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3275"><a   href="prop-orgremuneration.html">org:remuneration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3276"><a   href="prop-orgreportsto.html">org:reportsTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3277"><a   href="prop-orgresultedfrom.html">org:resultedFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3278"><a   href="prop-orgresultingorganization.html">org:resultingOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3279"><a   href="prop-orgrole.html">org:role</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3280"><a   href="prop-orgroleproperty.html">org:roleProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3281"><a   href="prop-orgsiteaddress.html">org:siteAddress</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3282"><a   href="prop-orgsiteof.html">org:siteOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3283"><a   href="prop-orgsuborganizationof.html">org:subOrganizationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3284"><a   href="prop-orgtransitivesuborganizationof.html">org:transitiveSubOrganizationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3285"><a   href="prop-orgunitof.html">org:unitOf</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (35)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
   
 
@@ -649,6 +566,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Superclasses (2)</h3>
             </div>
             <div class="panel-body">
+              <ul class="entity-list">
               
                 
                   <li><a href="class-orgorganization.html" title="http://www.w3.org/ns/org#Organization">org:Organization</a></li>
@@ -656,6 +574,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                   <li><a href="class-foafagent.html" title="http://xmlns.com/foaf/0.1/Agent">foaf:Agent</a></li>
                 
               
+              </ul>
             </div>
           </div>
         </div>
@@ -681,408 +600,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             </div>
             <div class="panel-body" style="overflow: auto;">
               <p>Instances of org:OrganizationalCollaboration can have the following properties:</p>
+              <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7465 7472">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
-              
-                
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="org:Organization" href="class-orgorganization.html" class="fromclass_link">org:Organization</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:changedBy" href="prop-orgchangedby.html">org:changedBy</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates a change event which resulted in a change to this organization. Depending on the event the organization may or may not have continued to exist after the event. Inverse of `org:originalOrganization`.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:ChangeEvent" href="class-orgchangeevent.html" class="rdfclass">org:ChangeEvent</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:classification" href="prop-orgclassification.html">org:classification</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates a classification for this Organization within some classification scheme. Extension vocabularies may wish to specialize this property to have a range corresponding to a specific `skos:ConceptScheme`. This property is under discussion and may be revised or removed - in many cases organizations are best categorized by defining a sub-class hierarchy in an extension vocabulary.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="skos:Concept" href="class-skosconcept.html" class="rdfclass">skos:Concept</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:hasMember" href="prop-orghasmember.html">org:hasMember</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates a person who is a member of the subject Organization. Inverse of `org:memberOf`, see that property for further clarification. Provided for compatibility with `foaf:member`.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="foaf:Agent" href="class-foafagent.html" class="rdfclass">foaf:Agent</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:hasPost" href="prop-orghaspost.html">org:hasPost</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates a Post which exists within the Organization.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Post" href="class-orgpost.html" class="rdfclass">org:Post</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:hasPrimarySite" href="prop-orghasprimarysite.html">org:hasPrimarySite</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates a primary site for the Organization, this is the default means by which an Organization can be contacted and is not necessarily the formal headquarters.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Site" href="class-orgsite.html" class="rdfclass">org:Site</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:hasSite" href="prop-orghassite.html">org:hasSite</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates a site at which the Organization has some presence even if only indirect (e.g. virtual office or a professional service which is acting as the registered address for a company). Inverse of `org:siteOf`.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Site" href="class-orgsite.html" class="rdfclass">org:Site</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:hasSubOrganization" href="prop-orghassuborganization.html">org:hasSubOrganization</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Represents hierarchical containment of Organizations or Organizational Units; indicates an organization which is a sub-part or child of this organization.  Inverse of `org:subOrganizationOf`.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Organization" href="class-orgorganization.html" class="rdfclass">org:Organization</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:identifier" href="prop-orgidentifier.html">org:identifier</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be indicated by the datatype of the identifier value.  Using datatypes to distinguish the notation scheme used is consistent with recommended best practice for `skos:notation` of which this property is a specialization.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:linkedTo" href="prop-orglinkedto.html">org:linkedTo</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Organization" href="class-orgorganization.html" class="rdfclass">org:Organization</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:purpose" href="prop-orgpurpose.html">org:purpose</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates the purpose of this Organization. There can be many purposes at different levels of abstraction but the nature of an organization is to have a reason for existence and this property is a means to document that reason. An Organization may have multiple purposes. It is recommended that the purpose be denoted by a controlled term or code list, ideally a `skos:Concept`. However, the range is left open to allow for other types of descriptive schemes. It is expected that specializations or application profiles of this vocabulary will constrain the range of the purpose. Alternative names: _remit_ _responsibility_ (esp. if applied to OrganizationalUnits such as Government Departments).</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:resultedFrom" href="prop-orgresultedfrom.html">org:resultedFrom</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates an event which resulted in this organization. Inverse of `org:resultingOrganization`.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:ChangeEvent" href="class-orgchangeevent.html" class="rdfclass">org:ChangeEvent</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:subOrganizationOf" href="prop-orgsuborganizationof.html">org:subOrganizationOf</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Represents hierarchical containment of Organizations or OrganizationalUnits; indicates an Organization which contains this Organization. Inverse of `org:hasSubOrganization`.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Organization" href="class-orgorganization.html" class="rdfclass">org:Organization</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:transitiveSubOrganizationOf" href="prop-orgtransitivesuborganizationof.html">org:transitiveSubOrganizationOf</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The transitive closure of subOrganizationOf, giving a representation of all organizations that contain this one. Note that technically this is a super property of the transitive closure so it could contain additional assertions but such usage is discouraged.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Organization" href="class-orgorganization.html" class="rdfclass">org:Organization</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="foaf:Agent" href="class-foafagent.html" class="fromclass_link">foaf:Agent</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:hasMembership" href="prop-orghasmembership.html">org:hasMembership</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates a membership relationship that the Agent plays. Inverse of `org:member`.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Membership" href="class-orgmembership.html" class="rdfclass">org:Membership</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:headOf" href="prop-orgheadof.html">org:headOf</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates that a person is the leader or formal head of the Organization. This will normally mean that they are the root of the `org:reportsTo` (acyclic) graph, though an organization may have more than one head.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Organization" href="class-orgorganization.html" class="rdfclass">org:Organization</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:holds" href="prop-orgholds.html">org:holds</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates a Post held by some Agent.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Post" href="class-orgpost.html" class="rdfclass">org:Post</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="org:memberOf" href="prop-orgmemberof.html">org:memberOf</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Indicates that a person is a member of the Organization with no indication of the nature of that membership or the role played. Note that the choice of property name is not meant to limit the property to only formal membership arrangements, it is also indended to cover related concepts such as affilliation or other involvement in the organization. Extensions can specialize this relationship to indicate particular roles within the organization or more nuanced relationships to the organization. Has an optional inverse, `org:hasmember`.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="org:Organization" href="class-orgorganization.html" class="rdfclass">org:Organization</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
             </table>
           </div>
         </div>
       </div>
+      <script src="usage.js"></script>
+      <script src="../static/custom/js/usage.js"></script>
     
 
 
@@ -1150,7 +679,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:30 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -1200,22 +729,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_3242").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

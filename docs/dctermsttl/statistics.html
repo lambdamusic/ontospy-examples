@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,206 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (23)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (23)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_772"><a  href="class-dcmitypecollection.html">dcmitype:Collection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_773"><a  href="class-dctermsagent.html">dcterms:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_774"><a  href="class-dctermsagentclass.html">dcterms:AgentClass</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_775"><a  href="class-dctermsbibliographicresource.html">dcterms:BibliographicResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_776"><a  href="class-dctermsfileformat.html">dcterms:FileFormat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_777"><a  href="class-dctermsfrequency.html">dcterms:Frequency</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_778"><a  href="class-dctermsjurisdiction.html">dcterms:Jurisdiction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_779"><a  href="class-dctermslicensedocument.html">dcterms:LicenseDocument</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_780"><a  href="class-dctermslinguisticsystem.html">dcterms:LinguisticSystem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_781"><a  href="class-dctermslocation.html">dcterms:Location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_782"><a  href="class-dctermslocationperiodorjurisdiction.html">dcterms:LocationPeriodOrJurisdiction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_783"><a  href="class-dctermsmediatype.html">dcterms:MediaType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_784"><a  href="class-dctermsmediatypeorextent.html">dcterms:MediaTypeOrExtent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_785"><a  href="class-dctermsmethodofaccrual.html">dcterms:MethodOfAccrual</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_786"><a  href="class-dctermsmethodofinstruction.html">dcterms:MethodOfInstruction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_787"><a  href="class-dctermsperiodoftime.html">dcterms:PeriodOfTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_788"><a  href="class-dctermsphysicalmedium.html">dcterms:PhysicalMedium</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_789"><a  href="class-dctermsphysicalresource.html">dcterms:PhysicalResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_790"><a  href="class-dctermspolicy.html">dcterms:Policy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_791"><a  href="class-dctermsprovenancestatement.html">dcterms:ProvenanceStatement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_792"><a  href="class-dctermsrightsstatement.html">dcterms:RightsStatement</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_793"><a  href="class-dctermssizeorduration.html">dcterms:SizeOrDuration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_794"><a  href="class-dctermsstandard.html">dcterms:Standard</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (55)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_795"><a   href="prop-dctermsabstract.html">dcterms:abstract</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_796"><a   href="prop-dctermsaccessrights.html">dcterms:accessRights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_797"><a   href="prop-dctermsaccrualmethod.html">dcterms:accrualMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_798"><a   href="prop-dctermsaccrualperiodicity.html">dcterms:accrualPeriodicity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_799"><a   href="prop-dctermsaccrualpolicy.html">dcterms:accrualPolicy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_800"><a   href="prop-dctermsalternative.html">dcterms:alternative</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_801"><a   href="prop-dctermsaudience.html">dcterms:audience</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_802"><a   href="prop-dctermsavailable.html">dcterms:available</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_803"><a   href="prop-dctermsbibliographiccitation.html">dcterms:bibliographicCitation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_804"><a   href="prop-dctermsconformsto.html">dcterms:conformsTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_805"><a   href="prop-dctermscontributor.html">dcterms:contributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_806"><a   href="prop-dctermscoverage.html">dcterms:coverage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_807"><a   href="prop-dctermscreated.html">dcterms:created</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_808"><a   href="prop-dctermscreator.html">dcterms:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_809"><a   href="prop-dctermsdate.html">dcterms:date</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_810"><a   href="prop-dctermsdateaccepted.html">dcterms:dateAccepted</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_811"><a   href="prop-dctermsdatecopyrighted.html">dcterms:dateCopyrighted</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_812"><a   href="prop-dctermsdatesubmitted.html">dcterms:dateSubmitted</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_813"><a   href="prop-dctermsdescription.html">dcterms:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_814"><a   href="prop-dctermseducationlevel.html">dcterms:educationLevel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_815"><a   href="prop-dctermsextent.html">dcterms:extent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_816"><a   href="prop-dctermsformat.html">dcterms:format</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_817"><a   href="prop-dctermshasformat.html">dcterms:hasFormat</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_818"><a   href="prop-dctermshaspart.html">dcterms:hasPart</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_819"><a   href="prop-dctermshasversion.html">dcterms:hasVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_820"><a   href="prop-dctermsidentifier.html">dcterms:identifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_821"><a   href="prop-dctermsinstructionalmethod.html">dcterms:instructionalMethod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_822"><a   href="prop-dctermsisformatof.html">dcterms:isFormatOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_823"><a   href="prop-dctermsispartof.html">dcterms:isPartOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_824"><a   href="prop-dctermsisreferencedby.html">dcterms:isReferencedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_825"><a   href="prop-dctermsisreplacedby.html">dcterms:isReplacedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_826"><a   href="prop-dctermsisrequiredby.html">dcterms:isRequiredBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_827"><a   href="prop-dctermsisversionof.html">dcterms:isVersionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_828"><a   href="prop-dctermsissued.html">dcterms:issued</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_829"><a   href="prop-dctermslanguage.html">dcterms:language</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_830"><a   href="prop-dctermslicense.html">dcterms:license</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_831"><a   href="prop-dctermsmediator.html">dcterms:mediator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_832"><a   href="prop-dctermsmedium.html">dcterms:medium</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_833"><a   href="prop-dctermsmodified.html">dcterms:modified</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_834"><a   href="prop-dctermsprovenance.html">dcterms:provenance</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_835"><a   href="prop-dctermspublisher.html">dcterms:publisher</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_836"><a   href="prop-dctermsreferences.html">dcterms:references</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_837"><a   href="prop-dctermsrelation.html">dcterms:relation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_838"><a   href="prop-dctermsreplaces.html">dcterms:replaces</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_839"><a   href="prop-dctermsrequires.html">dcterms:requires</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_840"><a   href="prop-dctermsrights.html">dcterms:rights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_841"><a   href="prop-dctermsrightsholder.html">dcterms:rightsHolder</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_842"><a   href="prop-dctermssource.html">dcterms:source</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_843"><a   href="prop-dctermsspatial.html">dcterms:spatial</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_844"><a   href="prop-dctermssubject.html">dcterms:subject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_845"><a   href="prop-dctermstableofcontents.html">dcterms:tableOfContents</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_846"><a   href="prop-dctermstemporal.html">dcterms:temporal</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_847"><a   href="prop-dctermstitle.html">dcterms:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_848"><a   href="prop-dctermstype.html">dcterms:type</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_849"><a   href="prop-dctermsvalid.html">dcterms:valid</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (55)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -544,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 700</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">700</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -681,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:24 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -734,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "dcmitype:Collection", "name": "dcmitype:Collection", "objid": 4996, "size": 1, "realsize": 0}, {"qname": "dcterms:Agent", "name": "dcterms:Agent", "objid": 4997, "size": 1, "realsize": 0}, {"qname": "dcterms:AgentClass", "name": "dcterms:AgentClass", "objid": 4998, "size": 1, "realsize": 0}, {"qname": "dcterms:BibliographicResource", "name": "dcterms:BibliographicResource", "objid": 4999, "size": 1, "realsize": 0}, {"qname": "dcterms:Frequency", "name": "dcterms:Frequency", "objid": 5001, "size": 1, "realsize": 0}, {"qname": "dcterms:LinguisticSystem", "name": "dcterms:LinguisticSystem", "objid": 5004, "size": 1, "realsize": 0}, {"qname": "dcterms:LocationPeriodOrJurisdiction", "name": "dcterms:LocationPeriodOrJurisdiction", "objid": 5006, "size": 8, "realsize": 3}, {"qname": "dcterms:LocationPeriodOrJurisdiction", "name": "dcterms:LocationPeriodOrJurisdiction", "objid": 5006, "children": [{"qname": "dcterms:Jurisdiction", "name": "dcterms:Jurisdiction", "objid": 5002, "size": 1, "realsize": 0}, {"qname": "dcterms:Location", "name": "dcterms:Location", "objid": 5005, "size": 1, "realsize": 0}, {"qname": "dcterms:PeriodOfTime", "name": "dcterms:PeriodOfTime", "objid": 5011, "size": 1, "realsize": 0}]}, {"qname": "dcterms:MediaTypeOrExtent", "name": "dcterms:MediaTypeOrExtent", "objid": 5008, "size": 7, "realsize": 2}, {"qname": "dcterms:MediaTypeOrExtent", "name": "dcterms:MediaTypeOrExtent", "objid": 5008, "children": [{"qname": "dcterms:MediaType", "name": "dcterms:MediaType", "objid": 5007, "size": 7, "realsize": 2}, {"qname": "dcterms:MediaType", "name": "dcterms:MediaType", "objid": 5007, "children": [{"qname": "dcterms:FileFormat", "name": "dcterms:FileFormat", "objid": 5000, "size": 1, "realsize": 0}, {"qname": "dcterms:PhysicalMedium", "name": "dcterms:PhysicalMedium", "objid": 5012, "size": 1, "realsize": 0}]}, {"qname": "dcterms:SizeOrDuration", "name": "dcterms:SizeOrDuration", "objid": 5017, "size": 1, "realsize": 0}]}, {"qname": "dcterms:MethodOfAccrual", "name": "dcterms:MethodOfAccrual", "objid": 5009, "size": 1, "realsize": 0}, {"qname": "dcterms:MethodOfInstruction", "name": "dcterms:MethodOfInstruction", "objid": 5010, "size": 1, "realsize": 0}, {"qname": "dcterms:PhysicalResource", "name": "dcterms:PhysicalResource", "objid": 5013, "size": 1, "realsize": 0}, {"qname": "dcterms:Policy", "name": "dcterms:Policy", "objid": 5014, "size": 1, "realsize": 0}, {"qname": "dcterms:ProvenanceStatement", "name": "dcterms:ProvenanceStatement", "objid": 5015, "size": 1, "realsize": 0}, {"qname": "dcterms:RightsStatement", "name": "dcterms:RightsStatement", "objid": 5016, "size": 6, "realsize": 1}, {"qname": "dcterms:RightsStatement", "name": "dcterms:RightsStatement", "objid": 5016, "children": [{"qname": "dcterms:LicenseDocument", "name": "dcterms:LicenseDocument", "objid": 5003, "size": 1, "realsize": 0}]}, {"qname": "dcterms:Standard", "name": "dcterms:Standard", "objid": 5018, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "dcmitype:Collection", "name": "dcmitype:Collection", "objid": 4996, "size": 1, "realsize": 0}, {"qname": "dcterms:Agent", "name": "dcterms:Agent", "objid": 4997, "size": 1, "realsize": 0}, {"qname": "dcterms:AgentClass", "name": "dcterms:AgentClass", "objid": 4998, "size": 1, "realsize": 0}, {"qname": "dcterms:BibliographicResource", "name": "dcterms:BibliographicResource", "objid": 4999, "size": 1, "realsize": 0}, {"qname": "dcterms:Frequency", "name": "dcterms:Frequency", "objid": 5001, "size": 1, "realsize": 0}, {"qname": "dcterms:LinguisticSystem", "name": "dcterms:LinguisticSystem", "objid": 5004, "size": 1, "realsize": 0}, {"qname": "dcterms:LocationPeriodOrJurisdiction", "name": "dcterms:LocationPeriodOrJurisdiction", "objid": 5006, "size": 8, "realsize": 3, "children": [{"qname": "dcterms:Jurisdiction", "name": "dcterms:Jurisdiction", "objid": 5002, "size": 1, "realsize": 0}, {"qname": "dcterms:Location", "name": "dcterms:Location", "objid": 5005, "size": 1, "realsize": 0}, {"qname": "dcterms:PeriodOfTime", "name": "dcterms:PeriodOfTime", "objid": 5011, "size": 1, "realsize": 0}]}, {"qname": "dcterms:MediaTypeOrExtent", "name": "dcterms:MediaTypeOrExtent", "objid": 5008, "size": 7, "realsize": 2, "children": [{"qname": "dcterms:MediaType", "name": "dcterms:MediaType", "objid": 5007, "size": 7, "realsize": 2, "children": [{"qname": "dcterms:FileFormat", "name": "dcterms:FileFormat", "objid": 5000, "size": 1, "realsize": 0}, {"qname": "dcterms:PhysicalMedium", "name": "dcterms:PhysicalMedium", "objid": 5012, "size": 1, "realsize": 0}]}, {"qname": "dcterms:SizeOrDuration", "name": "dcterms:SizeOrDuration", "objid": 5017, "size": 1, "realsize": 0}]}, {"qname": "dcterms:MethodOfAccrual", "name": "dcterms:MethodOfAccrual", "objid": 5009, "size": 1, "realsize": 0}, {"qname": "dcterms:MethodOfInstruction", "name": "dcterms:MethodOfInstruction", "objid": 5010, "size": 1, "realsize": 0}, {"qname": "dcterms:PhysicalResource", "name": "dcterms:PhysicalResource", "objid": 5013, "size": 1, "realsize": 0}, {"qname": "dcterms:Policy", "name": "dcterms:Policy", "objid": 5014, "size": 1, "realsize": 0}, {"qname": "dcterms:ProvenanceStatement", "name": "dcterms:ProvenanceStatement", "objid": 5015, "size": 1, "realsize": 0}, {"qname": "dcterms:RightsStatement", "name": "dcterms:RightsStatement", "objid": 5016, "size": 6, "realsize": 1, "children": [{"qname": "dcterms:LicenseDocument", "name": "dcterms:LicenseDocument", "objid": 5003, "size": 1, "realsize": 0}]}, {"qname": "dcterms:Standard", "name": "dcterms:Standard", "objid": 5018, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 24}, "properties": {"bubble": {"children": [{"qname": "dcterms:accrualMethod", "name": "dcterms:accrualMethod", "objid": 5021, "size": 1, "realsize": 0}, {"qname": "dcterms:accrualPeriodicity", "name": "dcterms:accrualPeriodicity", "objid": 5022, "size": 1, "realsize": 0}, {"qname": "dcterms:accrualPolicy", "name": "dcterms:accrualPolicy", "objid": 5023, "size": 1, "realsize": 0}, {"qname": "dcterms:audience", "name": "dcterms:audience", "objid": 5025, "size": 7, "realsize": 2}, {"qname": "dcterms:audience", "name": "dcterms:audience", "objid": 5025, "children": [{"qname": "dcterms:educationLevel", "name": "dcterms:educationLevel", "objid": 5038, "size": 1, "realsize": 0}, {"qname": "dcterms:mediator", "name": "dcterms:mediator", "objid": 5055, "size": 1, "realsize": 0}]}, {"qname": "dcterms:contributor", "name": "dcterms:contributor", "objid": 5029, "size": 6, "realsize": 1}, {"qname": "dcterms:contributor", "name": "dcterms:contributor", "objid": 5029, "children": [{"qname": "dcterms:creator", "name": "dcterms:creator", "objid": 5032, "size": 1, "realsize": 0}]}, {"qname": "dcterms:coverage", "name": "dcterms:coverage", "objid": 5030, "size": 7, "realsize": 2}, {"qname": "dcterms:coverage", "name": "dcterms:coverage", "objid": 5030, "children": [{"qname": "dcterms:spatial", "name": "dcterms:spatial", "objid": 5067, "size": 1, "realsize": 0}, {"qname": "dcterms:temporal", "name": "dcterms:temporal", "objid": 5070, "size": 1, "realsize": 0}]}, {"qname": "dcterms:date", "name": "dcterms:date", "objid": 5033, "size": 13, "realsize": 8}, {"qname": "dcterms:date", "name": "dcterms:date", "objid": 5033, "children": [{"qname": "dcterms:available", "name": "dcterms:available", "objid": 5026, "size": 1, "realsize": 0}, {"qname": "dcterms:created", "name": "dcterms:created", "objid": 5031, "size": 1, "realsize": 0}, {"qname": "dcterms:dateAccepted", "name": "dcterms:dateAccepted", "objid": 5034, "size": 1, "realsize": 0}, {"qname": "dcterms:dateCopyrighted", "name": "dcterms:dateCopyrighted", "objid": 5035, "size": 1, "realsize": 0}, {"qname": "dcterms:dateSubmitted", "name": "dcterms:dateSubmitted", "objid": 5036, "size": 1, "realsize": 0}, {"qname": "dcterms:issued", "name": "dcterms:issued", "objid": 5052, "size": 1, "realsize": 0}, {"qname": "dcterms:modified", "name": "dcterms:modified", "objid": 5057, "size": 1, "realsize": 0}, {"qname": "dcterms:valid", "name": "dcterms:valid", "objid": 5073, "size": 1, "realsize": 0}]}, {"qname": "dcterms:description", "name": "dcterms:description", "objid": 5037, "size": 7, "realsize": 2}, {"qname": "dcterms:description", "name": "dcterms:description", "objid": 5037, "children": [{"qname": "dcterms:abstract", "name": "dcterms:abstract", "objid": 5019, "size": 1, "realsize": 0}, {"qname": "dcterms:tableOfContents", "name": "dcterms:tableOfContents", "objid": 5069, "size": 1, "realsize": 0}]}, {"qname": "dcterms:format", "name": "dcterms:format", "objid": 5040, "size": 7, "realsize": 2}, {"qname": "dcterms:format", "name": "dcterms:format", "objid": 5040, "children": [{"qname": "dcterms:extent", "name": "dcterms:extent", "objid": 5039, "size": 1, "realsize": 0}, {"qname": "dcterms:medium", "name": "dcterms:medium", "objid": 5056, "size": 1, "realsize": 0}]}, {"qname": "dcterms:identifier", "name": "dcterms:identifier", "objid": 5044, "size": 6, "realsize": 1}, {"qname": "dcterms:identifier", "name": "dcterms:identifier", "objid": 5044, "children": [{"qname": "dcterms:bibliographicCitation", "name": "dcterms:bibliographicCitation", "objid": 5027, "size": 1, "realsize": 0}]}, {"qname": "dcterms:instructionalMethod", "name": "dcterms:instructionalMethod", "objid": 5045, "size": 1, "realsize": 0}, {"qname": "dcterms:language", "name": "dcterms:language", "objid": 5053, "size": 1, "realsize": 0}, {"qname": "dcterms:provenance", "name": "dcterms:provenance", "objid": 5058, "size": 1, "realsize": 0}, {"qname": "dcterms:publisher", "name": "dcterms:publisher", "objid": 5059, "size": 1, "realsize": 0}, {"qname": "dcterms:relation", "name": "dcterms:relation", "objid": 5061, "size": 19, "realsize": 14}, {"qname": "dcterms:relation", "name": "dcterms:relation", "objid": 5061, "children": [{"qname": "dcterms:conformsTo", "name": "dcterms:conformsTo", "objid": 5028, "size": 1, "realsize": 0}, {"qname": "dcterms:hasFormat", "name": "dcterms:hasFormat", "objid": 5041, "size": 1, "realsize": 0}, {"qname": "dcterms:hasPart", "name": "dcterms:hasPart", "objid": 5042, "size": 1, "realsize": 0}, {"qname": "dcterms:hasVersion", "name": "dcterms:hasVersion", "objid": 5043, "size": 1, "realsize": 0}, {"qname": "dcterms:isFormatOf", "name": "dcterms:isFormatOf", "objid": 5046, "size": 1, "realsize": 0}, {"qname": "dcterms:isPartOf", "name": "dcterms:isPartOf", "objid": 5047, "size": 1, "realsize": 0}, {"qname": "dcterms:isReferencedBy", "name": "dcterms:isReferencedBy", "objid": 5048, "size": 1, "realsize": 0}, {"qname": "dcterms:isReplacedBy", "name": "dcterms:isReplacedBy", "objid": 5049, "size": 1, "realsize": 0}, {"qname": "dcterms:isRequiredBy", "name": "dcterms:isRequiredBy", "objid": 5050, "size": 1, "realsize": 0}, {"qname": "dcterms:isVersionOf", "name": "dcterms:isVersionOf", "objid": 5051, "size": 1, "realsize": 0}, {"qname": "dcterms:references", "name": "dcterms:references", "objid": 5060, "size": 1, "realsize": 0}, {"qname": "dcterms:replaces", "name": "dcterms:replaces", "objid": 5062, "size": 1, "realsize": 0}, {"qname": "dcterms:requires", "name": "dcterms:requires", "objid": 5063, "size": 1, "realsize": 0}, {"qname": "dcterms:source", "name": "dcterms:source", "objid": 5066, "size": 1, "realsize": 0}]}, {"qname": "dcterms:rights", "name": "dcterms:rights", "objid": 5064, "size": 7, "realsize": 2}, {"qname": "dcterms:rights", "name": "dcterms:rights", "objid": 5064, "children": [{"qname": "dcterms:accessRights", "name": "dcterms:accessRights", "objid": 5020, "size": 1, "realsize": 0}, {"qname": "dcterms:license", "name": "dcterms:license", "objid": 5054, "size": 1, "realsize": 0}]}, {"qname": "dcterms:rightsHolder", "name": "dcterms:rightsHolder", "objid": 5065, "size": 1, "realsize": 0}, {"qname": "dcterms:subject", "name": "dcterms:subject", "objid": 5068, "size": 1, "realsize": 0}, {"qname": "dcterms:title", "name": "dcterms:title", "objid": 5071, "size": 6, "realsize": 1}, {"qname": "dcterms:title", "name": "dcterms:title", "objid": 5071, "children": [{"qname": "dcterms:alternative", "name": "dcterms:alternative", "objid": 5024, "size": 1, "realsize": 0}]}, {"qname": "dcterms:type", "name": "dcterms:type", "objid": 5072, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "dcterms:accrualMethod", "name": "dcterms:accrualMethod", "objid": 5021, "size": 1, "realsize": 0}, {"qname": "dcterms:accrualPeriodicity", "name": "dcterms:accrualPeriodicity", "objid": 5022, "size": 1, "realsize": 0}, {"qname": "dcterms:accrualPolicy", "name": "dcterms:accrualPolicy", "objid": 5023, "size": 1, "realsize": 0}, {"qname": "dcterms:audience", "name": "dcterms:audience", "objid": 5025, "size": 7, "realsize": 2, "children": [{"qname": "dcterms:educationLevel", "name": "dcterms:educationLevel", "objid": 5038, "size": 1, "realsize": 0}, {"qname": "dcterms:mediator", "name": "dcterms:mediator", "objid": 5055, "size": 1, "realsize": 0}]}, {"qname": "dcterms:contributor", "name": "dcterms:contributor", "objid": 5029, "size": 6, "realsize": 1, "children": [{"qname": "dcterms:creator", "name": "dcterms:creator", "objid": 5032, "size": 1, "realsize": 0}]}, {"qname": "dcterms:coverage", "name": "dcterms:coverage", "objid": 5030, "size": 7, "realsize": 2, "children": [{"qname": "dcterms:spatial", "name": "dcterms:spatial", "objid": 5067, "size": 1, "realsize": 0}, {"qname": "dcterms:temporal", "name": "dcterms:temporal", "objid": 5070, "size": 1, "realsize": 0}]}, {"qname": "dcterms:date", "name": "dcterms:date", "objid": 5033, "size": 13, "realsize": 8, "children": [{"qname": "dcterms:available", "name": "dcterms:available", "objid": 5026, "size": 1, "realsize": 0}, {"qname": "dcterms:created", "name": "dcterms:created", "objid": 5031, "size": 1, "realsize": 0}, {"qname": "dcterms:dateAccepted", "name": "dcterms:dateAccepted", "objid": 5034, "size": 1, "realsize": 0}, {"qname": "dcterms:dateCopyrighted", "name": "dcterms:dateCopyrighted", "objid": 5035, "size": 1, "realsize": 0}, {"qname": "dcterms:dateSubmitted", "name": "dcterms:dateSubmitted", "objid": 5036, "size": 1, "realsize": 0}, {"qname": "dcterms:issued", "name": "dcterms:issued", "objid": 5052, "size": 1, "realsize": 0}, {"qname": "dcterms:modified", "name": "dcterms:modified", "objid": 5057, "size": 1, "realsize": 0}, {"qname": "dcterms:valid", "name": "dcterms:valid", "objid": 5073, "size": 1, "realsize": 0}]}, {"qname": "dcterms:description", "name": "dcterms:description", "objid": 5037, "size": 7, "realsize": 2, "children": [{"qname": "dcterms:abstract", "name": "dcterms:abstract", "objid": 5019, "size": 1, "realsize": 0}, {"qname": "dcterms:tableOfContents", "name": "dcterms:tableOfContents", "objid": 5069, "size": 1, "realsize": 0}]}, {"qname": "dcterms:format", "name": "dcterms:format", "objid": 5040, "size": 7, "realsize": 2, "children": [{"qname": "dcterms:extent", "name": "dcterms:extent", "objid": 5039, "size": 1, "realsize": 0}, {"qname": "dcterms:medium", "name": "dcterms:medium", "objid": 5056, "size": 1, "realsize": 0}]}, {"qname": "dcterms:identifier", "name": "dcterms:identifier", "objid": 5044, "size": 6, "realsize": 1, "children": [{"qname": "dcterms:bibliographicCitation", "name": "dcterms:bibliographicCitation", "objid": 5027, "size": 1, "realsize": 0}]}, {"qname": "dcterms:instructionalMethod", "name": "dcterms:instructionalMethod", "objid": 5045, "size": 1, "realsize": 0}, {"qname": "dcterms:language", "name": "dcterms:language", "objid": 5053, "size": 1, "realsize": 0}, {"qname": "dcterms:provenance", "name": "dcterms:provenance", "objid": 5058, "size": 1, "realsize": 0}, {"qname": "dcterms:publisher", "name": "dcterms:publisher", "objid": 5059, "size": 1, "realsize": 0}, {"qname": "dcterms:relation", "name": "dcterms:relation", "objid": 5061, "size": 19, "realsize": 14, "children": [{"qname": "dcterms:conformsTo", "name": "dcterms:conformsTo", "objid": 5028, "size": 1, "realsize": 0}, {"qname": "dcterms:hasFormat", "name": "dcterms:hasFormat", "objid": 5041, "size": 1, "realsize": 0}, {"qname": "dcterms:hasPart", "name": "dcterms:hasPart", "objid": 5042, "size": 1, "realsize": 0}, {"qname": "dcterms:hasVersion", "name": "dcterms:hasVersion", "objid": 5043, "size": 1, "realsize": 0}, {"qname": "dcterms:isFormatOf", "name": "dcterms:isFormatOf", "objid": 5046, "size": 1, "realsize": 0}, {"qname": "dcterms:isPartOf", "name": "dcterms:isPartOf", "objid": 5047, "size": 1, "realsize": 0}, {"qname": "dcterms:isReferencedBy", "name": "dcterms:isReferencedBy", "objid": 5048, "size": 1, "realsize": 0}, {"qname": "dcterms:isReplacedBy", "name": "dcterms:isReplacedBy", "objid": 5049, "size": 1, "realsize": 0}, {"qname": "dcterms:isRequiredBy", "name": "dcterms:isRequiredBy", "objid": 5050, "size": 1, "realsize": 0}, {"qname": "dcterms:isVersionOf", "name": "dcterms:isVersionOf", "objid": 5051, "size": 1, "realsize": 0}, {"qname": "dcterms:references", "name": "dcterms:references", "objid": 5060, "size": 1, "realsize": 0}, {"qname": "dcterms:replaces", "name": "dcterms:replaces", "objid": 5062, "size": 1, "realsize": 0}, {"qname": "dcterms:requires", "name": "dcterms:requires", "objid": 5063, "size": 1, "realsize": 0}, {"qname": "dcterms:source", "name": "dcterms:source", "objid": 5066, "size": 1, "realsize": 0}]}, {"qname": "dcterms:rights", "name": "dcterms:rights", "objid": 5064, "size": 7, "realsize": 2, "children": [{"qname": "dcterms:accessRights", "name": "dcterms:accessRights", "objid": 5020, "size": 1, "realsize": 0}, {"qname": "dcterms:license", "name": "dcterms:license", "objid": 5054, "size": 1, "realsize": 0}]}, {"qname": "dcterms:rightsHolder", "name": "dcterms:rightsHolder", "objid": 5065, "size": 1, "realsize": 0}, {"qname": "dcterms:subject", "name": "dcterms:subject", "objid": 5068, "size": 1, "realsize": 0}, {"qname": "dcterms:title", "name": "dcterms:title", "objid": 5071, "size": 6, "realsize": 1, "children": [{"qname": "dcterms:alternative", "name": "dcterms:alternative", "objid": 5024, "size": 1, "realsize": 0}]}, {"qname": "dcterms:type", "name": "dcterms:type", "objid": 5072, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 56}};
+    var info = {"classes": {"4996": ["dcmitype:Collection", "dcmitype:Collection", "class-dcmitypecollection", "", [], 0], "4997": ["dcterms:Agent", "dcterms:Agent", "class-dctermsagent", "A resource that acts or has the power to act.", [], 0], "4998": ["dcterms:AgentClass", "dcterms:AgentClass", "class-dctermsagentclass", "A group of agents.", [], 0], "4999": ["dcterms:BibliographicResource", "dcterms:BibliographicResource", "class-dctermsbibliographicresource", "A book, article, or other documentary resource.", [], 0], "5000": ["dcterms:FileFormat", "dcterms:FileFormat", "class-dctermsfileformat", "A digital resource format.", [5007], 0], "5001": ["dcterms:Frequency", "dcterms:Frequency", "class-dctermsfrequency", "A rate at which something recurs.", [], 0], "5002": ["dcterms:Jurisdiction", "dcterms:Jurisdiction", "class-dctermsjurisdiction", "The extent or range of judicial, law enforcement, or other authority.", [5006], 0], "5003": ["dcterms:LicenseDocument", "dcterms:LicenseDocument", "class-dctermslicensedocument", "A legal document giving official permission to do something with a resource.", [5016], 0], "5004": ["dcterms:LinguisticSystem", "dcterms:LinguisticSystem", "class-dctermslinguisticsystem", "A system of signs, symbols, sounds, gestures, or rules used in communication.", [], 0], "5005": ["dcterms:Location", "dcterms:Location", "class-dctermslocation", "A spatial region or named place.", [5006], 0], "5006": ["dcterms:LocationPeriodOrJurisdiction", "dcterms:LocationPeriodOrJurisdiction", "class-dctermslocationperiodorjurisdiction", "A location, period of time, or jurisdiction.", [], 3], "5007": ["dcterms:MediaType", "dcterms:MediaType", "class-dctermsmediatype", "A file format or physical medium.", [5008], 2], "5008": ["dcterms:MediaTypeOrExtent", "dcterms:MediaTypeOrExtent", "class-dctermsmediatypeorextent", "A media type or extent.", [], 2], "5009": ["dcterms:MethodOfAccrual", "dcterms:MethodOfAccrual", "class-dctermsmethodofaccrual", "A method by which resources are added to a collection.", [], 0], "5010": ["dcterms:MethodOfInstruction", "dcterms:MethodOfInstruction", "class-dctermsmethodofinstruction", "A process that is used to engender knowledge, attitudes, and skills.", [], 0], "5011": ["dcterms:PeriodOfTime", "dcterms:PeriodOfTime", "class-dctermsperiodoftime", "An interval of time that is named or defined by its start and end dates.", [5006], 0], "5012": ["dcterms:PhysicalMedium", "dcterms:PhysicalMedium", "class-dctermsphysicalmedium", "A physical material or carrier.", [5007], 0], "5013": ["dcterms:PhysicalResource", "dcterms:PhysicalResource", "class-dctermsphysicalresource", "A material thing.", [], 0], "5014": ["dcterms:Policy", "dcterms:Policy", "class-dctermspolicy", "A plan or course of action by an authority, intended to influence and determine decisions, actions, and other matters.", [], 0], "5015": ["dcterms:ProvenanceStatement", "dcterms:ProvenanceStatement", "class-dctermsprovenancestatement", "Any changes in ownership and custody of a resource since its creation that are significant for its authenticity, integrity, and interpretation.", [], 0], "5016": ["dcterms:RightsStatement", "dcterms:RightsStatement", "class-dctermsrightsstatement", "A statement about the intellectual property rights (IPR) held in or over a resource, a legal document giving official permission to do something with a resource, or a statement about access rights.", [], 1], "5017": ["dcterms:SizeOrDuration", "dcterms:SizeOrDuration", "class-dctermssizeorduration", "A dimension or extent, or a time taken to play or execute.", [5008], 0], "5018": ["dcterms:Standard", "dcterms:Standard", "class-dctermsstandard", "A reference point against which other things can be evaluated or compared.", [], 0]}, "properties": {"5019": ["dcterms:abstract", "dcterms:abstract", "prop-dctermsabstract", "A summary of the resource.", [5037], 0, [], []], "5020": ["dcterms:accessRights", "dcterms:accessRights", "prop-dctermsaccessrights", "Information about who access the resource or an indication of its security status.", [5064], 0, [], []], "5021": ["dcterms:accrualMethod", "dcterms:accrualMethod", "prop-dctermsaccrualmethod", "The method by which items are added to a collection.", [], 0, [[4996, "dcmitype:Collection"]], []], "5022": ["dcterms:accrualPeriodicity", "dcterms:accrualPeriodicity", "prop-dctermsaccrualperiodicity", "The frequency with which items are added to a collection.", [], 0, [[4996, "dcmitype:Collection"]], []], "5023": ["dcterms:accrualPolicy", "dcterms:accrualPolicy", "prop-dctermsaccrualpolicy", "The policy governing the addition of items to a collection.", [], 0, [[4996, "dcmitype:Collection"]], []], "5024": ["dcterms:alternative", "dcterms:alternative", "prop-dctermsalternative", "An alternative name for the resource.", [5071], 0, [], [[5074, "rdfs:Literal"]]], "5025": ["dcterms:audience", "dcterms:audience", "prop-dctermsaudience", "A class of agents for whom the resource is intended or useful.", [], 2, [], []], "5026": ["dcterms:available", "dcterms:available", "prop-dctermsavailable", "Date that the resource became or will become available.", [5033], 0, [], [[5075, "rdfs:Literal"]]], "5027": ["dcterms:bibliographicCitation", "dcterms:bibliographicCitation", "prop-dctermsbibliographiccitation", "A bibliographic reference for the resource.", [5044], 0, [], [[5076, "rdfs:Literal"]]], "5028": ["dcterms:conformsTo", "dcterms:conformsTo", "prop-dctermsconformsto", "An established standard to which the described resource conforms.", [5061], 0, [], []], "5029": ["dcterms:contributor", "dcterms:contributor", "prop-dctermscontributor", "An entity responsible for making contributions to the resource.", [], 1, [], []], "5030": ["dcterms:coverage", "dcterms:coverage", "prop-dctermscoverage", "The spatial or temporal topic of the resource, spatial applicability of the resource, or jurisdiction under which the resource is relevant.", [], 2, [], []], "5031": ["dcterms:created", "dcterms:created", "prop-dctermscreated", "Date of creation of the resource.", [5033], 0, [], [[5077, "rdfs:Literal"]]], "5032": ["dcterms:creator", "dcterms:creator", "prop-dctermscreator", "An entity responsible for making the resource.", [5029], 0, [], []], "5033": ["dcterms:date", "dcterms:date", "prop-dctermsdate", "A point or period of time associated with an event in the lifecycle of the resource.", [], 8, [], [[5078, "rdfs:Literal"]]], "5034": ["dcterms:dateAccepted", "dcterms:dateAccepted", "prop-dctermsdateaccepted", "Date of acceptance of the resource.", [5033], 0, [], [[5079, "rdfs:Literal"]]], "5035": ["dcterms:dateCopyrighted", "dcterms:dateCopyrighted", "prop-dctermsdatecopyrighted", "Date of copyright of the resource.", [5033], 0, [], [[5080, "rdfs:Literal"]]], "5036": ["dcterms:dateSubmitted", "dcterms:dateSubmitted", "prop-dctermsdatesubmitted", "Date of submission of the resource.", [5033], 0, [], [[5081, "rdfs:Literal"]]], "5037": ["dcterms:description", "dcterms:description", "prop-dctermsdescription", "An account of the resource.", [], 2, [], []], "5038": ["dcterms:educationLevel", "dcterms:educationLevel", "prop-dctermseducationlevel", "A class of agents, defined in terms of progression through an educational or training context, for which the described resource is intended.", [5025], 0, [], []], "5039": ["dcterms:extent", "dcterms:extent", "prop-dctermsextent", "The size or duration of the resource.", [5040], 0, [], []], "5040": ["dcterms:format", "dcterms:format", "prop-dctermsformat", "The file format, physical medium, or dimensions of the resource.", [], 2, [], []], "5041": ["dcterms:hasFormat", "dcterms:hasFormat", "prop-dctermshasformat", "A related resource that is substantially the same as the pre-existing described resource, but in another format.", [5061], 0, [], []], "5042": ["dcterms:hasPart", "dcterms:hasPart", "prop-dctermshaspart", "A related resource that is included either physically or logically in the described resource.", [5061], 0, [], []], "5043": ["dcterms:hasVersion", "dcterms:hasVersion", "prop-dctermshasversion", "A related resource that is a version, edition, or adaptation of the described resource.", [5061], 0, [], []], "5044": ["dcterms:identifier", "dcterms:identifier", "prop-dctermsidentifier", "An unambiguous reference to the resource within a given context.", [], 1, [], [[5082, "rdfs:Literal"]]], "5045": ["dcterms:instructionalMethod", "dcterms:instructionalMethod", "prop-dctermsinstructionalmethod", "A process, used to engender knowledge, attitudes and skills, that the described resource is designed to support.", [], 0, [], []], "5046": ["dcterms:isFormatOf", "dcterms:isFormatOf", "prop-dctermsisformatof", "A pre-existing related resource that is substantially the same as the described resource, but in another format.", [5061], 0, [], []], "5047": ["dcterms:isPartOf", "dcterms:isPartOf", "prop-dctermsispartof", "A related resource in which the described resource is physically or logically included.", [5061], 0, [], []], "5048": ["dcterms:isReferencedBy", "dcterms:isReferencedBy", "prop-dctermsisreferencedby", "A related resource that references, cites, or otherwise points to the described resource.", [5061], 0, [], []], "5049": ["dcterms:isReplacedBy", "dcterms:isReplacedBy", "prop-dctermsisreplacedby", "A related resource that supplants, displaces, or supersedes the described resource.", [5061], 0, [], []], "5050": ["dcterms:isRequiredBy", "dcterms:isRequiredBy", "prop-dctermsisrequiredby", "A related resource that requires the described resource to support its function, delivery, or coherence.", [5061], 0, [], []], "5051": ["dcterms:isVersionOf", "dcterms:isVersionOf", "prop-dctermsisversionof", "A related resource of which the described resource is a version, edition, or adaptation.", [5061], 0, [], []], "5052": ["dcterms:issued", "dcterms:issued", "prop-dctermsissued", "Date of formal issuance of the resource.", [5033], 0, [], [[5083, "rdfs:Literal"]]], "5053": ["dcterms:language", "dcterms:language", "prop-dctermslanguage", "A language of the resource.", [], 0, [], []], "5054": ["dcterms:license", "dcterms:license", "prop-dctermslicense", "A legal document giving official permission to do something with the resource.", [5064], 0, [], []], "5055": ["dcterms:mediator", "dcterms:mediator", "prop-dctermsmediator", "An entity that mediates access to the resource.", [5025], 0, [], []], "5056": ["dcterms:medium", "dcterms:medium", "prop-dctermsmedium", "The material or physical carrier of the resource.", [5040], 0, [], []], "5057": ["dcterms:modified", "dcterms:modified", "prop-dctermsmodified", "Date on which the resource was changed.", [5033], 0, [], [[5084, "rdfs:Literal"]]], "5058": ["dcterms:provenance", "dcterms:provenance", "prop-dctermsprovenance", "A statement of any changes in ownership and custody of the resource since its creation that are significant for its authenticity, integrity, and interpretation.", [], 0, [], []], "5059": ["dcterms:publisher", "dcterms:publisher", "prop-dctermspublisher", "An entity responsible for making the resource available.", [], 0, [], []], "5060": ["dcterms:references", "dcterms:references", "prop-dctermsreferences", "A related resource that is referenced, cited, or otherwise pointed to by the described resource.", [5061], 0, [], []], "5061": ["dcterms:relation", "dcterms:relation", "prop-dctermsrelation", "A related resource.", [], 14, [], []], "5062": ["dcterms:replaces", "dcterms:replaces", "prop-dctermsreplaces", "A related resource that is supplanted, displaced, or superseded by the described resource.", [5061], 0, [], []], "5063": ["dcterms:requires", "dcterms:requires", "prop-dctermsrequires", "A related resource that is required by the described resource to support its function, delivery, or coherence.", [5061], 0, [], []], "5064": ["dcterms:rights", "dcterms:rights", "prop-dctermsrights", "Information about rights held in and over the resource.", [], 2, [], []], "5065": ["dcterms:rightsHolder", "dcterms:rightsHolder", "prop-dctermsrightsholder", "A person or organization owning or managing rights over the resource.", [], 0, [], []], "5066": ["dcterms:source", "dcterms:source", "prop-dctermssource", "A related resource from which the described resource is derived.", [5061], 0, [], []], "5067": ["dcterms:spatial", "dcterms:spatial", "prop-dctermsspatial", "Spatial characteristics of the resource.", [5030], 0, [], []], "5068": ["dcterms:subject", "dcterms:subject", "prop-dctermssubject", "A topic of the resource.", [], 0, [], []], "5069": ["dcterms:tableOfContents", "dcterms:tableOfContents", "prop-dctermstableofcontents", "A list of subunits of the resource.", [5037], 0, [], []], "5070": ["dcterms:temporal", "dcterms:temporal", "prop-dctermstemporal", "Temporal characteristics of the resource.", [5030], 0, [], []], "5071": ["dcterms:title", "dcterms:title", "prop-dctermstitle", "A name given to the resource.", [], 1, [], [[5085, "rdfs:Literal"]]], "5072": ["dcterms:type", "dcterms:type", "prop-dctermstype", "The nature or genre of the resource.", [], 0, [], []], "5073": ["dcterms:valid", "dcterms:valid", "prop-dctermsvalid", "Date (often a range) of validity of a resource.", [5033], 0, [], [[5086, "rdfs:Literal"]]]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -875,159 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    3, 
-                    4, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    1, 
-                    0
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "dcmitype:Collection", 
-                "dcterms:Agent", 
-                "dcterms:AgentClass", 
-                "dcterms:BibliographicResource", 
-                "dcterms:Frequency", 
-                "dcterms:LinguisticSystem", 
-                "dcterms:LocationPeriodOrJurisdiction", 
-                "dcterms:MediaTypeOrExtent", 
-                "dcterms:MethodOfAccrual", 
-                "dcterms:MethodOfInstruction", 
-                "dcterms:PhysicalResource", 
-                "dcterms:Policy", 
-                "dcterms:ProvenanceStatement", 
-                "dcterms:RightsStatement", 
-                "dcterms:Standard"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [700],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

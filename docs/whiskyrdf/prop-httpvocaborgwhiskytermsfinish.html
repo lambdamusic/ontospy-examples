@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -311,108 +313,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="http://vocab.org/whisky/terms/finish">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (9)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (9)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5216"><a  href="class-foaforganization.html">foaf:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5208"><a  href="class-httpumbelorgumbelacliquidtangiblething.html">http://umbel.org/umbel/ac/LiquidTangibleThing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5209"><a  href="class-httpvocaborgwhiskytermsbrand.html">http://vocab.org/whisky/terms/Brand</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5210"><a  href="class-httpvocaborgwhiskytermscask.html">http://vocab.org/whisky/terms/Cask</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5211"><a  href="class-httpvocaborgwhiskytermsdistillery.html">http://vocab.org/whisky/terms/Distillery</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5212"><a  href="class-httpvocaborgwhiskytermsregion.html">http://vocab.org/whisky/terms/Region</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5213"><a  href="class-httpvocaborgwhiskytermswatersource.html">http://vocab.org/whisky/terms/WaterSource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5214"><a  href="class-httpvocaborgwhiskytermswhisky.html">http://vocab.org/whisky/terms/Whisky</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5215"><a  href="class-httpvocaborgwhiskytermswhiskyreview.html">http://vocab.org/whisky/terms/WhiskyReview</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (20)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5217"><a   href="prop-httpvocaborgwhiskytermsabv.html">http://vocab.org/whisky/terms/abv</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5218"><a   href="prop-httpvocaborgwhiskytermsage.html">http://vocab.org/whisky/terms/age</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5219"><a   href="prop-httpvocaborgwhiskytermsagingcask.html">http://vocab.org/whisky/terms/agingCask</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5220"><a   href="prop-httpvocaborgwhiskytermsbody.html">http://vocab.org/whisky/terms/body</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5221"><a   href="prop-httpvocaborgwhiskytermsbrand.html">http://vocab.org/whisky/terms/brand</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5222"><a   href="prop-httpvocaborgwhiskytermscharacter.html">http://vocab.org/whisky/terms/character</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5223"><a   href="prop-httpvocaborgwhiskytermscolour.html">http://vocab.org/whisky/terms/colour</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5224"><a   href="prop-httpvocaborgwhiskytermscolourdescription.html">http://vocab.org/whisky/terms/colourDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5225"><a   href="prop-httpvocaborgwhiskytermsdistillery.html">http://vocab.org/whisky/terms/distillery</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5226"><a   href="prop-httpvocaborgwhiskytermsexpressionlabel.html">http://vocab.org/whisky/terms/expressionLabel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5227"><a class="active"  href="prop-httpvocaborgwhiskytermsfinish.html">http://vocab.org/whisky/terms/finish</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5228"><a   href="prop-httpvocaborgwhiskytermsfinishingcask.html">http://vocab.org/whisky/terms/finishingCask</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5229"><a   href="prop-httpvocaborgwhiskytermsgrain.html">http://vocab.org/whisky/terms/grain</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5230"><a   href="prop-httpvocaborgwhiskytermsmaterial.html">http://vocab.org/whisky/terms/material</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5231"><a   href="prop-httpvocaborgwhiskytermsnose.html">http://vocab.org/whisky/terms/nose</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5232"><a   href="prop-httpvocaborgwhiskytermsowner.html">http://vocab.org/whisky/terms/owner</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5233"><a   href="prop-httpvocaborgwhiskytermspalate.html">http://vocab.org/whisky/terms/palate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5234"><a   href="prop-httpvocaborgwhiskytermspreviouscontents.html">http://vocab.org/whisky/terms/previousContents</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5235"><a   href="prop-httpvocaborgwhiskytermsregion.html">http://vocab.org/whisky/terms/region</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5236"><a   href="prop-httpvocaborgwhiskytermswatersource.html">http://vocab.org/whisky/terms/waterSource</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (20)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -708,7 +667,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:34 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -758,22 +717,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_5227").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

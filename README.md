@@ -17,6 +17,7 @@ The files added in October 2026, and where they come from (all published under o
 | File | Ontology | Source |
 |---|---|---|
 | `bfo-2020-core.ttl` | Basic Formal Ontology 2020 (ISO/IEC 21838-2) | [BFO-ontology/BFO-2020](https://github.com/BFO-ontology/BFO-2020) |
+| `brick-1.4.4.ttl` | Brick 1.4.4, buildings and their equipment, points and sensors: OWL classes that are also SHACL node shapes, at scale (1,794 classes, 2,219 shapes) | [Brick](https://brickschema.org/schema/1.4.4/Brick.ttl) |
 | `coar-resource-types.nt` | COAR Resource Types 3.2 (SKOS) | [coar-repositories/coar-vocabularies-website](https://github.com/coar-repositories/coar-vocabularies-website) |
 | `dcat3.ttl` | Data Catalog Vocabulary (DCAT) 3 | [W3C](https://www.w3.org/ns/dcat3.ttl) |
 | `dcterms.ttl` | DCMI Metadata Terms | [Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) |
@@ -26,12 +27,17 @@ The files added in October 2026, and where they come from (all published under o
 | `org.ttl` | The Organization Ontology | [W3C](https://www.w3.org/ns/org) |
 | `prov-o.ttl` | PROV-O | [W3C](https://www.w3.org/ns/prov-o) |
 | `qudt-shacl-3.5.2.ttl` | QUDT 3.5.2 schema, SHACL version: classes that are also node shapes, with named property shapes | [QUDT](https://qudt.org/3.5.2/schema/shacl/qudt) |
+| `schemaorg-30.1.ttl` | Schema.org 30.1 (`https://schema.org/` namespace), 1,038 types and 1,694 properties | [schema.org](https://schema.org/version/latest/schemaorg-current-https.ttl) (released 2026-09-16) |
 | `skos.rdf` | SKOS | [W3C](http://www.w3.org/2004/02/skos/core) |
 | `sosa.ttl`, `ssn.ttl` | SOSA and SSN | [W3C/OGC](https://www.w3.org/ns/ssn/) |
 | `spdx-3.0.1.ttl` | SPDX 3.0.1 model (ISO/IEC 5962), OWL classes and SHACL shapes in one file, with prefixes named after the profiles (`core:`, `software:`...) instead of `ns1:`, `ns2:`... | [SPDX](https://spdx.org/rdf/3.0.1/spdx-model.ttl) |
 
 ## Changelog
 
+- **2026-10-20**: regenerated with Ontospy 2.7, now 35 ontologies.
+    - Added schema.org 30.1 and Brick 1.4.4, see Sources above. They were too large before: each page repeated the sidebar's list of every entity, and each class page the properties of all its superclasses, which Ontospy 2.7 writes once instead (`sidebar.js`, `usage.js`). With 2.6, Brick alone came to 1.6 GB, over GitHub Pages' 1 GB limit; now 141 MB, and schema.org 64 MB. The whole site is 327 MB, from 307 MB for 33 ontologies.
+    - The statistics pages show the hierarchy and the density of the classes, properties and concepts, with a drawer for each entity's details.
+    - The sidebar and the class pages' Usage tables need JavaScript.
 - **2026-10-19**: regenerated with Ontospy 2.6, now 33 ontologies.
     - Added two ontologies that ship with SHACL shapes, see Sources above: SPDX 3.0.1 and the QUDT 3.5.2 schema (SHACL version).
     - Removed the DCAT-AP 3 SHACL shapes: their targets are classes of other ontologies (DCAT, Dublin Core...), which aren't in the file, so the documentation had shapes only and little to browse.

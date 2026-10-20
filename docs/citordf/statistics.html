@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,258 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (1)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (1)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_483"><a  href="class-citationact.html">:CitationAct</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (103)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_494"><a   href="prop-agreeswith.html">:agreesWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_495"><a   href="prop-cites.html">:cites</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_496"><a   href="prop-citesasauthority.html">:citesAsAuthority</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_497"><a   href="prop-citesasdatasource.html">:citesAsDataSource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_498"><a   href="prop-citesasevidence.html">:citesAsEvidence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_499"><a   href="prop-citesasmetadatadocument.html">:citesAsMetadataDocument</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_500"><a   href="prop-citesaspotentialsolution.html">:citesAsPotentialSolution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_501"><a   href="prop-citesasrecommendedreading.html">:citesAsRecommendedReading</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_502"><a   href="prop-citesasrelated.html">:citesAsRelated</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_503"><a   href="prop-citesassourcedocument.html">:citesAsSourceDocument</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_504"><a   href="prop-citesforinformation.html">:citesForInformation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_505"><a   href="prop-compiles.html">:compiles</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_506"><a   href="prop-confirms.html">:confirms</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_507"><a   href="prop-containsassertionfrom.html">:containsAssertionFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_508"><a   href="prop-corrects.html">:corrects</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_509"><a   href="prop-credits.html">:credits</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_510"><a   href="prop-critiques.html">:critiques</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_511"><a   href="prop-derides.html">:derides</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_512"><a   href="prop-describes.html">:describes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_513"><a   href="prop-disagreeswith.html">:disagreesWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_514"><a   href="prop-discusses.html">:discusses</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_515"><a   href="prop-disputes.html">:disputes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_516"><a   href="prop-documents.html">:documents</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_517"><a   href="prop-extends.html">:extends</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_518"><a   href="prop-givesbackgroundto.html">:givesBackgroundTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_519"><a   href="prop-givessupportto.html">:givesSupportTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_520"><a   href="prop-hascitationcharacterization.html">:hasCitationCharacterization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_521"><a   href="prop-hascitedentity.html">:hasCitedEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_522"><a   href="prop-hascitingentity.html">:hasCitingEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_523"><a   href="prop-hasreplyfrom.html">:hasReplyFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_524"><a   href="prop-includesexcerptfrom.html">:includesExcerptFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_525"><a   href="prop-includesquotationfrom.html">:includesQuotationFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_526"><a   href="prop-isagreedwithby.html">:isAgreedWithBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_527"><a   href="prop-iscitedasauthorityby.html">:isCitedAsAuthorityBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_528"><a   href="prop-iscitedasdatasourceby.html">:isCitedAsDataSourceBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_529"><a   href="prop-iscitedasevidenceby.html">:isCitedAsEvidenceBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_530"><a   href="prop-iscitedasmetadatadocumentby.html">:isCitedAsMetadataDocumentBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_531"><a   href="prop-iscitedaspontentialsolutionby.html">:isCitedAsPontentialSolutionBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_532"><a   href="prop-iscitedasrecommendedreading.html">:isCitedAsRecommendedReading</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_533"><a   href="prop-iscitedasrelatedby.html">:isCitedAsRelatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_534"><a   href="prop-iscitedassourcedocumentby.html">:isCitedAsSourceDocumentBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_535"><a   href="prop-iscitedby.html">:isCitedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_536"><a   href="prop-iscitedforinformationby.html">:isCitedForInformationBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_537"><a   href="prop-iscompiledby.html">:isCompiledBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_538"><a   href="prop-isconfirmedby.html">:isConfirmedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_539"><a   href="prop-iscorrectedby.html">:isCorrectedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_540"><a   href="prop-iscreditedby.html">:isCreditedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_541"><a   href="prop-iscritiquedby.html">:isCritiquedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_542"><a   href="prop-isderidedby.html">:isDeridedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_543"><a   href="prop-isdescribedby.html">:isDescribedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_544"><a   href="prop-isdisagreedwithby.html">:isDisagreedWithBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_545"><a   href="prop-isdiscussedby.html">:isDiscussedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_546"><a   href="prop-isdisputedby.html">:isDisputedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_547"><a   href="prop-isdocumentedby.html">:isDocumentedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_548"><a   href="prop-isextendedby.html">:isExtendedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_549"><a   href="prop-isparodiedby.html">:isParodiedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_550"><a   href="prop-isplagiarizedby.html">:isPlagiarizedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_551"><a   href="prop-isqualifiedby.html">:isQualifiedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_552"><a   href="prop-isrefutedby.html">:isRefutedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_553"><a   href="prop-isretractedby.html">:isRetractedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_554"><a   href="prop-isreviewedby.html">:isReviewedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_555"><a   href="prop-isridiculedby.html">:isRidiculedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_556"><a   href="prop-isspeculatedonby.html">:isSpeculatedOnBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_557"><a   href="prop-issupportedby.html">:isSupportedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_558"><a   href="prop-isupdatedby.html">:isUpdatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_559"><a   href="prop-likes.html">:likes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_560"><a   href="prop-obtainsbackgroundfrom.html">:obtainsBackgroundFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_561"><a   href="prop-obtainssupportfrom.html">:obtainsSupportFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_562"><a   href="prop-parodies.html">:parodies</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_563"><a   href="prop-plagiarizes.html">:plagiarizes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_564"><a   href="prop-providesassertionfor.html">:providesAssertionFor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_565"><a   href="prop-providesconclusionsfor.html">:providesConclusionsFor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_566"><a   href="prop-providesdatafor.html">:providesDataFor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_567"><a   href="prop-providesexcerptfor.html">:providesExcerptFor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_568"><a   href="prop-providesmethodfor.html">:providesMethodFor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_569"><a   href="prop-providesquotationfor.html">:providesQuotationFor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_570"><a   href="prop-qualifies.html">:qualifies</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_571"><a   href="prop-refutes.html">:refutes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_572"><a   href="prop-repliesto.html">:repliesTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_573"><a   href="prop-retracts.html">:retracts</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_574"><a   href="prop-reviews.html">:reviews</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_575"><a   href="prop-ridicules.html">:ridicules</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_576"><a   href="prop-sharesauthorinstitutionwith.html">:sharesAuthorInstitutionWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_577"><a   href="prop-sharesauthorswith.html">:sharesAuthorsWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_578"><a   href="prop-sharesfundingagencywith.html">:sharesFundingAgencyWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_579"><a   href="prop-speculateson.html">:speculatesOn</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_580"><a   href="prop-supports.html">:supports</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_581"><a   href="prop-updates.html">:updates</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_582"><a   href="prop-usesconclusionsfrom.html">:usesConclusionsFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_583"><a   href="prop-usesdatafrom.html">:usesDataFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_584"><a   href="prop-usesmethodin.html">:usesMethodIn</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_484"><a   href="prop-dccontributor.html">dc:contributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_485"><a   href="prop-dccreator.html">dc:creator</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_486"><a   href="prop-dcdate.html">dc:date</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_487"><a   href="prop-dcdescription.html">dc:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_488"><a   href="prop-dcrights.html">dc:rights</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_489"><a   href="prop-dctitle.html">dc:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_585"><a   href="prop-discourse-relationshipsrefersto.html">discourse-relationships:refersTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_492"><a   href="prop-owlpriorversion.html">owl:priorVersion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_586"><a   href="prop-owltopobjectproperty.html">owl:topObjectProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_493"><a   href="prop-owlversioninfo.html">owl:versionInfo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_490"><a   href="prop-rdfscomment.html">rdfs:comment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_491"><a   href="prop-rdfslabel.html">rdfs:label</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (103)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -596,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 500</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">500</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -733,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:23 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:26 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -786,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": ":CitationAct", "name": ":CitationAct", "objid": 4707, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": ":CitationAct", "name": ":CitationAct", "objid": 4707, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 2}, "properties": {"bubble": {"children": [{"qname": ":hasCitationCharacterization", "name": ":hasCitationCharacterization", "objid": 4744, "size": 1, "realsize": 0}, {"qname": ":hasCitedEntity", "name": ":hasCitedEntity", "objid": 4745, "size": 1, "realsize": 0}, {"qname": ":hasCitingEntity", "name": ":hasCitingEntity", "objid": 4746, "size": 1, "realsize": 0}, {"qname": ":isCitedBy", "name": ":isCitedBy", "objid": 4759, "size": 46, "realsize": 41}, {"qname": ":isCitedBy", "name": ":isCitedBy", "objid": 4759, "children": [{"qname": ":givesBackgroundTo", "name": ":givesBackgroundTo", "objid": 4742, "size": 1, "realsize": 0}, {"qname": ":givesSupportTo", "name": ":givesSupportTo", "objid": 4743, "size": 1, "realsize": 0}, {"qname": ":hasReplyFrom", "name": ":hasReplyFrom", "objid": 4747, "size": 1, "realsize": 0}, {"qname": ":isAgreedWithBy", "name": ":isAgreedWithBy", "objid": 4750, "size": 1, "realsize": 0}, {"qname": ":isCitedAsAuthorityBy", "name": ":isCitedAsAuthorityBy", "objid": 4751, "size": 1, "realsize": 0}, {"qname": ":isCitedAsDataSourceBy", "name": ":isCitedAsDataSourceBy", "objid": 4752, "size": 1, "realsize": 0}, {"qname": ":isCitedAsEvidenceBy", "name": ":isCitedAsEvidenceBy", "objid": 4753, "size": 1, "realsize": 0}, {"qname": ":isCitedAsMetadataDocumentBy", "name": ":isCitedAsMetadataDocumentBy", "objid": 4754, "size": 1, "realsize": 0}, {"qname": ":isCitedAsPontentialSolutionBy", "name": ":isCitedAsPontentialSolutionBy", "objid": 4755, "size": 1, "realsize": 0}, {"qname": ":isCitedAsRecommendedReading", "name": ":isCitedAsRecommendedReading", "objid": 4756, "size": 1, "realsize": 0}, {"qname": ":isCitedAsRelatedBy", "name": ":isCitedAsRelatedBy", "objid": 4757, "size": 1, "realsize": 0}, {"qname": ":isCitedAsSourceDocumentBy", "name": ":isCitedAsSourceDocumentBy", "objid": 4758, "size": 1, "realsize": 0}, {"qname": ":isCitedForInformationBy", "name": ":isCitedForInformationBy", "objid": 4760, "size": 1, "realsize": 0}, {"qname": ":isCompiledBy", "name": ":isCompiledBy", "objid": 4761, "size": 1, "realsize": 0}, {"qname": ":isConfirmedBy", "name": ":isConfirmedBy", "objid": 4762, "size": 1, "realsize": 0}, {"qname": ":isCorrectedBy", "name": ":isCorrectedBy", "objid": 4763, "size": 1, "realsize": 0}, {"qname": ":isCreditedBy", "name": ":isCreditedBy", "objid": 4764, "size": 1, "realsize": 0}, {"qname": ":isCritiquedBy", "name": ":isCritiquedBy", "objid": 4765, "size": 1, "realsize": 0}, {"qname": ":isDeridedBy", "name": ":isDeridedBy", "objid": 4766, "size": 1, "realsize": 0}, {"qname": ":isDescribedBy", "name": ":isDescribedBy", "objid": 4767, "size": 1, "realsize": 0}, {"qname": ":isDisagreedWithBy", "name": ":isDisagreedWithBy", "objid": 4768, "size": 1, "realsize": 0}, {"qname": ":isDiscussedBy", "name": ":isDiscussedBy", "objid": 4769, "size": 1, "realsize": 0}, {"qname": ":isDisputedBy", "name": ":isDisputedBy", "objid": 4770, "size": 1, "realsize": 0}, {"qname": ":isDocumentedBy", "name": ":isDocumentedBy", "objid": 4771, "size": 1, "realsize": 0}, {"qname": ":isExtendedBy", "name": ":isExtendedBy", "objid": 4772, "size": 1, "realsize": 0}, {"qname": ":isParodiedBy", "name": ":isParodiedBy", "objid": 4773, "size": 1, "realsize": 0}, {"qname": ":isPlagiarizedBy", "name": ":isPlagiarizedBy", "objid": 4774, "size": 1, "realsize": 0}, {"qname": ":isQualifiedBy", "name": ":isQualifiedBy", "objid": 4775, "size": 1, "realsize": 0}, {"qname": ":isRefutedBy", "name": ":isRefutedBy", "objid": 4776, "size": 1, "realsize": 0}, {"qname": ":isRetractedBy", "name": ":isRetractedBy", "objid": 4777, "size": 1, "realsize": 0}, {"qname": ":isReviewedBy", "name": ":isReviewedBy", "objid": 4778, "size": 1, "realsize": 0}, {"qname": ":isRidiculedBy", "name": ":isRidiculedBy", "objid": 4779, "size": 1, "realsize": 0}, {"qname": ":isSpeculatedOnBy", "name": ":isSpeculatedOnBy", "objid": 4780, "size": 1, "realsize": 0}, {"qname": ":isSupportedBy", "name": ":isSupportedBy", "objid": 4781, "size": 1, "realsize": 0}, {"qname": ":isUpdatedBy", "name": ":isUpdatedBy", "objid": 4782, "size": 1, "realsize": 0}, {"qname": ":providesAssertionFor", "name": ":providesAssertionFor", "objid": 4788, "size": 1, "realsize": 0}, {"qname": ":providesConclusionsFor", "name": ":providesConclusionsFor", "objid": 4789, "size": 1, "realsize": 0}, {"qname": ":providesDataFor", "name": ":providesDataFor", "objid": 4790, "size": 1, "realsize": 0}, {"qname": ":providesExcerptFor", "name": ":providesExcerptFor", "objid": 4791, "size": 1, "realsize": 0}, {"qname": ":providesMethodFor", "name": ":providesMethodFor", "objid": 4792, "size": 1, "realsize": 0}, {"qname": ":providesQuotationFor", "name": ":providesQuotationFor", "objid": 4793, "size": 1, "realsize": 0}]}, {"qname": ":likes", "name": ":likes", "objid": 4783, "size": 1, "realsize": 0}, {"qname": ":sharesAuthorInstitutionWith", "name": ":sharesAuthorInstitutionWith", "objid": 4800, "size": 1, "realsize": 0}, {"qname": ":sharesFundingAgencyWith", "name": ":sharesFundingAgencyWith", "objid": 4802, "size": 1, "realsize": 0}, {"qname": "dc:contributor", "name": "dc:contributor", "objid": 4708, "size": 1, "realsize": 0}, {"qname": "dc:creator", "name": "dc:creator", "objid": 4709, "size": 1, "realsize": 0}, {"qname": "dc:date", "name": "dc:date", "objid": 4710, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 4711, "size": 1, "realsize": 0}, {"qname": "dc:rights", "name": "dc:rights", "objid": 4712, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 4713, "size": 1, "realsize": 0}, {"qname": "discourse-relationships:refersTo", "name": "discourse-relationships:refersTo", "objid": 4809, "size": 6, "realsize": 1}, {"qname": "discourse-relationships:refersTo", "name": "discourse-relationships:refersTo", "objid": 4809, "children": [{"qname": ":cites", "name": ":cites", "objid": 4719, "size": 46, "realsize": 41}, {"qname": ":cites", "name": ":cites", "objid": 4719, "children": [{"qname": ":agreesWith", "name": ":agreesWith", "objid": 4718, "size": 1, "realsize": 0}, {"qname": ":citesAsAuthority", "name": ":citesAsAuthority", "objid": 4720, "size": 1, "realsize": 0}, {"qname": ":citesAsDataSource", "name": ":citesAsDataSource", "objid": 4721, "size": 1, "realsize": 0}, {"qname": ":citesAsEvidence", "name": ":citesAsEvidence", "objid": 4722, "size": 1, "realsize": 0}, {"qname": ":citesAsMetadataDocument", "name": ":citesAsMetadataDocument", "objid": 4723, "size": 1, "realsize": 0}, {"qname": ":citesAsPotentialSolution", "name": ":citesAsPotentialSolution", "objid": 4724, "size": 1, "realsize": 0}, {"qname": ":citesAsRecommendedReading", "name": ":citesAsRecommendedReading", "objid": 4725, "size": 1, "realsize": 0}, {"qname": ":citesAsRelated", "name": ":citesAsRelated", "objid": 4726, "size": 1, "realsize": 0}, {"qname": ":citesAsSourceDocument", "name": ":citesAsSourceDocument", "objid": 4727, "size": 1, "realsize": 0}, {"qname": ":citesForInformation", "name": ":citesForInformation", "objid": 4728, "size": 1, "realsize": 0}, {"qname": ":compiles", "name": ":compiles", "objid": 4729, "size": 1, "realsize": 0}, {"qname": ":confirms", "name": ":confirms", "objid": 4730, "size": 1, "realsize": 0}, {"qname": ":containsAssertionFrom", "name": ":containsAssertionFrom", "objid": 4731, "size": 1, "realsize": 0}, {"qname": ":corrects", "name": ":corrects", "objid": 4732, "size": 1, "realsize": 0}, {"qname": ":credits", "name": ":credits", "objid": 4733, "size": 1, "realsize": 0}, {"qname": ":critiques", "name": ":critiques", "objid": 4734, "size": 1, "realsize": 0}, {"qname": ":derides", "name": ":derides", "objid": 4735, "size": 1, "realsize": 0}, {"qname": ":describes", "name": ":describes", "objid": 4736, "size": 1, "realsize": 0}, {"qname": ":disagreesWith", "name": ":disagreesWith", "objid": 4737, "size": 1, "realsize": 0}, {"qname": ":discusses", "name": ":discusses", "objid": 4738, "size": 1, "realsize": 0}, {"qname": ":disputes", "name": ":disputes", "objid": 4739, "size": 1, "realsize": 0}, {"qname": ":documents", "name": ":documents", "objid": 4740, "size": 1, "realsize": 0}, {"qname": ":extends", "name": ":extends", "objid": 4741, "size": 1, "realsize": 0}, {"qname": ":includesExcerptFrom", "name": ":includesExcerptFrom", "objid": 4748, "size": 1, "realsize": 0}, {"qname": ":includesQuotationFrom", "name": ":includesQuotationFrom", "objid": 4749, "size": 1, "realsize": 0}, {"qname": ":obtainsBackgroundFrom", "name": ":obtainsBackgroundFrom", "objid": 4784, "size": 1, "realsize": 0}, {"qname": ":obtainsSupportFrom", "name": ":obtainsSupportFrom", "objid": 4785, "size": 1, "realsize": 0}, {"qname": ":parodies", "name": ":parodies", "objid": 4786, "size": 1, "realsize": 0}, {"qname": ":plagiarizes", "name": ":plagiarizes", "objid": 4787, "size": 1, "realsize": 0}, {"qname": ":qualifies", "name": ":qualifies", "objid": 4794, "size": 1, "realsize": 0}, {"qname": ":refutes", "name": ":refutes", "objid": 4795, "size": 1, "realsize": 0}, {"qname": ":repliesTo", "name": ":repliesTo", "objid": 4796, "size": 1, "realsize": 0}, {"qname": ":retracts", "name": ":retracts", "objid": 4797, "size": 1, "realsize": 0}, {"qname": ":reviews", "name": ":reviews", "objid": 4798, "size": 1, "realsize": 0}, {"qname": ":ridicules", "name": ":ridicules", "objid": 4799, "size": 1, "realsize": 0}, {"qname": ":speculatesOn", "name": ":speculatesOn", "objid": 4803, "size": 1, "realsize": 0}, {"qname": ":supports", "name": ":supports", "objid": 4804, "size": 1, "realsize": 0}, {"qname": ":updates", "name": ":updates", "objid": 4805, "size": 1, "realsize": 0}, {"qname": ":usesConclusionsFrom", "name": ":usesConclusionsFrom", "objid": 4806, "size": 1, "realsize": 0}, {"qname": ":usesDataFrom", "name": ":usesDataFrom", "objid": 4807, "size": 1, "realsize": 0}, {"qname": ":usesMethodIn", "name": ":usesMethodIn", "objid": 4808, "size": 1, "realsize": 0}]}]}, {"qname": "owl:priorVersion", "name": "owl:priorVersion", "objid": 4716, "size": 1, "realsize": 0}, {"qname": "owl:topObjectProperty", "name": "owl:topObjectProperty", "objid": 4810, "size": 6, "realsize": 1}, {"qname": "owl:topObjectProperty", "name": "owl:topObjectProperty", "objid": 4810, "children": [{"qname": ":sharesAuthorsWith", "name": ":sharesAuthorsWith", "objid": 4801, "size": 1, "realsize": 0}]}, {"qname": "owl:versionInfo", "name": "owl:versionInfo", "objid": 4717, "size": 1, "realsize": 0}, {"qname": "rdfs:comment", "name": "rdfs:comment", "objid": 4714, "size": 1, "realsize": 0}, {"qname": "rdfs:label", "name": "rdfs:label", "objid": 4715, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": ":hasCitationCharacterization", "name": ":hasCitationCharacterization", "objid": 4744, "size": 1, "realsize": 0}, {"qname": ":hasCitedEntity", "name": ":hasCitedEntity", "objid": 4745, "size": 1, "realsize": 0}, {"qname": ":hasCitingEntity", "name": ":hasCitingEntity", "objid": 4746, "size": 1, "realsize": 0}, {"qname": ":isCitedBy", "name": ":isCitedBy", "objid": 4759, "size": 46, "realsize": 41, "children": [{"qname": ":givesBackgroundTo", "name": ":givesBackgroundTo", "objid": 4742, "size": 1, "realsize": 0}, {"qname": ":givesSupportTo", "name": ":givesSupportTo", "objid": 4743, "size": 1, "realsize": 0}, {"qname": ":hasReplyFrom", "name": ":hasReplyFrom", "objid": 4747, "size": 1, "realsize": 0}, {"qname": ":isAgreedWithBy", "name": ":isAgreedWithBy", "objid": 4750, "size": 1, "realsize": 0}, {"qname": ":isCitedAsAuthorityBy", "name": ":isCitedAsAuthorityBy", "objid": 4751, "size": 1, "realsize": 0}, {"qname": ":isCitedAsDataSourceBy", "name": ":isCitedAsDataSourceBy", "objid": 4752, "size": 1, "realsize": 0}, {"qname": ":isCitedAsEvidenceBy", "name": ":isCitedAsEvidenceBy", "objid": 4753, "size": 1, "realsize": 0}, {"qname": ":isCitedAsMetadataDocumentBy", "name": ":isCitedAsMetadataDocumentBy", "objid": 4754, "size": 1, "realsize": 0}, {"qname": ":isCitedAsPontentialSolutionBy", "name": ":isCitedAsPontentialSolutionBy", "objid": 4755, "size": 1, "realsize": 0}, {"qname": ":isCitedAsRecommendedReading", "name": ":isCitedAsRecommendedReading", "objid": 4756, "size": 1, "realsize": 0}, {"qname": ":isCitedAsRelatedBy", "name": ":isCitedAsRelatedBy", "objid": 4757, "size": 1, "realsize": 0}, {"qname": ":isCitedAsSourceDocumentBy", "name": ":isCitedAsSourceDocumentBy", "objid": 4758, "size": 1, "realsize": 0}, {"qname": ":isCitedForInformationBy", "name": ":isCitedForInformationBy", "objid": 4760, "size": 1, "realsize": 0}, {"qname": ":isCompiledBy", "name": ":isCompiledBy", "objid": 4761, "size": 1, "realsize": 0}, {"qname": ":isConfirmedBy", "name": ":isConfirmedBy", "objid": 4762, "size": 1, "realsize": 0}, {"qname": ":isCorrectedBy", "name": ":isCorrectedBy", "objid": 4763, "size": 1, "realsize": 0}, {"qname": ":isCreditedBy", "name": ":isCreditedBy", "objid": 4764, "size": 1, "realsize": 0}, {"qname": ":isCritiquedBy", "name": ":isCritiquedBy", "objid": 4765, "size": 1, "realsize": 0}, {"qname": ":isDeridedBy", "name": ":isDeridedBy", "objid": 4766, "size": 1, "realsize": 0}, {"qname": ":isDescribedBy", "name": ":isDescribedBy", "objid": 4767, "size": 1, "realsize": 0}, {"qname": ":isDisagreedWithBy", "name": ":isDisagreedWithBy", "objid": 4768, "size": 1, "realsize": 0}, {"qname": ":isDiscussedBy", "name": ":isDiscussedBy", "objid": 4769, "size": 1, "realsize": 0}, {"qname": ":isDisputedBy", "name": ":isDisputedBy", "objid": 4770, "size": 1, "realsize": 0}, {"qname": ":isDocumentedBy", "name": ":isDocumentedBy", "objid": 4771, "size": 1, "realsize": 0}, {"qname": ":isExtendedBy", "name": ":isExtendedBy", "objid": 4772, "size": 1, "realsize": 0}, {"qname": ":isParodiedBy", "name": ":isParodiedBy", "objid": 4773, "size": 1, "realsize": 0}, {"qname": ":isPlagiarizedBy", "name": ":isPlagiarizedBy", "objid": 4774, "size": 1, "realsize": 0}, {"qname": ":isQualifiedBy", "name": ":isQualifiedBy", "objid": 4775, "size": 1, "realsize": 0}, {"qname": ":isRefutedBy", "name": ":isRefutedBy", "objid": 4776, "size": 1, "realsize": 0}, {"qname": ":isRetractedBy", "name": ":isRetractedBy", "objid": 4777, "size": 1, "realsize": 0}, {"qname": ":isReviewedBy", "name": ":isReviewedBy", "objid": 4778, "size": 1, "realsize": 0}, {"qname": ":isRidiculedBy", "name": ":isRidiculedBy", "objid": 4779, "size": 1, "realsize": 0}, {"qname": ":isSpeculatedOnBy", "name": ":isSpeculatedOnBy", "objid": 4780, "size": 1, "realsize": 0}, {"qname": ":isSupportedBy", "name": ":isSupportedBy", "objid": 4781, "size": 1, "realsize": 0}, {"qname": ":isUpdatedBy", "name": ":isUpdatedBy", "objid": 4782, "size": 1, "realsize": 0}, {"qname": ":providesAssertionFor", "name": ":providesAssertionFor", "objid": 4788, "size": 1, "realsize": 0}, {"qname": ":providesConclusionsFor", "name": ":providesConclusionsFor", "objid": 4789, "size": 1, "realsize": 0}, {"qname": ":providesDataFor", "name": ":providesDataFor", "objid": 4790, "size": 1, "realsize": 0}, {"qname": ":providesExcerptFor", "name": ":providesExcerptFor", "objid": 4791, "size": 1, "realsize": 0}, {"qname": ":providesMethodFor", "name": ":providesMethodFor", "objid": 4792, "size": 1, "realsize": 0}, {"qname": ":providesQuotationFor", "name": ":providesQuotationFor", "objid": 4793, "size": 1, "realsize": 0}]}, {"qname": ":likes", "name": ":likes", "objid": 4783, "size": 1, "realsize": 0}, {"qname": ":sharesAuthorInstitutionWith", "name": ":sharesAuthorInstitutionWith", "objid": 4800, "size": 1, "realsize": 0}, {"qname": ":sharesFundingAgencyWith", "name": ":sharesFundingAgencyWith", "objid": 4802, "size": 1, "realsize": 0}, {"qname": "dc:contributor", "name": "dc:contributor", "objid": 4708, "size": 1, "realsize": 0}, {"qname": "dc:creator", "name": "dc:creator", "objid": 4709, "size": 1, "realsize": 0}, {"qname": "dc:date", "name": "dc:date", "objid": 4710, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 4711, "size": 1, "realsize": 0}, {"qname": "dc:rights", "name": "dc:rights", "objid": 4712, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 4713, "size": 1, "realsize": 0}, {"qname": "discourse-relationships:refersTo", "name": "discourse-relationships:refersTo", "objid": 4809, "size": 6, "realsize": 1, "children": [{"qname": ":cites", "name": ":cites", "objid": 4719, "size": 46, "realsize": 41, "children": [{"qname": ":agreesWith", "name": ":agreesWith", "objid": 4718, "size": 1, "realsize": 0}, {"qname": ":citesAsAuthority", "name": ":citesAsAuthority", "objid": 4720, "size": 1, "realsize": 0}, {"qname": ":citesAsDataSource", "name": ":citesAsDataSource", "objid": 4721, "size": 1, "realsize": 0}, {"qname": ":citesAsEvidence", "name": ":citesAsEvidence", "objid": 4722, "size": 1, "realsize": 0}, {"qname": ":citesAsMetadataDocument", "name": ":citesAsMetadataDocument", "objid": 4723, "size": 1, "realsize": 0}, {"qname": ":citesAsPotentialSolution", "name": ":citesAsPotentialSolution", "objid": 4724, "size": 1, "realsize": 0}, {"qname": ":citesAsRecommendedReading", "name": ":citesAsRecommendedReading", "objid": 4725, "size": 1, "realsize": 0}, {"qname": ":citesAsRelated", "name": ":citesAsRelated", "objid": 4726, "size": 1, "realsize": 0}, {"qname": ":citesAsSourceDocument", "name": ":citesAsSourceDocument", "objid": 4727, "size": 1, "realsize": 0}, {"qname": ":citesForInformation", "name": ":citesForInformation", "objid": 4728, "size": 1, "realsize": 0}, {"qname": ":compiles", "name": ":compiles", "objid": 4729, "size": 1, "realsize": 0}, {"qname": ":confirms", "name": ":confirms", "objid": 4730, "size": 1, "realsize": 0}, {"qname": ":containsAssertionFrom", "name": ":containsAssertionFrom", "objid": 4731, "size": 1, "realsize": 0}, {"qname": ":corrects", "name": ":corrects", "objid": 4732, "size": 1, "realsize": 0}, {"qname": ":credits", "name": ":credits", "objid": 4733, "size": 1, "realsize": 0}, {"qname": ":critiques", "name": ":critiques", "objid": 4734, "size": 1, "realsize": 0}, {"qname": ":derides", "name": ":derides", "objid": 4735, "size": 1, "realsize": 0}, {"qname": ":describes", "name": ":describes", "objid": 4736, "size": 1, "realsize": 0}, {"qname": ":disagreesWith", "name": ":disagreesWith", "objid": 4737, "size": 1, "realsize": 0}, {"qname": ":discusses", "name": ":discusses", "objid": 4738, "size": 1, "realsize": 0}, {"qname": ":disputes", "name": ":disputes", "objid": 4739, "size": 1, "realsize": 0}, {"qname": ":documents", "name": ":documents", "objid": 4740, "size": 1, "realsize": 0}, {"qname": ":extends", "name": ":extends", "objid": 4741, "size": 1, "realsize": 0}, {"qname": ":includesExcerptFrom", "name": ":includesExcerptFrom", "objid": 4748, "size": 1, "realsize": 0}, {"qname": ":includesQuotationFrom", "name": ":includesQuotationFrom", "objid": 4749, "size": 1, "realsize": 0}, {"qname": ":obtainsBackgroundFrom", "name": ":obtainsBackgroundFrom", "objid": 4784, "size": 1, "realsize": 0}, {"qname": ":obtainsSupportFrom", "name": ":obtainsSupportFrom", "objid": 4785, "size": 1, "realsize": 0}, {"qname": ":parodies", "name": ":parodies", "objid": 4786, "size": 1, "realsize": 0}, {"qname": ":plagiarizes", "name": ":plagiarizes", "objid": 4787, "size": 1, "realsize": 0}, {"qname": ":qualifies", "name": ":qualifies", "objid": 4794, "size": 1, "realsize": 0}, {"qname": ":refutes", "name": ":refutes", "objid": 4795, "size": 1, "realsize": 0}, {"qname": ":repliesTo", "name": ":repliesTo", "objid": 4796, "size": 1, "realsize": 0}, {"qname": ":retracts", "name": ":retracts", "objid": 4797, "size": 1, "realsize": 0}, {"qname": ":reviews", "name": ":reviews", "objid": 4798, "size": 1, "realsize": 0}, {"qname": ":ridicules", "name": ":ridicules", "objid": 4799, "size": 1, "realsize": 0}, {"qname": ":speculatesOn", "name": ":speculatesOn", "objid": 4803, "size": 1, "realsize": 0}, {"qname": ":supports", "name": ":supports", "objid": 4804, "size": 1, "realsize": 0}, {"qname": ":updates", "name": ":updates", "objid": 4805, "size": 1, "realsize": 0}, {"qname": ":usesConclusionsFrom", "name": ":usesConclusionsFrom", "objid": 4806, "size": 1, "realsize": 0}, {"qname": ":usesDataFrom", "name": ":usesDataFrom", "objid": 4807, "size": 1, "realsize": 0}, {"qname": ":usesMethodIn", "name": ":usesMethodIn", "objid": 4808, "size": 1, "realsize": 0}]}]}, {"qname": "owl:priorVersion", "name": "owl:priorVersion", "objid": 4716, "size": 1, "realsize": 0}, {"qname": "owl:topObjectProperty", "name": "owl:topObjectProperty", "objid": 4810, "size": 6, "realsize": 1, "children": [{"qname": ":sharesAuthorsWith", "name": ":sharesAuthorsWith", "objid": 4801, "size": 1, "realsize": 0}]}, {"qname": "owl:versionInfo", "name": "owl:versionInfo", "objid": 4717, "size": 1, "realsize": 0}, {"qname": "rdfs:comment", "name": "rdfs:comment", "objid": 4714, "size": 1, "realsize": 0}, {"qname": "rdfs:label", "name": "rdfs:label", "objid": 4715, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 104}};
+    var info = {"classes": {"4707": [":CitationAct", ":CitationAct", "class-citationact", "A citation act is a performative act of making a citation from a citing entity to a cited entity, typically instantiated by the inclusion of a bibliographic reference or a data reference in the reference list of the citing entity. This CiTO class and its accompanying object properties…", [], 0]}, "properties": {"4718": [":agreesWith", ":agreesWith", "prop-agreeswith", "The citing entity agrees with statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4719": [":cites", ":cites", "prop-cites", "The citing entity cites the cited entity, either directly and explicitly (as in the reference list of a journal article), indirectly (e.g. by citing a more recent paper by the same group on the same topic), or implicitly (e.g. as in artistic quotations or parodies, or in cases of plagiarism).", [4809], 41, [], []], "4720": [":citesAsAuthority", ":citesAsAuthority", "prop-citesasauthority", "The citing entity cites the cited entity as one that provides an authoritative description or definition of the subject under discussion.", [4719], 0, [], []], "4721": [":citesAsDataSource", ":citesAsDataSource", "prop-citesasdatasource", "The citing entity cites the cited entity as source of data.", [4719], 0, [], []], "4722": [":citesAsEvidence", ":citesAsEvidence", "prop-citesasevidence", "The citing entity cites the cited entity as source of factual evidence for statements it contains.", [4719], 0, [], []], "4723": [":citesAsMetadataDocument", ":citesAsMetadataDocument", "prop-citesasmetadatadocument", "The citing entity cites the cited entity as being the container of metadata describing the citing entity.", [4719], 0, [], []], "4724": [":citesAsPotentialSolution", ":citesAsPotentialSolution", "prop-citesaspotentialsolution", "The citing entity cites the cited entity as providing or containing a possible solution to the issues being discussed.", [4719], 0, [], []], "4725": [":citesAsRecommendedReading", ":citesAsRecommendedReading", "prop-citesasrecommendedreading", "The citing entity cites the cited entity as an item of recommended reading. This property can be used, for example, to describe references in a lecture reading list, where the cited references are relevant to the general topic of the lecture, but might not be individually cited within the text of…", [4719], 0, [], []], "4726": [":citesAsRelated", ":citesAsRelated", "prop-citesasrelated", "The citing entity cites the cited entity as one that is related.", [4719], 0, [], []], "4727": [":citesAsSourceDocument", ":citesAsSourceDocument", "prop-citesassourcedocument", "The citing entity cites the cited entity as being the entity from which the citing entity is derived, or about which the citing entity contains metadata.", [4719], 0, [], []], "4728": [":citesForInformation", ":citesForInformation", "prop-citesforinformation", "The citing entity cites the cited entity as a source of information on the subject under discussion.", [4719], 0, [], []], "4729": [":compiles", ":compiles", "prop-compiles", "The citing entity is used to create or compile the cited entity.", [4719], 0, [], []], "4730": [":confirms", ":confirms", "prop-confirms", "The citing entity confirms facts, ideas or statements presented in the cited entity.", [4719], 0, [], []], "4731": [":containsAssertionFrom", ":containsAssertionFrom", "prop-containsassertionfrom", "The citing entity contains a statement of fact or a logical assertion (or a collection of such facts and/or assertions) originally present in the cited entity. This object property is designed to be used to relate a separate abstract, summary or nanopublication to the cited entity upon which it is…", [4719], 0, [], []], "4732": [":corrects", ":corrects", "prop-corrects", "The citing entity corrects statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4733": [":credits", ":credits", "prop-credits", "The citing entity acknowledges contributions made by the cited entity.", [4719], 0, [], []], "4734": [":critiques", ":critiques", "prop-critiques", "The citing entity critiques statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4735": [":derides", ":derides", "prop-derides", "The citing entity express derision for the cited entity, or for ideas or conclusions contained within it.", [4719], 0, [], []], "4736": [":describes", ":describes", "prop-describes", "The citing entity describes the cited entity.", [4719], 0, [], []], "4737": [":disagreesWith", ":disagreesWith", "prop-disagreeswith", "The citing entity disagrees with statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4738": [":discusses", ":discusses", "prop-discusses", "The citing entity discusses statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4739": [":disputes", ":disputes", "prop-disputes", "The citing entity disputes statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4740": [":documents", ":documents", "prop-documents", "The citing entity documents information about the cited entity.", [4719], 0, [], []], "4741": [":extends", ":extends", "prop-extends", "The citing entity extends facts, ideas or understandings presented in the cited entity.", [4719], 0, [], []], "4742": [":givesBackgroundTo", ":givesBackgroundTo", "prop-givesbackgroundto", "The cited entity provides background information for the citing entity.", [4759], 0, [], []], "4743": [":givesSupportTo", ":givesSupportTo", "prop-givessupportto", "The cited entity provides intellectual or factual support for the citing entity.", [4759], 0, [], []], "4744": [":hasCitationCharacterization", ":hasCitationCharacterization", "prop-hascitationcharacterization", "A property that links a cito:CitationAct to its characterization made by using a CiTO citation characterization property such as cito:extends. This usage involved OWL2 punning, whenby a CiTO object property, such as the aforementioned cito:extends, is used as the object of an OWL assertion:…", [], 0, [], []], "4745": [":hasCitedEntity", ":hasCitedEntity", "prop-hascitedentity", "A property that relates a citation act to the entity that is the target of that citation.", [], 0, [], []], "4746": [":hasCitingEntity", ":hasCitingEntity", "prop-hascitingentity", "The citation act relates to the entity containing that citation.", [], 0, [], []], "4747": [":hasReplyFrom", ":hasReplyFrom", "prop-hasreplyfrom", "The cited entity evokes a reply from the citing entity.", [4759], 0, [], []], "4748": [":includesExcerptFrom", ":includesExcerptFrom", "prop-includesexcerptfrom", "The citing entity includes one or more excerpts from the cited entity.", [4719], 0, [], []], "4749": [":includesQuotationFrom", ":includesQuotationFrom", "prop-includesquotationfrom", "The citing entity includes one or more quotations from the cited entity.", [4719], 0, [], []], "4750": [":isAgreedWithBy", ":isAgreedWithBy", "prop-isagreedwithby", "The cited entity contains statements, ideas or conclusions with which the citing entity agrees.", [4759], 0, [], []], "4751": [":isCitedAsAuthorityBy", ":isCitedAsAuthorityBy", "prop-iscitedasauthorityby", "The cited entity is cited as providing an authoritative description or definition of the subject under discussion in the citing entity.", [4759], 0, [], []], "4752": [":isCitedAsDataSourceBy", ":isCitedAsDataSourceBy", "prop-iscitedasdatasourceby", "The cited entity is cited as a data source by the citing entity.", [4759], 0, [], []], "4753": [":isCitedAsEvidenceBy", ":isCitedAsEvidenceBy", "prop-iscitedasevidenceby", "The cited entity is cited for providing factual evidence to the citing entity.", [4759], 0, [], []], "4754": [":isCitedAsMetadataDocumentBy", ":isCitedAsMetadataDocumentBy", "prop-iscitedasmetadatadocumentby", "The cited entity is cited as being the container of metadata relating to the citing entity.", [4759], 0, [], []], "4755": [":isCitedAsPontentialSolutionBy", ":isCitedAsPontentialSolutionBy", "prop-iscitedaspontentialsolutionby", "The cited entity is cited as providing or containing a possible solution to the issues being discussed in the citing entity.", [4759], 0, [], []], "4756": [":isCitedAsRecommendedReading", ":isCitedAsRecommendedReading", "prop-iscitedasrecommendedreading", "The cited entity is cited by the citing entity as an item of recommended reading. This property can be used, for example, to describe references in a lecture reading list, where the cited references are relevant to the general topic of the lecture, but might not be individually cited within the…", [4759], 0, [], []], "4757": [":isCitedAsRelatedBy", ":isCitedAsRelatedBy", "prop-iscitedasrelatedby", "The cited entity is cited as being related to the citing entity.", [4759], 0, [], []], "4758": [":isCitedAsSourceDocumentBy", ":isCitedAsSourceDocumentBy", "prop-iscitedassourcedocumentby", "The cited entity is cited as being the entity from which the citing entity is derived, or about which the citing entity contains metadata.", [4759], 0, [], []], "4759": [":isCitedBy", ":isCitedBy", "prop-iscitedby", "The cited entity (the subject of the RDF triple) is cited by the citing entity (the object of the triple).", [], 41, [], []], "4760": [":isCitedForInformationBy", ":isCitedForInformationBy", "prop-iscitedforinformationby", "The cited entity is cited as a source of information on the subject under discussion in the citing entity.", [4759], 0, [], []], "4761": [":isCompiledBy", ":isCompiledBy", "prop-iscompiledby", "The cited entity is the result of a compile or creation event using the citing entity.", [4759], 0, [], []], "4762": [":isConfirmedBy", ":isConfirmedBy", "prop-isconfirmedby", "The cited entity presents facts, ideas or statements that are confirmed by the citing entity.", [4759], 0, [], []], "4763": [":isCorrectedBy", ":isCorrectedBy", "prop-iscorrectedby", "The cited entity presents statements, ideas or conclusions that are corrected by the citing entity.", [4759], 0, [], []], "4764": [":isCreditedBy", ":isCreditedBy", "prop-iscreditedby", "The cited entity makes contributions that are acknowledged by the citing entity.", [4759], 0, [], []], "4765": [":isCritiquedBy", ":isCritiquedBy", "prop-iscritiquedby", "The cited entity presents statements, ideas or conclusions that are critiqued by the citing entity.", [4759], 0, [], []], "4766": [":isDeridedBy", ":isDeridedBy", "prop-isderidedby", "The cited entity contains ideas or conclusions for which the citing entity express derision.", [4759], 0, [], []], "4767": [":isDescribedBy", ":isDescribedBy", "prop-isdescribedby", "The cited entity is described by the citing entity.", [4759], 0, [], []], "4768": [":isDisagreedWithBy", ":isDisagreedWithBy", "prop-isdisagreedwithby", "The cited entity presents statements, ideas or conclusions that are disagreed with by the citing entity.", [4759], 0, [], []], "4769": [":isDiscussedBy", ":isDiscussedBy", "prop-isdiscussedby", "The cited entity presents statements, ideas or conclusions that are discussed by the citing entity.", [4759], 0, [], []], "4770": [":isDisputedBy", ":isDisputedBy", "prop-isdisputedby", "The cited entity presents statements, ideas or conclusions that are disputed by the citing entity.", [4759], 0, [], []], "4771": [":isDocumentedBy", ":isDocumentedBy", "prop-isdocumentedby", "Information about the cited entity is documented by the citing entity.", [4759], 0, [], []], "4772": [":isExtendedBy", ":isExtendedBy", "prop-isextendedby", "The cited entity presents facts, ideas or understandings that are extended by the citing entity.", [4759], 0, [], []], "4773": [":isParodiedBy", ":isParodiedBy", "prop-isparodiedby", "The characteristic style or content of the cited entity is imitated by the citing entity for comic effect, usually without explicit citation.", [4759], 0, [], []], "4774": [":isPlagiarizedBy", ":isPlagiarizedBy", "prop-isplagiarizedby", "The cited entity is plagiarized by the author of the citing entity, who includes within the citing entity textual or other elements from the cited entity without formal acknowledgement of their source. The cited entity is thus not explicitly cited from within the citing entity, according to the…", [4759], 0, [], []], "4775": [":isQualifiedBy", ":isQualifiedBy", "prop-isqualifiedby", "The cited entity presents statements, ideas or conclusions that are qualified or have conditions placed upon them by the citing entity.", [4759], 0, [], []], "4776": [":isRefutedBy", ":isRefutedBy", "prop-isrefutedby", "The cited entity presents statements, ideas or conclusions that are refuted by the citing entity.", [4759], 0, [], []], "4777": [":isRetractedBy", ":isRetractedBy", "prop-isretractedby", "The cited entity is formally retracted by the citing entity.", [4759], 0, [], []], "4778": [":isReviewedBy", ":isReviewedBy", "prop-isreviewedby", "The cited entity presents statements, ideas or conclusions that are reviewed by the citing entity.", [4759], 0, [], []], "4779": [":isRidiculedBy", ":isRidiculedBy", "prop-isridiculedby", "The cited entity or aspects of its contents are ridiculed by the citing entity.", [4759], 0, [], []], "4780": [":isSpeculatedOnBy", ":isSpeculatedOnBy", "prop-isspeculatedonby", "The cited entity is cited because the citing article contains speculations on its content or ideas.", [4759], 0, [], []], "4781": [":isSupportedBy", ":isSupportedBy", "prop-issupportedby", "The cited entity receives intellectual or factual support from the citing entity.", [4759], 0, [], []], "4782": [":isUpdatedBy", ":isUpdatedBy", "prop-isupdatedby", "The cited entity presents statements, ideas, hypotheses or understanding that are updated by the cited entity.", [4759], 0, [], []], "4783": [":likes", ":likes", "prop-likes", "A property that permits you to express appreciation of or interest in something that is the object of the RDF triple, or to express that it is worth thinking about even if you do not agree with its content, enabling social media 'likes' statements to be encoded in RDF. Use of this property does NOT…", [], 0, [], []], "4784": [":obtainsBackgroundFrom", ":obtainsBackgroundFrom", "prop-obtainsbackgroundfrom", "The citing entity obtains background information from the cited entity.", [4719], 0, [], []], "4785": [":obtainsSupportFrom", ":obtainsSupportFrom", "prop-obtainssupportfrom", "The citing entity obtains intellectual or factual support from the cited entity.", [4719], 0, [], []], "4786": [":parodies", ":parodies", "prop-parodies", "The citing entity imitates the characteristic style or content of the cited entity for comic effect, usually without explicit citation.", [4719], 0, [], []], "4787": [":plagiarizes", ":plagiarizes", "prop-plagiarizes", "A property indicating that the author of the citing entity plagiarizes the cited entity, by including textual or other elements from the cited entity without formal acknowledgement of their source. The citing entity thus contains no explicit citation of the cited entity, according to the norms of…", [4719], 0, [], []], "4788": [":providesAssertionFor", ":providesAssertionFor", "prop-providesassertionfor", "The cited entity contains and is the original source of a statement of fact or a logical assertion (or a collection of such facts and/or assertions) that is to be found in the citing entity. This inverse object property is designed to be used to relate a cited entity to a separate abstract, summary…", [4759], 0, [], []], "4789": [":providesConclusionsFor", ":providesConclusionsFor", "prop-providesconclusionsfor", "The cited entity presents conclusions that are used in work described in the citing entity.", [4759], 0, [], []], "4790": [":providesDataFor", ":providesDataFor", "prop-providesdatafor", "The cited entity presents data that are used in work described in the citing entity.", [4759], 0, [], []], "4791": [":providesExcerptFor", ":providesExcerptFor", "prop-providesexcerptfor", "The cited entity contains information, usually of a textual nature, that is excerpted by (used as an excerpt within) the citing entity.", [4759], 0, [], []], "4792": [":providesMethodFor", ":providesMethodFor", "prop-providesmethodfor", "The cited entity details a method that is used in work described by the citing entity.", [4759], 0, [], []], "4793": [":providesQuotationFor", ":providesQuotationFor", "prop-providesquotationfor", "The cited entity contains information, usually of a textual nature, that is quoted by (used as a quotation within) the citing entity.", [4759], 0, [], []], "4794": [":qualifies", ":qualifies", "prop-qualifies", "The citing entity qualifies or places conditions or restrictions upon statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4795": [":refutes", ":refutes", "prop-refutes", "The citing entity refutes statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4796": [":repliesTo", ":repliesTo", "prop-repliesto", "The citing entity replies to statements, ideas or criticisms presented in the cited entity.", [4719], 0, [], []], "4797": [":retracts", ":retracts", "prop-retracts", "The citing entity constitutes a formal retraction of the cited entity.", [4719], 0, [], []], "4798": [":reviews", ":reviews", "prop-reviews", "The citing entity reviews statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4799": [":ridicules", ":ridicules", "prop-ridicules", "The citing entity ridicules the cited entity or aspects of its contents.", [4719], 0, [], []], "4800": [":sharesAuthorInstitutionWith", ":sharesAuthorInstitutionWith", "prop-sharesauthorinstitutionwith", "Each entity has at least one author that shares a common institutional affiliation with an author of the other entity.", [], 0, [], []], "4801": [":sharesAuthorsWith", ":sharesAuthorsWith", "prop-sharesauthorswith", "Each entity has at least one author in common with the other entity.", [4810], 0, [], []], "4802": [":sharesFundingAgencyWith", ":sharesFundingAgencyWith", "prop-sharesfundingagencywith", "The two entities result from activities that have been funded by the same funding agency.", [], 0, [], []], "4803": [":speculatesOn", ":speculatesOn", "prop-speculateson", "The citing entity speculates on something within or related to the cited entity, without firm evidence.", [4719], 0, [], []], "4804": [":supports", ":supports", "prop-supports", "The citing entity provides intellectual or factual support for statements, ideas or conclusions presented in the cited entity.", [4719], 0, [], []], "4805": [":updates", ":updates", "prop-updates", "The citing entity updates statements, ideas, hypotheses or understanding presented in the cited entity.", [4719], 0, [], []], "4806": [":usesConclusionsFrom", ":usesConclusionsFrom", "prop-usesconclusionsfrom", "The citing entity describes work that uses conclusions presented in the cited entity.", [4719], 0, [], []], "4807": [":usesDataFrom", ":usesDataFrom", "prop-usesdatafrom", "The citing entity describes work that uses data presented in the cited entity.", [4719], 0, [], []], "4808": [":usesMethodIn", ":usesMethodIn", "prop-usesmethodin", "The citing entity describes work that uses a method detailed in the cited entity.", [4719], 0, [], []], "4708": ["dc:contributor", "dc:contributor", "prop-dccontributor", "", [], 0, [], []], "4709": ["dc:creator", "dc:creator", "prop-dccreator", "", [], 0, [], []], "4710": ["dc:date", "dc:date", "prop-dcdate", "", [], 0, [], []], "4711": ["dc:description", "dc:description", "prop-dcdescription", "", [], 0, [], []], "4712": ["dc:rights", "dc:rights", "prop-dcrights", "", [], 0, [], []], "4713": ["dc:title", "dc:title", "prop-dctitle", "", [], 0, [], []], "4809": ["discourse-relationships:refersTo", "discourse-relationships:refersTo", "prop-discourse-relationshipsrefersto", "", [], 1, [], []], "4716": ["owl:priorVersion", "owl:priorVersion", "prop-owlpriorversion", "", [], 0, [], []], "4810": ["owl:topObjectProperty", "owl:topObjectProperty", "prop-owltopobjectproperty", "", [], 1, [], []], "4717": ["owl:versionInfo", "owl:versionInfo", "prop-owlversioninfo", "", [], 0, [], []], "4714": ["rdfs:comment", "rdfs:comment", "prop-rdfscomment", "", [], 0, [], []], "4715": ["rdfs:label", "rdfs:label", "prop-rdfslabel", "", [], 0, [], []]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -927,131 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    0
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                ":CitationAct"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [500],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

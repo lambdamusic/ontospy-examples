@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,218 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (16)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (16)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1770"><a  href="class-foafagent.html">foaf:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1771"><a  href="class-foafdocument.html">foaf:Document</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1772"><a  href="class-foafgroup.html">foaf:Group</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1773"><a  href="class-foafimage.html">foaf:Image</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1774"><a  href="class-foaflabelproperty.html">foaf:LabelProperty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1775"><a  href="class-foafonlineaccount.html">foaf:OnlineAccount</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1776"><a  href="class-foafonlinechataccount.html">foaf:OnlineChatAccount</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1777"><a  href="class-foafonlineecommerceaccount.html">foaf:OnlineEcommerceAccount</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1778"><a  href="class-foafonlinegamingaccount.html">foaf:OnlineGamingAccount</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1779"><a  href="class-foaforganization.html">foaf:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1780"><a  href="class-foafperson.html">foaf:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1781"><a  href="class-foafpersonalprofiledocument.html">foaf:PersonalProfileDocument</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1782"><a  href="class-foafproject.html">foaf:Project</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1767"><a  href="class-httpwwww3org200010swappimcontactperson.html">http://www.w3.org/2000/10/swap/pim/contact#Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1768"><a  href="class-httpwwww3org200301geowgs84_posspatialthing.html">http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1769"><a  href="class-skosconcept.html">skos:Concept</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (68)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1845"><a   href="prop-dcdate.html">dc:date</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1846"><a   href="prop-dcdescription.html">dc:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1847"><a   href="prop-dctitle.html">dc:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1783"><a   href="prop-foafaccount.html">foaf:account</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1784"><a   href="prop-foafaccountname.html">foaf:accountName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1785"><a   href="prop-foafaccountservicehomepage.html">foaf:accountServiceHomepage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1786"><a   href="prop-foafage.html">foaf:age</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1787"><a   href="prop-foafaimchatid.html">foaf:aimChatID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1788"><a   href="prop-foafbased_near.html">foaf:based_near</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1789"><a   href="prop-foafbirthday.html">foaf:birthday</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1790"><a   href="prop-foafcurrentproject.html">foaf:currentProject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1791"><a   href="prop-foafdepiction.html">foaf:depiction</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1792"><a   href="prop-foafdepicts.html">foaf:depicts</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1793"><a   href="prop-foafdnachecksum.html">foaf:dnaChecksum</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1794"><a   href="prop-foaffamilyname.html">foaf:familyName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1795"><a   href="prop-foaffamily_name.html">foaf:family_name</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1796"><a   href="prop-foaffirstname.html">foaf:firstName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1797"><a   href="prop-foaffocus.html">foaf:focus</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1798"><a   href="prop-foaffundedby.html">foaf:fundedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1799"><a   href="prop-foafgeekcode.html">foaf:geekcode</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1800"><a   href="prop-foafgender.html">foaf:gender</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1801"><a   href="prop-foafgivenname.html">foaf:givenName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1802"><a   href="prop-foafgivenname-2.html">foaf:givenname</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1803"><a   href="prop-foafholdsaccount.html">foaf:holdsAccount</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1804"><a   href="prop-foafhomepage.html">foaf:homepage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1805"><a   href="prop-foaficqchatid.html">foaf:icqChatID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1806"><a   href="prop-foafimg.html">foaf:img</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1807"><a   href="prop-foafinterest.html">foaf:interest</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1808"><a   href="prop-foafisprimarytopicof.html">foaf:isPrimaryTopicOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1809"><a   href="prop-foafjabberid.html">foaf:jabberID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1810"><a   href="prop-foafknows.html">foaf:knows</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1811"><a   href="prop-foaflastname.html">foaf:lastName</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1812"><a   href="prop-foaflogo.html">foaf:logo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1813"><a   href="prop-foafmade.html">foaf:made</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1814"><a   href="prop-foafmaker.html">foaf:maker</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1815"><a   href="prop-foafmbox.html">foaf:mbox</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1816"><a   href="prop-foafmbox_sha1sum.html">foaf:mbox_sha1sum</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1817"><a   href="prop-foafmember.html">foaf:member</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1818"><a   href="prop-foafmembershipclass.html">foaf:membershipClass</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1819"><a   href="prop-foafmsnchatid.html">foaf:msnChatID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1820"><a   href="prop-foafmyersbriggs.html">foaf:myersBriggs</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1821"><a   href="prop-foafname.html">foaf:name</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1822"><a   href="prop-foafnick.html">foaf:nick</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1823"><a   href="prop-foafopenid.html">foaf:openid</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1824"><a   href="prop-foafpage.html">foaf:page</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1825"><a   href="prop-foafpastproject.html">foaf:pastProject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1826"><a   href="prop-foafphone.html">foaf:phone</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1827"><a   href="prop-foafplan.html">foaf:plan</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1828"><a   href="prop-foafprimarytopic.html">foaf:primaryTopic</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1829"><a   href="prop-foafpublications.html">foaf:publications</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1830"><a   href="prop-foafschoolhomepage.html">foaf:schoolHomepage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1831"><a   href="prop-foafsha1.html">foaf:sha1</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1832"><a   href="prop-foafskypeid.html">foaf:skypeID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1833"><a   href="prop-foafstatus.html">foaf:status</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1834"><a   href="prop-foafsurname.html">foaf:surname</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1835"><a   href="prop-foaftheme.html">foaf:theme</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1836"><a   href="prop-foafthumbnail.html">foaf:thumbnail</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1837"><a   href="prop-foaftipjar.html">foaf:tipjar</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1838"><a   href="prop-foaftitle.html">foaf:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1839"><a   href="prop-foaftopic.html">foaf:topic</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1840"><a   href="prop-foaftopic_interest.html">foaf:topic_interest</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1841"><a   href="prop-foafweblog.html">foaf:weblog</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1842"><a   href="prop-foafworkinfohomepage.html">foaf:workInfoHomepage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1843"><a   href="prop-foafworkplacehomepage.html">foaf:workplaceHomepage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1844"><a   href="prop-foafyahoochatid.html">foaf:yahooChatID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1848"><a   href="prop-vsterm_status.html">vs:term_status</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1849"><a   href="prop-wotassurance.html">wot:assurance</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1850"><a   href="prop-wotsrc_assurance.html">wot:src_assurance</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (68)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -556,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 630</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">630</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -693,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:26 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:30 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -746,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "foaf:Agent", "name": "foaf:Agent", "objid": 5994, "size": 8, "realsize": 3}, {"qname": "foaf:Agent", "name": "foaf:Agent", "objid": 5994, "children": [{"qname": "foaf:Group", "name": "foaf:Group", "objid": 5996, "size": 1, "realsize": 0}, {"qname": "foaf:Organization", "name": "foaf:Organization", "objid": 6003, "size": 1, "realsize": 0}, {"qname": "foaf:Person", "name": "foaf:Person", "objid": 6004, "size": 1, "realsize": 0}]}, {"qname": "foaf:Document", "name": "foaf:Document", "objid": 5995, "size": 7, "realsize": 2}, {"qname": "foaf:Document", "name": "foaf:Document", "objid": 5995, "children": [{"qname": "foaf:Image", "name": "foaf:Image", "objid": 5997, "size": 1, "realsize": 0}, {"qname": "foaf:PersonalProfileDocument", "name": "foaf:PersonalProfileDocument", "objid": 6005, "size": 1, "realsize": 0}]}, {"qname": "foaf:LabelProperty", "name": "foaf:LabelProperty", "objid": 5998, "size": 1, "realsize": 0}, {"qname": "foaf:OnlineAccount", "name": "foaf:OnlineAccount", "objid": 5999, "size": 8, "realsize": 3}, {"qname": "foaf:OnlineAccount", "name": "foaf:OnlineAccount", "objid": 5999, "children": [{"qname": "foaf:OnlineChatAccount", "name": "foaf:OnlineChatAccount", "objid": 6000, "size": 1, "realsize": 0}, {"qname": "foaf:OnlineEcommerceAccount", "name": "foaf:OnlineEcommerceAccount", "objid": 6001, "size": 1, "realsize": 0}, {"qname": "foaf:OnlineGamingAccount", "name": "foaf:OnlineGamingAccount", "objid": 6002, "size": 1, "realsize": 0}]}, {"qname": "foaf:Project", "name": "foaf:Project", "objid": 6006, "size": 1, "realsize": 0}, {"qname": "http://www.w3.org/2000/10/swap/pim/contact#Person", "name": "http://www.w3.org/2000/10/swap/pim/contact#Person", "objid": 5991, "size": 6, "realsize": 1}, {"qname": "http://www.w3.org/2000/10/swap/pim/contact#Person", "name": "http://www.w3.org/2000/10/swap/pim/contact#Person", "objid": 5991, "children": []}, {"qname": "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", "name": "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", "objid": 5992, "size": 6, "realsize": 1}, {"qname": "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", "name": "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", "objid": 5992, "children": []}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 5993, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "foaf:Agent", "name": "foaf:Agent", "objid": 5994, "size": 8, "realsize": 3, "children": [{"qname": "foaf:Group", "name": "foaf:Group", "objid": 5996, "size": 1, "realsize": 0}, {"qname": "foaf:Organization", "name": "foaf:Organization", "objid": 6003, "size": 1, "realsize": 0}, {"qname": "foaf:Person", "name": "foaf:Person", "objid": 6004, "size": 1, "realsize": 0}]}, {"qname": "foaf:Document", "name": "foaf:Document", "objid": 5995, "size": 7, "realsize": 2, "children": [{"qname": "foaf:Image", "name": "foaf:Image", "objid": 5997, "size": 1, "realsize": 0}, {"qname": "foaf:PersonalProfileDocument", "name": "foaf:PersonalProfileDocument", "objid": 6005, "size": 1, "realsize": 0}]}, {"qname": "foaf:LabelProperty", "name": "foaf:LabelProperty", "objid": 5998, "size": 1, "realsize": 0}, {"qname": "foaf:OnlineAccount", "name": "foaf:OnlineAccount", "objid": 5999, "size": 8, "realsize": 3, "children": [{"qname": "foaf:OnlineChatAccount", "name": "foaf:OnlineChatAccount", "objid": 6000, "size": 1, "realsize": 0}, {"qname": "foaf:OnlineEcommerceAccount", "name": "foaf:OnlineEcommerceAccount", "objid": 6001, "size": 1, "realsize": 0}, {"qname": "foaf:OnlineGamingAccount", "name": "foaf:OnlineGamingAccount", "objid": 6002, "size": 1, "realsize": 0}]}, {"qname": "foaf:Project", "name": "foaf:Project", "objid": 6006, "size": 1, "realsize": 0}, {"qname": "http://www.w3.org/2000/10/swap/pim/contact#Person", "name": "http://www.w3.org/2000/10/swap/pim/contact#Person", "objid": 5991, "size": 6, "realsize": 1, "children": [{"qname": "foaf:Person", "name": "foaf:Person", "objid": 6004, "size": 1, "realsize": 0}]}, {"qname": "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", "name": "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", "objid": 5992, "size": 6, "realsize": 1, "children": [{"qname": "foaf:Person", "name": "foaf:Person", "objid": 6004, "size": 1, "realsize": 0}]}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 5993, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 19}, "properties": {"bubble": {"children": [{"qname": "dc:date", "name": "dc:date", "objid": 6069, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 6070, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 6071, "size": 1, "realsize": 0}, {"qname": "foaf:account", "name": "foaf:account", "objid": 6007, "size": 1, "realsize": 0}, {"qname": "foaf:accountName", "name": "foaf:accountName", "objid": 6008, "size": 1, "realsize": 0}, {"qname": "foaf:accountServiceHomepage", "name": "foaf:accountServiceHomepage", "objid": 6009, "size": 1, "realsize": 0}, {"qname": "foaf:age", "name": "foaf:age", "objid": 6010, "size": 1, "realsize": 0}, {"qname": "foaf:based_near", "name": "foaf:based_near", "objid": 6012, "size": 1, "realsize": 0}, {"qname": "foaf:birthday", "name": "foaf:birthday", "objid": 6013, "size": 1, "realsize": 0}, {"qname": "foaf:currentProject", "name": "foaf:currentProject", "objid": 6014, "size": 1, "realsize": 0}, {"qname": "foaf:depiction", "name": "foaf:depiction", "objid": 6015, "size": 6, "realsize": 1}, {"qname": "foaf:depiction", "name": "foaf:depiction", "objid": 6015, "children": [{"qname": "foaf:img", "name": "foaf:img", "objid": 6030, "size": 1, "realsize": 0}]}, {"qname": "foaf:depicts", "name": "foaf:depicts", "objid": 6016, "size": 1, "realsize": 0}, {"qname": "foaf:dnaChecksum", "name": "foaf:dnaChecksum", "objid": 6017, "size": 1, "realsize": 0}, {"qname": "foaf:familyName", "name": "foaf:familyName", "objid": 6018, "size": 1, "realsize": 0}, {"qname": "foaf:family_name", "name": "foaf:family_name", "objid": 6019, "size": 1, "realsize": 0}, {"qname": "foaf:firstName", "name": "foaf:firstName", "objid": 6020, "size": 1, "realsize": 0}, {"qname": "foaf:focus", "name": "foaf:focus", "objid": 6021, "size": 1, "realsize": 0}, {"qname": "foaf:fundedBy", "name": "foaf:fundedBy", "objid": 6022, "size": 1, "realsize": 0}, {"qname": "foaf:geekcode", "name": "foaf:geekcode", "objid": 6023, "size": 1, "realsize": 0}, {"qname": "foaf:gender", "name": "foaf:gender", "objid": 6024, "size": 1, "realsize": 0}, {"qname": "foaf:givenName", "name": "foaf:givenName", "objid": 6025, "size": 1, "realsize": 0}, {"qname": "foaf:givenname", "name": "foaf:givenname", "objid": 6026, "size": 1, "realsize": 0}, {"qname": "foaf:holdsAccount", "name": "foaf:holdsAccount", "objid": 6027, "size": 1, "realsize": 0}, {"qname": "foaf:interest", "name": "foaf:interest", "objid": 6031, "size": 1, "realsize": 0}, {"qname": "foaf:jabberID", "name": "foaf:jabberID", "objid": 6033, "size": 1, "realsize": 0}, {"qname": "foaf:knows", "name": "foaf:knows", "objid": 6034, "size": 1, "realsize": 0}, {"qname": "foaf:lastName", "name": "foaf:lastName", "objid": 6035, "size": 1, "realsize": 0}, {"qname": "foaf:logo", "name": "foaf:logo", "objid": 6036, "size": 1, "realsize": 0}, {"qname": "foaf:made", "name": "foaf:made", "objid": 6037, "size": 1, "realsize": 0}, {"qname": "foaf:maker", "name": "foaf:maker", "objid": 6038, "size": 1, "realsize": 0}, {"qname": "foaf:mbox", "name": "foaf:mbox", "objid": 6039, "size": 1, "realsize": 0}, {"qname": "foaf:mbox_sha1sum", "name": "foaf:mbox_sha1sum", "objid": 6040, "size": 1, "realsize": 0}, {"qname": "foaf:member", "name": "foaf:member", "objid": 6041, "size": 1, "realsize": 0}, {"qname": "foaf:membershipClass", "name": "foaf:membershipClass", "objid": 6042, "size": 1, "realsize": 0}, {"qname": "foaf:myersBriggs", "name": "foaf:myersBriggs", "objid": 6044, "size": 1, "realsize": 0}, {"qname": "foaf:name", "name": "foaf:name", "objid": 6045, "size": 1, "realsize": 0}, {"qname": "foaf:nick", "name": "foaf:nick", "objid": 6046, "size": 10, "realsize": 5}, {"qname": "foaf:nick", "name": "foaf:nick", "objid": 6046, "children": [{"qname": "foaf:aimChatID", "name": "foaf:aimChatID", "objid": 6011, "size": 1, "realsize": 0}, {"qname": "foaf:icqChatID", "name": "foaf:icqChatID", "objid": 6029, "size": 1, "realsize": 0}, {"qname": "foaf:msnChatID", "name": "foaf:msnChatID", "objid": 6043, "size": 1, "realsize": 0}, {"qname": "foaf:skypeID", "name": "foaf:skypeID", "objid": 6056, "size": 1, "realsize": 0}, {"qname": "foaf:yahooChatID", "name": "foaf:yahooChatID", "objid": 6068, "size": 1, "realsize": 0}]}, {"qname": "foaf:page", "name": "foaf:page", "objid": 6048, "size": 9, "realsize": 4}, {"qname": "foaf:page", "name": "foaf:page", "objid": 6048, "children": [{"qname": "foaf:homepage", "name": "foaf:homepage", "objid": 6028, "size": 1, "realsize": 0}, {"qname": "foaf:isPrimaryTopicOf", "name": "foaf:isPrimaryTopicOf", "objid": 6032, "size": 7, "realsize": 2}, {"qname": "foaf:isPrimaryTopicOf", "name": "foaf:isPrimaryTopicOf", "objid": 6032, "children": [{"qname": "foaf:openid", "name": "foaf:openid", "objid": 6047, "size": 1, "realsize": 0}]}, {"qname": "foaf:tipjar", "name": "foaf:tipjar", "objid": 6061, "size": 1, "realsize": 0}, {"qname": "foaf:weblog", "name": "foaf:weblog", "objid": 6065, "size": 1, "realsize": 0}]}, {"qname": "foaf:pastProject", "name": "foaf:pastProject", "objid": 6049, "size": 1, "realsize": 0}, {"qname": "foaf:phone", "name": "foaf:phone", "objid": 6050, "size": 1, "realsize": 0}, {"qname": "foaf:plan", "name": "foaf:plan", "objid": 6051, "size": 1, "realsize": 0}, {"qname": "foaf:primaryTopic", "name": "foaf:primaryTopic", "objid": 6052, "size": 1, "realsize": 0}, {"qname": "foaf:publications", "name": "foaf:publications", "objid": 6053, "size": 1, "realsize": 0}, {"qname": "foaf:schoolHomepage", "name": "foaf:schoolHomepage", "objid": 6054, "size": 1, "realsize": 0}, {"qname": "foaf:sha1", "name": "foaf:sha1", "objid": 6055, "size": 1, "realsize": 0}, {"qname": "foaf:status", "name": "foaf:status", "objid": 6057, "size": 1, "realsize": 0}, {"qname": "foaf:surname", "name": "foaf:surname", "objid": 6058, "size": 1, "realsize": 0}, {"qname": "foaf:theme", "name": "foaf:theme", "objid": 6059, "size": 1, "realsize": 0}, {"qname": "foaf:thumbnail", "name": "foaf:thumbnail", "objid": 6060, "size": 1, "realsize": 0}, {"qname": "foaf:title", "name": "foaf:title", "objid": 6062, "size": 1, "realsize": 0}, {"qname": "foaf:topic", "name": "foaf:topic", "objid": 6063, "size": 1, "realsize": 0}, {"qname": "foaf:topic_interest", "name": "foaf:topic_interest", "objid": 6064, "size": 1, "realsize": 0}, {"qname": "foaf:workInfoHomepage", "name": "foaf:workInfoHomepage", "objid": 6066, "size": 1, "realsize": 0}, {"qname": "foaf:workplaceHomepage", "name": "foaf:workplaceHomepage", "objid": 6067, "size": 1, "realsize": 0}, {"qname": "vs:term_status", "name": "vs:term_status", "objid": 6072, "size": 1, "realsize": 0}, {"qname": "wot:assurance", "name": "wot:assurance", "objid": 6073, "size": 1, "realsize": 0}, {"qname": "wot:src_assurance", "name": "wot:src_assurance", "objid": 6074, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "dc:date", "name": "dc:date", "objid": 6069, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 6070, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 6071, "size": 1, "realsize": 0}, {"qname": "foaf:account", "name": "foaf:account", "objid": 6007, "size": 1, "realsize": 0}, {"qname": "foaf:accountName", "name": "foaf:accountName", "objid": 6008, "size": 1, "realsize": 0}, {"qname": "foaf:accountServiceHomepage", "name": "foaf:accountServiceHomepage", "objid": 6009, "size": 1, "realsize": 0}, {"qname": "foaf:age", "name": "foaf:age", "objid": 6010, "size": 1, "realsize": 0}, {"qname": "foaf:based_near", "name": "foaf:based_near", "objid": 6012, "size": 1, "realsize": 0}, {"qname": "foaf:birthday", "name": "foaf:birthday", "objid": 6013, "size": 1, "realsize": 0}, {"qname": "foaf:currentProject", "name": "foaf:currentProject", "objid": 6014, "size": 1, "realsize": 0}, {"qname": "foaf:depiction", "name": "foaf:depiction", "objid": 6015, "size": 6, "realsize": 1, "children": [{"qname": "foaf:img", "name": "foaf:img", "objid": 6030, "size": 1, "realsize": 0}]}, {"qname": "foaf:depicts", "name": "foaf:depicts", "objid": 6016, "size": 1, "realsize": 0}, {"qname": "foaf:dnaChecksum", "name": "foaf:dnaChecksum", "objid": 6017, "size": 1, "realsize": 0}, {"qname": "foaf:familyName", "name": "foaf:familyName", "objid": 6018, "size": 1, "realsize": 0}, {"qname": "foaf:family_name", "name": "foaf:family_name", "objid": 6019, "size": 1, "realsize": 0}, {"qname": "foaf:firstName", "name": "foaf:firstName", "objid": 6020, "size": 1, "realsize": 0}, {"qname": "foaf:focus", "name": "foaf:focus", "objid": 6021, "size": 1, "realsize": 0}, {"qname": "foaf:fundedBy", "name": "foaf:fundedBy", "objid": 6022, "size": 1, "realsize": 0}, {"qname": "foaf:geekcode", "name": "foaf:geekcode", "objid": 6023, "size": 1, "realsize": 0}, {"qname": "foaf:gender", "name": "foaf:gender", "objid": 6024, "size": 1, "realsize": 0}, {"qname": "foaf:givenName", "name": "foaf:givenName", "objid": 6025, "size": 1, "realsize": 0}, {"qname": "foaf:givenname", "name": "foaf:givenname", "objid": 6026, "size": 1, "realsize": 0}, {"qname": "foaf:holdsAccount", "name": "foaf:holdsAccount", "objid": 6027, "size": 1, "realsize": 0}, {"qname": "foaf:interest", "name": "foaf:interest", "objid": 6031, "size": 1, "realsize": 0}, {"qname": "foaf:jabberID", "name": "foaf:jabberID", "objid": 6033, "size": 1, "realsize": 0}, {"qname": "foaf:knows", "name": "foaf:knows", "objid": 6034, "size": 1, "realsize": 0}, {"qname": "foaf:lastName", "name": "foaf:lastName", "objid": 6035, "size": 1, "realsize": 0}, {"qname": "foaf:logo", "name": "foaf:logo", "objid": 6036, "size": 1, "realsize": 0}, {"qname": "foaf:made", "name": "foaf:made", "objid": 6037, "size": 1, "realsize": 0}, {"qname": "foaf:maker", "name": "foaf:maker", "objid": 6038, "size": 1, "realsize": 0}, {"qname": "foaf:mbox", "name": "foaf:mbox", "objid": 6039, "size": 1, "realsize": 0}, {"qname": "foaf:mbox_sha1sum", "name": "foaf:mbox_sha1sum", "objid": 6040, "size": 1, "realsize": 0}, {"qname": "foaf:member", "name": "foaf:member", "objid": 6041, "size": 1, "realsize": 0}, {"qname": "foaf:membershipClass", "name": "foaf:membershipClass", "objid": 6042, "size": 1, "realsize": 0}, {"qname": "foaf:myersBriggs", "name": "foaf:myersBriggs", "objid": 6044, "size": 1, "realsize": 0}, {"qname": "foaf:name", "name": "foaf:name", "objid": 6045, "size": 1, "realsize": 0}, {"qname": "foaf:nick", "name": "foaf:nick", "objid": 6046, "size": 10, "realsize": 5, "children": [{"qname": "foaf:aimChatID", "name": "foaf:aimChatID", "objid": 6011, "size": 1, "realsize": 0}, {"qname": "foaf:icqChatID", "name": "foaf:icqChatID", "objid": 6029, "size": 1, "realsize": 0}, {"qname": "foaf:msnChatID", "name": "foaf:msnChatID", "objid": 6043, "size": 1, "realsize": 0}, {"qname": "foaf:skypeID", "name": "foaf:skypeID", "objid": 6056, "size": 1, "realsize": 0}, {"qname": "foaf:yahooChatID", "name": "foaf:yahooChatID", "objid": 6068, "size": 1, "realsize": 0}]}, {"qname": "foaf:page", "name": "foaf:page", "objid": 6048, "size": 9, "realsize": 4, "children": [{"qname": "foaf:homepage", "name": "foaf:homepage", "objid": 6028, "size": 1, "realsize": 0}, {"qname": "foaf:isPrimaryTopicOf", "name": "foaf:isPrimaryTopicOf", "objid": 6032, "size": 7, "realsize": 2, "children": [{"qname": "foaf:homepage", "name": "foaf:homepage", "objid": 6028, "size": 1, "realsize": 0}, {"qname": "foaf:openid", "name": "foaf:openid", "objid": 6047, "size": 1, "realsize": 0}]}, {"qname": "foaf:tipjar", "name": "foaf:tipjar", "objid": 6061, "size": 1, "realsize": 0}, {"qname": "foaf:weblog", "name": "foaf:weblog", "objid": 6065, "size": 1, "realsize": 0}]}, {"qname": "foaf:pastProject", "name": "foaf:pastProject", "objid": 6049, "size": 1, "realsize": 0}, {"qname": "foaf:phone", "name": "foaf:phone", "objid": 6050, "size": 1, "realsize": 0}, {"qname": "foaf:plan", "name": "foaf:plan", "objid": 6051, "size": 1, "realsize": 0}, {"qname": "foaf:primaryTopic", "name": "foaf:primaryTopic", "objid": 6052, "size": 1, "realsize": 0}, {"qname": "foaf:publications", "name": "foaf:publications", "objid": 6053, "size": 1, "realsize": 0}, {"qname": "foaf:schoolHomepage", "name": "foaf:schoolHomepage", "objid": 6054, "size": 1, "realsize": 0}, {"qname": "foaf:sha1", "name": "foaf:sha1", "objid": 6055, "size": 1, "realsize": 0}, {"qname": "foaf:status", "name": "foaf:status", "objid": 6057, "size": 1, "realsize": 0}, {"qname": "foaf:surname", "name": "foaf:surname", "objid": 6058, "size": 1, "realsize": 0}, {"qname": "foaf:theme", "name": "foaf:theme", "objid": 6059, "size": 1, "realsize": 0}, {"qname": "foaf:thumbnail", "name": "foaf:thumbnail", "objid": 6060, "size": 1, "realsize": 0}, {"qname": "foaf:title", "name": "foaf:title", "objid": 6062, "size": 1, "realsize": 0}, {"qname": "foaf:topic", "name": "foaf:topic", "objid": 6063, "size": 1, "realsize": 0}, {"qname": "foaf:topic_interest", "name": "foaf:topic_interest", "objid": 6064, "size": 1, "realsize": 0}, {"qname": "foaf:workInfoHomepage", "name": "foaf:workInfoHomepage", "objid": 6066, "size": 1, "realsize": 0}, {"qname": "foaf:workplaceHomepage", "name": "foaf:workplaceHomepage", "objid": 6067, "size": 1, "realsize": 0}, {"qname": "vs:term_status", "name": "vs:term_status", "objid": 6072, "size": 1, "realsize": 0}, {"qname": "wot:assurance", "name": "wot:assurance", "objid": 6073, "size": 1, "realsize": 0}, {"qname": "wot:src_assurance", "name": "wot:src_assurance", "objid": 6074, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 70}};
+    var info = {"classes": {"5994": ["foaf:Agent", "foaf:Agent", "class-foafagent", "An agent (eg. person, group, software or physical artifact).", [], 3], "5995": ["foaf:Document", "foaf:Document", "class-foafdocument", "A document.", [], 2], "5996": ["foaf:Group", "foaf:Group", "class-foafgroup", "A class of Agents.", [5994], 0], "5997": ["foaf:Image", "foaf:Image", "class-foafimage", "An image.", [5995], 0], "5998": ["foaf:LabelProperty", "foaf:LabelProperty", "class-foaflabelproperty", "A foaf:LabelProperty is any RDF property with texual values that serve as labels.", [], 0], "5999": ["foaf:OnlineAccount", "foaf:OnlineAccount", "class-foafonlineaccount", "An online account.", [], 3], "6000": ["foaf:OnlineChatAccount", "foaf:OnlineChatAccount", "class-foafonlinechataccount", "An online chat account.", [5999], 0], "6001": ["foaf:OnlineEcommerceAccount", "foaf:OnlineEcommerceAccount", "class-foafonlineecommerceaccount", "An online e-commerce account.", [5999], 0], "6002": ["foaf:OnlineGamingAccount", "foaf:OnlineGamingAccount", "class-foafonlinegamingaccount", "An online gaming account.", [5999], 0], "6003": ["foaf:Organization", "foaf:Organization", "class-foaforganization", "An organization.", [5994], 0], "6004": ["foaf:Person", "foaf:Person", "class-foafperson", "A person.", [5991, 5992, 5994], 0], "6005": ["foaf:PersonalProfileDocument", "foaf:PersonalProfileDocument", "class-foafpersonalprofiledocument", "A personal profile RDF document.", [5995], 0], "6006": ["foaf:Project", "foaf:Project", "class-foafproject", "A project (a collective endeavour of some kind).", [], 0], "5991": ["http://www.w3.org/2000/10/swap/pim/contact#Person", "http://www.w3.org/2000/10/swap/pim/contact#Person", "class-httpwwww3org200010swappimcontactperson", "", [], 1], "5992": ["http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", "class-httpwwww3org200301geowgs84_posspatialthing", "", [], 1], "5993": ["skos:Concept", "skos:Concept", "class-skosconcept", "", [], 0]}, "properties": {"6069": ["dc:date", "dc:date", "prop-dcdate", "", [], 0, [], []], "6070": ["dc:description", "dc:description", "prop-dcdescription", "", [], 0, [], []], "6071": ["dc:title", "dc:title", "prop-dctitle", "", [], 0, [], []], "6007": ["foaf:account", "foaf:account", "prop-foafaccount", "Indicates an account held by this agent.", [], 0, [[5994, "foaf:Agent"]], [[5999, "foaf:OnlineAccount"]]], "6008": ["foaf:accountName", "foaf:accountName", "prop-foafaccountname", "Indicates the name (identifier) associated with this online account.", [], 0, [[5999, "foaf:OnlineAccount"]], [[6075, "rdfs:Literal"]]], "6009": ["foaf:accountServiceHomepage", "foaf:accountServiceHomepage", "prop-foafaccountservicehomepage", "Indicates a homepage of the service provide for this online account.", [], 0, [[5999, "foaf:OnlineAccount"]], [[5995, "foaf:Document"]]], "6010": ["foaf:age", "foaf:age", "prop-foafage", "The age in years of some agent.", [], 0, [[5994, "foaf:Agent"]], [[6076, "rdfs:Literal"]]], "6011": ["foaf:aimChatID", "foaf:aimChatID", "prop-foafaimchatid", "An AIM chat ID", [6046], 0, [[5994, "foaf:Agent"]], [[6077, "rdfs:Literal"]]], "6012": ["foaf:based_near", "foaf:based_near", "prop-foafbased_near", "A location that something is based near, for some broadly human notion of near.", [], 0, [[5992, "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing"]], [[5992, "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing"]]], "6013": ["foaf:birthday", "foaf:birthday", "prop-foafbirthday", "The birthday of this Agent, represented in mm-dd string form, eg. '12-31'.", [], 0, [[5994, "foaf:Agent"]], [[6078, "rdfs:Literal"]]], "6014": ["foaf:currentProject", "foaf:currentProject", "prop-foafcurrentproject", "A current project this person works on.", [], 0, [[6004, "foaf:Person"]], [[6079, "owl:Thing"]]], "6015": ["foaf:depiction", "foaf:depiction", "prop-foafdepiction", "A depiction of some thing.", [], 1, [[6080, "owl:Thing"]], [[5997, "foaf:Image"]]], "6016": ["foaf:depicts", "foaf:depicts", "prop-foafdepicts", "A thing depicted in this representation.", [], 0, [[5997, "foaf:Image"]], [[6081, "owl:Thing"]]], "6017": ["foaf:dnaChecksum", "foaf:dnaChecksum", "prop-foafdnachecksum", "A checksum for the DNA of some thing. Joke.", [], 0, [], [[6082, "rdfs:Literal"]]], "6018": ["foaf:familyName", "foaf:familyName", "prop-foaffamilyname", "The family name of some person.", [], 0, [[6004, "foaf:Person"]], [[6083, "rdfs:Literal"]]], "6019": ["foaf:family_name", "foaf:family_name", "prop-foaffamily_name", "The family name of some person.", [], 0, [[6004, "foaf:Person"]], [[6084, "rdfs:Literal"]]], "6020": ["foaf:firstName", "foaf:firstName", "prop-foaffirstname", "The first name of a person.", [], 0, [[6004, "foaf:Person"]], [[6085, "rdfs:Literal"]]], "6021": ["foaf:focus", "foaf:focus", "prop-foaffocus", "The underlying or 'focal' entity associated with some SKOS-described concept.", [], 0, [[5993, "skos:Concept"]], [[6086, "owl:Thing"]]], "6022": ["foaf:fundedBy", "foaf:fundedBy", "prop-foaffundedby", "An organization funding a project or person.", [], 0, [[6087, "owl:Thing"]], [[6088, "owl:Thing"]]], "6023": ["foaf:geekcode", "foaf:geekcode", "prop-foafgeekcode", "A textual geekcode for this person, see http://www.geekcode.com/geek.html", [], 0, [[6004, "foaf:Person"]], [[6089, "rdfs:Literal"]]], "6024": ["foaf:gender", "foaf:gender", "prop-foafgender", "The gender of this Agent (typically but not necessarily 'male' or 'female').", [], 0, [[5994, "foaf:Agent"]], [[6090, "rdfs:Literal"]]], "6025": ["foaf:givenName", "foaf:givenName", "prop-foafgivenname", "The given name of some person.", [], 0, [], []], "6026": ["foaf:givenname", "foaf:givenname", "prop-foafgivenname-2", "The given name of some person.", [], 0, [], []], "6027": ["foaf:holdsAccount", "foaf:holdsAccount", "prop-foafholdsaccount", "Indicates an account held by this agent.", [], 0, [[5994, "foaf:Agent"]], [[5999, "foaf:OnlineAccount"]]], "6028": ["foaf:homepage", "foaf:homepage", "prop-foafhomepage", "A homepage for some thing.", [6032, 6048], 0, [[6091, "owl:Thing"]], [[5995, "foaf:Document"]]], "6029": ["foaf:icqChatID", "foaf:icqChatID", "prop-foaficqchatid", "An ICQ chat ID", [6046], 0, [[5994, "foaf:Agent"]], [[6092, "rdfs:Literal"]]], "6030": ["foaf:img", "foaf:img", "prop-foafimg", "An image that can be used to represent some thing (ie. those depictions which are particularly representative of something, eg. one's photo on a homepage).", [6015], 0, [[6004, "foaf:Person"]], [[5997, "foaf:Image"]]], "6031": ["foaf:interest", "foaf:interest", "prop-foafinterest", "A page about a topic of interest to this person.", [], 0, [[5994, "foaf:Agent"]], [[5995, "foaf:Document"]]], "6032": ["foaf:isPrimaryTopicOf", "foaf:isPrimaryTopicOf", "prop-foafisprimarytopicof", "A document that this thing is the primary topic of.", [6048], 2, [[6093, "owl:Thing"]], [[5995, "foaf:Document"]]], "6033": ["foaf:jabberID", "foaf:jabberID", "prop-foafjabberid", "A jabber ID for something.", [], 0, [[5994, "foaf:Agent"]], [[6094, "rdfs:Literal"]]], "6034": ["foaf:knows", "foaf:knows", "prop-foafknows", "A person known by this person (indicating some level of reciprocated interaction between the parties).", [], 0, [[6004, "foaf:Person"]], [[6004, "foaf:Person"]]], "6035": ["foaf:lastName", "foaf:lastName", "prop-foaflastname", "The last name of a person.", [], 0, [[6004, "foaf:Person"]], [[6095, "rdfs:Literal"]]], "6036": ["foaf:logo", "foaf:logo", "prop-foaflogo", "A logo representing some thing.", [], 0, [[6096, "owl:Thing"]], [[6097, "owl:Thing"]]], "6037": ["foaf:made", "foaf:made", "prop-foafmade", "Something that was made by this agent.", [], 0, [[5994, "foaf:Agent"]], [[6098, "owl:Thing"]]], "6038": ["foaf:maker", "foaf:maker", "prop-foafmaker", "An agent that made this thing.", [], 0, [[6099, "owl:Thing"]], [[5994, "foaf:Agent"]]], "6039": ["foaf:mbox", "foaf:mbox", "prop-foafmbox", "A personal mailbox, ie. an Internet mailbox associated with exactly one owner, the first owner of this mailbox. This is a 'static inverse functional property', in that there is (across time and change) at most one individual that ever has any particular value for foaf:mbox.", [], 0, [[5994, "foaf:Agent"]], [[6100, "owl:Thing"]]], "6040": ["foaf:mbox_sha1sum", "foaf:mbox_sha1sum", "prop-foafmbox_sha1sum", "The sha1sum of the URI of an Internet mailbox associated with exactly one owner, the first owner of the mailbox.", [], 0, [[5994, "foaf:Agent"]], [[6101, "rdfs:Literal"]]], "6041": ["foaf:member", "foaf:member", "prop-foafmember", "Indicates a member of a Group", [], 0, [[5996, "foaf:Group"]], [[5994, "foaf:Agent"]]], "6042": ["foaf:membershipClass", "foaf:membershipClass", "prop-foafmembershipclass", "Indicates the class of individuals that are a member of a Group", [], 0, [], []], "6043": ["foaf:msnChatID", "foaf:msnChatID", "prop-foafmsnchatid", "An MSN chat ID", [6046], 0, [[5994, "foaf:Agent"]], [[6102, "rdfs:Literal"]]], "6044": ["foaf:myersBriggs", "foaf:myersBriggs", "prop-foafmyersbriggs", "A Myers Briggs (MBTI) personality classification.", [], 0, [[6004, "foaf:Person"]], [[6103, "rdfs:Literal"]]], "6045": ["foaf:name", "foaf:name", "prop-foafname", "A name for some thing.", [], 0, [[6104, "owl:Thing"]], [[6105, "rdfs:Literal"]]], "6046": ["foaf:nick", "foaf:nick", "prop-foafnick", "A short informal nickname characterising an agent (includes login identifiers, IRC and other chat nicknames).", [], 5, [], []], "6047": ["foaf:openid", "foaf:openid", "prop-foafopenid", "An OpenID for an Agent.", [6032], 0, [[5994, "foaf:Agent"]], [[5995, "foaf:Document"]]], "6048": ["foaf:page", "foaf:page", "prop-foafpage", "A page or document about this thing.", [], 4, [[6106, "owl:Thing"]], [[5995, "foaf:Document"]]], "6049": ["foaf:pastProject", "foaf:pastProject", "prop-foafpastproject", "A project this person has previously worked on.", [], 0, [[6004, "foaf:Person"]], [[6107, "owl:Thing"]]], "6050": ["foaf:phone", "foaf:phone", "prop-foafphone", "A phone, specified using fully qualified tel: URI scheme (refs: http://www.w3.org/Addressing/schemes.html#tel).", [], 0, [], []], "6051": ["foaf:plan", "foaf:plan", "prop-foafplan", "A .plan comment, in the tradition of finger and '.plan' files.", [], 0, [[6004, "foaf:Person"]], [[6108, "rdfs:Literal"]]], "6052": ["foaf:primaryTopic", "foaf:primaryTopic", "prop-foafprimarytopic", "The primary topic of some page or document.", [], 0, [[5995, "foaf:Document"]], [[6109, "owl:Thing"]]], "6053": ["foaf:publications", "foaf:publications", "prop-foafpublications", "A link to the publications of this person.", [], 0, [[6004, "foaf:Person"]], [[5995, "foaf:Document"]]], "6054": ["foaf:schoolHomepage", "foaf:schoolHomepage", "prop-foafschoolhomepage", "A homepage of a school attended by the person.", [], 0, [[6004, "foaf:Person"]], [[5995, "foaf:Document"]]], "6055": ["foaf:sha1", "foaf:sha1", "prop-foafsha1", "A sha1sum hash, in hex.", [], 0, [[5995, "foaf:Document"]], []], "6056": ["foaf:skypeID", "foaf:skypeID", "prop-foafskypeid", "A Skype ID", [6046], 0, [[5994, "foaf:Agent"]], [[6110, "rdfs:Literal"]]], "6057": ["foaf:status", "foaf:status", "prop-foafstatus", "A string expressing what the user is happy for the general public (normally) to know about their current activity.", [], 0, [[5994, "foaf:Agent"]], [[6111, "rdfs:Literal"]]], "6058": ["foaf:surname", "foaf:surname", "prop-foafsurname", "The surname of some person.", [], 0, [[6004, "foaf:Person"]], [[6112, "rdfs:Literal"]]], "6059": ["foaf:theme", "foaf:theme", "prop-foaftheme", "A theme.", [], 0, [[6113, "owl:Thing"]], [[6114, "owl:Thing"]]], "6060": ["foaf:thumbnail", "foaf:thumbnail", "prop-foafthumbnail", "A derived thumbnail image.", [], 0, [[5997, "foaf:Image"]], [[5997, "foaf:Image"]]], "6061": ["foaf:tipjar", "foaf:tipjar", "prop-foaftipjar", "A tipjar document for this agent, describing means for payment and reward.", [6048], 0, [[5994, "foaf:Agent"]], [[5995, "foaf:Document"]]], "6062": ["foaf:title", "foaf:title", "prop-foaftitle", "Title (Mr, Mrs, Ms, Dr. etc)", [], 0, [], []], "6063": ["foaf:topic", "foaf:topic", "prop-foaftopic", "A topic of some page or document.", [], 0, [[5995, "foaf:Document"]], [[6115, "owl:Thing"]]], "6064": ["foaf:topic_interest", "foaf:topic_interest", "prop-foaftopic_interest", "A thing of interest to this person.", [], 0, [[5994, "foaf:Agent"]], [[6116, "owl:Thing"]]], "6065": ["foaf:weblog", "foaf:weblog", "prop-foafweblog", "A weblog of some thing (whether person, group, company etc.).", [6048], 0, [[5994, "foaf:Agent"]], [[5995, "foaf:Document"]]], "6066": ["foaf:workInfoHomepage", "foaf:workInfoHomepage", "prop-foafworkinfohomepage", "A work info homepage of some person; a page about their work for some organization.", [], 0, [[6004, "foaf:Person"]], [[5995, "foaf:Document"]]], "6067": ["foaf:workplaceHomepage", "foaf:workplaceHomepage", "prop-foafworkplacehomepage", "A workplace homepage of some person; the homepage of an organization they work for.", [], 0, [[6004, "foaf:Person"]], [[5995, "foaf:Document"]]], "6068": ["foaf:yahooChatID", "foaf:yahooChatID", "prop-foafyahoochatid", "A Yahoo chat ID", [6046], 0, [[5994, "foaf:Agent"]], [[6117, "rdfs:Literal"]]], "6072": ["vs:term_status", "vs:term_status", "prop-vsterm_status", "", [], 0, [], []], "6073": ["wot:assurance", "wot:assurance", "prop-wotassurance", "", [], 0, [], []], "6074": ["wot:src_assurance", "wot:src_assurance", "prop-wotsrc_assurance", "", [], 0, [], []]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -887,145 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    3, 
-                    2, 
-                    0, 
-                    3, 
-                    0, 
-                    1, 
-                    1, 
-                    0
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "foaf:Agent", 
-                "foaf:Document", 
-                "foaf:LabelProperty", 
-                "foaf:OnlineAccount", 
-                "foaf:Project", 
-                "http://www.w3.org/2000/10/swap/pim/contact#Person", 
-                "http://www.w3.org/2003/01/geo/wgs84_pos#SpatialThing", 
-                "skos:Concept"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [630],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

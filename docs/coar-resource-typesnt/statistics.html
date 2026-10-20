@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -239,10 +241,10 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
@@ -253,250 +255,48 @@
         
 
         
-            <li class="-second-level" id="sd_concepts"><a href="entities-tree-concepts.html">Concepts (110)</a>
-            </li>
-
-              
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_588"><a   href="concept-httppurlorgcoarresource_type1ytn-rjze.html">http://purl.org/coar/resource_type/1YTN-RJZE</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_589"><a   href="concept-httppurlorgcoarresource_type2h0m-x761.html">http://purl.org/coar/resource_type/2H0M-X761</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_590"><a   href="concept-httppurlorgcoarresource_type43kc-t6dc.html">http://purl.org/coar/resource_type/43KC-T6DC</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_591"><a   href="concept-httppurlorgcoarresource_type542x-3s04.html">http://purl.org/coar/resource_type/542X-3S04</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_592"><a   href="concept-httppurlorgcoarresource_type63ng-b465.html">http://purl.org/coar/resource_type/63NG-B465</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_593"><a   href="concept-httppurlorgcoarresource_type6nc7-gk9s.html">http://purl.org/coar/resource_type/6NC7-GK9S</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_594"><a   href="concept-httppurlorgcoarresource_type8kjg-qs0y.html">http://purl.org/coar/resource_type/8KJG-QS0Y</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_595"><a   href="concept-httppurlorgcoarresource_type9dkx-ksaf.html">http://purl.org/coar/resource_type/9DKX-KSAF</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_596"><a   href="concept-httppurlorgcoarresource_typea8f1-npv9.html">http://purl.org/coar/resource_type/A8F1-NPV9</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_597"><a   href="concept-httppurlorgcoarresource_typeacf7-8yt9.html">http://purl.org/coar/resource_type/ACF7-8YT9</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_598"><a   href="concept-httppurlorgcoarresource_typeam6w-6qaw.html">http://purl.org/coar/resource_type/AM6W-6QAW</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_599"><a   href="concept-httppurlorgcoarresource_typebw7t-ym2g.html">http://purl.org/coar/resource_type/BW7T-YM2G</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_600"><a   href="concept-httppurlorgcoarresource_typec53b-jcy5.html">http://purl.org/coar/resource_type/C53B-JCY5</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_601"><a   href="concept-httppurlorgcoarresource_typecqmr-7k63.html">http://purl.org/coar/resource_type/CQMR-7K63</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_602"><a   href="concept-httppurlorgcoarresource_typed97f-vb57.html">http://purl.org/coar/resource_type/D97F-VB57</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_603"><a   href="concept-httppurlorgcoarresource_typedd58-gfsx.html">http://purl.org/coar/resource_type/DD58-GFSX</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_604"><a   href="concept-httppurlorgcoarresource_typedx5j-ta9r.html">http://purl.org/coar/resource_type/DX5J-TA9R</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_605"><a   href="concept-httppurlorgcoarresource_typeehvm-h119.html">http://purl.org/coar/resource_type/EHVM-H119</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_606"><a   href="concept-httppurlorgcoarresource_typef8rt-tjk0.html">http://purl.org/coar/resource_type/F8RT-TJK0</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_607"><a   href="concept-httppurlorgcoarresource_typeff4c-28rk.html">http://purl.org/coar/resource_type/FF4C-28RK</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_608"><a   href="concept-httppurlorgcoarresource_typefxf3-d3g7.html">http://purl.org/coar/resource_type/FXF3-D3G7</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_609"><a   href="concept-httppurlorgcoarresource_typegpq7-g5ve.html">http://purl.org/coar/resource_type/GPQ7-G5VE</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_610"><a   href="concept-httppurlorgcoarresource_typegsza-y7v7.html">http://purl.org/coar/resource_type/GSZA-Y7V7</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_611"><a   href="concept-httppurlorgcoarresource_typeh41y-fw7b.html">http://purl.org/coar/resource_type/H41Y-FW7B</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_612"><a   href="concept-httppurlorgcoarresource_typeh6qp-sc1x.html">http://purl.org/coar/resource_type/H6QP-SC1X</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_613"><a   href="concept-httppurlorgcoarresource_typeh9bq-739p.html">http://purl.org/coar/resource_type/H9BQ-739P</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_614"><a   href="concept-httppurlorgcoarresource_typejbnf-dyad.html">http://purl.org/coar/resource_type/JBNF-DYAD</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_615"><a   href="concept-httppurlorgcoarresource_typemw8g-3cr8.html">http://purl.org/coar/resource_type/MW8G-3CR8</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_616"><a   href="concept-httppurlorgcoarresource_typenhd0-w6sy.html">http://purl.org/coar/resource_type/NHD0-W6SY</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_617"><a   href="concept-httppurlorgcoarresource_typeqh80-2r4e.html">http://purl.org/coar/resource_type/QH80-2R4E</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_618"><a   href="concept-httppurlorgcoarresource_typeqx5c-ar31.html">http://purl.org/coar/resource_type/QX5C-AR31</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_619"><a   href="concept-httppurlorgcoarresource_typer60j-j5bd.html">http://purl.org/coar/resource_type/R60J-J5BD</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_620"><a   href="concept-httppurlorgcoarresource_typermp5-3gq6.html">http://purl.org/coar/resource_type/RMP5-3GQ6</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_621"><a   href="concept-httppurlorgcoarresource_types7r1-k5p0.html">http://purl.org/coar/resource_type/S7R1-K5P0</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_622"><a   href="concept-httppurlorgcoarresource_typesb3y-w4eh.html">http://purl.org/coar/resource_type/SB3Y-W4EH</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_623"><a   href="concept-httppurlorgcoarresource_typew2xt-7017.html">http://purl.org/coar/resource_type/W2XT-7017</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_624"><a   href="concept-httppurlorgcoarresource_typeyc9f-hgcf.html">http://purl.org/coar/resource_type/YC9F-HGCF</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_625"><a   href="concept-httppurlorgcoarresource_typeyz1n-zft9.html">http://purl.org/coar/resource_type/YZ1N-ZFT9</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_626"><a   href="concept-httppurlorgcoarresource_typez907-ymbb.html">http://purl.org/coar/resource_type/Z907-YMBB</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_627"><a   href="concept-httppurlorgcoarresource_typec_0040.html">http://purl.org/coar/resource_type/c_0040</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_628"><a   href="concept-httppurlorgcoarresource_typec_0640.html">http://purl.org/coar/resource_type/c_0640</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_629"><a   href="concept-httppurlorgcoarresource_typec_0857.html">http://purl.org/coar/resource_type/c_0857</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_630"><a   href="concept-httppurlorgcoarresource_typec_1162.html">http://purl.org/coar/resource_type/c_1162</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_631"><a   href="concept-httppurlorgcoarresource_typec_12cc.html">http://purl.org/coar/resource_type/c_12cc</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_632"><a   href="concept-httppurlorgcoarresource_typec_12cd.html">http://purl.org/coar/resource_type/c_12cd</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_633"><a   href="concept-httppurlorgcoarresource_typec_12ce.html">http://purl.org/coar/resource_type/c_12ce</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_634"><a   href="concept-httppurlorgcoarresource_typec_15cd.html">http://purl.org/coar/resource_type/c_15cd</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_635"><a   href="concept-httppurlorgcoarresource_typec_1843.html">http://purl.org/coar/resource_type/c_1843</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_636"><a   href="concept-httppurlorgcoarresource_typec_186u.html">http://purl.org/coar/resource_type/c_186u</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_637"><a   href="concept-httppurlorgcoarresource_typec_18cc.html">http://purl.org/coar/resource_type/c_18cc</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_638"><a   href="concept-httppurlorgcoarresource_typec_18cd.html">http://purl.org/coar/resource_type/c_18cd</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_639"><a   href="concept-httppurlorgcoarresource_typec_18cf.html">http://purl.org/coar/resource_type/c_18cf</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_640"><a   href="concept-httppurlorgcoarresource_typec_18co.html">http://purl.org/coar/resource_type/c_18co</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_641"><a   href="concept-httppurlorgcoarresource_typec_18cp.html">http://purl.org/coar/resource_type/c_18cp</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_642"><a   href="concept-httppurlorgcoarresource_typec_18cw.html">http://purl.org/coar/resource_type/c_18cw</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_643"><a   href="concept-httppurlorgcoarresource_typec_18gh.html">http://purl.org/coar/resource_type/c_18gh</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_644"><a   href="concept-httppurlorgcoarresource_typec_18hj.html">http://purl.org/coar/resource_type/c_18hj</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_645"><a   href="concept-httppurlorgcoarresource_typec_18op.html">http://purl.org/coar/resource_type/c_18op</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_646"><a   href="concept-httppurlorgcoarresource_typec_18wq.html">http://purl.org/coar/resource_type/c_18wq</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_647"><a   href="concept-httppurlorgcoarresource_typec_18ws.html">http://purl.org/coar/resource_type/c_18ws</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_648"><a   href="concept-httppurlorgcoarresource_typec_18ww.html">http://purl.org/coar/resource_type/c_18ww</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_649"><a   href="concept-httppurlorgcoarresource_typec_18wz.html">http://purl.org/coar/resource_type/c_18wz</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_650"><a   href="concept-httppurlorgcoarresource_typec_2659.html">http://purl.org/coar/resource_type/c_2659</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_651"><a   href="concept-httppurlorgcoarresource_typec_26e4.html">http://purl.org/coar/resource_type/c_26e4</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_652"><a   href="concept-httppurlorgcoarresource_typec_2cd9.html">http://purl.org/coar/resource_type/c_2cd9</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_653"><a   href="concept-httppurlorgcoarresource_typec_2df8fbb1.html">http://purl.org/coar/resource_type/c_2df8fbb1</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_654"><a   href="concept-httppurlorgcoarresource_typec_2f33.html">http://purl.org/coar/resource_type/c_2f33</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_655"><a   href="concept-httppurlorgcoarresource_typec_2fe3.html">http://purl.org/coar/resource_type/c_2fe3</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_656"><a   href="concept-httppurlorgcoarresource_typec_3248.html">http://purl.org/coar/resource_type/c_3248</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_657"><a   href="concept-httppurlorgcoarresource_typec_393c.html">http://purl.org/coar/resource_type/c_393c</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_658"><a   href="concept-httppurlorgcoarresource_typec_3e5a.html">http://purl.org/coar/resource_type/c_3e5a</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_659"><a   href="concept-httppurlorgcoarresource_typec_46ec.html">http://purl.org/coar/resource_type/c_46ec</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_660"><a   href="concept-httppurlorgcoarresource_typec_545b.html">http://purl.org/coar/resource_type/c_545b</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_661"><a   href="concept-httppurlorgcoarresource_typec_5794.html">http://purl.org/coar/resource_type/c_5794</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_662"><a   href="concept-httppurlorgcoarresource_typec_5ce6.html">http://purl.org/coar/resource_type/c_5ce6</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_663"><a   href="concept-httppurlorgcoarresource_typec_6501.html">http://purl.org/coar/resource_type/c_6501</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_664"><a   href="concept-httppurlorgcoarresource_typec_6670.html">http://purl.org/coar/resource_type/c_6670</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_665"><a   href="concept-httppurlorgcoarresource_typec_6947.html">http://purl.org/coar/resource_type/c_6947</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_666"><a   href="concept-httppurlorgcoarresource_typec_71bd.html">http://purl.org/coar/resource_type/c_71bd</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_667"><a   href="concept-httppurlorgcoarresource_typec_7877.html">http://purl.org/coar/resource_type/c_7877</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_668"><a   href="concept-httppurlorgcoarresource_typec_7a1f.html">http://purl.org/coar/resource_type/c_7a1f</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_669"><a   href="concept-httppurlorgcoarresource_typec_7acd.html">http://purl.org/coar/resource_type/c_7acd</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_670"><a   href="concept-httppurlorgcoarresource_typec_7ad9.html">http://purl.org/coar/resource_type/c_7ad9</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_671"><a   href="concept-httppurlorgcoarresource_typec_7bab.html">http://purl.org/coar/resource_type/c_7bab</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_672"><a   href="concept-httppurlorgcoarresource_typec_8042.html">http://purl.org/coar/resource_type/c_8042</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_673"><a   href="concept-httppurlorgcoarresource_typec_816b.html">http://purl.org/coar/resource_type/c_816b</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_674"><a   href="concept-httppurlorgcoarresource_typec_8544.html">http://purl.org/coar/resource_type/c_8544</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_675"><a   href="concept-httppurlorgcoarresource_typec_86bc.html">http://purl.org/coar/resource_type/c_86bc</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_676"><a   href="concept-httppurlorgcoarresource_typec_8a7e.html">http://purl.org/coar/resource_type/c_8a7e</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_677"><a   href="concept-httppurlorgcoarresource_typec_93fc.html">http://purl.org/coar/resource_type/c_93fc</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_678"><a   href="concept-httppurlorgcoarresource_typec_998f.html">http://purl.org/coar/resource_type/c_998f</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_679"><a   href="concept-httppurlorgcoarresource_typec_ab20.html">http://purl.org/coar/resource_type/c_ab20</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_680"><a   href="concept-httppurlorgcoarresource_typec_b239.html">http://purl.org/coar/resource_type/c_b239</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_681"><a   href="concept-httppurlorgcoarresource_typec_ba08.html">http://purl.org/coar/resource_type/c_ba08</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_682"><a   href="concept-httppurlorgcoarresource_typec_ba1f.html">http://purl.org/coar/resource_type/c_ba1f</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_683"><a   href="concept-httppurlorgcoarresource_typec_baaf.html">http://purl.org/coar/resource_type/c_baaf</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_684"><a   href="concept-httppurlorgcoarresource_typec_bdcc.html">http://purl.org/coar/resource_type/c_bdcc</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_685"><a   href="concept-httppurlorgcoarresource_typec_beb9.html">http://purl.org/coar/resource_type/c_beb9</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_686"><a   href="concept-httppurlorgcoarresource_typec_c513.html">http://purl.org/coar/resource_type/c_c513</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_687"><a   href="concept-httppurlorgcoarresource_typec_c94f.html">http://purl.org/coar/resource_type/c_c94f</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_688"><a   href="concept-httppurlorgcoarresource_typec_c950.html">http://purl.org/coar/resource_type/c_c950</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_689"><a   href="concept-httppurlorgcoarresource_typec_cb28.html">http://purl.org/coar/resource_type/c_cb28</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_690"><a   href="concept-httppurlorgcoarresource_typec_db06.html">http://purl.org/coar/resource_type/c_db06</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_691"><a   href="concept-httppurlorgcoarresource_typec_dcae04bc.html">http://purl.org/coar/resource_type/c_dcae04bc</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_692"><a   href="concept-httppurlorgcoarresource_typec_ddb1.html">http://purl.org/coar/resource_type/c_ddb1</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_693"><a   href="concept-httppurlorgcoarresource_typec_e059.html">http://purl.org/coar/resource_type/c_e059</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_694"><a   href="concept-httppurlorgcoarresource_typec_e9a0.html">http://purl.org/coar/resource_type/c_e9a0</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_695"><a   href="concept-httppurlorgcoarresource_typec_ecc8.html">http://purl.org/coar/resource_type/c_ecc8</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_696"><a   href="concept-httppurlorgcoarresource_typec_efa0.html">http://purl.org/coar/resource_type/c_efa0</a></li>
-            
-                <li class="second-level" style="line-height: 20px;" id="sd_697"><a   href="concept-httppurlorgcoarresource_typec_f744.html">http://purl.org/coar/resource_type/c_f744</a></li>
-            
+          <li class="-second-level sidebar-section" id="sd_concepts" data-section="concepts"><a href="entities-tree-concepts.html">Concepts (110)</a>
+          </li>
+        
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -600,112 +400,102 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 4726</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Layer: SKOS</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChartSKOS"></canvas>
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">4,726</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="concepts">Concepts</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-concepts" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="concepts">Concepts</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-concepts" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -735,7 +525,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:23 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -788,6 +578,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"concepts": {"bubble": {"children": [{"qname": "http://purl.org/coar/resource_type/542X-3S04", "name": "http://purl.org/coar/resource_type/542X-3S04", "objid": 4815, "size": 7, "realsize": 2}, {"qname": "http://purl.org/coar/resource_type/542X-3S04", "name": "http://purl.org/coar/resource_type/542X-3S04", "objid": 4815, "children": [{"qname": "http://purl.org/coar/resource_type/BW7T-YM2G", "name": "http://purl.org/coar/resource_type/BW7T-YM2G", "objid": 4823, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/JBNF-DYAD", "name": "http://purl.org/coar/resource_type/JBNF-DYAD", "objid": 4838, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/8KJG-QS0Y", "name": "http://purl.org/coar/resource_type/8KJG-QS0Y", "objid": 4818, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/EHVM-H119", "name": "http://purl.org/coar/resource_type/EHVM-H119", "objid": 4829, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/F8RT-TJK0", "name": "http://purl.org/coar/resource_type/F8RT-TJK0", "objid": 4830, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/GSZA-Y7V7", "name": "http://purl.org/coar/resource_type/GSZA-Y7V7", "objid": 4834, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/H6QP-SC1X", "name": "http://purl.org/coar/resource_type/H6QP-SC1X", "objid": 4836, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/RMP5-3GQ6", "name": "http://purl.org/coar/resource_type/RMP5-3GQ6", "objid": 4844, "size": 7, "realsize": 2}, {"qname": "http://purl.org/coar/resource_type/RMP5-3GQ6", "name": "http://purl.org/coar/resource_type/RMP5-3GQ6", "objid": 4844, "children": [{"qname": "http://purl.org/coar/resource_type/1YTN-RJZE", "name": "http://purl.org/coar/resource_type/1YTN-RJZE", "objid": 4812, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/YC9F-HGCF", "name": "http://purl.org/coar/resource_type/YC9F-HGCF", "objid": 4848, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/S7R1-K5P0", "name": "http://purl.org/coar/resource_type/S7R1-K5P0", "objid": 4845, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_12cc", "name": "http://purl.org/coar/resource_type/c_12cc", "objid": 4855, "size": 6, "realsize": 1}, {"qname": "http://purl.org/coar/resource_type/c_12cc", "name": "http://purl.org/coar/resource_type/c_12cc", "objid": 4855, "children": [{"qname": "http://purl.org/coar/resource_type/c_12cd", "name": "http://purl.org/coar/resource_type/c_12cd", "objid": 4856, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_15cd", "name": "http://purl.org/coar/resource_type/c_15cd", "objid": 4858, "size": 11, "realsize": 6}, {"qname": "http://purl.org/coar/resource_type/c_15cd", "name": "http://purl.org/coar/resource_type/c_15cd", "objid": 4858, "children": [{"qname": "http://purl.org/coar/resource_type/9DKX-KSAF", "name": "http://purl.org/coar/resource_type/9DKX-KSAF", "objid": 4819, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/C53B-JCY5", "name": "http://purl.org/coar/resource_type/C53B-JCY5", "objid": 4824, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/GPQ7-G5VE", "name": "http://purl.org/coar/resource_type/GPQ7-G5VE", "objid": 4833, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/MW8G-3CR8", "name": "http://purl.org/coar/resource_type/MW8G-3CR8", "objid": 4839, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/SB3Y-W4EH", "name": "http://purl.org/coar/resource_type/SB3Y-W4EH", "objid": 4846, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/Z907-YMBB", "name": "http://purl.org/coar/resource_type/Z907-YMBB", "objid": 4850, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_1843", "name": "http://purl.org/coar/resource_type/c_1843", "objid": 4859, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18cc", "name": "http://purl.org/coar/resource_type/c_18cc", "objid": 4861, "size": 6, "realsize": 1}, {"qname": "http://purl.org/coar/resource_type/c_18cc", "name": "http://purl.org/coar/resource_type/c_18cc", "objid": 4861, "children": [{"qname": "http://purl.org/coar/resource_type/c_18cd", "name": "http://purl.org/coar/resource_type/c_18cd", "objid": 4862, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_18cf", "name": "http://purl.org/coar/resource_type/c_18cf", "objid": 4863, "size": 26, "realsize": 21}, {"qname": "http://purl.org/coar/resource_type/c_18cf", "name": "http://purl.org/coar/resource_type/c_18cf", "objid": 4863, "children": [{"qname": "http://purl.org/coar/resource_type/6NC7-GK9S", "name": "http://purl.org/coar/resource_type/6NC7-GK9S", "objid": 4817, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/QX5C-AR31", "name": "http://purl.org/coar/resource_type/QX5C-AR31", "objid": 4842, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_0040", "name": "http://purl.org/coar/resource_type/c_0040", "objid": 4851, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_0640", "name": "http://purl.org/coar/resource_type/c_0640", "objid": 4852, "size": 8, "realsize": 3}, {"qname": "http://purl.org/coar/resource_type/c_0640", "name": "http://purl.org/coar/resource_type/c_0640", "objid": 4852, "children": [{"qname": "http://purl.org/coar/resource_type/c_545b", "name": "http://purl.org/coar/resource_type/c_545b", "objid": 4884, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_6501", "name": "http://purl.org/coar/resource_type/c_6501", "objid": 4887, "size": 10, "realsize": 5}, {"qname": "http://purl.org/coar/resource_type/c_6501", "name": "http://purl.org/coar/resource_type/c_6501", "objid": 4887, "children": [{"qname": "http://purl.org/coar/resource_type/c_2df8fbb1", "name": "http://purl.org/coar/resource_type/c_2df8fbb1", "objid": 4877, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_7acd", "name": "http://purl.org/coar/resource_type/c_7acd", "objid": 4893, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_7bab", "name": "http://purl.org/coar/resource_type/c_7bab", "objid": 4895, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_beb9", "name": "http://purl.org/coar/resource_type/c_beb9", "objid": 4909, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_dcae04bc", "name": "http://purl.org/coar/resource_type/c_dcae04bc", "objid": 4915, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_b239", "name": "http://purl.org/coar/resource_type/c_b239", "objid": 4904, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_0857", "name": "http://purl.org/coar/resource_type/c_0857", "objid": 4853, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_1162", "name": "http://purl.org/coar/resource_type/c_1162", "objid": 4854, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18cw", "name": "http://purl.org/coar/resource_type/c_18cw", "objid": 4866, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_2cd9", "name": "http://purl.org/coar/resource_type/c_2cd9", "objid": 4876, "size": 6, "realsize": 1}, {"qname": "http://purl.org/coar/resource_type/c_2cd9", "name": "http://purl.org/coar/resource_type/c_2cd9", "objid": 4876, "children": [{"qname": "http://purl.org/coar/resource_type/43KC-T6DC", "name": "http://purl.org/coar/resource_type/43KC-T6DC", "objid": 4814, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_2f33", "name": "http://purl.org/coar/resource_type/c_2f33", "objid": 4878, "size": 6, "realsize": 1}, {"qname": "http://purl.org/coar/resource_type/c_2f33", "name": "http://purl.org/coar/resource_type/c_2f33", "objid": 4878, "children": [{"qname": "http://purl.org/coar/resource_type/c_3248", "name": "http://purl.org/coar/resource_type/c_3248", "objid": 4880, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_2fe3", "name": "http://purl.org/coar/resource_type/c_2fe3", "objid": 4879, "size": 6, "realsize": 1}, {"qname": "http://purl.org/coar/resource_type/c_2fe3", "name": "http://purl.org/coar/resource_type/c_2fe3", "objid": 4879, "children": [{"qname": "http://purl.org/coar/resource_type/c_998f", "name": "http://purl.org/coar/resource_type/c_998f", "objid": 4902, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_46ec", "name": "http://purl.org/coar/resource_type/c_46ec", "objid": 4883, "size": 8, "realsize": 3}, {"qname": "http://purl.org/coar/resource_type/c_46ec", "name": "http://purl.org/coar/resource_type/c_46ec", "objid": 4883, "children": [{"qname": "http://purl.org/coar/resource_type/c_7a1f", "name": "http://purl.org/coar/resource_type/c_7a1f", "objid": 4892, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_bdcc", "name": "http://purl.org/coar/resource_type/c_bdcc", "objid": 4908, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_db06", "name": "http://purl.org/coar/resource_type/c_db06", "objid": 4914, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_6947", "name": "http://purl.org/coar/resource_type/c_6947", "objid": 4889, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_71bd", "name": "http://purl.org/coar/resource_type/c_71bd", "objid": 4890, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_8042", "name": "http://purl.org/coar/resource_type/c_8042", "objid": 4896, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_816b", "name": "http://purl.org/coar/resource_type/c_816b", "objid": 4897, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_8544", "name": "http://purl.org/coar/resource_type/c_8544", "objid": 4898, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_86bc", "name": "http://purl.org/coar/resource_type/c_86bc", "objid": 4899, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_93fc", "name": "http://purl.org/coar/resource_type/c_93fc", "objid": 4901, "size": 14, "realsize": 9}, {"qname": "http://purl.org/coar/resource_type/c_93fc", "name": "http://purl.org/coar/resource_type/c_93fc", "objid": 4901, "children": [{"qname": "http://purl.org/coar/resource_type/DX5J-TA9R", "name": "http://purl.org/coar/resource_type/DX5J-TA9R", "objid": 4828, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/YZ1N-ZFT9", "name": "http://purl.org/coar/resource_type/YZ1N-ZFT9", "objid": 4849, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_186u", "name": "http://purl.org/coar/resource_type/c_186u", "objid": 4860, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18gh", "name": "http://purl.org/coar/resource_type/c_18gh", "objid": 4867, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18op", "name": "http://purl.org/coar/resource_type/c_18op", "objid": 4869, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18ws", "name": "http://purl.org/coar/resource_type/c_18ws", "objid": 4871, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18wz", "name": "http://purl.org/coar/resource_type/c_18wz", "objid": 4873, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_7877", "name": "http://purl.org/coar/resource_type/c_7877", "objid": 4891, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_ab20", "name": "http://purl.org/coar/resource_type/c_ab20", "objid": 4903, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_baaf", "name": "http://purl.org/coar/resource_type/c_baaf", "objid": 4907, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_c94f", "name": "http://purl.org/coar/resource_type/c_c94f", "objid": 4911, "size": 9, "realsize": 4}, {"qname": "http://purl.org/coar/resource_type/c_c94f", "name": "http://purl.org/coar/resource_type/c_c94f", "objid": 4911, "children": [{"qname": "http://purl.org/coar/resource_type/R60J-J5BD", "name": "http://purl.org/coar/resource_type/R60J-J5BD", "objid": 4843, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18co", "name": "http://purl.org/coar/resource_type/c_18co", "objid": 4864, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18cp", "name": "http://purl.org/coar/resource_type/c_18cp", "objid": 4865, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_f744", "name": "http://purl.org/coar/resource_type/c_f744", "objid": 4921, "size": 7, "realsize": 2}, {"qname": "http://purl.org/coar/resource_type/c_f744", "name": "http://purl.org/coar/resource_type/c_f744", "objid": 4921, "children": [{"qname": "http://purl.org/coar/resource_type/c_5794", "name": "http://purl.org/coar/resource_type/c_5794", "objid": 4885, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_6670", "name": "http://purl.org/coar/resource_type/c_6670", "objid": 4888, "size": 1, "realsize": 0}]}]}, {"qname": "http://purl.org/coar/resource_type/c_efa0", "name": "http://purl.org/coar/resource_type/c_efa0", "objid": 4920, "size": 8, "realsize": 3}, {"qname": "http://purl.org/coar/resource_type/c_efa0", "name": "http://purl.org/coar/resource_type/c_efa0", "objid": 4920, "children": [{"qname": "http://purl.org/coar/resource_type/D97F-VB57", "name": "http://purl.org/coar/resource_type/D97F-VB57", "objid": 4826, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/H9BQ-739P", "name": "http://purl.org/coar/resource_type/H9BQ-739P", "objid": 4837, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_ba08", "name": "http://purl.org/coar/resource_type/c_ba08", "objid": 4905, "size": 1, "realsize": 0}]}]}, {"qname": "http://purl.org/coar/resource_type/c_18hj", "name": "http://purl.org/coar/resource_type/c_18hj", "objid": 4868, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18wq", "name": "http://purl.org/coar/resource_type/c_18wq", "objid": 4870, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18ww", "name": "http://purl.org/coar/resource_type/c_18ww", "objid": 4872, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_2659", "name": "http://purl.org/coar/resource_type/c_2659", "objid": 4874, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_26e4", "name": "http://purl.org/coar/resource_type/c_26e4", "objid": 4875, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_393c", "name": "http://purl.org/coar/resource_type/c_393c", "objid": 4881, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_3e5a", "name": "http://purl.org/coar/resource_type/c_3e5a", "objid": 4882, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_5ce6", "name": "http://purl.org/coar/resource_type/c_5ce6", "objid": 4886, "size": 7, "realsize": 2}, {"qname": "http://purl.org/coar/resource_type/c_5ce6", "name": "http://purl.org/coar/resource_type/c_5ce6", "objid": 4886, "children": [{"qname": "http://purl.org/coar/resource_type/QH80-2R4E", "name": "http://purl.org/coar/resource_type/QH80-2R4E", "objid": 4841, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_c950", "name": "http://purl.org/coar/resource_type/c_c950", "objid": 4912, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_ba1f", "name": "http://purl.org/coar/resource_type/c_ba1f", "objid": 4906, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_c513", "name": "http://purl.org/coar/resource_type/c_c513", "objid": 4910, "size": 7, "realsize": 2}, {"qname": "http://purl.org/coar/resource_type/c_c513", "name": "http://purl.org/coar/resource_type/c_c513", "objid": 4910, "children": [{"qname": "http://purl.org/coar/resource_type/c_8a7e", "name": "http://purl.org/coar/resource_type/c_8a7e", "objid": 4900, "size": 6, "realsize": 1}, {"qname": "http://purl.org/coar/resource_type/c_8a7e", "name": "http://purl.org/coar/resource_type/c_8a7e", "objid": 4900, "children": [{"qname": "http://purl.org/coar/resource_type/c_12ce", "name": "http://purl.org/coar/resource_type/c_12ce", "objid": 4857, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_ecc8", "name": "http://purl.org/coar/resource_type/c_ecc8", "objid": 4919, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_ddb1", "name": "http://purl.org/coar/resource_type/c_ddb1", "objid": 4916, "size": 18, "realsize": 13}, {"qname": "http://purl.org/coar/resource_type/c_ddb1", "name": "http://purl.org/coar/resource_type/c_ddb1", "objid": 4916, "children": [{"qname": "http://purl.org/coar/resource_type/2H0M-X761", "name": "http://purl.org/coar/resource_type/2H0M-X761", "objid": 4813, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/63NG-B465", "name": "http://purl.org/coar/resource_type/63NG-B465", "objid": 4816, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/A8F1-NPV9", "name": "http://purl.org/coar/resource_type/A8F1-NPV9", "objid": 4820, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/ACF7-8YT9", "name": "http://purl.org/coar/resource_type/ACF7-8YT9", "objid": 4821, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/AM6W-6QAW", "name": "http://purl.org/coar/resource_type/AM6W-6QAW", "objid": 4822, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/CQMR-7K63", "name": "http://purl.org/coar/resource_type/CQMR-7K63", "objid": 4825, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/DD58-GFSX", "name": "http://purl.org/coar/resource_type/DD58-GFSX", "objid": 4827, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/FF4C-28RK", "name": "http://purl.org/coar/resource_type/FF4C-28RK", "objid": 4831, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/FXF3-D3G7", "name": "http://purl.org/coar/resource_type/FXF3-D3G7", "objid": 4832, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/H41Y-FW7B", "name": "http://purl.org/coar/resource_type/H41Y-FW7B", "objid": 4835, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/NHD0-W6SY", "name": "http://purl.org/coar/resource_type/NHD0-W6SY", "objid": 4840, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/W2XT-7017", "name": "http://purl.org/coar/resource_type/W2XT-7017", "objid": 4847, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_cb28", "name": "http://purl.org/coar/resource_type/c_cb28", "objid": 4913, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_e059", "name": "http://purl.org/coar/resource_type/c_e059", "objid": 4917, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_e9a0", "name": "http://purl.org/coar/resource_type/c_e9a0", "objid": 4918, "size": 6, "realsize": 1}, {"qname": "http://purl.org/coar/resource_type/c_e9a0", "name": "http://purl.org/coar/resource_type/c_e9a0", "objid": 4918, "children": [{"qname": "http://purl.org/coar/resource_type/c_7ad9", "name": "http://purl.org/coar/resource_type/c_7ad9", "objid": 4894, "size": 1, "realsize": 0}]}], "name": "Concepts", "id": "None"}, "pack": {"children": [{"qname": "http://purl.org/coar/resource_type/542X-3S04", "name": "http://purl.org/coar/resource_type/542X-3S04", "objid": 4815, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.org/coar/resource_type/BW7T-YM2G", "name": "http://purl.org/coar/resource_type/BW7T-YM2G", "objid": 4823, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/JBNF-DYAD", "name": "http://purl.org/coar/resource_type/JBNF-DYAD", "objid": 4838, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/8KJG-QS0Y", "name": "http://purl.org/coar/resource_type/8KJG-QS0Y", "objid": 4818, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/EHVM-H119", "name": "http://purl.org/coar/resource_type/EHVM-H119", "objid": 4829, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/F8RT-TJK0", "name": "http://purl.org/coar/resource_type/F8RT-TJK0", "objid": 4830, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/GSZA-Y7V7", "name": "http://purl.org/coar/resource_type/GSZA-Y7V7", "objid": 4834, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/H6QP-SC1X", "name": "http://purl.org/coar/resource_type/H6QP-SC1X", "objid": 4836, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/RMP5-3GQ6", "name": "http://purl.org/coar/resource_type/RMP5-3GQ6", "objid": 4844, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.org/coar/resource_type/1YTN-RJZE", "name": "http://purl.org/coar/resource_type/1YTN-RJZE", "objid": 4812, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/YC9F-HGCF", "name": "http://purl.org/coar/resource_type/YC9F-HGCF", "objid": 4848, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/S7R1-K5P0", "name": "http://purl.org/coar/resource_type/S7R1-K5P0", "objid": 4845, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_12cc", "name": "http://purl.org/coar/resource_type/c_12cc", "objid": 4855, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.org/coar/resource_type/c_12cd", "name": "http://purl.org/coar/resource_type/c_12cd", "objid": 4856, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_15cd", "name": "http://purl.org/coar/resource_type/c_15cd", "objid": 4858, "size": 11, "realsize": 6, "children": [{"qname": "http://purl.org/coar/resource_type/9DKX-KSAF", "name": "http://purl.org/coar/resource_type/9DKX-KSAF", "objid": 4819, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/C53B-JCY5", "name": "http://purl.org/coar/resource_type/C53B-JCY5", "objid": 4824, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/GPQ7-G5VE", "name": "http://purl.org/coar/resource_type/GPQ7-G5VE", "objid": 4833, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/MW8G-3CR8", "name": "http://purl.org/coar/resource_type/MW8G-3CR8", "objid": 4839, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/SB3Y-W4EH", "name": "http://purl.org/coar/resource_type/SB3Y-W4EH", "objid": 4846, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/Z907-YMBB", "name": "http://purl.org/coar/resource_type/Z907-YMBB", "objid": 4850, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_1843", "name": "http://purl.org/coar/resource_type/c_1843", "objid": 4859, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18cc", "name": "http://purl.org/coar/resource_type/c_18cc", "objid": 4861, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.org/coar/resource_type/c_18cd", "name": "http://purl.org/coar/resource_type/c_18cd", "objid": 4862, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_18cf", "name": "http://purl.org/coar/resource_type/c_18cf", "objid": 4863, "size": 26, "realsize": 21, "children": [{"qname": "http://purl.org/coar/resource_type/6NC7-GK9S", "name": "http://purl.org/coar/resource_type/6NC7-GK9S", "objid": 4817, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/QX5C-AR31", "name": "http://purl.org/coar/resource_type/QX5C-AR31", "objid": 4842, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_0040", "name": "http://purl.org/coar/resource_type/c_0040", "objid": 4851, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_0640", "name": "http://purl.org/coar/resource_type/c_0640", "objid": 4852, "size": 8, "realsize": 3, "children": [{"qname": "http://purl.org/coar/resource_type/c_545b", "name": "http://purl.org/coar/resource_type/c_545b", "objid": 4884, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_6501", "name": "http://purl.org/coar/resource_type/c_6501", "objid": 4887, "size": 10, "realsize": 5, "children": [{"qname": "http://purl.org/coar/resource_type/c_2df8fbb1", "name": "http://purl.org/coar/resource_type/c_2df8fbb1", "objid": 4877, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_7acd", "name": "http://purl.org/coar/resource_type/c_7acd", "objid": 4893, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_7bab", "name": "http://purl.org/coar/resource_type/c_7bab", "objid": 4895, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_beb9", "name": "http://purl.org/coar/resource_type/c_beb9", "objid": 4909, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_dcae04bc", "name": "http://purl.org/coar/resource_type/c_dcae04bc", "objid": 4915, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_b239", "name": "http://purl.org/coar/resource_type/c_b239", "objid": 4904, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_0857", "name": "http://purl.org/coar/resource_type/c_0857", "objid": 4853, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_1162", "name": "http://purl.org/coar/resource_type/c_1162", "objid": 4854, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18cw", "name": "http://purl.org/coar/resource_type/c_18cw", "objid": 4866, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_2cd9", "name": "http://purl.org/coar/resource_type/c_2cd9", "objid": 4876, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.org/coar/resource_type/43KC-T6DC", "name": "http://purl.org/coar/resource_type/43KC-T6DC", "objid": 4814, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_2f33", "name": "http://purl.org/coar/resource_type/c_2f33", "objid": 4878, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.org/coar/resource_type/c_3248", "name": "http://purl.org/coar/resource_type/c_3248", "objid": 4880, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_2fe3", "name": "http://purl.org/coar/resource_type/c_2fe3", "objid": 4879, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.org/coar/resource_type/c_998f", "name": "http://purl.org/coar/resource_type/c_998f", "objid": 4902, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_46ec", "name": "http://purl.org/coar/resource_type/c_46ec", "objid": 4883, "size": 8, "realsize": 3, "children": [{"qname": "http://purl.org/coar/resource_type/c_7a1f", "name": "http://purl.org/coar/resource_type/c_7a1f", "objid": 4892, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_bdcc", "name": "http://purl.org/coar/resource_type/c_bdcc", "objid": 4908, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_db06", "name": "http://purl.org/coar/resource_type/c_db06", "objid": 4914, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_6947", "name": "http://purl.org/coar/resource_type/c_6947", "objid": 4889, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_71bd", "name": "http://purl.org/coar/resource_type/c_71bd", "objid": 4890, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_8042", "name": "http://purl.org/coar/resource_type/c_8042", "objid": 4896, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_816b", "name": "http://purl.org/coar/resource_type/c_816b", "objid": 4897, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_8544", "name": "http://purl.org/coar/resource_type/c_8544", "objid": 4898, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_86bc", "name": "http://purl.org/coar/resource_type/c_86bc", "objid": 4899, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_93fc", "name": "http://purl.org/coar/resource_type/c_93fc", "objid": 4901, "size": 14, "realsize": 9, "children": [{"qname": "http://purl.org/coar/resource_type/DX5J-TA9R", "name": "http://purl.org/coar/resource_type/DX5J-TA9R", "objid": 4828, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/YZ1N-ZFT9", "name": "http://purl.org/coar/resource_type/YZ1N-ZFT9", "objid": 4849, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_186u", "name": "http://purl.org/coar/resource_type/c_186u", "objid": 4860, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18gh", "name": "http://purl.org/coar/resource_type/c_18gh", "objid": 4867, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18op", "name": "http://purl.org/coar/resource_type/c_18op", "objid": 4869, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18ws", "name": "http://purl.org/coar/resource_type/c_18ws", "objid": 4871, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18wz", "name": "http://purl.org/coar/resource_type/c_18wz", "objid": 4873, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_7877", "name": "http://purl.org/coar/resource_type/c_7877", "objid": 4891, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_ab20", "name": "http://purl.org/coar/resource_type/c_ab20", "objid": 4903, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_baaf", "name": "http://purl.org/coar/resource_type/c_baaf", "objid": 4907, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_c94f", "name": "http://purl.org/coar/resource_type/c_c94f", "objid": 4911, "size": 9, "realsize": 4, "children": [{"qname": "http://purl.org/coar/resource_type/R60J-J5BD", "name": "http://purl.org/coar/resource_type/R60J-J5BD", "objid": 4843, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18co", "name": "http://purl.org/coar/resource_type/c_18co", "objid": 4864, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18cp", "name": "http://purl.org/coar/resource_type/c_18cp", "objid": 4865, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_f744", "name": "http://purl.org/coar/resource_type/c_f744", "objid": 4921, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.org/coar/resource_type/c_5794", "name": "http://purl.org/coar/resource_type/c_5794", "objid": 4885, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_6670", "name": "http://purl.org/coar/resource_type/c_6670", "objid": 4888, "size": 1, "realsize": 0}]}]}, {"qname": "http://purl.org/coar/resource_type/c_efa0", "name": "http://purl.org/coar/resource_type/c_efa0", "objid": 4920, "size": 8, "realsize": 3, "children": [{"qname": "http://purl.org/coar/resource_type/D97F-VB57", "name": "http://purl.org/coar/resource_type/D97F-VB57", "objid": 4826, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/H9BQ-739P", "name": "http://purl.org/coar/resource_type/H9BQ-739P", "objid": 4837, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_ba08", "name": "http://purl.org/coar/resource_type/c_ba08", "objid": 4905, "size": 1, "realsize": 0}]}]}, {"qname": "http://purl.org/coar/resource_type/c_18hj", "name": "http://purl.org/coar/resource_type/c_18hj", "objid": 4868, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18wq", "name": "http://purl.org/coar/resource_type/c_18wq", "objid": 4870, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_18ww", "name": "http://purl.org/coar/resource_type/c_18ww", "objid": 4872, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_2659", "name": "http://purl.org/coar/resource_type/c_2659", "objid": 4874, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_26e4", "name": "http://purl.org/coar/resource_type/c_26e4", "objid": 4875, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_393c", "name": "http://purl.org/coar/resource_type/c_393c", "objid": 4881, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_3e5a", "name": "http://purl.org/coar/resource_type/c_3e5a", "objid": 4882, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_5ce6", "name": "http://purl.org/coar/resource_type/c_5ce6", "objid": 4886, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.org/coar/resource_type/QH80-2R4E", "name": "http://purl.org/coar/resource_type/QH80-2R4E", "objid": 4841, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_c950", "name": "http://purl.org/coar/resource_type/c_c950", "objid": 4912, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_ba1f", "name": "http://purl.org/coar/resource_type/c_ba1f", "objid": 4906, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_c513", "name": "http://purl.org/coar/resource_type/c_c513", "objid": 4910, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.org/coar/resource_type/c_8a7e", "name": "http://purl.org/coar/resource_type/c_8a7e", "objid": 4900, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.org/coar/resource_type/c_12ce", "name": "http://purl.org/coar/resource_type/c_12ce", "objid": 4857, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_ecc8", "name": "http://purl.org/coar/resource_type/c_ecc8", "objid": 4919, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_ddb1", "name": "http://purl.org/coar/resource_type/c_ddb1", "objid": 4916, "size": 18, "realsize": 13, "children": [{"qname": "http://purl.org/coar/resource_type/2H0M-X761", "name": "http://purl.org/coar/resource_type/2H0M-X761", "objid": 4813, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/63NG-B465", "name": "http://purl.org/coar/resource_type/63NG-B465", "objid": 4816, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/A8F1-NPV9", "name": "http://purl.org/coar/resource_type/A8F1-NPV9", "objid": 4820, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/ACF7-8YT9", "name": "http://purl.org/coar/resource_type/ACF7-8YT9", "objid": 4821, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/AM6W-6QAW", "name": "http://purl.org/coar/resource_type/AM6W-6QAW", "objid": 4822, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/CQMR-7K63", "name": "http://purl.org/coar/resource_type/CQMR-7K63", "objid": 4825, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/DD58-GFSX", "name": "http://purl.org/coar/resource_type/DD58-GFSX", "objid": 4827, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/FF4C-28RK", "name": "http://purl.org/coar/resource_type/FF4C-28RK", "objid": 4831, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/FXF3-D3G7", "name": "http://purl.org/coar/resource_type/FXF3-D3G7", "objid": 4832, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/H41Y-FW7B", "name": "http://purl.org/coar/resource_type/H41Y-FW7B", "objid": 4835, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/NHD0-W6SY", "name": "http://purl.org/coar/resource_type/NHD0-W6SY", "objid": 4840, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/W2XT-7017", "name": "http://purl.org/coar/resource_type/W2XT-7017", "objid": 4847, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_cb28", "name": "http://purl.org/coar/resource_type/c_cb28", "objid": 4913, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/coar/resource_type/c_e059", "name": "http://purl.org/coar/resource_type/c_e059", "objid": 4917, "size": 1, "realsize": 0}, {"qname": "http://purl.org/coar/resource_type/c_e9a0", "name": "http://purl.org/coar/resource_type/c_e9a0", "objid": 4918, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.org/coar/resource_type/c_7ad9", "name": "http://purl.org/coar/resource_type/c_7ad9", "objid": 4894, "size": 1, "realsize": 0}]}], "name": "Concepts", "id": "None"}, "pack_nodes": 111}};
+    var info = {"classes": {}, "properties": {}, "concepts": {"4812": ["http://purl.org/coar/resource_type/1YTN-RJZE", "http://purl.org/coar/resource_type/1YTN-RJZE", "concept-httppurlorgcoarresource_type1ytn-rjze", "A set of judicial proceedings that record, physically or digitally, and in an orderly fashion, the development of a process or procedural actions so that they may be recorded and examined by the parties. This would include the set of judicial proceedings and any item within that set as a physical…", [4844], 0], "4813": ["http://purl.org/coar/resource_type/2H0M-X761", "http://purl.org/coar/resource_type/2H0M-X761", "concept-httppurlorgcoarresource_type2h0m-x761", "Geospatial data are any type of data with spatial coordinates that allow them to be mapped to the Earth's surface. They can represent physical objects, discrete areas or continuous surfaces. Discrete geospatial data are usually represented using vector data consisting of points, lines and polygons,…", [4916], 0], "4814": ["http://purl.org/coar/resource_type/43KC-T6DC", "http://purl.org/coar/resource_type/43KC-T6DC", "concept-httppurlorgcoarresource_type43kc-t6dc", "An Item appearing in a magazine (a general interest or specific focus periodical). This item is often shorter in length, is submitted by in-house and external authors. Adapted from MAGAZINE Definition & Meaning - Black's Law Dictionary (thelawdictionary.org)", [4876], 0], "4815": ["http://purl.org/coar/resource_type/542X-3S04", "http://purl.org/coar/resource_type/542X-3S04", "concept-httppurlorgcoarresource_type542x-3s04", "Plans, drawing or set of drawings showing how something e.g. building, product is to be made and how it will work and look. [Source: Adapted from https://dictionary.cambridge.org/dictionary/english/design]", [], 2], "4816": ["http://purl.org/coar/resource_type/63NG-B465", "http://purl.org/coar/resource_type/63NG-B465", "concept-httppurlorgcoarresource_type63ng-b465", "Data resulting from the experimental research method involving the manipulation of some or all of the independent variables included in the hypotheses. [Source: Adapted from https://ddialliance.org/Specification/DDI-CV/ModeOfCollection_3.0.html]", [4916], 0], "4817": ["http://purl.org/coar/resource_type/6NC7-GK9S", "http://purl.org/coar/resource_type/6NC7-GK9S", "concept-httppurlorgcoarresource_type6nc7-gk9s", "A written record of words spoken in court proceedings or in a speech, interview, broadcast, or sound recording. [Source: Adapted from https://products.abc-clio.com/ODLIS/odlis_t.aspx]", [4863], 0], "4818": ["http://purl.org/coar/resource_type/8KJG-QS0Y", "http://purl.org/coar/resource_type/8KJG-QS0Y", "concept-httppurlorgcoarresource_type8kjg-qs0y", "A device, tool or apparatus used to obtain, measure and/or analyze data. Source https://datacite-metadata-schema.readthedocs.io/en/4.5/appendices/appendix-1/resourceTypeGeneral/#instrument", [], 0], "4819": ["http://purl.org/coar/resource_type/9DKX-KSAF", "http://purl.org/coar/resource_type/9DKX-KSAF", "concept-httppurlorgcoarresource_type9dkx-ksaf", "A special form of patent right granted by a state or jurisdiction to an inventor or the inventor’s assignee for a fixed period of time. The terms and conditions for granting a utility model are slightly different from those for normal patents (including a shorter term of protection and less…", [4858], 0], "4820": ["http://purl.org/coar/resource_type/A8F1-NPV9", "http://purl.org/coar/resource_type/A8F1-NPV9", "concept-httppurlorgcoarresource_typea8f1-npv9", "Genomic data refers to the genome and DNA data of an organism. They are used in bioinformatics for collecting, storing and processing the genomes of living things. Genomic data is a more extensive term than sequencing data. However genomic data mostly come from sequencing techniques. It may include…", [4916], 0], "4821": ["http://purl.org/coar/resource_type/ACF7-8YT9", "http://purl.org/coar/resource_type/ACF7-8YT9", "concept-httppurlorgcoarresource_typeacf7-8yt9", "Statistics that relate to broad classes, groups, or categories. The data are averaged, totaled, or otherwise derived from individual-level data, and it is no longer possible to distinguish the characteristics of individuals within those classes, groups, or categories. For example, the number and…", [4916], 0], "4822": ["http://purl.org/coar/resource_type/AM6W-6QAW", "http://purl.org/coar/resource_type/AM6W-6QAW", "concept-httppurlorgcoarresource_typeam6w-6qaw", "Qualitative data (textual, video, audio or still-image) originally produced for other purposes into quantitative data (expressed in unit-by-variable matrices) by using coding techniques in accordance with pre-defined categorization schemes. For example, coded party manifesto data like the \"European…", [4916], 0], "4823": ["http://purl.org/coar/resource_type/BW7T-YM2G", "http://purl.org/coar/resource_type/BW7T-YM2G", "concept-httppurlorgcoarresource_typebw7t-ym2g", "Layout-design (topography) means the three-dimensional disposition, however expressed, of the elements of an integrated circuit (at least one of which is an active element) and of some or all of the interconnections of an integrated circuit, or such a three-dimensional disposition prepared for an…", [4815], 0], "4824": ["http://purl.org/coar/resource_type/C53B-JCY5", "http://purl.org/coar/resource_type/C53B-JCY5", "concept-httppurlorgcoarresource_typec53b-jcy5", "A patent granted to any person who has invented any new and non-obvious ornamental design for an article of manufacture. The design patent protects only the appearance of an article, but not its structural or functional features. [Source: Adapted from…", [4858], 0], "4825": ["http://purl.org/coar/resource_type/CQMR-7K63", "http://purl.org/coar/resource_type/CQMR-7K63", "concept-httppurlorgcoarresource_typecqmr-7k63", "Data registered by mechanical or electronic means, in a form that allows the information to be retrieved and/or reproduced. For example, images or sounds on disc or magnetic tape. [Source: Adapted from https://ddialliance.org/Specification/DDI-CV/ModeOfCollection_3.0.html]", [4916], 0], "4826": ["http://purl.org/coar/resource_type/D97F-VB57", "http://purl.org/coar/resource_type/D97F-VB57", "concept-httppurlorgcoarresource_typed97f-vb57", "A commentary is a more in-depth analysis written to draw attention to a work already published. Commentaries are somewhat like “reviews” in that the author presents his or her analysis of a work and why it would be of interest to a specific audience. [Source:…", [4920], 0], "4827": ["http://purl.org/coar/resource_type/DD58-GFSX", "http://purl.org/coar/resource_type/DD58-GFSX", "concept-httppurlorgcoarresource_typedd58-gfsx", "Data resulting from assessing specific properties (or characteristics) of beings, things, phenomena, (and/ or processes) by applying pre-established standards and/or specialized instruments or techniques. [Source: Adapted from https://ddialliance.org/Specification/DDI-CV/ModeOfCollection_3.0.html]", [4916], 0], "4828": ["http://purl.org/coar/resource_type/DX5J-TA9R", "http://purl.org/coar/resource_type/DX5J-TA9R", "concept-httppurlorgcoarresource_typedx5j-ta9r", "In the context of systematic reviews and meta-analyses, a protocol is a document that presents an explicit plan for a systematic review. The protocol details the rationale and a priori methodological and analytical approach of the review. https://www.bmj.com/content/349/bmj.g7647", [4901], 0], "4829": ["http://purl.org/coar/resource_type/EHVM-H119", "http://purl.org/coar/resource_type/EHVM-H119", "concept-httppurlorgcoarresource_typeehvm-h119", "Data that are used as primary sources to support technical or scientific enquiry, research, scholarship, or artistic activity, and that are used as evidence in the research process and/or are commonly accepted in the research community as necessary to validate research findings and results.…", [], 0], "4830": ["http://purl.org/coar/resource_type/F8RT-TJK0", "http://purl.org/coar/resource_type/F8RT-TJK0", "concept-httppurlorgcoarresource_typef8rt-tjk0", "A work of visual arts and performing arts, including musical works; dramatic works; pantomimes and choreographic works; motion picture and other audiovisual works; pictorial, graphic, sculptural and architectural works. Adapted from Law Insider: https://www.lawinsider.com/dictionary/artistic-works", [], 0], "4831": ["http://purl.org/coar/resource_type/FF4C-28RK", "http://purl.org/coar/resource_type/FF4C-28RK", "concept-httppurlorgcoarresource_typeff4c-28rk", "Data resulting from observational research, which involves collecting observations as they occur (for example, observing behaviors, events, development of condition or disease, etc.), without attempting to manipulate any of the independent variables. [Source: Adapted from…", [4916], 0], "4832": ["http://purl.org/coar/resource_type/FXF3-D3G7", "http://purl.org/coar/resource_type/FXF3-D3G7", "concept-httppurlorgcoarresource_typefxf3-d3g7", "Data collected or assembled from multiple, often heterogeneous sources that have one or more reference points in common, and at least one of the sources was originally produced for other purposes. The data are incorporated in a new entity. For example, providing data on the number of universities…", [4916], 0], "4833": ["http://purl.org/coar/resource_type/GPQ7-G5VE", "http://purl.org/coar/resource_type/GPQ7-G5VE", "concept-httppurlorgcoarresource_typegpq7-g5ve", "Plant variety protection, also called a \"plant breeder's right\" (PBR), is a form of intellectual property right granted to the breeder of a new plant variety . According to this right, certain acts concerning the exploitation of the protected variety require the prior authorization of the breeder.…", [4858], 0], "4834": ["http://purl.org/coar/resource_type/GSZA-Y7V7", "http://purl.org/coar/resource_type/GSZA-Y7V7", "concept-httppurlorgcoarresource_typegsza-y7v7", "All types of schemes for organizing information and promoting knowledge management. Knowledge organization systems include classification schemes that organize materials at a general level (such as books on a shelf), subject headings that provide more detailed access, and authority files that…", [], 0], "4835": ["http://purl.org/coar/resource_type/H41Y-FW7B", "http://purl.org/coar/resource_type/H41Y-FW7B", "concept-httppurlorgcoarresource_typeh41y-fw7b", "A laboratory notebook (colloq. lab notebook or lab book) is a primary record of research. Researchers use a lab notebook to document their hypotheses, experiments and initial analysis or interpretation of these experiments. This label is used both for traditional and electronic laboratory notebook.…", [4916], 0], "4836": ["http://purl.org/coar/resource_type/H6QP-SC1X", "http://purl.org/coar/resource_type/H6QP-SC1X", "concept-httppurlorgcoarresource_typeh6qp-sc1x", "A sign used to distinguish the goods or services of one undertaking from those of others. A trademark may consist of words and combinations of words (for instance, names or slogans), logos, figures and images, letters, numbers, sounds, or, in rare instances, smells or moving images, or a…", [], 0], "4837": ["http://purl.org/coar/resource_type/H9BQ-739P", "http://purl.org/coar/resource_type/H9BQ-739P", "concept-httppurlorgcoarresource_typeh9bq-739p", "An evaluation of scientific, academic, or professional work by others working in the same field. [Source: Adopted from https://schema.datacite.org/meta/kernel-4.4/doc/DataCite-MetadataKernel_v4.4.pdf]", [4920], 0], "4838": ["http://purl.org/coar/resource_type/JBNF-DYAD", "http://purl.org/coar/resource_type/JBNF-DYAD", "concept-httppurlorgcoarresource_typejbnf-dyad", "Industrial designs are applied to a wide variety of industrial products and handicrafts. They refer to the ornamental or aesthetic aspects of a useful article,including compositions of lines or colors or any three-dimensional forms that give a special appearance to a product or handicraft. [Source:…", [4815], 0], "4839": ["http://purl.org/coar/resource_type/MW8G-3CR8", "http://purl.org/coar/resource_type/MW8G-3CR8", "concept-httppurlorgcoarresource_typemw8g-3cr8", "In order to obtain a patent, a software invention must not fall under other non-patentable subject matter (for example, abstract ideas or mathematical theories) and has to fulfill the other substantive patentability criteria (for example, novelty, inventive step [non-obviousness] and industrial…", [4858], 0], "4840": ["http://purl.org/coar/resource_type/NHD0-W6SY", "http://purl.org/coar/resource_type/NHD0-W6SY", "concept-httppurlorgcoarresource_typenhd0-w6sy", "Data resulting from a survey, which is defined as an investigation about the characteristics of a given population by means of collecting data from a sample of that population and estimating their characteristics through the systematic use of statistical methodology. Included are censuses, sample…", [4916], 0], "4841": ["http://purl.org/coar/resource_type/QH80-2R4E", "http://purl.org/coar/resource_type/QH80-2R4E", "concept-httppurlorgcoarresource_typeqh80-2r4e", "Source code is any collection of code, with or without comments, written using a human-readable programming language, usually as plain text. [Source: https://en.wikipedia.org/wiki/Source_code]", [4886], 0], "4842": ["http://purl.org/coar/resource_type/QX5C-AR31", "http://purl.org/coar/resource_type/QX5C-AR31", "concept-httppurlorgcoarresource_typeqx5c-ar31", "A resource type that is not included in existing terms under the top concept \"Text\". [COAR definition]", [4863], 0], "4843": ["http://purl.org/coar/resource_type/R60J-J5BD", "http://purl.org/coar/resource_type/R60J-J5BD", "concept-httppurlorgcoarresource_typer60j-j5bd", "A set of slides containing text, tables or figures, designed to communicate ideas or research results, for projection and viewing by an audience at a conference, symposium, seminar, lecture, workshop or other gatherings. [Source: Adapted from…", [4911], 0], "4844": ["http://purl.org/coar/resource_type/RMP5-3GQ6", "http://purl.org/coar/resource_type/RMP5-3GQ6", "concept-httppurlorgcoarresource_typermp5-3gq6", "An aggregation of resources, which may encompass collections of one resourceType as well as those of mixed types. A collection is described as a group; its parts may also be separately described.…", [], 2], "4845": ["http://purl.org/coar/resource_type/S7R1-K5P0", "http://purl.org/coar/resource_type/S7R1-K5P0", "concept-httppurlorgcoarresource_types7r1-k5p0", "Physical samples include biological specimens, rock or mineral specimens, soil or sediment cores, plants and seeds, water quality samples, archaeological artefacts, or DNA and human tissue samples. Samples may be used in analyses and can be destroyed in this process, whereas specimens are preserved…", [], 0], "4846": ["http://purl.org/coar/resource_type/SB3Y-W4EH", "http://purl.org/coar/resource_type/SB3Y-W4EH", "concept-httppurlorgcoarresource_typesb3y-w4eh", "A patent application filed through the WIPO-administered Patent Cooperation Treaty (PCT), also known as an international application. [Source: Adapted from https://www.wipo.int/edocs/pubdocs/en/wipo_pub_943_2018.pdf]", [4858], 0], "4847": ["http://purl.org/coar/resource_type/W2XT-7017", "http://purl.org/coar/resource_type/W2XT-7017", "concept-httppurlorgcoarresource_typew2xt-7017", "Data resulting from modeling or imitative representation of real-world processes, events, or systems, often using computer programs. For example, a program modeling household consumption responses to indirect tax changes; or a dataset on hypothetical patients and their drug exposure, background…", [4916], 0], "4848": ["http://purl.org/coar/resource_type/YC9F-HGCF", "http://purl.org/coar/resource_type/YC9F-HGCF", "concept-httppurlorgcoarresource_typeyc9f-hgcf", "A collection of historical records and primary source documents. Documents may be tangible or digital. Adapted from “archive (groupings)” in Getty AAT: https://www.getty.edu/vow/AATFullDisplay?find=maiolica&logic=AND&note=&subjectid=300375748", [4844], 0], "4849": ["http://purl.org/coar/resource_type/YZ1N-ZFT9", "http://purl.org/coar/resource_type/YZ1N-ZFT9", "concept-httppurlorgcoarresource_typeyz1n-zft9", "The protocol is a detailed plan of the research study including a project summary, project description covering the rationale, objectives, methodology, data management and analysis, ethical considerations, gender issues and references. [Source: Adapted from…", [4901], 0], "4850": ["http://purl.org/coar/resource_type/Z907-YMBB", "http://purl.org/coar/resource_type/Z907-YMBB", "concept-httppurlorgcoarresource_typez907-ymbb", "A patent granted to anyone who has invented or discovered and asexually reproduced any distinct and new variety of plant, including cultivated sports, mutants, hybrids, and newly found seedlings, other than a tuber-propagated plant or a plant found in an uncultivated state. [Source: Adapted from…", [4858], 0], "4851": ["http://purl.org/coar/resource_type/c_0040", "http://purl.org/coar/resource_type/c_0040", "concept-httppurlorgcoarresource_typec_0040", "A manuscript is a work of any kind (text, inscription, music score, map, etc.) written entirely by hand. [Source: https://products.abc-clio.com/ODLIS/odlis_m.aspx]", [4863], 0], "4852": ["http://purl.org/coar/resource_type/c_0640", "http://purl.org/coar/resource_type/c_0640", "concept-httppurlorgcoarresource_typec_0640", "A journal is a serial publication devoted to disseminating original research and current developments on a subject. (Adapted from ODLIS) [Source: http://dspacecris.eurocris.org/cris/classcerif/classcerif00422]", [4863], 3], "4853": ["http://purl.org/coar/resource_type/c_0857", "http://purl.org/coar/resource_type/c_0857", "concept-httppurlorgcoarresource_typec_0857", "A brief description of important new research, also known as “communication”. [Source: https://cerif.eurocris.org/vocab/html/OutputTypes.html#Letter]", [4863], 0], "4854": ["http://purl.org/coar/resource_type/c_1162", "http://purl.org/coar/resource_type/c_1162", "concept-httppurlorgcoarresource_typec_1162", "An annotation in the sense of a legal note is a legally explanatory comment on a decision handed down by a court or arbitral tribunal. [Source: DRIVER info:eu-repo definition]", [4863], 0], "4855": ["http://purl.org/coar/resource_type/c_12cc", "http://purl.org/coar/resource_type/c_12cc", "concept-httppurlorgcoarresource_typec_12cc", "Any material representing the whole or part of the earth or any celestial body at any scale. Cartographic materials include two- and three-dimensional maps and plans (including maps of imaginary places); aeronautical, navigational, and celestial charts; atlases; globes; block diagrams; sections;…", [], 1], "4856": ["http://purl.org/coar/resource_type/c_12cd", "http://purl.org/coar/resource_type/c_12cd", "concept-httppurlorgcoarresource_typec_12cd", "Defined as a representation normally to scale and on a flat medium, of a selection of material or abstract features on, or in relation to, the surface of the earth or of another celestial body. [Source: https://www.loc.gov/marc/bibliographic/bd007a.html]", [4855], 0], "4857": ["http://purl.org/coar/resource_type/c_12ce", "http://purl.org/coar/resource_type/c_12ce", "concept-httppurlorgcoarresource_typec_12ce", "Media that makes use of images (usually \"moving\"), with or without sound, over a period of playback time. [Source :https://support.contributors.jstor.org/hc/en-us/articles/11971132444439-JSTOR-Content-and-Resource-Types]", [4900], 0], "4858": ["http://purl.org/coar/resource_type/c_15cd", "http://purl.org/coar/resource_type/c_15cd", "concept-httppurlorgcoarresource_typec_15cd", "A patent or patent application. - A set of exclusive rights granted by law to applicants for inventions that are new, non-obvious and commercially applicable. A patent is valid for a limited period (generally 20 years), during which time patent holders can commercially exploit their inventions on…", [], 6], "4859": ["http://purl.org/coar/resource_type/c_1843", "http://purl.org/coar/resource_type/c_1843", "concept-httppurlorgcoarresource_typec_1843", "A resource type that is not included in existing terms. [COAR definition]", [], 0], "4860": ["http://purl.org/coar/resource_type/c_186u", "http://purl.org/coar/resource_type/c_186u", "concept-httppurlorgcoarresource_typec_186u", "A policy report presents what is known about a particular issue or problem. It assembles facts and evidence to help readers understand complex issues and form a response. It might aim to be neutral, or it might aim to persuade readers in a particular direction. [Source:…", [4901], 0], "4861": ["http://purl.org/coar/resource_type/c_18cc", "http://purl.org/coar/resource_type/c_18cc", "concept-httppurlorgcoarresource_typec_18cc", "A resource primarily intended to be heard. Examples include a music playback file format, an audio compact disc, and recorded speech or sounds. [Source: http://dublincore.org/documents/dcmi-terms/#dcmitype-Sound]", [], 1], "4862": ["http://purl.org/coar/resource_type/c_18cd", "http://purl.org/coar/resource_type/c_18cd", "concept-httppurlorgcoarresource_typec_18cd", "Musical composition can refer to an original piece of music, the structure of a musical piece, or the process of creating a new piece of music. [Source: https://en.wikipedia.org/wiki/Musical_composition ]", [4861], 0], "4863": ["http://purl.org/coar/resource_type/c_18cf", "http://purl.org/coar/resource_type/c_18cf", "concept-httppurlorgcoarresource_typec_18cf", "A resource consisting primarily of words for reading. Examples include books, letters, dissertations, poems, newspapers, articles, archives of mailing lists. Note that facsimiles or images of texts are still of the genre Text. [Source: http://purl.org/dc/dcmitype/Text]", [], 21], "4864": ["http://purl.org/coar/resource_type/c_18co", "http://purl.org/coar/resource_type/c_18co", "concept-httppurlorgcoarresource_typec_18co", "A display poster, typically containing text with illustrative figures and/or tables, usually reporting research results or proposing hypotheses, submitted for acceptance to and/or presented at a conference, seminar, symposium, workshop or similar event. Use this label when the poster is not…", [4911], 0], "4865": ["http://purl.org/coar/resource_type/c_18cp", "http://purl.org/coar/resource_type/c_18cp", "concept-httppurlorgcoarresource_typec_18cp", "A paper, typically the realization of a research paper reporting original research findings. Use this label when the paper is not published in a proceeding. [Source: Adapted from http://purl.org/spar/fabio/ConferencePaper]", [4911], 0], "4866": ["http://purl.org/coar/resource_type/c_18cw", "http://purl.org/coar/resource_type/c_18cw", "concept-httppurlorgcoarresource_typec_18cw", "Symbols used to write music, as in a music score, and to express mathematical concepts. [Source: Adapted from https://products.abc-clio.com/ODLIS/odlis_n.aspx]", [4863], 0], "4867": ["http://purl.org/coar/resource_type/c_18gh", "http://purl.org/coar/resource_type/c_18gh", "concept-httppurlorgcoarresource_typec_18gh", "A document that describes the process, progress, or results of technical or scientific research or the state of a technical or scientific research problem. It might also include recommendations and conclusions of the research. [Source: http://guides.library.cornell.edu/ecommons/types]", [4901], 0], "4868": ["http://purl.org/coar/resource_type/c_18hj", "http://purl.org/coar/resource_type/c_18hj", "concept-httppurlorgcoarresource_typec_18hj", "A report to a funding agency is a document written by beneficiaries of project grants. The reporting documents can be e.g. periodic reports about progress of scientific and technical work and final report. For deliverables use ‘Project deliverable’. [Source:…", [], 0], "4869": ["http://purl.org/coar/resource_type/c_18op", "http://purl.org/coar/resource_type/c_18op", "concept-httppurlorgcoarresource_typec_18op", "A document containing a project report, intended to be delivered to a customer or funding agency describing the results achieved within a specific project. [Source: https://sparontologies.github.io/fabio/current/fabio.html#d4e5183]", [4901], 0], "4870": ["http://purl.org/coar/resource_type/c_18wq", "http://purl.org/coar/resource_type/c_18wq", "concept-httppurlorgcoarresource_typec_18wq", "Other types of report may include Business Plans Technical Specifications, data management plans, recommendation reports, white papers, annual reports, auditor's reports, workplace reports, census reports, trip reports, progress reports, investigative reports, budget reports, policy reports,…", [], 0], "4871": ["http://purl.org/coar/resource_type/c_18ws", "http://purl.org/coar/resource_type/c_18ws", "concept-httppurlorgcoarresource_typec_18ws", "It is publication that reports on the findings of a research project or alternatively scientific observations on or about a subject. [Source: Adapted from https://en.wikipedia.org/wiki/Research_report]", [4901], 0], "4872": ["http://purl.org/coar/resource_type/c_18ww", "http://purl.org/coar/resource_type/c_18ww", "concept-httppurlorgcoarresource_typec_18ww", "An internal report is a record of findings collected for internal use. It is not designed to be made public and may include confidential or proprietary information.", [], 0], "4873": ["http://purl.org/coar/resource_type/c_18wz", "http://purl.org/coar/resource_type/c_18wz", "concept-httppurlorgcoarresource_typec_18wz", "A formal note distributed internally to one or more persons in a company, agency, organization, or institution, with a header indicating the date it was sent and stating to whom it is addressed (To:), from whom it is sent (From:), and the subject of the text (Re:). Unlike a letter, a memo does not…", [4901], 0], "4874": ["http://purl.org/coar/resource_type/c_2659", "http://purl.org/coar/resource_type/c_2659", "concept-httppurlorgcoarresource_typec_2659", "A periodical is a serial publication with its own distinctive title, characterized by a variety of contents and contributors, and issued at regular intervals. (Adapted from ODLIS) [Source: http://www.abc-clio.com/ODLIS/odlis_p.aspx]", [], 0], "4875": ["http://purl.org/coar/resource_type/c_26e4", "http://purl.org/coar/resource_type/c_26e4", "concept-httppurlorgcoarresource_typec_26e4", "A discussion between a reporter, host, panel, or audience and a newsmaker, author, or celebrity, recorded (edited or unedited) in print, on film or video, as transcript or as a sound recording. (Adapted from ODLIS)", [], 0], "4876": ["http://purl.org/coar/resource_type/c_2cd9", "http://purl.org/coar/resource_type/c_2cd9", "concept-httppurlorgcoarresource_typec_2cd9", "A popular interest periodical usually containing articles on a variety of topics, written by various authors in a nonscholarly style or a trade publication, unlike a consumer publication, covers a specific topic for people who work in that particular field or industry. [Source: Adapted from…", [4863], 1], "4877": ["http://purl.org/coar/resource_type/c_2df8fbb1", "http://purl.org/coar/resource_type/c_2df8fbb1", "concept-httppurlorgcoarresource_typec_2df8fbb1", "A research article is a primary source, that is, it reports the methods and results of an original study performed by the authors. (adapted from http://apus.libanswers.com/faq/2324)", [4887], 0], "4878": ["http://purl.org/coar/resource_type/c_2f33", "http://purl.org/coar/resource_type/c_2f33", "concept-httppurlorgcoarresource_typec_2f33", "A non-serial publication that is complete in one volume or a designated finite number of volumes. [Source: Adapted from http://purl.org/eprint/type/Book]", [4863], 1], "4879": ["http://purl.org/coar/resource_type/c_2fe3", "http://purl.org/coar/resource_type/c_2fe3", "concept-httppurlorgcoarresource_typec_2fe3", "A non-peer reviewed periodical, usually published daily or weekly, consisting primarily of editorials and news items concerning current or recent events and matters of public interest. [Source: https://sparontologies.github.io/fabio/current/fabio.html#d4e4291]", [4863], 1], "4880": ["http://purl.org/coar/resource_type/c_3248", "http://purl.org/coar/resource_type/c_3248", "concept-httppurlorgcoarresource_typec_3248", "A defined chapter or section of a book, usually with a separate title or number. [Source: http://purl.org/spar/fabio/BookChapter]", [4878], 0], "4881": ["http://purl.org/coar/resource_type/c_393c", "http://purl.org/coar/resource_type/c_393c", "concept-httppurlorgcoarresource_typec_393c", "A recorded sequence of connected steps, which may be automated, specifying a reliably repeatable sequence of operations to be undertaken when conducting a particular job, for example an in silico investigation that extracts and processes information from a number of bioinformatics databases.…", [], 0], "4882": ["http://purl.org/coar/resource_type/c_3e5a", "http://purl.org/coar/resource_type/c_3e5a", "concept-httppurlorgcoarresource_typec_3e5a", "A contribution to a journal denotes a work published in a journal. If applicable sub-terms should be chosen.", [], 0], "4883": ["http://purl.org/coar/resource_type/c_46ec", "http://purl.org/coar/resource_type/c_46ec", "concept-httppurlorgcoarresource_typec_46ec", "A book authored by a student containing a formal presentations of research outputs submitted for examination in completion of a course of study at an institution of higher education, to fulfil the requirements for an academic degree. Also known as a dissertation. [Source:…", [4863], 3], "4884": ["http://purl.org/coar/resource_type/c_545b", "http://purl.org/coar/resource_type/c_545b", "concept-httppurlorgcoarresource_typec_545b", "A letter addressed to the editor and comments on or discussed an item previously published by that periodical, or of interest to its readership. [Source: Adapted from hhttps://sparontologies.github.io/fabio/current/fabio.html#d4e3803]", [4852], 0], "4885": ["http://purl.org/coar/resource_type/c_5794", "http://purl.org/coar/resource_type/c_5794", "concept-httppurlorgcoarresource_typec_5794", "A paper, published within a conference proceeding, typically the realization of a research paper reporting original research findings. [Source: Adapted from https://sparontologies.github.io/fabio/current/fabio.html#d4e2635]", [4921], 0], "4886": ["http://purl.org/coar/resource_type/c_5ce6", "http://purl.org/coar/resource_type/c_5ce6", "concept-httppurlorgcoarresource_typec_5ce6", "A computer program in source code (text) or compiled form. [Source: http://purl.org/dc/dcmitype/Software]", [], 2], "4887": ["http://purl.org/coar/resource_type/c_6501", "http://purl.org/coar/resource_type/c_6501", "concept-httppurlorgcoarresource_typec_6501", "An article, typically the realization of a research paper reporting original research findings, published in a journal issue. [Source: https://sparontologies.github.io/fabio/current/fabio.html#d4e3646]", [4852], 5], "4888": ["http://purl.org/coar/resource_type/c_6670", "http://purl.org/coar/resource_type/c_6670", "concept-httppurlorgcoarresource_typec_6670", "A display poster, published within a conference proceeding, typically containing text with illustrative figures and/or tables, usually reporting research results or proposing hypotheses, submitted for acceptance to and/or presented at a conference, seminar, symposium, workshop or similar event.…", [4921], 0], "4889": ["http://purl.org/coar/resource_type/c_6947", "http://purl.org/coar/resource_type/c_6947", "concept-httppurlorgcoarresource_typec_6947", "A piece of writing or other item of content published on a blog. [Source: https://www.lexico.com/definition/blog_post]", [4863], 0], "4890": ["http://purl.org/coar/resource_type/c_71bd", "http://purl.org/coar/resource_type/c_71bd", "concept-httppurlorgcoarresource_typec_71bd", "Technical documentation refers to any type of documentation that describes handling, functionality and architecture of a technical product or a product under development or use. [Source: https://en.wikipedia.org/wiki/Technical_documentation]", [4863], 0], "4891": ["http://purl.org/coar/resource_type/c_7877", "http://purl.org/coar/resource_type/c_7877", "concept-httppurlorgcoarresource_typec_7877", "A work that reports on the results of a research study to evaluate interventions or exposures on biomedical or health-related outcomes. The two main types of clinical studies are interventional studies (clinical trials) and observational studies. While most clinical studies concern humans, this…", [4901], 0], "4892": ["http://purl.org/coar/resource_type/c_7a1f", "http://purl.org/coar/resource_type/c_7a1f", "concept-httppurlorgcoarresource_typec_7a1f", "A thesis reporting a research project undertaken as part of an undergraduate course of education leading to a bachelor's degree. [Source: https://sparontologies.github.io/fabio/current/fabio.html#d4e2181]", [4883], 0], "4893": ["http://purl.org/coar/resource_type/c_7acd", "http://purl.org/coar/resource_type/c_7acd", "concept-httppurlorgcoarresource_typec_7acd", "A formal correction to an error introduced by the author into a previously published document. (adapted from https://sparontologies.github.io/fabio/current/fabio.html#d4e2712)", [4887], 0], "4894": ["http://purl.org/coar/resource_type/c_7ad9", "http://purl.org/coar/resource_type/c_7ad9", "concept-httppurlorgcoarresource_typec_7ad9", "A collection of related web pages containing text, images, videos and/or other digital assets that are addressed relative to a common Uniform Resource Locator (URL). A web site is hosted on at least one web server, accessible via a network such as the Internet or a private local area network.…", [4918], 0], "4895": ["http://purl.org/coar/resource_type/c_7bab", "http://purl.org/coar/resource_type/c_7bab", "concept-httppurlorgcoarresource_typec_7bab", "A software paper should include the rationale for the development of the tool and details of the code used for its construction. [Source: Adapted from https://f1000research.com/for-authors/article-guidelines/software-tool-articles ]", [4887], 0], "4896": ["http://purl.org/coar/resource_type/c_8042", "http://purl.org/coar/resource_type/c_8042", "concept-httppurlorgcoarresource_typec_8042", "A working or discussion paper circulated publicly or among a group of peers. Certain disciplines, for example economics, issue working papers in series. [Source:…", [4863], 0], "4897": ["http://purl.org/coar/resource_type/c_816b", "http://purl.org/coar/resource_type/c_816b", "concept-httppurlorgcoarresource_typec_816b", "A preprint is a scientific manuscript without peer-review and has not yet been accepted by a journal, typicaly submitted to a public server/ repository by the author. [Source: Adapted from https://asapbio.org/preprint-info/preprint-faq#qaef-637]", [4863], 0], "4898": ["http://purl.org/coar/resource_type/c_8544", "http://purl.org/coar/resource_type/c_8544", "concept-httppurlorgcoarresource_typec_8544", "Transcription of an oral presentation/talk intended to present information or teach people about a particular subject, for example by a university or college teacher. [Source: Adopted from https://en.wikipedia.org/wiki/Lecture]", [4863], 0], "4899": ["http://purl.org/coar/resource_type/c_86bc", "http://purl.org/coar/resource_type/c_86bc", "concept-httppurlorgcoarresource_typec_86bc", "A list of the books and articles that have been used by someone when writing a particular book or article [Source: https://dictionary.cambridge.org/dictionary/english/bibliography]", [4863], 0], "4900": ["http://purl.org/coar/resource_type/c_8a7e", "http://purl.org/coar/resource_type/c_8a7e", "concept-httppurlorgcoarresource_typec_8a7e", "A moving display, either generated dynamically by a computer program or formed from a series of pre-recorded still images imparting an impression of motion when shown in succession. [Source: http://purl.org/spar/fabio/MovingImage]", [4910], 1], "4901": ["http://purl.org/coar/resource_type/c_93fc", "http://purl.org/coar/resource_type/c_93fc", "concept-httppurlorgcoarresource_typec_93fc", "A report is a separately published record of research findings, research still in progress, policy developments and events, or other technical findings, usually bearing a report number and sometimes a grant number assigned by the funding agency. Also, an official record of the activities of a…", [4863], 9], "4902": ["http://purl.org/coar/resource_type/c_998f", "http://purl.org/coar/resource_type/c_998f", "concept-httppurlorgcoarresource_typec_998f", "Work consisting of a news item appearing in a general-interest newspaper or other general news periodical, containing information of current and timely interest in a field. (Adapted from http://www.reference.md/files/D018/mD018431.html )", [4879], 0], "4903": ["http://purl.org/coar/resource_type/c_ab20", "http://purl.org/coar/resource_type/c_ab20", "concept-httppurlorgcoarresource_typec_ab20", "A formal statement describing how research data will be managed and documented throughout a research project and the terms regarding the subsequent deposit of the data with a data repository for long-term management and preservation. [Source: https://casrai.org/rdm-glossary]", [4901], 0], "4904": ["http://purl.org/coar/resource_type/c_b239", "http://purl.org/coar/resource_type/c_b239", "concept-httppurlorgcoarresource_typec_b239", "A brief essay expressing the opinion or position of the chief editor(s) of a (academic) journal with respect to a current political, social, cultural, or professional issue. [Source: Adapted from ODLIS [Source: http://www.abc-clio.com/ODLIS/odlis_e.aspx ]", [4852], 0], "4905": ["http://purl.org/coar/resource_type/c_ba08", "http://purl.org/coar/resource_type/c_ba08", "concept-httppurlorgcoarresource_typec_ba08", "A written review and critical analysis of the content, scope and quality of a book or other monographic work. [Source: https://sparontologies.github.io/fabio/current/fabio.html#d4e2300]", [4920], 0], "4906": ["http://purl.org/coar/resource_type/c_ba1f", "http://purl.org/coar/resource_type/c_ba1f", "concept-httppurlorgcoarresource_typec_ba1f", "part of a report", [], 0], "4907": ["http://purl.org/coar/resource_type/c_baaf", "http://purl.org/coar/resource_type/c_baaf", "concept-httppurlorgcoarresource_typec_baaf", "A research proposal is a document proposing a research project, generally in the sciences or academia, and generally constitutes a request for sponsorship of that research. [Source: https://en.wikipedia.org/wiki/Research_proposal]", [4863], 0], "4908": ["http://purl.org/coar/resource_type/c_bdcc", "http://purl.org/coar/resource_type/c_bdcc", "concept-httppurlorgcoarresource_typec_bdcc", "A thesis reporting a research project undertaken as part of a graduate course of education leading to a master's degree. [Source: https://sparontologies.github.io/fabio/current/fabio.html#d4e4057]", [4883], 0], "4909": ["http://purl.org/coar/resource_type/c_beb9", "http://purl.org/coar/resource_type/c_beb9", "concept-httppurlorgcoarresource_typec_beb9", "A data paper is a scholarly publication describing a particular dataset or group of dataset, published in the form of a peer-reviewed article in a scholarly journal. The main purpose of a data paper is to describe data, the circumstances of their collection, and information related to data…", [4887], 0], "4910": ["http://purl.org/coar/resource_type/c_c513", "http://purl.org/coar/resource_type/c_c513", "concept-httppurlorgcoarresource_typec_c513", "A visual representation other than text, including all types of moving image and still image. [Source: Adapted from http://purl.org/dc/dcmitype/Image]", [], 2], "4911": ["http://purl.org/coar/resource_type/c_c94f", "http://purl.org/coar/resource_type/c_c94f", "concept-httppurlorgcoarresource_typec_c94f", "All kind of digital resources contributed to a conference, like conference presentation (slides), conference report, conference lecture, abstracts, demonstrations. For conference papers, posters or proceedings the specific sub-concepts should be used. [COAR definition]", [4863], 4], "4912": ["http://purl.org/coar/resource_type/c_c950", "http://purl.org/coar/resource_type/c_c950", "concept-httppurlorgcoarresource_typec_c950", "Software that is used to generate, process or analyse results that you intend to appear in a publication (either in a journal, conference paper, monograph, book or thesis). Research software can be anything from a few lines of code written by yourself, to a professionally developed software…", [4886], 0], "4913": ["http://purl.org/coar/resource_type/c_cb28", "http://purl.org/coar/resource_type/c_cb28", "concept-httppurlorgcoarresource_typec_cb28", "Data resulting from a research study in which one or more human subjects are prospectively assigned to one or more interventions (which may include placebo or other control) to evaluate the effects of those interventions on health-related biomedical or behavioral outcomes. [Source: Adapted from…", [4916], 0], "4914": ["http://purl.org/coar/resource_type/c_db06", "http://purl.org/coar/resource_type/c_db06", "concept-httppurlorgcoarresource_typec_db06", "A thesis reporting the research undertaken during a period of graduate study leading to a doctoral degree. [Source: https://sparontologies.github.io/fabio/current/fabio.html#d4e3051]", [4883], 0], "4915": ["http://purl.org/coar/resource_type/c_dcae04bc", "http://purl.org/coar/resource_type/c_dcae04bc", "concept-httppurlorgcoarresource_typec_dcae04bc", "A review article is a secondary source, that is, it is written about other articles, and does not report original research of its own. [Source: Adapted from http://apus.libanswers.com/faq/2324]", [4887], 0], "4916": ["http://purl.org/coar/resource_type/c_ddb1", "http://purl.org/coar/resource_type/c_ddb1", "concept-httppurlorgcoarresource_typec_ddb1", "A collection of related facts and data encoded in a defined structure. [Source: Adapted from http://purl.org/spar/fabio/Dataset]", [], 13], "4917": ["http://purl.org/coar/resource_type/c_e059", "http://purl.org/coar/resource_type/c_e059", "concept-httppurlorgcoarresource_typec_e059", "A digital resource that can be reused to enhance teaching and learning. Source https://icas-ca.org/archive/projects/coerc/oer-glossary/", [], 0], "4918": ["http://purl.org/coar/resource_type/c_e9a0", "http://purl.org/coar/resource_type/c_e9a0", "concept-httppurlorgcoarresource_typec_e9a0", "A resource requiring interaction from the user to be understood, executed, or experienced. Examples include forms on Web pages, applets, multimedia learning objects, chat services, or virtual reality environments. Source: http://purl.org/dc/dcmitype/InteractiveResource", [], 1], "4919": ["http://purl.org/coar/resource_type/c_ecc8", "http://purl.org/coar/resource_type/c_ecc8", "concept-httppurlorgcoarresource_typec_ecc8", "A recorded static visual representation. This class of image includes diagrams, drawings, graphs, graphic designs, plans, photographs and prints. [Source: Adapted from http://purl.org/spar/fabio/StillImage]", [4910], 0], "4920": ["http://purl.org/coar/resource_type/c_efa0", "http://purl.org/coar/resource_type/c_efa0", "concept-httppurlorgcoarresource_typec_efa0", "A review of others' published work. [Source: Adapted from https://sparontologies.github.io/fabio/current/fabio.html#d4e5273]", [4863], 3], "4921": ["http://purl.org/coar/resource_type/c_f744", "http://purl.org/coar/resource_type/c_f744", "concept-httppurlorgcoarresource_typec_f744", "Conference proceedings is the official record of a conference meeting. It is a collection of documents which corresponds to the presentations given at the conference. It may include additional content. [Source: http://www.ieee.org/documents/confprocdefined.pdf ]", [4911], 2]}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -929,154 +1220,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-    var ctx2skos = document.getElementById("toplayerChartSKOS").getContext("2d");
-
-    var data2skos = {
-            datasets: [{
-                data: [
-                    2, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    2, 
-                    0, 
-                    1, 
-                    6, 
-                    0, 
-                    1, 
-                    53, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    2, 
-                    0, 
-                    3, 
-                    13, 
-                    0, 
-                    1
-                    
-                ],
-                backgroundColor: [
-                    "#FF6384",
-                    "#4BC0C0",
-                    "#FFCE56",
-                    "#E7E9ED",
-                    "#36A2EB"
-                ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "http://purl.org/coar/resource_type/542X-3S04", 
-                "http://purl.org/coar/resource_type/8KJG-QS0Y", 
-                "http://purl.org/coar/resource_type/EHVM-H119", 
-                "http://purl.org/coar/resource_type/F8RT-TJK0", 
-                "http://purl.org/coar/resource_type/GSZA-Y7V7", 
-                "http://purl.org/coar/resource_type/H6QP-SC1X", 
-                "http://purl.org/coar/resource_type/RMP5-3GQ6", 
-                "http://purl.org/coar/resource_type/S7R1-K5P0", 
-                "http://purl.org/coar/resource_type/c_12cc", 
-                "http://purl.org/coar/resource_type/c_15cd", 
-                "http://purl.org/coar/resource_type/c_1843", 
-                "http://purl.org/coar/resource_type/c_18cc", 
-                "http://purl.org/coar/resource_type/c_18cf", 
-                "http://purl.org/coar/resource_type/c_18hj", 
-                "http://purl.org/coar/resource_type/c_18wq", 
-                "http://purl.org/coar/resource_type/c_18ww", 
-                "http://purl.org/coar/resource_type/c_2659", 
-                "http://purl.org/coar/resource_type/c_26e4", 
-                "http://purl.org/coar/resource_type/c_393c", 
-                "http://purl.org/coar/resource_type/c_3e5a", 
-                "http://purl.org/coar/resource_type/c_5ce6", 
-                "http://purl.org/coar/resource_type/c_ba1f", 
-                "http://purl.org/coar/resource_type/c_c513", 
-                "http://purl.org/coar/resource_type/c_ddb1", 
-                "http://purl.org/coar/resource_type/c_e059", 
-                "http://purl.org/coar/resource_type/c_e9a0"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2skos, {
-    type: 'polarArea',
-    data: data2skos,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [4726],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

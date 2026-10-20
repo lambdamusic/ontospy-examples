@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -316,156 +318,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="time:before">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (12)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (12)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5081"><a  href="class-timedatetimedescription.html">time:DateTimeDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5082"><a  href="class-timedatetimeinterval.html">time:DateTimeInterval</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5083"><a  href="class-timedayofweek.html">time:DayOfWeek</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5084"><a  href="class-timedurationdescription.html">time:DurationDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5085"><a  href="class-timeinstant.html">time:Instant</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5086"><a  href="class-timeinterval.html">time:Interval</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5087"><a  href="class-timejanuary.html">time:January</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5088"><a  href="class-timeproperinterval.html">time:ProperInterval</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5089"><a  href="class-timetemporalentity.html">time:TemporalEntity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5090"><a  href="class-timetemporalunit.html">time:TemporalUnit</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5091"><a  href="class-timeyear.html">time:Year</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5092"><a  href="class-tzonttimezone.html">tzont:TimeZone</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (41)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5110"><a   href="prop-timeafter.html">time:after</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5111"><a class="active"  href="prop-timebefore.html">time:before</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5093"><a   href="prop-timeday.html">time:day</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5112"><a   href="prop-timedayofweek.html">time:dayOfWeek</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5094"><a   href="prop-timedayofyear.html">time:dayOfYear</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5095"><a   href="prop-timedays.html">time:days</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5113"><a   href="prop-timehasbeginning.html">time:hasBeginning</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5114"><a   href="prop-timehasdatetimedescription.html">time:hasDateTimeDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5115"><a   href="prop-timehasdurationdescription.html">time:hasDurationDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5116"><a   href="prop-timehasend.html">time:hasEnd</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5096"><a   href="prop-timehour.html">time:hour</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5097"><a   href="prop-timehours.html">time:hours</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5117"><a   href="prop-timeindatetime.html">time:inDateTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5098"><a   href="prop-timeinxsddatetime.html">time:inXSDDateTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5118"><a   href="prop-timeinside.html">time:inside</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5119"><a   href="prop-timeintervalafter.html">time:intervalAfter</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5120"><a   href="prop-timeintervalbefore.html">time:intervalBefore</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5121"><a   href="prop-timeintervalcontains.html">time:intervalContains</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5122"><a   href="prop-timeintervalduring.html">time:intervalDuring</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5123"><a   href="prop-timeintervalequals.html">time:intervalEquals</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5124"><a   href="prop-timeintervalfinishedby.html">time:intervalFinishedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5125"><a   href="prop-timeintervalfinishes.html">time:intervalFinishes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5126"><a   href="prop-timeintervalmeets.html">time:intervalMeets</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5127"><a   href="prop-timeintervalmetby.html">time:intervalMetBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5128"><a   href="prop-timeintervaloverlappedby.html">time:intervalOverlappedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5129"><a   href="prop-timeintervaloverlaps.html">time:intervalOverlaps</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5130"><a   href="prop-timeintervalstartedby.html">time:intervalStartedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5131"><a   href="prop-timeintervalstarts.html">time:intervalStarts</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5099"><a   href="prop-timeminute.html">time:minute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5100"><a   href="prop-timeminutes.html">time:minutes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5101"><a   href="prop-timemonth.html">time:month</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5102"><a   href="prop-timemonths.html">time:months</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5103"><a   href="prop-timesecond.html">time:second</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5104"><a   href="prop-timeseconds.html">time:seconds</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5132"><a   href="prop-timetimezone.html">time:timeZone</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5133"><a   href="prop-timeunittype.html">time:unitType</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5105"><a   href="prop-timeweek.html">time:week</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5106"><a   href="prop-timeweeks.html">time:weeks</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5107"><a   href="prop-timexsddatetime.html">time:xsdDateTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5108"><a   href="prop-timeyear.html">time:year</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5109"><a   href="prop-timeyears.html">time:years</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (41)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -672,10 +583,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
                     <h3 class="panel-title">Sub Property</h3>
                   </div>
                   <div class="panel-body">
+                    <ul class="entity-list">
 
                       <li><a href="prop-timeintervalbefore.html" title="http://www.w3.org/2006/time#intervalBefore">time:intervalBefore</a></li>
 
 
+                    </ul>
                   </div>
                 </div>
                  </div></div>
@@ -786,7 +699,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:34 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -836,22 +749,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_5111").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -246,222 +248,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (48)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (48)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4436"><a  href="class-ntnamesagent.html">NTNames:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4437"><a  href="class-ntnamesangel.html">NTNames:Angel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4438"><a  href="class-ntnamesbeliefgroup.html">NTNames:BeliefGroup</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4439"><a  href="class-ntnamesbeliefsystem.html">NTNames:BeliefSystem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4440"><a  href="class-ntnamescharacter.html">NTNames:Character</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4441"><a  href="class-ntnamescitizenshipattribute.html">NTNames:CitizenshipAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4442"><a  href="class-ntnamescity.html">NTNames:City</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4443"><a  href="class-ntnamescognitiveagent.html">NTNames:CognitiveAgent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4444"><a  href="class-ntnamescontentbearingobject.html">NTNames:ContentBearingObject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4445"><a  href="class-ntnamesethnicgroup.html">NTNames:EthnicGroup</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4446"><a  href="class-ntnamesethnicityattribute.html">NTNames:EthnicityAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4447"><a  href="class-ntnamesevilsupernaturalbeing.html">NTNames:EvilSupernaturalBeing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4448"><a  href="class-ntnamesfixedholiday.html">NTNames:FixedHoliday</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4449"><a  href="class-ntnamesfreshwaterarea.html">NTNames:FreshWaterArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4450"><a  href="class-ntnamesgeographicarea.html">NTNames:GeographicArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4451"><a  href="class-ntnamesgeographiclocation.html">NTNames:GeographicLocation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4452"><a  href="class-ntnamesgeopoliticalarea.html">NTNames:GeopoliticalArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4453"><a  href="class-ntnamesgod.html">NTNames:God</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4454"><a  href="class-ntnamesgroup.html">NTNames:Group</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4455"><a  href="class-ntnamesgroupofpeople.html">NTNames:GroupOfPeople</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4456"><a  href="class-ntnameshuman.html">NTNames:Human</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4457"><a  href="class-ntnameshumanattribute.html">NTNames:HumanAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4458"><a  href="class-ntnamesisland.html">NTNames:Island</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4459"><a  href="class-ntnameslandarea.html">NTNames:LandArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4460"><a  href="class-ntnamesman.html">NTNames:Man</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4461"><a  href="class-ntnamesmountain.html">NTNames:Mountain</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4462"><a  href="class-ntnamesnation.html">NTNames:Nation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4463"><a  href="class-ntnamesnaturallanguage.html">NTNames:NaturalLanguage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4464"><a  href="class-ntnamesobject.html">NTNames:Object</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4465"><a  href="class-ntnamesorganization.html">NTNames:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4466"><a  href="class-ntnamespoliticalattribute.html">NTNames:PoliticalAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4467"><a  href="class-ntnamespoliticalbeliefsystem.html">NTNames:PoliticalBeliefSystem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4468"><a  href="class-ntnamespoliticalorganization.html">NTNames:PoliticalOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4469"><a  href="class-ntnamesregion.html">NTNames:Region</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4470"><a  href="class-ntnamesreligiousbelief.html">NTNames:ReligiousBelief</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4471"><a  href="class-ntnamesreligiousbeliefsystem.html">NTNames:ReligiousBeliefSystem</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4472"><a  href="class-ntnamesreligiousorganization.html">NTNames:ReligiousOrganization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4473"><a  href="class-ntnamesresidencegroup.html">NTNames:ResidenceGroup</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4474"><a  href="class-ntnamesresidencyattribute.html">NTNames:ResidencyAttribute</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4475"><a  href="class-ntnamessaltwaterarea.html">NTNames:SaltWaterArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4476"><a  href="class-ntnamesseries.html">NTNames:Series</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4477"><a  href="class-ntnamessonofgod.html">NTNames:SonOfGod</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4478"><a  href="class-ntnamesstateorprovince.html">NTNames:StateOrProvince</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4479"><a  href="class-ntnamessupernaturalbeing.html">NTNames:SupernaturalBeing</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4480"><a  href="class-ntnamessupernaturalregion.html">NTNames:SupernaturalRegion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4481"><a  href="class-ntnamestribe.html">NTNames:Tribe</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4482"><a  href="class-ntnameswaterarea.html">NTNames:WaterArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4483"><a  href="class-ntnameswoman.html">NTNames:Woman</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (38)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4484"><a   href="prop-ntnameslnid.html">NTNames:LNID</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4485"><a   href="prop-ntnamesaltitude.html">NTNames:altitude</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4497"><a   href="prop-ntnamesantagonistof.html">NTNames:antagonistOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4498"><a   href="prop-ntnameschildof.html">NTNames:childOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4499"><a   href="prop-ntnamescollaborateswith.html">NTNames:collaboratesWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4486"><a   href="prop-ntnamesdescription.html">NTNames:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4500"><a   href="prop-ntnamesenemyof.html">NTNames:enemyOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4501"><a   href="prop-ntnamesethnicity.html">NTNames:ethnicity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4502"><a   href="prop-ntnamesethnicityof.html">NTNames:ethnicityOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4503"><a   href="prop-ntnameshasantagonist.html">NTNames:hasAntagonist</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4504"><a   href="prop-ntnameshasenemy.html">NTNames:hasEnemy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4487"><a   href="prop-ntnameshasonlygenealogymention.html">NTNames:hasOnlyGenealogyMention</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4505"><a   href="prop-ntnamesknows.html">NTNames:knows</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4488"><a   href="prop-ntnameslatitude.html">NTNames:latitude</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4493"><a   href="prop-ntnameslocation.html">NTNames:location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4495"><a   href="prop-ntnameslocationof.html">NTNames:locationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4489"><a   href="prop-ntnameslongitude.html">NTNames:longitude</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4506"><a   href="prop-ntnamesmember.html">NTNames:member</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4507"><a   href="prop-ntnamesmemberof.html">NTNames:memberOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4490"><a   href="prop-ntnamesname_en.html">NTNames:name_en</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4491"><a   href="prop-ntnamesname_grc.html">NTNames:name_grc</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4494"><a   href="prop-ntnamesnativeplace.html">NTNames:nativePlace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4496"><a   href="prop-ntnamesnativeplaceof.html">NTNames:nativePlaceOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4492"><a   href="prop-ntnamesoccupation.html">NTNames:occupation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4508"><a   href="prop-ntnamesparentof.html">NTNames:parentOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4509"><a   href="prop-ntnamespoliticalbelief.html">NTNames:politicalBelief</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4510"><a   href="prop-ntnamespossiblysamepersonas.html">NTNames:possiblySamePersonAs</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4511"><a   href="prop-ntnamesrelativeof.html">NTNames:relativeOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4512"><a   href="prop-ntnamesreligiousbelief.html">NTNames:religiousBelief</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4513"><a   href="prop-ntnamesreligiousbeliefof.html">NTNames:religiousBeliefOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4514"><a   href="prop-ntnamesresidentplace.html">NTNames:residentPlace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4515"><a   href="prop-ntnamesresidentplaceof.html">NTNames:residentPlaceOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4516"><a   href="prop-ntnamessiblingof.html">NTNames:siblingOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4517"><a   href="prop-ntnamesspouseof.html">NTNames:spouseOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4518"><a   href="prop-ntnamessubregion.html">NTNames:subregion</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4519"><a   href="prop-ntnamessubregionof.html">NTNames:subregionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4520"><a   href="prop-ntnamesvisitedplace.html">NTNames:visitedPlace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4521"><a   href="prop-ntnamesvisitedplaceof.html">NTNames:visitedPlaceOf</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (38)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -565,114 +410,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 518</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">518</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -702,7 +543,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:39 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -755,6 +596,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "NTNames:BeliefSystem", "name": "NTNames:BeliefSystem", "objid": 11396, "size": 7, "realsize": 2}, {"qname": "NTNames:BeliefSystem", "name": "NTNames:BeliefSystem", "objid": 11396, "children": [{"qname": "NTNames:PoliticalBeliefSystem", "name": "NTNames:PoliticalBeliefSystem", "objid": 11424, "size": 1, "realsize": 0}, {"qname": "NTNames:ReligiousBeliefSystem", "name": "NTNames:ReligiousBeliefSystem", "objid": 11428, "size": 1, "realsize": 0}]}, {"qname": "NTNames:FixedHoliday", "name": "NTNames:FixedHoliday", "objid": 11405, "size": 1, "realsize": 0}, {"qname": "NTNames:GeographicLocation", "name": "NTNames:GeographicLocation", "objid": 11408, "size": 1, "realsize": 0}, {"qname": "NTNames:HumanAttribute", "name": "NTNames:HumanAttribute", "objid": 11414, "size": 10, "realsize": 5}, {"qname": "NTNames:HumanAttribute", "name": "NTNames:HumanAttribute", "objid": 11414, "children": [{"qname": "NTNames:CitizenshipAttribute", "name": "NTNames:CitizenshipAttribute", "objid": 11398, "size": 1, "realsize": 0}, {"qname": "NTNames:EthnicityAttribute", "name": "NTNames:EthnicityAttribute", "objid": 11403, "size": 1, "realsize": 0}, {"qname": "NTNames:PoliticalAttribute", "name": "NTNames:PoliticalAttribute", "objid": 11423, "size": 1, "realsize": 0}, {"qname": "NTNames:ReligiousBelief", "name": "NTNames:ReligiousBelief", "objid": 11427, "size": 1, "realsize": 0}, {"qname": "NTNames:ResidencyAttribute", "name": "NTNames:ResidencyAttribute", "objid": 11431, "size": 1, "realsize": 0}]}, {"qname": "NTNames:Object", "name": "NTNames:Object", "objid": 11421, "size": 8, "realsize": 3}, {"qname": "NTNames:Object", "name": "NTNames:Object", "objid": 11421, "children": [{"qname": "NTNames:Agent", "name": "NTNames:Agent", "objid": 11393, "size": 7, "realsize": 2}, {"qname": "NTNames:Agent", "name": "NTNames:Agent", "objid": 11393, "children": [{"qname": "NTNames:CognitiveAgent", "name": "NTNames:CognitiveAgent", "objid": 11400, "size": 7, "realsize": 2}, {"qname": "NTNames:CognitiveAgent", "name": "NTNames:CognitiveAgent", "objid": 11400, "children": [{"qname": "NTNames:Human", "name": "NTNames:Human", "objid": 11413, "size": 8, "realsize": 3}, {"qname": "NTNames:Human", "name": "NTNames:Human", "objid": 11413, "children": [{"qname": "NTNames:Man", "name": "NTNames:Man", "objid": 11417, "size": 1, "realsize": 0}, {"qname": "NTNames:SonOfGod", "name": "NTNames:SonOfGod", "objid": 11434, "size": 1, "realsize": 0}, {"qname": "NTNames:Woman", "name": "NTNames:Woman", "objid": 11440, "size": 1, "realsize": 0}]}, {"qname": "NTNames:SupernaturalBeing", "name": "NTNames:SupernaturalBeing", "objid": 11436, "size": 8, "realsize": 3}, {"qname": "NTNames:SupernaturalBeing", "name": "NTNames:SupernaturalBeing", "objid": 11436, "children": [{"qname": "NTNames:Angel", "name": "NTNames:Angel", "objid": 11394, "size": 1, "realsize": 0}, {"qname": "NTNames:EvilSupernaturalBeing", "name": "NTNames:EvilSupernaturalBeing", "objid": 11404, "size": 1, "realsize": 0}, {"qname": "NTNames:God", "name": "NTNames:God", "objid": 11410, "size": 6, "realsize": 1}, {"qname": "NTNames:God", "name": "NTNames:God", "objid": 11410, "children": []}]}]}, {"qname": "NTNames:Group", "name": "NTNames:Group", "objid": 11411, "size": 6, "realsize": 1}, {"qname": "NTNames:Group", "name": "NTNames:Group", "objid": 11411, "children": [{"qname": "NTNames:GroupOfPeople", "name": "NTNames:GroupOfPeople", "objid": 11412, "size": 9, "realsize": 4}, {"qname": "NTNames:GroupOfPeople", "name": "NTNames:GroupOfPeople", "objid": 11412, "children": [{"qname": "NTNames:BeliefGroup", "name": "NTNames:BeliefGroup", "objid": 11395, "size": 6, "realsize": 1}, {"qname": "NTNames:BeliefGroup", "name": "NTNames:BeliefGroup", "objid": 11395, "children": [{"qname": "NTNames:ReligiousOrganization", "name": "NTNames:ReligiousOrganization", "objid": 11429, "size": 1, "realsize": 0}]}, {"qname": "NTNames:EthnicGroup", "name": "NTNames:EthnicGroup", "objid": 11402, "size": 6, "realsize": 1}, {"qname": "NTNames:EthnicGroup", "name": "NTNames:EthnicGroup", "objid": 11402, "children": [{"qname": "NTNames:Tribe", "name": "NTNames:Tribe", "objid": 11438, "size": 1, "realsize": 0}]}, {"qname": "NTNames:Organization", "name": "NTNames:Organization", "objid": 11422, "size": 7, "realsize": 2}, {"qname": "NTNames:Organization", "name": "NTNames:Organization", "objid": 11422, "children": [{"qname": "NTNames:PoliticalOrganization", "name": "NTNames:PoliticalOrganization", "objid": 11425, "size": 1, "realsize": 0}]}, {"qname": "NTNames:ResidenceGroup", "name": "NTNames:ResidenceGroup", "objid": 11430, "size": 1, "realsize": 0}]}]}]}, {"qname": "NTNames:ContentBearingObject", "name": "NTNames:ContentBearingObject", "objid": 11401, "size": 8, "realsize": 3}, {"qname": "NTNames:ContentBearingObject", "name": "NTNames:ContentBearingObject", "objid": 11401, "children": [{"qname": "NTNames:Character", "name": "NTNames:Character", "objid": 11397, "size": 1, "realsize": 0}, {"qname": "NTNames:NaturalLanguage", "name": "NTNames:NaturalLanguage", "objid": 11420, "size": 1, "realsize": 0}, {"qname": "NTNames:Series", "name": "NTNames:Series", "objid": 11433, "size": 1, "realsize": 0}]}, {"qname": "NTNames:Region", "name": "NTNames:Region", "objid": 11426, "size": 7, "realsize": 2}, {"qname": "NTNames:Region", "name": "NTNames:Region", "objid": 11426, "children": [{"qname": "NTNames:GeographicArea", "name": "NTNames:GeographicArea", "objid": 11407, "size": 8, "realsize": 3}, {"qname": "NTNames:GeographicArea", "name": "NTNames:GeographicArea", "objid": 11407, "children": [{"qname": "NTNames:GeopoliticalArea", "name": "NTNames:GeopoliticalArea", "objid": 11409, "size": 8, "realsize": 3}, {"qname": "NTNames:GeopoliticalArea", "name": "NTNames:GeopoliticalArea", "objid": 11409, "children": [{"qname": "NTNames:City", "name": "NTNames:City", "objid": 11399, "size": 1, "realsize": 0}, {"qname": "NTNames:Nation", "name": "NTNames:Nation", "objid": 11419, "size": 1, "realsize": 0}, {"qname": "NTNames:StateOrProvince", "name": "NTNames:StateOrProvince", "objid": 11435, "size": 1, "realsize": 0}]}, {"qname": "NTNames:LandArea", "name": "NTNames:LandArea", "objid": 11416, "size": 10, "realsize": 5}, {"qname": "NTNames:LandArea", "name": "NTNames:LandArea", "objid": 11416, "children": [{"qname": "NTNames:Island", "name": "NTNames:Island", "objid": 11415, "size": 1, "realsize": 0}, {"qname": "NTNames:Mountain", "name": "NTNames:Mountain", "objid": 11418, "size": 1, "realsize": 0}]}, {"qname": "NTNames:WaterArea", "name": "NTNames:WaterArea", "objid": 11439, "size": 7, "realsize": 2}, {"qname": "NTNames:WaterArea", "name": "NTNames:WaterArea", "objid": 11439, "children": [{"qname": "NTNames:FreshWaterArea", "name": "NTNames:FreshWaterArea", "objid": 11406, "size": 1, "realsize": 0}, {"qname": "NTNames:SaltWaterArea", "name": "NTNames:SaltWaterArea", "objid": 11432, "size": 1, "realsize": 0}]}]}, {"qname": "NTNames:SupernaturalRegion", "name": "NTNames:SupernaturalRegion", "objid": 11437, "size": 1, "realsize": 0}]}]}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "NTNames:BeliefSystem", "name": "NTNames:BeliefSystem", "objid": 11396, "size": 7, "realsize": 2, "children": [{"qname": "NTNames:PoliticalBeliefSystem", "name": "NTNames:PoliticalBeliefSystem", "objid": 11424, "size": 1, "realsize": 0}, {"qname": "NTNames:ReligiousBeliefSystem", "name": "NTNames:ReligiousBeliefSystem", "objid": 11428, "size": 1, "realsize": 0}]}, {"qname": "NTNames:FixedHoliday", "name": "NTNames:FixedHoliday", "objid": 11405, "size": 1, "realsize": 0}, {"qname": "NTNames:GeographicLocation", "name": "NTNames:GeographicLocation", "objid": 11408, "size": 1, "realsize": 0}, {"qname": "NTNames:HumanAttribute", "name": "NTNames:HumanAttribute", "objid": 11414, "size": 10, "realsize": 5, "children": [{"qname": "NTNames:CitizenshipAttribute", "name": "NTNames:CitizenshipAttribute", "objid": 11398, "size": 1, "realsize": 0}, {"qname": "NTNames:EthnicityAttribute", "name": "NTNames:EthnicityAttribute", "objid": 11403, "size": 1, "realsize": 0}, {"qname": "NTNames:PoliticalAttribute", "name": "NTNames:PoliticalAttribute", "objid": 11423, "size": 1, "realsize": 0}, {"qname": "NTNames:ReligiousBelief", "name": "NTNames:ReligiousBelief", "objid": 11427, "size": 1, "realsize": 0}, {"qname": "NTNames:ResidencyAttribute", "name": "NTNames:ResidencyAttribute", "objid": 11431, "size": 1, "realsize": 0}]}, {"qname": "NTNames:Object", "name": "NTNames:Object", "objid": 11421, "size": 8, "realsize": 3, "children": [{"qname": "NTNames:Agent", "name": "NTNames:Agent", "objid": 11393, "size": 7, "realsize": 2, "children": [{"qname": "NTNames:CognitiveAgent", "name": "NTNames:CognitiveAgent", "objid": 11400, "size": 7, "realsize": 2, "children": [{"qname": "NTNames:Human", "name": "NTNames:Human", "objid": 11413, "size": 8, "realsize": 3, "children": [{"qname": "NTNames:Man", "name": "NTNames:Man", "objid": 11417, "size": 1, "realsize": 0}, {"qname": "NTNames:SonOfGod", "name": "NTNames:SonOfGod", "objid": 11434, "size": 1, "realsize": 0}, {"qname": "NTNames:Woman", "name": "NTNames:Woman", "objid": 11440, "size": 1, "realsize": 0}]}, {"qname": "NTNames:SupernaturalBeing", "name": "NTNames:SupernaturalBeing", "objid": 11436, "size": 8, "realsize": 3, "children": [{"qname": "NTNames:Angel", "name": "NTNames:Angel", "objid": 11394, "size": 1, "realsize": 0}, {"qname": "NTNames:EvilSupernaturalBeing", "name": "NTNames:EvilSupernaturalBeing", "objid": 11404, "size": 1, "realsize": 0}, {"qname": "NTNames:God", "name": "NTNames:God", "objid": 11410, "size": 6, "realsize": 1, "children": [{"qname": "NTNames:SonOfGod", "name": "NTNames:SonOfGod", "objid": 11434, "size": 1, "realsize": 0}]}]}]}, {"qname": "NTNames:Group", "name": "NTNames:Group", "objid": 11411, "size": 6, "realsize": 1, "children": [{"qname": "NTNames:GroupOfPeople", "name": "NTNames:GroupOfPeople", "objid": 11412, "size": 9, "realsize": 4, "children": [{"qname": "NTNames:BeliefGroup", "name": "NTNames:BeliefGroup", "objid": 11395, "size": 6, "realsize": 1, "children": [{"qname": "NTNames:ReligiousOrganization", "name": "NTNames:ReligiousOrganization", "objid": 11429, "size": 1, "realsize": 0}]}, {"qname": "NTNames:EthnicGroup", "name": "NTNames:EthnicGroup", "objid": 11402, "size": 6, "realsize": 1, "children": [{"qname": "NTNames:Tribe", "name": "NTNames:Tribe", "objid": 11438, "size": 1, "realsize": 0}]}, {"qname": "NTNames:Organization", "name": "NTNames:Organization", "objid": 11422, "size": 7, "realsize": 2, "children": [{"qname": "NTNames:PoliticalOrganization", "name": "NTNames:PoliticalOrganization", "objid": 11425, "size": 1, "realsize": 0}, {"qname": "NTNames:ReligiousOrganization", "name": "NTNames:ReligiousOrganization", "objid": 11429, "size": 1, "realsize": 0}]}, {"qname": "NTNames:ResidenceGroup", "name": "NTNames:ResidenceGroup", "objid": 11430, "size": 1, "realsize": 0}]}]}]}, {"qname": "NTNames:ContentBearingObject", "name": "NTNames:ContentBearingObject", "objid": 11401, "size": 8, "realsize": 3, "children": [{"qname": "NTNames:Character", "name": "NTNames:Character", "objid": 11397, "size": 1, "realsize": 0}, {"qname": "NTNames:NaturalLanguage", "name": "NTNames:NaturalLanguage", "objid": 11420, "size": 1, "realsize": 0}, {"qname": "NTNames:Series", "name": "NTNames:Series", "objid": 11433, "size": 1, "realsize": 0}]}, {"qname": "NTNames:Region", "name": "NTNames:Region", "objid": 11426, "size": 7, "realsize": 2, "children": [{"qname": "NTNames:GeographicArea", "name": "NTNames:GeographicArea", "objid": 11407, "size": 8, "realsize": 3, "children": [{"qname": "NTNames:GeopoliticalArea", "name": "NTNames:GeopoliticalArea", "objid": 11409, "size": 8, "realsize": 3, "children": [{"qname": "NTNames:City", "name": "NTNames:City", "objid": 11399, "size": 1, "realsize": 0}, {"qname": "NTNames:Nation", "name": "NTNames:Nation", "objid": 11419, "size": 1, "realsize": 0}, {"qname": "NTNames:StateOrProvince", "name": "NTNames:StateOrProvince", "objid": 11435, "size": 1, "realsize": 0}]}, {"qname": "NTNames:LandArea", "name": "NTNames:LandArea", "objid": 11416, "size": 10, "realsize": 5, "children": [{"qname": "NTNames:City", "name": "NTNames:City", "objid": 11399, "size": 1, "realsize": 0}, {"qname": "NTNames:Island", "name": "NTNames:Island", "objid": 11415, "size": 1, "realsize": 0}, {"qname": "NTNames:Mountain", "name": "NTNames:Mountain", "objid": 11418, "size": 1, "realsize": 0}, {"qname": "NTNames:Nation", "name": "NTNames:Nation", "objid": 11419, "size": 1, "realsize": 0}, {"qname": "NTNames:StateOrProvince", "name": "NTNames:StateOrProvince", "objid": 11435, "size": 1, "realsize": 0}]}, {"qname": "NTNames:WaterArea", "name": "NTNames:WaterArea", "objid": 11439, "size": 7, "realsize": 2, "children": [{"qname": "NTNames:FreshWaterArea", "name": "NTNames:FreshWaterArea", "objid": 11406, "size": 1, "realsize": 0}, {"qname": "NTNames:SaltWaterArea", "name": "NTNames:SaltWaterArea", "objid": 11432, "size": 1, "realsize": 0}]}]}, {"qname": "NTNames:SupernaturalRegion", "name": "NTNames:SupernaturalRegion", "objid": 11437, "size": 1, "realsize": 0}]}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 54}, "properties": {"bubble": {"children": [{"qname": "NTNames:LNID", "name": "NTNames:LNID", "objid": 11441, "size": 1, "realsize": 0}, {"qname": "NTNames:altitude", "name": "NTNames:altitude", "objid": 11442, "size": 1, "realsize": 0}, {"qname": "NTNames:description", "name": "NTNames:description", "objid": 11443, "size": 1, "realsize": 0}, {"qname": "NTNames:ethnicity", "name": "NTNames:ethnicity", "objid": 11458, "size": 1, "realsize": 0}, {"qname": "NTNames:ethnicityOf", "name": "NTNames:ethnicityOf", "objid": 11459, "size": 1, "realsize": 0}, {"qname": "NTNames:hasOnlyGenealogyMention", "name": "NTNames:hasOnlyGenealogyMention", "objid": 11444, "size": 1, "realsize": 0}, {"qname": "NTNames:knows", "name": "NTNames:knows", "objid": 11462, "size": 10, "realsize": 5}, {"qname": "NTNames:knows", "name": "NTNames:knows", "objid": 11462, "children": [{"qname": "NTNames:antagonistOf", "name": "NTNames:antagonistOf", "objid": 11454, "size": 1, "realsize": 0}, {"qname": "NTNames:collaboratesWith", "name": "NTNames:collaboratesWith", "objid": 11456, "size": 1, "realsize": 0}, {"qname": "NTNames:enemyOf", "name": "NTNames:enemyOf", "objid": 11457, "size": 1, "realsize": 0}, {"qname": "NTNames:hasAntagonist", "name": "NTNames:hasAntagonist", "objid": 11460, "size": 1, "realsize": 0}, {"qname": "NTNames:hasEnemy", "name": "NTNames:hasEnemy", "objid": 11461, "size": 1, "realsize": 0}]}, {"qname": "NTNames:latitude", "name": "NTNames:latitude", "objid": 11445, "size": 1, "realsize": 0}, {"qname": "NTNames:location", "name": "NTNames:location", "objid": 11450, "size": 1, "realsize": 0}, {"qname": "NTNames:locationOf", "name": "NTNames:locationOf", "objid": 11452, "size": 1, "realsize": 0}, {"qname": "NTNames:longitude", "name": "NTNames:longitude", "objid": 11446, "size": 1, "realsize": 0}, {"qname": "NTNames:member", "name": "NTNames:member", "objid": 11463, "size": 1, "realsize": 0}, {"qname": "NTNames:memberOf", "name": "NTNames:memberOf", "objid": 11464, "size": 1, "realsize": 0}, {"qname": "NTNames:name_en", "name": "NTNames:name_en", "objid": 11447, "size": 1, "realsize": 0}, {"qname": "NTNames:name_grc", "name": "NTNames:name_grc", "objid": 11448, "size": 1, "realsize": 0}, {"qname": "NTNames:occupation", "name": "NTNames:occupation", "objid": 11449, "size": 1, "realsize": 0}, {"qname": "NTNames:politicalBelief", "name": "NTNames:politicalBelief", "objid": 11466, "size": 1, "realsize": 0}, {"qname": "NTNames:possiblySamePersonAs", "name": "NTNames:possiblySamePersonAs", "objid": 11467, "size": 1, "realsize": 0}, {"qname": "NTNames:relativeOf", "name": "NTNames:relativeOf", "objid": 11468, "size": 8, "realsize": 3}, {"qname": "NTNames:relativeOf", "name": "NTNames:relativeOf", "objid": 11468, "children": [{"qname": "NTNames:childOf", "name": "NTNames:childOf", "objid": 11455, "size": 1, "realsize": 0}, {"qname": "NTNames:parentOf", "name": "NTNames:parentOf", "objid": 11465, "size": 1, "realsize": 0}, {"qname": "NTNames:siblingOf", "name": "NTNames:siblingOf", "objid": 11473, "size": 1, "realsize": 0}]}, {"qname": "NTNames:religiousBelief", "name": "NTNames:religiousBelief", "objid": 11469, "size": 1, "realsize": 0}, {"qname": "NTNames:religiousBeliefOf", "name": "NTNames:religiousBeliefOf", "objid": 11470, "size": 1, "realsize": 0}, {"qname": "NTNames:spouseOf", "name": "NTNames:spouseOf", "objid": 11474, "size": 1, "realsize": 0}, {"qname": "NTNames:subregion", "name": "NTNames:subregion", "objid": 11475, "size": 1, "realsize": 0}, {"qname": "NTNames:subregionOf", "name": "NTNames:subregionOf", "objid": 11476, "size": 1, "realsize": 0}, {"qname": "NTNames:visitedPlace", "name": "NTNames:visitedPlace", "objid": 11477, "size": 7, "realsize": 2}, {"qname": "NTNames:visitedPlace", "name": "NTNames:visitedPlace", "objid": 11477, "children": [{"qname": "NTNames:nativePlace", "name": "NTNames:nativePlace", "objid": 11451, "size": 1, "realsize": 0}, {"qname": "NTNames:residentPlace", "name": "NTNames:residentPlace", "objid": 11471, "size": 1, "realsize": 0}]}, {"qname": "NTNames:visitedPlaceOf", "name": "NTNames:visitedPlaceOf", "objid": 11478, "size": 7, "realsize": 2}, {"qname": "NTNames:visitedPlaceOf", "name": "NTNames:visitedPlaceOf", "objid": 11478, "children": [{"qname": "NTNames:nativePlaceOf", "name": "NTNames:nativePlaceOf", "objid": 11453, "size": 1, "realsize": 0}, {"qname": "NTNames:residentPlaceOf", "name": "NTNames:residentPlaceOf", "objid": 11472, "size": 1, "realsize": 0}]}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "NTNames:LNID", "name": "NTNames:LNID", "objid": 11441, "size": 1, "realsize": 0}, {"qname": "NTNames:altitude", "name": "NTNames:altitude", "objid": 11442, "size": 1, "realsize": 0}, {"qname": "NTNames:description", "name": "NTNames:description", "objid": 11443, "size": 1, "realsize": 0}, {"qname": "NTNames:ethnicity", "name": "NTNames:ethnicity", "objid": 11458, "size": 1, "realsize": 0}, {"qname": "NTNames:ethnicityOf", "name": "NTNames:ethnicityOf", "objid": 11459, "size": 1, "realsize": 0}, {"qname": "NTNames:hasOnlyGenealogyMention", "name": "NTNames:hasOnlyGenealogyMention", "objid": 11444, "size": 1, "realsize": 0}, {"qname": "NTNames:knows", "name": "NTNames:knows", "objid": 11462, "size": 10, "realsize": 5, "children": [{"qname": "NTNames:antagonistOf", "name": "NTNames:antagonistOf", "objid": 11454, "size": 1, "realsize": 0}, {"qname": "NTNames:collaboratesWith", "name": "NTNames:collaboratesWith", "objid": 11456, "size": 1, "realsize": 0}, {"qname": "NTNames:enemyOf", "name": "NTNames:enemyOf", "objid": 11457, "size": 1, "realsize": 0}, {"qname": "NTNames:hasAntagonist", "name": "NTNames:hasAntagonist", "objid": 11460, "size": 1, "realsize": 0}, {"qname": "NTNames:hasEnemy", "name": "NTNames:hasEnemy", "objid": 11461, "size": 1, "realsize": 0}]}, {"qname": "NTNames:latitude", "name": "NTNames:latitude", "objid": 11445, "size": 1, "realsize": 0}, {"qname": "NTNames:location", "name": "NTNames:location", "objid": 11450, "size": 1, "realsize": 0}, {"qname": "NTNames:locationOf", "name": "NTNames:locationOf", "objid": 11452, "size": 1, "realsize": 0}, {"qname": "NTNames:longitude", "name": "NTNames:longitude", "objid": 11446, "size": 1, "realsize": 0}, {"qname": "NTNames:member", "name": "NTNames:member", "objid": 11463, "size": 1, "realsize": 0}, {"qname": "NTNames:memberOf", "name": "NTNames:memberOf", "objid": 11464, "size": 1, "realsize": 0}, {"qname": "NTNames:name_en", "name": "NTNames:name_en", "objid": 11447, "size": 1, "realsize": 0}, {"qname": "NTNames:name_grc", "name": "NTNames:name_grc", "objid": 11448, "size": 1, "realsize": 0}, {"qname": "NTNames:occupation", "name": "NTNames:occupation", "objid": 11449, "size": 1, "realsize": 0}, {"qname": "NTNames:politicalBelief", "name": "NTNames:politicalBelief", "objid": 11466, "size": 1, "realsize": 0}, {"qname": "NTNames:possiblySamePersonAs", "name": "NTNames:possiblySamePersonAs", "objid": 11467, "size": 1, "realsize": 0}, {"qname": "NTNames:relativeOf", "name": "NTNames:relativeOf", "objid": 11468, "size": 8, "realsize": 3, "children": [{"qname": "NTNames:childOf", "name": "NTNames:childOf", "objid": 11455, "size": 1, "realsize": 0}, {"qname": "NTNames:parentOf", "name": "NTNames:parentOf", "objid": 11465, "size": 1, "realsize": 0}, {"qname": "NTNames:siblingOf", "name": "NTNames:siblingOf", "objid": 11473, "size": 1, "realsize": 0}]}, {"qname": "NTNames:religiousBelief", "name": "NTNames:religiousBelief", "objid": 11469, "size": 1, "realsize": 0}, {"qname": "NTNames:religiousBeliefOf", "name": "NTNames:religiousBeliefOf", "objid": 11470, "size": 1, "realsize": 0}, {"qname": "NTNames:spouseOf", "name": "NTNames:spouseOf", "objid": 11474, "size": 1, "realsize": 0}, {"qname": "NTNames:subregion", "name": "NTNames:subregion", "objid": 11475, "size": 1, "realsize": 0}, {"qname": "NTNames:subregionOf", "name": "NTNames:subregionOf", "objid": 11476, "size": 1, "realsize": 0}, {"qname": "NTNames:visitedPlace", "name": "NTNames:visitedPlace", "objid": 11477, "size": 7, "realsize": 2, "children": [{"qname": "NTNames:nativePlace", "name": "NTNames:nativePlace", "objid": 11451, "size": 1, "realsize": 0}, {"qname": "NTNames:residentPlace", "name": "NTNames:residentPlace", "objid": 11471, "size": 1, "realsize": 0}]}, {"qname": "NTNames:visitedPlaceOf", "name": "NTNames:visitedPlaceOf", "objid": 11478, "size": 7, "realsize": 2, "children": [{"qname": "NTNames:nativePlaceOf", "name": "NTNames:nativePlaceOf", "objid": 11453, "size": 1, "realsize": 0}, {"qname": "NTNames:residentPlaceOf", "name": "NTNames:residentPlaceOf", "objid": 11472, "size": 1, "realsize": 0}]}], "name": "Properties", "id": "None"}, "pack_nodes": 39}};
+    var info = {"classes": {"11393": ["NTNames:Agent", "NTNames:Agent", "class-ntnamesagent", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#Agent SUO 1.55: July 14, 2003 Something or someone that can act on its own and produce changes in the world.", [11421], 2], "11394": ["NTNames:Angel", "NTNames:Angel", "class-ntnamesangel", "Supernatural beings that work to support God's purposes as his agents.", [11436], 0], "11395": ["NTNames:BeliefGroup", "NTNames:BeliefGroup", "class-ntnamesbeliefgroup", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#BeliefGroup SUO 1.55: July 14, 2003 A &%Group whose &%members share a belief or set of beliefs. For NTN, this covers groups defined by a particular set of beliefs (orthodox or heretical) which are informal, rather than formal, in membership…", [11412], 1], "11396": ["NTNames:BeliefSystem", "NTNames:BeliefSystem", "class-ntnamesbeliefsystem", "An organization of propositions into an identifiable belief system. A person who holds to a belief system can be considered a member of the corresponding BeliefGroup. The notion of Proposition here is derived from http://reliant.teknowledge.com/DAML/SUMO.owl#Proposition.", [], 2], "11397": ["NTNames:Character", "NTNames:Character", "class-ntnamescharacter", "Broadly the same as http://reliant.teknowledge.com/DAML/SUMO.owl#Character SUO 1.55: July 14, 2003 An element of an alphabet, a set of numerals, etc. Note that a &%Character may or may not be part of a &%Language. &%Character is a subclass of &%SymbolicString, because every instance of &%Character…", [11401], 0], "11398": ["NTNames:CitizenshipAttribute", "NTNames:CitizenshipAttribute", "class-ntnamescitizenshipattribute", "Belonging to the citizenry of a country (e.g. Roman). There may be parallel ethnicity attributes (Roman being the primary example) which are not easily distinguished. In the case of Roman, while all ethnic Romans (in the general sense, though not necessarily legal sense [e.g. slaves]) are Roman…", [11414], 0], "11399": ["NTNames:City", "NTNames:City", "class-ntnamescity", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#City SUO 1.55: July 14, 2003 A &%LandArea of relatively small size, inhabited by a community of people, and having some sort of political structure. Note that this class includes both large cities and small settlements like towns,…", [11409, 11416], 0], "11400": ["NTNames:CognitiveAgent", "NTNames:CognitiveAgent", "class-ntnamescognitiveagent", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#CognitiveAgent SUO 1.55: July 14, 2003 A &%SentientAgent with responsibilities and the ability to reason, deliberate, make plans, etc. This is essentially the legal/ethical notion of a person. Note that, although &%Human is a subclass of…", [11393], 2], "11401": ["NTNames:ContentBearingObject", "NTNames:ContentBearingObject", "class-ntnamescontentbearingobject", "Broadly the same as http://reliant.teknowledge.com/DAML/SUMO.owl#ContentBearingObject SUO 1.55: July 14, 2003 Any &%SelfConnectedObject that expresses information.", [11421], 3], "11402": ["NTNames:EthnicGroup", "NTNames:EthnicGroup", "class-ntnamesethnicgroup", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#EthnicGroup SUO 1.55: July 14, 2003 A &%Group whose &%members originate from the same &%GeographicArea or share the same &%Language and/or cultural practices.", [11412], 1], "11403": ["NTNames:EthnicityAttribute", "NTNames:EthnicityAttribute", "class-ntnamesethnicityattribute", "The attribute of belonging to a particular ethnic group, or originating from a GeographicArea. Unlike Residency, which can change, Ethnicity is considered permanent.", [11414], 0], "11404": ["NTNames:EvilSupernaturalBeing", "NTNames:EvilSupernaturalBeing", "class-ntnamesevilsupernaturalbeing", "Class of malevolent supernatural beings, whose instances include Satan and demons.", [11436], 0], "11405": ["NTNames:FixedHoliday", "NTNames:FixedHoliday", "class-ntnamesfixedholiday", "Would be a subclass of http://reliant.teknowledge.com/DAML/SUMO.owl#TimeInterval, but is specified within MILO. MILO: &%FixedHoliday is the class of &%Holidays whose observance is fixed to recurrences of the calendar day that the holiday commemorates.", [], 0], "11406": ["NTNames:FreshWaterArea", "NTNames:FreshWaterArea", "class-ntnamesfreshwaterarea", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#FreshWaterArea SUO 1.55: July 14, 2003 A &%WaterArea whose &%Water is not saline, e.g. most rivers and lakes.", [11439], 0], "11407": ["NTNames:GeographicArea", "NTNames:GeographicArea", "class-ntnamesgeographicarea", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#GeographicArea SUO 1.55: July 14, 2003 A geographic location, generally having definite boundaries. Note that this differs from its immediate superclass &%Region in that a &%GeographicArea is a three-dimensional &%Region of the earth.…", [11426], 3], "11408": ["NTNames:GeographicLocation", "NTNames:GeographicLocation", "class-ntnamesgeographiclocation", "A collection of properties describing geographic location.", [], 0], "11409": ["NTNames:GeopoliticalArea", "NTNames:GeopoliticalArea", "class-ntnamesgeopoliticalarea", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#GeopoliticalArea SUO 1.55: July 14, 2003 Any &%GeographicArea which is associated with some sort of political structure. This class includes &%Lands, &%Cities, districts of cities, counties, etc. Note that the identity of a…", [11407], 3], "11410": ["NTNames:God", "NTNames:God", "class-ntnamesgod", "Self-documenting", [11436], 1], "11411": ["NTNames:Group", "NTNames:Group", "class-ntnamesgroup", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#Group SUO 1.55: July 14, 2003 A &%Collection of &%Agents, e.g. a flock of sheep, a herd of goats, or the local Boy Scout troop.", [11393], 1], "11412": ["NTNames:GroupOfPeople", "NTNames:GroupOfPeople", "class-ntnamesgroupofpeople", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#GroupOfPeople SUO 1.55: July 14, 2003 Any &%Group whose &%members are exclusively &%Humans.", [11411], 4], "11413": ["NTNames:Human", "NTNames:Human", "class-ntnameshuman", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#Human SUO 1.55: July 14, 2003 Modern man, the only remaining species of the Homo genus.", [11400], 3], "11414": ["NTNames:HumanAttribute", "NTNames:HumanAttribute", "class-ntnameshumanattribute", "Attributes of people, overlapping with the class hierarchy under suo:Group: this is unsatisfactory.", [], 5], "11415": ["NTNames:Island", "NTNames:Island", "class-ntnamesisland", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#Island SUO 1.55: July 14, 2003 A &%LandArea that is completely surrounded by a &%WaterArea.", [11416], 0], "11416": ["NTNames:LandArea", "NTNames:LandArea", "class-ntnameslandarea", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#LandArea SUO 1.55: July 14, 2003 An area which is predominantly solid ground, e.g. a &%Nation, a mountain, a desert, etc. Note that a &%LandArea may contain some relatively small &%WaterAreas. For example, Australia is a &%LandArea even…", [11407], 5], "11417": ["NTNames:Man", "NTNames:Man", "class-ntnamesman", "SUO 1.55: July 14, 2003 The class of &%Male &%Humans.", [11413], 0], "11418": ["NTNames:Mountain", "NTNames:Mountain", "class-ntnamesmountain", "Wordnet: \"a land mass that projects well above its surroundings; higher than a hill. \" Used here for things referred to as \"mount\", even though some of these might seem like hills to well-traveled observers.", [11416], 0], "11419": ["NTNames:Nation", "NTNames:Nation", "class-ntnamesnation", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#Nation SUO 1.55: July 14, 2003 The broadest &%GeopoliticalArea, i.e. &%Nations are &%GeopoliticalAreas that are not part of any other overarching and comprehensive governance structure (excepting commonwealths and other sorts of loose…", [11409, 11416], 0], "11420": ["NTNames:NaturalLanguage", "NTNames:NaturalLanguage", "class-ntnamesnaturallanguage", "Broadly the same as http://reliant.teknowledge.com/DAML/SUMO.owl#NaturalLanguage SUO 1.55: July 14, 2003 The &%subclass of &%HumanLanguages which are not designed and which evolve from generation to generation. This &%Class includes all of the national languages, e.g. English, Spanish, Japanese,…", [11401], 0], "11421": ["NTNames:Object", "NTNames:Object", "class-ntnamesobject", "Following http://reliant.teknowledge.com/DAML/SUMO.owl#Object, this \"Corresponds roughly to the class of ordinary objects. Examples include normal physical objects, geographical regions, and locations of &%Processes, the complement of &%Objects in the &%Physical class. \"", [], 3], "11422": ["NTNames:Organization", "NTNames:Organization", "class-ntnamesorganization", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#Organization SUO 1.55: July 14, 2003 An &%Organization is a corporate or similar institution. The &%members of an &%Organization typically have a common purpose or function. Note that this class also covers divisions, departments, etc. of…", [11412], 2], "11423": ["NTNames:PoliticalAttribute", "NTNames:PoliticalAttribute", "class-ntnamespoliticalattribute", "The attribute of ascribing to a PoliticalBeliefSystem, or belonging to a political party or system.", [11414], 0], "11424": ["NTNames:PoliticalBeliefSystem", "NTNames:PoliticalBeliefSystem", "class-ntnamespoliticalbeliefsystem", "", [11396], 0], "11425": ["NTNames:PoliticalOrganization", "NTNames:PoliticalOrganization", "class-ntnamespoliticalorganization", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#PoliticalOrganization SUO 1.55: July 14, 2003 An &%Organization that is a &%Government, a &%subOrganization of a &%Government, or an &%Organization that is attempting to bring about some sort of political change.", [11422], 0], "11426": ["NTNames:Region", "NTNames:Region", "class-ntnamesregion", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#Region: \"A topographic location. Regions encompass surfaces of Objects, imaginary places, and GeographicAreas. \"", [11421], 2], "11427": ["NTNames:ReligiousBelief", "NTNames:ReligiousBelief", "class-ntnamesreligiousbelief", "The attribute of ascribing to a ReligiousBeliefSystem (which includes philosophies).", [11414], 0], "11428": ["NTNames:ReligiousBeliefSystem", "NTNames:ReligiousBeliefSystem", "class-ntnamesreligiousbeliefsystem", "A system of religious beliefs, or a philosophy.", [11396], 0], "11429": ["NTNames:ReligiousOrganization", "NTNames:ReligiousOrganization", "class-ntnamesreligiousorganization", "Comparable to http://reliant.teknowledge.com/DAML/SUMO.owl#ReligiousOrganization SUO 1.55: July 14, 2003 An &%Organization whose members share a set of religious beliefs.", [11395, 11422], 0], "11430": ["NTNames:ResidenceGroup", "NTNames:ResidenceGroup", "class-ntnamesresidencegroup", "A group identified by common residence in a City or StateOrProvince. At the level of Nation, this should generally be EthnicGroup. Unlike EthnicGroup, they need not have cultural or ethnic features in common.", [11412], 0], "11431": ["NTNames:ResidencyAttribute", "NTNames:ResidencyAttribute", "class-ntnamesresidencyattribute", "The attribute of living in a particular City or Province. Unlike Ethnicity, which is permanent, Residency can change.", [11414], 0], "11432": ["NTNames:SaltWaterArea", "NTNames:SaltWaterArea", "class-ntnamessaltwaterarea", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#SaltWaterArea SUO 1.55: July 14, 2003 A &%WaterArea whose &%Water is saline, e.g. oceans and seas.", [11439], 0], "11433": ["NTNames:Series", "NTNames:Series", "class-ntnamesseries", "Broadly the same as http://reliant.teknowledge.com/DAML/SUMO.owl#Series SUO 1.55: July 14, 2003 A &%Text consisting of multiple self-contained units. Some examples are an encyclopedia containing a couple dozen volumes, a television series made up of many episodes, a film serial, etc.", [11401], 0], "11434": ["NTNames:SonOfGod", "NTNames:SonOfGod", "class-ntnamessonofgod", "Both Human and God", [11410, 11413], 0], "11435": ["NTNames:StateOrProvince", "NTNames:StateOrProvince", "class-ntnamesstateorprovince", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#StateOrProvince SUO 1.55: July 14, 2003 Administrative subdivisions of a &%Nation that are broader than any other political subdivisions that may exist. This &%Class includes the states of the United States, as well as the provinces of…", [11409, 11416], 0], "11436": ["NTNames:SupernaturalBeing", "NTNames:SupernaturalBeing", "class-ntnamessupernaturalbeing", "A CognitiveAgent whose effects are not limited to the physical world. This includes the Lord Almighty, as well as supposed or imaginary deities.", [11400], 3], "11437": ["NTNames:SupernaturalRegion", "NTNames:SupernaturalRegion", "class-ntnamessupernaturalregion", "Those regions that are outside normal human existence.", [11426], 0], "11438": ["NTNames:Tribe", "NTNames:Tribe", "class-ntnamestribe", "Subclass for the Twelve Tribes of Israel", [11402], 0], "11439": ["NTNames:WaterArea", "NTNames:WaterArea", "class-ntnameswaterarea", "Based on SUMO, http://reliant.teknowledge.com/DAML/SUMO.owl#WaterArea SUO 1.55: July 14, 2003 A body which is made up predominantly of water, e.g. rivers, lakes, oceans, etc.", [11407], 2], "11440": ["NTNames:Woman", "NTNames:Woman", "class-ntnameswoman", "SUO 1.55: July 14, 2003 The class of &%Female &%Humans.", [11413], 0]}, "properties": {"11441": ["NTNames:LNID", "NTNames:LNID", "prop-ntnameslnid", "Louw-Nida identifier, keying specific Greek terms (and their English translations) to their taxonomy of semantic domains. A string like \"33.X'.439\" identifies the term sumballo, which can be translated as \"to express differences of opinion in a forceful way\". In their scheme, this has domain index…", [], 0, [], [[11479, "xsd:string"]]], "11442": ["NTNames:altitude", "NTNames:altitude", "prop-ntnamesaltitude", "The altitude component of a GeographicLocation", [], 0, [[11408, "NTNames:GeographicLocation"]], [[11480, "xsd:int"]]], "11454": ["NTNames:antagonistOf", "NTNames:antagonistOf", "prop-ntnamesantagonistof", "\"A person who opposes and contends against this person\", similar to http://purl.org/vocab/relationship vocabulary, but with different domain and range. For clarity, <X antagonistOf Y> means X opposes, etc. Y, and also (by inference) <Y hasAntagonist X>. However, it does _not_ necessarily mean <Y…", [11462], 0, [], []], "11455": ["NTNames:childOf", "NTNames:childOf", "prop-ntnameschildof", "Similar to http://purl.org/vocab/relationship vocabulary, but with different domain and range. In-laws are considered relatives.", [11468], 0, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11456": ["NTNames:collaboratesWith", "NTNames:collaboratesWith", "prop-ntnamescollaborateswith", "\"A person who works toward a common goal with this person\", similar to http://purl.org/vocab/relationship vocabulary, but with different domain and range. Those to whom the author of a New Testament Epistle send greetings are assumed to be collaborators, though this is perhaps broader than the…", [11462], 0, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11443": ["NTNames:description", "NTNames:description", "prop-ntnamesdescription", "A brief description of the salient aspects of a Human, based on their being mentioned in Scripture. This is not the way to enter dictionary-style definitions.", [], 0, [[11413, "NTNames:Human"]], [[11481, "xsd:string"]]], "11457": ["NTNames:enemyOf", "NTNames:enemyOf", "prop-ntnamesenemyof", "\"A person towards whom this person feels hatred, intends injury to, or opposes the interests of\", similar to http://purl.org/vocab/relationship vocabulary, but with different domain and range. For clarity, <X, enemyOf, Y> means X feels hatred, etc. towards Y, and also (by inference) <Y, hasEnemy,…", [11462], 0, [], []], "11458": ["NTNames:ethnicity", "NTNames:ethnicity", "prop-ntnamesethnicity", "The ethnicity or, more generally, cultural heritage of a person. This can overlap with both religiousBelief (which may, however, change over time) and nativePlace (which, like ethnicity, does not change, though residency might). Whether a given property represents ethnicity or citizenship…", [], 0, [[11413, "NTNames:Human"]], [[11403, "NTNames:EthnicityAttribute"]]], "11459": ["NTNames:ethnicityOf", "NTNames:ethnicityOf", "prop-ntnamesethnicityof", "", [], 0, [[11403, "NTNames:EthnicityAttribute"]], [[11413, "NTNames:Human"]]], "11460": ["NTNames:hasAntagonist", "NTNames:hasAntagonist", "prop-ntnameshasantagonist", "inverse of antagonistOf, which is not necessarily reciprocal", [11462], 0, [[11413, "NTNames:Human"]], []], "11461": ["NTNames:hasEnemy", "NTNames:hasEnemy", "prop-ntnameshasenemy", "inverse of enemyOf, which is not necessarily reciprocal", [11462], 0, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11444": ["NTNames:hasOnlyGenealogyMention", "NTNames:hasOnlyGenealogyMention", "prop-ntnameshasonlygenealogymention", "The only mention of this person in the New Testament text is the genealogies of Jesus recorded in Matthew 1 and/or Luke 3. Since only limited information (their ancestry) is available about this special subset of names, this property exists to support filtering them out (or in).", [], 0, [[11413, "NTNames:Human"]], [[11482, "xsd:boolean"]]], "11462": ["NTNames:knows", "NTNames:knows", "prop-ntnamesknows", "\"A person known by this person (indicating some level of reciprocated interaction between the parties)\", similar to http://purl.org/vocab/relationship vocabulary, but with different domain and range. Therefore this is a symmetric relationship: if I know you, you also know me (or else we don't…", [], 5, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11445": ["NTNames:latitude", "NTNames:latitude", "prop-ntnameslatitude", "The latitude component of a GeographicLocation", [], 0, [[11408, "NTNames:GeographicLocation"]], [[11483, "xsd:double"]]], "11450": ["NTNames:location", "NTNames:location", "prop-ntnameslocation", "The location property relates a GeographicArea to a GeographicLocation. Each GeographicArea is assumed to have only one location, and no GeographicAreas share a location.", [], 0, [[11407, "NTNames:GeographicArea"]], [[11408, "NTNames:GeographicLocation"]]], "11452": ["NTNames:locationOf", "NTNames:locationOf", "prop-ntnameslocationof", "", [], 0, [[11408, "NTNames:GeographicLocation"]], [[11407, "NTNames:GeographicArea"]]], "11446": ["NTNames:longitude", "NTNames:longitude", "prop-ntnameslongitude", "The longiitude component of a GeographicLocation", [], 0, [[11408, "NTNames:GeographicLocation"]], [[11484, "xsd:double"]]], "11463": ["NTNames:member", "NTNames:member", "prop-ntnamesmember", "Group has member Human. Inverse of memberOf. No provision for membership changes over time.", [], 0, [[11411, "NTNames:Group"]], [[11413, "NTNames:Human"]]], "11464": ["NTNames:memberOf", "NTNames:memberOf", "prop-ntnamesmemberof", "Human is a memberOf a Group. Inverse of member. There are subtleties about Collections in SUMO that i'm omiting here.", [], 0, [[11413, "NTNames:Human"]], [[11411, "NTNames:Group"]]], "11447": ["NTNames:name_en", "NTNames:name_en", "prop-ntnamesname_en", "The human language name of an Object in English. Since Protege (3.0 build 141) doesn't seem to support loading and saving xml:lang attributes on properties, different subproperties are used for representing names in different languages.", [], 0, [[11485, "Na3e376d15cc24943917979694e075a9f"]], [[11486, "xsd:string"]]], "11448": ["NTNames:name_grc", "NTNames:name_grc", "prop-ntnamesname_grc", "The human language name of an Object in Koine (not Modern) Greek, in the standard dictionary form (nominative case). Since Protege (3.0 build 141) doesn't seem to support loading and saving xml:lang attributes on properties, different subproperties are used for representing names in different…", [], 0, [[11487, "N1855e65eac7243e483cb933568235d9d"]], [[11488, "xsd:string"]]], "11451": ["NTNames:nativePlace", "NTNames:nativePlace", "prop-ntnamesnativeplace", "Birthplace, or place in which a person grows up. Unlike residentOf, only one possible value. residentPlace is to be preferred unless the birthplace relationship is clearly identified.", [11477], 0, [[11490, "Nb4f9175a7efd42fab887046f17f386ac"]], [[11426, "NTNames:Region"]]], "11453": ["NTNames:nativePlaceOf", "NTNames:nativePlaceOf", "prop-ntnamesnativeplaceof", "", [11478], 0, [[11407, "NTNames:GeographicArea"]], [[11491, "N498a989828434aa38bc60ef9184c3938"]]], "11449": ["NTNames:occupation", "NTNames:occupation", "prop-ntnamesoccupation", "", [], 0, [[11413, "NTNames:Human"]], [[11489, "xsd:string"]]], "11465": ["NTNames:parentOf", "NTNames:parentOf", "prop-ntnamesparentof", "Similar to http://purl.org/vocab/relationship vocabulary, but with different domain and range.", [11468], 0, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11466": ["NTNames:politicalBelief", "NTNames:politicalBelief", "prop-ntnamespoliticalbelief", "Holding to a PoliticalBelief", [], 0, [[11492, "N8445508665894f75a4f0d1bd1f1b9f0f"]], [[11424, "NTNames:PoliticalBeliefSystem"]]], "11467": ["NTNames:possiblySamePersonAs", "NTNames:possiblySamePersonAs", "prop-ntnamespossiblysamepersonas", "This person may be the same as the other person, though there isn't enough evidence to definitively say so. Typically the individuals will have the same name, and some overlap of circumstances that makes it possible.", [], 0, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11468": ["NTNames:relativeOf", "NTNames:relativeOf", "prop-ntnamesrelativeof", "A person who is related by kinship to this person. No attempt is made to delineate precisely which kinship relations qualify: this is used when a description indicates two people are \"related\". parent/child/siblingOf are subproperties of this, properly speaking.", [], 3, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11469": ["NTNames:religiousBelief", "NTNames:religiousBelief", "prop-ntnamesreligiousbelief", "Having a ReligiousBelief as an attribute", [], 0, [[11493, "N9dd3cdba4f494f279a871bb129c5f00c"]], [[11428, "NTNames:ReligiousBeliefSystem"]]], "11470": ["NTNames:religiousBeliefOf", "NTNames:religiousBeliefOf", "prop-ntnamesreligiousbeliefof", "", [], 0, [[11428, "NTNames:ReligiousBeliefSystem"]], [[11494, "Na4ace7346db54f41a8b1c07220eef5d5"]]], "11471": ["NTNames:residentPlace", "NTNames:residentPlace", "prop-ntnamesresidentplace", "The location a person or group of people resides in. Range values may change over time: no attempt is made to capture this. Transient residence of very short duration is assumed to be visited, not resident. People addressed in a letter bound for a specific destination (e.g. the epistle of Paul to…", [11477], 0, [[11495, "N1839f9faebac4d8b8f68f03b0a00809d"]], [[11426, "NTNames:Region"]]], "11472": ["NTNames:residentPlaceOf", "NTNames:residentPlaceOf", "prop-ntnamesresidentplaceof", "", [11478], 0, [[11426, "NTNames:Region"]], [[11496, "N8feaea5b896144db8c9f815977a5e9e9"]]], "11473": ["NTNames:siblingOf", "NTNames:siblingOf", "prop-ntnamessiblingof", "Similar to http://purl.org/vocab/relationship vocabulary, but with different domain and range.", [11468], 0, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11474": ["NTNames:spouseOf", "NTNames:spouseOf", "prop-ntnamesspouseof", "Similar to http://purl.org/vocab/relationship vocabulary, but with different domain and range. Multiple spouses are all included, whether sequential (Herodias) or simultaneous (the woman at the well).", [], 0, [[11413, "NTNames:Human"]], [[11413, "NTNames:Human"]]], "11475": ["NTNames:subregion", "NTNames:subregion", "prop-ntnamessubregion", "Inverse of subregionOf", [], 0, [[11407, "NTNames:GeographicArea"]], [[11407, "NTNames:GeographicArea"]]], "11476": ["NTNames:subregionOf", "NTNames:subregionOf", "prop-ntnamessubregionof", "A smaller GeographicArea is a subregionOf a larger one (e.g. Jerusalem is a subregionOf Israel).", [], 0, [[11407, "NTNames:GeographicArea"]], [[11407, "NTNames:GeographicArea"]]], "11477": ["NTNames:visitedPlace", "NTNames:visitedPlace", "prop-ntnamesvisitedplace", "Places that a human visited. For current purposes, only instances which are explicitly mentioned in Scripture are included, not those that might be inferred (e.g. if going from from A to B implies visiting C, C would not be listed).", [], 2, [[11497, "N565e33c9daa84c04ba25daf256cf730f"]], [[11426, "NTNames:Region"]]], "11478": ["NTNames:visitedPlaceOf", "NTNames:visitedPlaceOf", "prop-ntnamesvisitedplaceof", "", [], 2, [[11426, "NTNames:Region"]], [[11498, "N3fe2b168171742a1a7f4df8c96f0a3c6"]]]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -896,139 +1238,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    2, 
-                    0, 
-                    0, 
-                    5, 
-                    36
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "NTNames:BeliefSystem", 
-                "NTNames:FixedHoliday", 
-                "NTNames:GeographicLocation", 
-                "NTNames:HumanAttribute", 
-                "NTNames:Object"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [518],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

@@ -58,6 +58,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -319,114 +321,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
   
     
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="void:Linkset">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (5)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (5)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5165"><a  href="class-foafdocument.html">foaf:Document</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5161"><a  href="class-voiddataset.html">void:Dataset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5162"><a  href="class-voiddatasetdescription.html">void:DatasetDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5163"><a class="active" href="class-voidlinkset.html">void:Linkset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5164"><a  href="class-voidtechnicalfeature.html">void:TechnicalFeature</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (27)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5166"><a   href="prop-voidclass.html">void:class</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5167"><a   href="prop-voidclasspartition.html">void:classPartition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5168"><a   href="prop-voidclasses.html">void:classes</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5169"><a   href="prop-voiddatadump.html">void:dataDump</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5170"><a   href="prop-voiddistinctobjects.html">void:distinctObjects</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5171"><a   href="prop-voiddistinctsubjects.html">void:distinctSubjects</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5172"><a   href="prop-voiddocuments.html">void:documents</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5173"><a   href="prop-voidentities.html">void:entities</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5174"><a   href="prop-voidexampleresource.html">void:exampleResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5175"><a   href="prop-voidfeature.html">void:feature</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5176"><a   href="prop-voidindataset.html">void:inDataset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5177"><a   href="prop-voidlinkpredicate.html">void:linkPredicate</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5178"><a   href="prop-voidobjectstarget.html">void:objectsTarget</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5179"><a   href="prop-voidopensearchdescription.html">void:openSearchDescription</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5180"><a   href="prop-voidproperties.html">void:properties</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5181"><a   href="prop-voidproperty.html">void:property</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5182"><a   href="prop-voidpropertypartition.html">void:propertyPartition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5183"><a   href="prop-voidrootresource.html">void:rootResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5184"><a   href="prop-voidsparqlendpoint.html">void:sparqlEndpoint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5185"><a   href="prop-voidsubjectstarget.html">void:subjectsTarget</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5186"><a   href="prop-voidsubset.html">void:subset</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5187"><a   href="prop-voidtarget.html">void:target</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5188"><a   href="prop-voidtriples.html">void:triples</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5189"><a   href="prop-voidurilookupendpoint.html">void:uriLookupEndpoint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5190"><a   href="prop-voiduriregexpattern.html">void:uriRegexPattern</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5191"><a   href="prop-voidurispace.html">void:uriSpace</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5192"><a   href="prop-voidvocabulary.html">void:vocabulary</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (27)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
   
 
@@ -618,11 +571,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Superclasses (1)</h3>
             </div>
             <div class="panel-body">
+              <ul class="entity-list">
               
                 
                   <li><a href="class-voiddataset.html" title="http://rdfs.org/ns/void#Dataset">void:Dataset</a></li>
                 
               
+              </ul>
             </div>
           </div>
         </div>
@@ -648,590 +603,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             </div>
             <div class="panel-body" style="overflow: auto;">
               <p>Instances of void:Linkset can have the following properties:</p>
+              <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="12120 12118">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="void:Linkset" href="class-voidlinkset.html" class="fromclass_link">void:Linkset</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:linkPredicate" href="prop-voidlinkpredicate.html">void:linkPredicate</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdf:Property</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:objectsTarget" href="prop-voidobjectstarget.html">void:objectsTarget</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The dataset describing the objects of the triples contained in the Linkset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="void:Dataset" href="class-voiddataset.html" class="rdfclass">void:Dataset</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:subjectsTarget" href="prop-voidsubjectstarget.html">void:subjectsTarget</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The dataset describing the subjects of triples contained in the Linkset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="void:Dataset" href="class-voiddataset.html" class="rdfclass">void:Dataset</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:target" href="prop-voidtarget.html">void:target</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>One of the two datasets linked by the Linkset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="void:Dataset" href="class-voiddataset.html" class="rdfclass">void:Dataset</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="void:Dataset" href="class-voiddataset.html" class="fromclass_link">void:Dataset</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:class" href="prop-voidclass.html">void:class</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The rdfs:Class that is the rdf:type of all entities in a class-based partition.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdfs:Class</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:classPartition" href="prop-voidclasspartition.html">void:classPartition</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A subset of a void:Dataset that contains only the entities of a certain rdfs:Class.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="void:Dataset" href="class-voiddataset.html" class="rdfclass">void:Dataset</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:classes" href="prop-voidclasses.html">void:classes</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The total number of distinct classes in a void:Dataset. In other words, the number of distinct resources occuring as objects of rdf:type triples in the dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:integer</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:dataDump" href="prop-voiddatadump.html">void:dataDump</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>An RDF dump, partial or complete, of a void:Dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdfs:Resource</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:distinctObjects" href="prop-voiddistinctobjects.html">void:distinctObjects</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The total number of distinct objects in a void:Dataset. In other words, the number of distinct resources that occur in the object position of triples in the dataset. Literals are included in this count.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:integer</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:distinctSubjects" href="prop-voiddistinctsubjects.html">void:distinctSubjects</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The total number of distinct subjects in a void:Dataset. In other words, the number of distinct resources that occur in the subject position of triples in the dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:integer</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:documents" href="prop-voiddocuments.html">void:documents</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The total number of documents, for datasets that are published as a set of individual documents, such as RDF/XML documents or RDFa-annotated web pages. Non-RDF documents, such as web pages in HTML or images, are usually not included in this count. This property is intended for datasets where the total number of triples or entities is hard to determine. void:triples or void:entities should be preferred where practical.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:integer</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:entities" href="prop-voidentities.html">void:entities</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The total number of entities that are described in a void:Dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:integer</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:exampleResource" href="prop-voidexampleresource.html">void:exampleResource</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdfs:Resource</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:feature" href="prop-voidfeature.html">void:feature</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="void:TechnicalFeature" href="class-voidtechnicalfeature.html" class="rdfclass">void:TechnicalFeature</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:openSearchDescription" href="prop-voidopensearchdescription.html">void:openSearchDescription</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>An OpenSearch description document for a free-text search service over a void:Dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="foaf:Document" href="class-foafdocument.html" class="rdfclass">foaf:Document</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:properties" href="prop-voidproperties.html">void:properties</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The total number of distinct properties in a void:Dataset. In other words, the number of distinct resources that occur in the predicate position of triples in the dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:integer</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:property" href="prop-voidproperty.html">void:property</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The rdf:Property that is the predicate of all triples in a property-based partition.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdf:Property</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:propertyPartition" href="prop-voidpropertypartition.html">void:propertyPartition</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A subset of a void:Dataset that contains only the triples of a certain rdf:Property.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="void:Dataset" href="class-voiddataset.html" class="rdfclass">void:Dataset</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:rootResource" href="prop-voidrootresource.html">void:rootResource</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A top concept or entry point for a void:Dataset that is structured in a tree-like fashion. All resources in a dataset can be reached by following links from its root resources in a small number of steps.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:sparqlEndpoint" href="prop-voidsparqlendpoint.html">void:sparqlEndpoint</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:subset" href="prop-voidsubset.html">void:subset</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span></span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <a title="void:Dataset" href="class-voiddataset.html" class="rdfclass">void:Dataset</a>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:triples" href="prop-voidtriples.html">void:triples</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The total number of triples contained in a void:Dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:integer</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:uriLookupEndpoint" href="prop-voidurilookupendpoint.html">void:uriLookupEndpoint</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Defines a simple URI look-up protocol for accessing a dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:uriRegexPattern" href="prop-voiduriregexpattern.html">void:uriRegexPattern</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>Defines a regular expression pattern matching URIs in the dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:uriSpace" href="prop-voidurispace.html">void:uriSpace</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A URI that is a common string prefix of all the entity URIs in a void:Dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>rdfs:Literal</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="void:vocabulary" href="prop-voidvocabulary.html">void:vocabulary</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>rdf:Property<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A vocabulary that is used in the dataset.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
             </table>
           </div>
         </div>
       </div>
+      <script src="usage.js"></script>
+      <script src="../static/custom/js/usage.js"></script>
     
 
 
@@ -1286,7 +669,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:34 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -1336,22 +719,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_5163").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

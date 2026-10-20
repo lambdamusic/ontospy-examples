@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,180 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (11)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (11)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1987"><a  href="class-geosparqlfeature.html">geosparql:Feature</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1988"><a  href="class-geosparqlfeaturecollection.html">geosparql:FeatureCollection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1989"><a  href="class-geosparqlgeometry.html">geosparql:Geometry</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1990"><a  href="class-geosparqlgeometrycollection.html">geosparql:GeometryCollection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1991"><a  href="class-geosparqlspatialobject.html">geosparql:SpatialObject</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1992"><a  href="class-geosparqlspatialobjectcollection.html">geosparql:SpatialObjectCollection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1993"><a  href="class-geosparqldggsliteral.html">geosparql:dggsLiteral</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1994"><a  href="class-geosparqlgeojsonliteral.html">geosparql:geoJSONLiteral</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1995"><a  href="class-geosparqlgmlliteral.html">geosparql:gmlLiteral</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1996"><a  href="class-geosparqlkmlliteral.html">geosparql:kmlLiteral</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1997"><a  href="class-geosparqlwktliteral.html">geosparql:wktLiteral</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (54)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1998"><a   href="prop-geosparqlasdggs.html">geosparql:asDGGS</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_1999"><a   href="prop-geosparqlasgml.html">geosparql:asGML</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2000"><a   href="prop-geosparqlasgeojson.html">geosparql:asGeoJSON</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2001"><a   href="prop-geosparqlaskml.html">geosparql:asKML</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2002"><a   href="prop-geosparqlaswkt.html">geosparql:asWKT</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2003"><a   href="prop-geosparqlcoordinatedimension.html">geosparql:coordinateDimension</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2004"><a   href="prop-geosparqldefaultgeometry.html">geosparql:defaultGeometry</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2005"><a   href="prop-geosparqldimension.html">geosparql:dimension</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2006"><a   href="prop-geosparqlehcontains.html">geosparql:ehContains</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2007"><a   href="prop-geosparqlehcoveredby.html">geosparql:ehCoveredBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2008"><a   href="prop-geosparqlehcovers.html">geosparql:ehCovers</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2009"><a   href="prop-geosparqlehdisjoint.html">geosparql:ehDisjoint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2010"><a   href="prop-geosparqlehequals.html">geosparql:ehEquals</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2011"><a   href="prop-geosparqlehinside.html">geosparql:ehInside</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2012"><a   href="prop-geosparqlehmeet.html">geosparql:ehMeet</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2013"><a   href="prop-geosparqlehoverlap.html">geosparql:ehOverlap</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2014"><a   href="prop-geosparqlhasarea.html">geosparql:hasArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2015"><a   href="prop-geosparqlhasboundingbox.html">geosparql:hasBoundingBox</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2016"><a   href="prop-geosparqlhascentroid.html">geosparql:hasCentroid</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2017"><a   href="prop-geosparqlhasdefaultgeometry.html">geosparql:hasDefaultGeometry</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2018"><a   href="prop-geosparqlhasgeometry.html">geosparql:hasGeometry</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2019"><a   href="prop-geosparqlhaslength.html">geosparql:hasLength</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2020"><a   href="prop-geosparqlhasmetricarea.html">geosparql:hasMetricArea</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2021"><a   href="prop-geosparqlhasmetriclength.html">geosparql:hasMetricLength</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2022"><a   href="prop-geosparqlhasmetricperimeterlength.html">geosparql:hasMetricPerimeterLength</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2023"><a   href="prop-geosparqlhasmetricsize.html">geosparql:hasMetricSize</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2024"><a   href="prop-geosparqlhasmetricspatialaccuracy.html">geosparql:hasMetricSpatialAccuracy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2025"><a   href="prop-geosparqlhasmetricspatialresolution.html">geosparql:hasMetricSpatialResolution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2026"><a   href="prop-geosparqlhasmetricvolume.html">geosparql:hasMetricVolume</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2027"><a   href="prop-geosparqlhasperimeterlength.html">geosparql:hasPerimeterLength</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2028"><a   href="prop-geosparqlhasserialization.html">geosparql:hasSerialization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2029"><a   href="prop-geosparqlhassize.html">geosparql:hasSize</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2030"><a   href="prop-geosparqlhasspatialaccuracy.html">geosparql:hasSpatialAccuracy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2031"><a   href="prop-geosparqlhasspatialresolution.html">geosparql:hasSpatialResolution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2032"><a   href="prop-geosparqlhasvolume.html">geosparql:hasVolume</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2033"><a   href="prop-geosparqlisempty.html">geosparql:isEmpty</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2034"><a   href="prop-geosparqlissimple.html">geosparql:isSimple</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2035"><a   href="prop-geosparqlrcc8dc.html">geosparql:rcc8dc</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2036"><a   href="prop-geosparqlrcc8ec.html">geosparql:rcc8ec</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2037"><a   href="prop-geosparqlrcc8eq.html">geosparql:rcc8eq</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2038"><a   href="prop-geosparqlrcc8ntpp.html">geosparql:rcc8ntpp</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2039"><a   href="prop-geosparqlrcc8ntppi.html">geosparql:rcc8ntppi</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2040"><a   href="prop-geosparqlrcc8po.html">geosparql:rcc8po</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2041"><a   href="prop-geosparqlrcc8tpp.html">geosparql:rcc8tpp</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2042"><a   href="prop-geosparqlrcc8tppi.html">geosparql:rcc8tppi</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2043"><a   href="prop-geosparqlsfcontains.html">geosparql:sfContains</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2044"><a   href="prop-geosparqlsfcrosses.html">geosparql:sfCrosses</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2045"><a   href="prop-geosparqlsfdisjoint.html">geosparql:sfDisjoint</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2046"><a   href="prop-geosparqlsfequals.html">geosparql:sfEquals</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2047"><a   href="prop-geosparqlsfintersects.html">geosparql:sfIntersects</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2048"><a   href="prop-geosparqlsfoverlaps.html">geosparql:sfOverlaps</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2049"><a   href="prop-geosparqlsftouches.html">geosparql:sfTouches</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2050"><a   href="prop-geosparqlsfwithin.html">geosparql:sfWithin</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2051"><a   href="prop-geosparqlspatialdimension.html">geosparql:spatialDimension</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (54)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -518,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 772</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">772</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -655,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:27 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:31 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -708,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "geosparql:SpatialObject", "name": "geosparql:SpatialObject", "objid": 6215, "size": 7, "realsize": 2}, {"qname": "geosparql:SpatialObject", "name": "geosparql:SpatialObject", "objid": 6215, "children": [{"qname": "geosparql:Feature", "name": "geosparql:Feature", "objid": 6211, "size": 1, "realsize": 0}, {"qname": "geosparql:Geometry", "name": "geosparql:Geometry", "objid": 6213, "size": 1, "realsize": 0}]}, {"qname": "geosparql:SpatialObjectCollection", "name": "geosparql:SpatialObjectCollection", "objid": 6216, "size": 7, "realsize": 2}, {"qname": "geosparql:SpatialObjectCollection", "name": "geosparql:SpatialObjectCollection", "objid": 6216, "children": [{"qname": "geosparql:FeatureCollection", "name": "geosparql:FeatureCollection", "objid": 6212, "size": 1, "realsize": 0}, {"qname": "geosparql:GeometryCollection", "name": "geosparql:GeometryCollection", "objid": 6214, "size": 1, "realsize": 0}]}, {"qname": "geosparql:dggsLiteral", "name": "geosparql:dggsLiteral", "objid": 6217, "size": 1, "realsize": 0}, {"qname": "geosparql:geoJSONLiteral", "name": "geosparql:geoJSONLiteral", "objid": 6218, "size": 1, "realsize": 0}, {"qname": "geosparql:gmlLiteral", "name": "geosparql:gmlLiteral", "objid": 6219, "size": 1, "realsize": 0}, {"qname": "geosparql:kmlLiteral", "name": "geosparql:kmlLiteral", "objid": 6220, "size": 1, "realsize": 0}, {"qname": "geosparql:wktLiteral", "name": "geosparql:wktLiteral", "objid": 6221, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "geosparql:SpatialObject", "name": "geosparql:SpatialObject", "objid": 6215, "size": 7, "realsize": 2, "children": [{"qname": "geosparql:Feature", "name": "geosparql:Feature", "objid": 6211, "size": 1, "realsize": 0}, {"qname": "geosparql:Geometry", "name": "geosparql:Geometry", "objid": 6213, "size": 1, "realsize": 0}]}, {"qname": "geosparql:SpatialObjectCollection", "name": "geosparql:SpatialObjectCollection", "objid": 6216, "size": 7, "realsize": 2, "children": [{"qname": "geosparql:FeatureCollection", "name": "geosparql:FeatureCollection", "objid": 6212, "size": 1, "realsize": 0}, {"qname": "geosparql:GeometryCollection", "name": "geosparql:GeometryCollection", "objid": 6214, "size": 1, "realsize": 0}]}, {"qname": "geosparql:dggsLiteral", "name": "geosparql:dggsLiteral", "objid": 6217, "size": 1, "realsize": 0}, {"qname": "geosparql:geoJSONLiteral", "name": "geosparql:geoJSONLiteral", "objid": 6218, "size": 1, "realsize": 0}, {"qname": "geosparql:gmlLiteral", "name": "geosparql:gmlLiteral", "objid": 6219, "size": 1, "realsize": 0}, {"qname": "geosparql:kmlLiteral", "name": "geosparql:kmlLiteral", "objid": 6220, "size": 1, "realsize": 0}, {"qname": "geosparql:wktLiteral", "name": "geosparql:wktLiteral", "objid": 6221, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 12}, "properties": {"bubble": {"children": [{"qname": "geosparql:coordinateDimension", "name": "geosparql:coordinateDimension", "objid": 6227, "size": 1, "realsize": 0}, {"qname": "geosparql:dimension", "name": "geosparql:dimension", "objid": 6229, "size": 1, "realsize": 0}, {"qname": "geosparql:ehContains", "name": "geosparql:ehContains", "objid": 6230, "size": 1, "realsize": 0}, {"qname": "geosparql:ehCoveredBy", "name": "geosparql:ehCoveredBy", "objid": 6231, "size": 1, "realsize": 0}, {"qname": "geosparql:ehCovers", "name": "geosparql:ehCovers", "objid": 6232, "size": 1, "realsize": 0}, {"qname": "geosparql:ehDisjoint", "name": "geosparql:ehDisjoint", "objid": 6233, "size": 1, "realsize": 0}, {"qname": "geosparql:ehEquals", "name": "geosparql:ehEquals", "objid": 6234, "size": 1, "realsize": 0}, {"qname": "geosparql:ehInside", "name": "geosparql:ehInside", "objid": 6235, "size": 1, "realsize": 0}, {"qname": "geosparql:ehMeet", "name": "geosparql:ehMeet", "objid": 6236, "size": 1, "realsize": 0}, {"qname": "geosparql:ehOverlap", "name": "geosparql:ehOverlap", "objid": 6237, "size": 1, "realsize": 0}, {"qname": "geosparql:hasGeometry", "name": "geosparql:hasGeometry", "objid": 6242, "size": 9, "realsize": 4}, {"qname": "geosparql:hasGeometry", "name": "geosparql:hasGeometry", "objid": 6242, "children": [{"qname": "geosparql:defaultGeometry", "name": "geosparql:defaultGeometry", "objid": 6228, "size": 1, "realsize": 0}, {"qname": "geosparql:hasBoundingBox", "name": "geosparql:hasBoundingBox", "objid": 6239, "size": 1, "realsize": 0}, {"qname": "geosparql:hasCentroid", "name": "geosparql:hasCentroid", "objid": 6240, "size": 1, "realsize": 0}, {"qname": "geosparql:hasDefaultGeometry", "name": "geosparql:hasDefaultGeometry", "objid": 6241, "size": 1, "realsize": 0}]}, {"qname": "geosparql:hasMetricSize", "name": "geosparql:hasMetricSize", "objid": 6247, "size": 9, "realsize": 4}, {"qname": "geosparql:hasMetricSize", "name": "geosparql:hasMetricSize", "objid": 6247, "children": [{"qname": "geosparql:hasMetricArea", "name": "geosparql:hasMetricArea", "objid": 6244, "size": 1, "realsize": 0}, {"qname": "geosparql:hasMetricLength", "name": "geosparql:hasMetricLength", "objid": 6245, "size": 1, "realsize": 0}, {"qname": "geosparql:hasMetricPerimeterLength", "name": "geosparql:hasMetricPerimeterLength", "objid": 6246, "size": 1, "realsize": 0}, {"qname": "geosparql:hasMetricVolume", "name": "geosparql:hasMetricVolume", "objid": 6250, "size": 1, "realsize": 0}]}, {"qname": "geosparql:hasMetricSpatialAccuracy", "name": "geosparql:hasMetricSpatialAccuracy", "objid": 6248, "size": 1, "realsize": 0}, {"qname": "geosparql:hasMetricSpatialResolution", "name": "geosparql:hasMetricSpatialResolution", "objid": 6249, "size": 1, "realsize": 0}, {"qname": "geosparql:hasSerialization", "name": "geosparql:hasSerialization", "objid": 6252, "size": 10, "realsize": 5}, {"qname": "geosparql:hasSerialization", "name": "geosparql:hasSerialization", "objid": 6252, "children": [{"qname": "geosparql:asDGGS", "name": "geosparql:asDGGS", "objid": 6222, "size": 1, "realsize": 0}, {"qname": "geosparql:asGML", "name": "geosparql:asGML", "objid": 6223, "size": 1, "realsize": 0}, {"qname": "geosparql:asGeoJSON", "name": "geosparql:asGeoJSON", "objid": 6224, "size": 1, "realsize": 0}, {"qname": "geosparql:asKML", "name": "geosparql:asKML", "objid": 6225, "size": 1, "realsize": 0}, {"qname": "geosparql:asWKT", "name": "geosparql:asWKT", "objid": 6226, "size": 1, "realsize": 0}]}, {"qname": "geosparql:hasSize", "name": "geosparql:hasSize", "objid": 6253, "size": 9, "realsize": 4}, {"qname": "geosparql:hasSize", "name": "geosparql:hasSize", "objid": 6253, "children": [{"qname": "geosparql:hasArea", "name": "geosparql:hasArea", "objid": 6238, "size": 1, "realsize": 0}, {"qname": "geosparql:hasLength", "name": "geosparql:hasLength", "objid": 6243, "size": 1, "realsize": 0}, {"qname": "geosparql:hasPerimeterLength", "name": "geosparql:hasPerimeterLength", "objid": 6251, "size": 1, "realsize": 0}, {"qname": "geosparql:hasVolume", "name": "geosparql:hasVolume", "objid": 6256, "size": 1, "realsize": 0}]}, {"qname": "geosparql:hasSpatialAccuracy", "name": "geosparql:hasSpatialAccuracy", "objid": 6254, "size": 1, "realsize": 0}, {"qname": "geosparql:hasSpatialResolution", "name": "geosparql:hasSpatialResolution", "objid": 6255, "size": 1, "realsize": 0}, {"qname": "geosparql:isEmpty", "name": "geosparql:isEmpty", "objid": 6257, "size": 1, "realsize": 0}, {"qname": "geosparql:isSimple", "name": "geosparql:isSimple", "objid": 6258, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8dc", "name": "geosparql:rcc8dc", "objid": 6259, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8ec", "name": "geosparql:rcc8ec", "objid": 6260, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8eq", "name": "geosparql:rcc8eq", "objid": 6261, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8ntpp", "name": "geosparql:rcc8ntpp", "objid": 6262, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8ntppi", "name": "geosparql:rcc8ntppi", "objid": 6263, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8po", "name": "geosparql:rcc8po", "objid": 6264, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8tpp", "name": "geosparql:rcc8tpp", "objid": 6265, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8tppi", "name": "geosparql:rcc8tppi", "objid": 6266, "size": 1, "realsize": 0}, {"qname": "geosparql:sfContains", "name": "geosparql:sfContains", "objid": 6267, "size": 1, "realsize": 0}, {"qname": "geosparql:sfCrosses", "name": "geosparql:sfCrosses", "objid": 6268, "size": 1, "realsize": 0}, {"qname": "geosparql:sfDisjoint", "name": "geosparql:sfDisjoint", "objid": 6269, "size": 1, "realsize": 0}, {"qname": "geosparql:sfEquals", "name": "geosparql:sfEquals", "objid": 6270, "size": 1, "realsize": 0}, {"qname": "geosparql:sfIntersects", "name": "geosparql:sfIntersects", "objid": 6271, "size": 1, "realsize": 0}, {"qname": "geosparql:sfOverlaps", "name": "geosparql:sfOverlaps", "objid": 6272, "size": 1, "realsize": 0}, {"qname": "geosparql:sfTouches", "name": "geosparql:sfTouches", "objid": 6273, "size": 1, "realsize": 0}, {"qname": "geosparql:sfWithin", "name": "geosparql:sfWithin", "objid": 6274, "size": 1, "realsize": 0}, {"qname": "geosparql:spatialDimension", "name": "geosparql:spatialDimension", "objid": 6275, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "geosparql:coordinateDimension", "name": "geosparql:coordinateDimension", "objid": 6227, "size": 1, "realsize": 0}, {"qname": "geosparql:dimension", "name": "geosparql:dimension", "objid": 6229, "size": 1, "realsize": 0}, {"qname": "geosparql:ehContains", "name": "geosparql:ehContains", "objid": 6230, "size": 1, "realsize": 0}, {"qname": "geosparql:ehCoveredBy", "name": "geosparql:ehCoveredBy", "objid": 6231, "size": 1, "realsize": 0}, {"qname": "geosparql:ehCovers", "name": "geosparql:ehCovers", "objid": 6232, "size": 1, "realsize": 0}, {"qname": "geosparql:ehDisjoint", "name": "geosparql:ehDisjoint", "objid": 6233, "size": 1, "realsize": 0}, {"qname": "geosparql:ehEquals", "name": "geosparql:ehEquals", "objid": 6234, "size": 1, "realsize": 0}, {"qname": "geosparql:ehInside", "name": "geosparql:ehInside", "objid": 6235, "size": 1, "realsize": 0}, {"qname": "geosparql:ehMeet", "name": "geosparql:ehMeet", "objid": 6236, "size": 1, "realsize": 0}, {"qname": "geosparql:ehOverlap", "name": "geosparql:ehOverlap", "objid": 6237, "size": 1, "realsize": 0}, {"qname": "geosparql:hasGeometry", "name": "geosparql:hasGeometry", "objid": 6242, "size": 9, "realsize": 4, "children": [{"qname": "geosparql:defaultGeometry", "name": "geosparql:defaultGeometry", "objid": 6228, "size": 1, "realsize": 0}, {"qname": "geosparql:hasBoundingBox", "name": "geosparql:hasBoundingBox", "objid": 6239, "size": 1, "realsize": 0}, {"qname": "geosparql:hasCentroid", "name": "geosparql:hasCentroid", "objid": 6240, "size": 1, "realsize": 0}, {"qname": "geosparql:hasDefaultGeometry", "name": "geosparql:hasDefaultGeometry", "objid": 6241, "size": 1, "realsize": 0}]}, {"qname": "geosparql:hasMetricSize", "name": "geosparql:hasMetricSize", "objid": 6247, "size": 9, "realsize": 4, "children": [{"qname": "geosparql:hasMetricArea", "name": "geosparql:hasMetricArea", "objid": 6244, "size": 1, "realsize": 0}, {"qname": "geosparql:hasMetricLength", "name": "geosparql:hasMetricLength", "objid": 6245, "size": 1, "realsize": 0}, {"qname": "geosparql:hasMetricPerimeterLength", "name": "geosparql:hasMetricPerimeterLength", "objid": 6246, "size": 1, "realsize": 0}, {"qname": "geosparql:hasMetricVolume", "name": "geosparql:hasMetricVolume", "objid": 6250, "size": 1, "realsize": 0}]}, {"qname": "geosparql:hasMetricSpatialAccuracy", "name": "geosparql:hasMetricSpatialAccuracy", "objid": 6248, "size": 1, "realsize": 0}, {"qname": "geosparql:hasMetricSpatialResolution", "name": "geosparql:hasMetricSpatialResolution", "objid": 6249, "size": 1, "realsize": 0}, {"qname": "geosparql:hasSerialization", "name": "geosparql:hasSerialization", "objid": 6252, "size": 10, "realsize": 5, "children": [{"qname": "geosparql:asDGGS", "name": "geosparql:asDGGS", "objid": 6222, "size": 1, "realsize": 0}, {"qname": "geosparql:asGML", "name": "geosparql:asGML", "objid": 6223, "size": 1, "realsize": 0}, {"qname": "geosparql:asGeoJSON", "name": "geosparql:asGeoJSON", "objid": 6224, "size": 1, "realsize": 0}, {"qname": "geosparql:asKML", "name": "geosparql:asKML", "objid": 6225, "size": 1, "realsize": 0}, {"qname": "geosparql:asWKT", "name": "geosparql:asWKT", "objid": 6226, "size": 1, "realsize": 0}]}, {"qname": "geosparql:hasSize", "name": "geosparql:hasSize", "objid": 6253, "size": 9, "realsize": 4, "children": [{"qname": "geosparql:hasArea", "name": "geosparql:hasArea", "objid": 6238, "size": 1, "realsize": 0}, {"qname": "geosparql:hasLength", "name": "geosparql:hasLength", "objid": 6243, "size": 1, "realsize": 0}, {"qname": "geosparql:hasPerimeterLength", "name": "geosparql:hasPerimeterLength", "objid": 6251, "size": 1, "realsize": 0}, {"qname": "geosparql:hasVolume", "name": "geosparql:hasVolume", "objid": 6256, "size": 1, "realsize": 0}]}, {"qname": "geosparql:hasSpatialAccuracy", "name": "geosparql:hasSpatialAccuracy", "objid": 6254, "size": 1, "realsize": 0}, {"qname": "geosparql:hasSpatialResolution", "name": "geosparql:hasSpatialResolution", "objid": 6255, "size": 1, "realsize": 0}, {"qname": "geosparql:isEmpty", "name": "geosparql:isEmpty", "objid": 6257, "size": 1, "realsize": 0}, {"qname": "geosparql:isSimple", "name": "geosparql:isSimple", "objid": 6258, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8dc", "name": "geosparql:rcc8dc", "objid": 6259, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8ec", "name": "geosparql:rcc8ec", "objid": 6260, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8eq", "name": "geosparql:rcc8eq", "objid": 6261, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8ntpp", "name": "geosparql:rcc8ntpp", "objid": 6262, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8ntppi", "name": "geosparql:rcc8ntppi", "objid": 6263, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8po", "name": "geosparql:rcc8po", "objid": 6264, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8tpp", "name": "geosparql:rcc8tpp", "objid": 6265, "size": 1, "realsize": 0}, {"qname": "geosparql:rcc8tppi", "name": "geosparql:rcc8tppi", "objid": 6266, "size": 1, "realsize": 0}, {"qname": "geosparql:sfContains", "name": "geosparql:sfContains", "objid": 6267, "size": 1, "realsize": 0}, {"qname": "geosparql:sfCrosses", "name": "geosparql:sfCrosses", "objid": 6268, "size": 1, "realsize": 0}, {"qname": "geosparql:sfDisjoint", "name": "geosparql:sfDisjoint", "objid": 6269, "size": 1, "realsize": 0}, {"qname": "geosparql:sfEquals", "name": "geosparql:sfEquals", "objid": 6270, "size": 1, "realsize": 0}, {"qname": "geosparql:sfIntersects", "name": "geosparql:sfIntersects", "objid": 6271, "size": 1, "realsize": 0}, {"qname": "geosparql:sfOverlaps", "name": "geosparql:sfOverlaps", "objid": 6272, "size": 1, "realsize": 0}, {"qname": "geosparql:sfTouches", "name": "geosparql:sfTouches", "objid": 6273, "size": 1, "realsize": 0}, {"qname": "geosparql:sfWithin", "name": "geosparql:sfWithin", "objid": 6274, "size": 1, "realsize": 0}, {"qname": "geosparql:spatialDimension", "name": "geosparql:spatialDimension", "objid": 6275, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 55}};
+    var info = {"classes": {"6211": ["geosparql:Feature", "geosparql:Feature", "class-geosparqlfeature", "A discrete spatial phenomenon in a universe of discourse.", [6215], 0], "6212": ["geosparql:FeatureCollection", "geosparql:FeatureCollection", "class-geosparqlfeaturecollection", "A collection of individual Features.", [6216], 0], "6213": ["geosparql:Geometry", "geosparql:Geometry", "class-geosparqlgeometry", "A coherent set of direct positions in space. The positions are held within a Spatial Reference System (SRS).", [6215], 0], "6214": ["geosparql:GeometryCollection", "geosparql:GeometryCollection", "class-geosparqlgeometrycollection", "A collection of individual Geometries.", [6216], 0], "6215": ["geosparql:SpatialObject", "geosparql:SpatialObject", "class-geosparqlspatialobject", "Anything spatial (being or having a shape, position or an extent).", [], 2], "6216": ["geosparql:SpatialObjectCollection", "geosparql:SpatialObjectCollection", "class-geosparqlspatialobjectcollection", "A collection of individual Spatial Objects.", [], 2], "6217": ["geosparql:dggsLiteral", "geosparql:dggsLiteral", "class-geosparqldggsliteral", "A textual serialization of a Discrete Global Grid (DGGS) Geometry object.", [], 0], "6218": ["geosparql:geoJSONLiteral", "geosparql:geoJSONLiteral", "class-geosparqlgeojsonliteral", "A GeoJSON serialization of a Geometry object.", [], 0], "6219": ["geosparql:gmlLiteral", "geosparql:gmlLiteral", "class-geosparqlgmlliteral", "A GML serialization of a Geometry object.", [], 0], "6220": ["geosparql:kmlLiteral", "geosparql:kmlLiteral", "class-geosparqlkmlliteral", "A KML serialization of a Geometry object.", [], 0], "6221": ["geosparql:wktLiteral", "geosparql:wktLiteral", "class-geosparqlwktliteral", "A Well-known Text serialization of a Geometry object.", [], 0]}, "properties": {"6222": ["geosparql:asDGGS", "geosparql:asDGGS", "prop-geosparqlasdggs", "The Discrete Global Grid System (DGGS) serialization of a Geometry", [6252], 0, [[6213, "geosparql:Geometry"]], [[6217, "geosparql:dggsLiteral"]]], "6223": ["geosparql:asGML", "geosparql:asGML", "prop-geosparqlasgml", "The GML serialization of a Geometry", [6252], 0, [[6213, "geosparql:Geometry"]], [[6219, "geosparql:gmlLiteral"]]], "6224": ["geosparql:asGeoJSON", "geosparql:asGeoJSON", "prop-geosparqlasgeojson", "The GeoJSON serialization of a Geometry", [6252], 0, [[6213, "geosparql:Geometry"]], [[6218, "geosparql:geoJSONLiteral"]]], "6225": ["geosparql:asKML", "geosparql:asKML", "prop-geosparqlaskml", "The KML serialization of a Geometry", [6252], 0, [[6213, "geosparql:Geometry"]], [[6220, "geosparql:kmlLiteral"]]], "6226": ["geosparql:asWKT", "geosparql:asWKT", "prop-geosparqlaswkt", "The WKT serialization of a Geometry", [6252], 0, [[6213, "geosparql:Geometry"]], [[6221, "geosparql:wktLiteral"]]], "6227": ["geosparql:coordinateDimension", "geosparql:coordinateDimension", "prop-geosparqlcoordinatedimension", "The number of measurements or axes needed to describe the position of this Geometry in a coordinate system.", [], 0, [[6213, "geosparql:Geometry"]], [[6276, "xsd:integer"]]], "6228": ["geosparql:defaultGeometry", "geosparql:defaultGeometry", "prop-geosparqldefaultgeometry", "The default Geometry to be used in spatial calculations. It is usually the most detailed Geometry.", [6242], 0, [[6211, "geosparql:Feature"]], [[6213, "geosparql:Geometry"]]], "6229": ["geosparql:dimension", "geosparql:dimension", "prop-geosparqldimension", "The topological dimension of this geometric object, which must be less than or equal to the coordinate dimension. In non-homogeneous collections, this will return the largest topological dimension of the contained objects.", [], 0, [[6213, "geosparql:Geometry"]], [[6277, "xsd:integer"]]], "6230": ["geosparql:ehContains", "geosparql:ehContains", "prop-geosparqlehcontains", "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: T*TFF*FF*", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6231": ["geosparql:ehCoveredBy", "geosparql:ehCoveredBy", "prop-geosparqlehcoveredby", "States that the subject SpatialObject is spatially covered by the object SpatialObject. DE-9IM: TFF*TFT**", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6232": ["geosparql:ehCovers", "geosparql:ehCovers", "prop-geosparqlehcovers", "States that the subject SpatialObject spatially covers the object SpatialObject. DE-9IM: T*TFT*FF*", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6233": ["geosparql:ehDisjoint", "geosparql:ehDisjoint", "prop-geosparqlehdisjoint", "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FF*FF****", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6234": ["geosparql:ehEquals", "geosparql:ehEquals", "prop-geosparqlehequals", "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6235": ["geosparql:ehInside", "geosparql:ehInside", "prop-geosparqlehinside", "States that the subject SpatialObject is spatially inside the object SpatialObject. DE-9IM: TFF*FFT**", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6236": ["geosparql:ehMeet", "geosparql:ehMeet", "prop-geosparqlehmeet", "States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FT******* ^ F**T***** ^ F***T****", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6237": ["geosparql:ehOverlap", "geosparql:ehOverlap", "prop-geosparqlehoverlap", "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: T*T***T**", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6238": ["geosparql:hasArea", "geosparql:hasArea", "prop-geosparqlhasarea", "The area of a Spatial Object.", [6253], 0, [[6215, "geosparql:SpatialObject"]], []], "6239": ["geosparql:hasBoundingBox", "geosparql:hasBoundingBox", "prop-geosparqlhasboundingbox", "The minimum or smallest bounding or enclosing box of a given Feature.", [6242], 0, [[6211, "geosparql:Feature"]], [[6213, "geosparql:Geometry"]]], "6240": ["geosparql:hasCentroid", "geosparql:hasCentroid", "prop-geosparqlhascentroid", "The arithmetic mean position of all the Geometry points of a given Feature.", [6242], 0, [[6211, "geosparql:Feature"]], [[6213, "geosparql:Geometry"]]], "6241": ["geosparql:hasDefaultGeometry", "geosparql:hasDefaultGeometry", "prop-geosparqlhasdefaultgeometry", "The default Geometry to be used in spatial calculations. It is usually the most detailed Geometry.", [6242], 0, [[6211, "geosparql:Feature"]], [[6213, "geosparql:Geometry"]]], "6242": ["geosparql:hasGeometry", "geosparql:hasGeometry", "prop-geosparqlhasgeometry", "A spatial representation for a given Feature.", [], 4, [[6211, "geosparql:Feature"]], [[6213, "geosparql:Geometry"]]], "6243": ["geosparql:hasLength", "geosparql:hasLength", "prop-geosparqlhaslength", "The length of a Spatial Object.", [6253], 0, [[6215, "geosparql:SpatialObject"]], []], "6244": ["geosparql:hasMetricArea", "geosparql:hasMetricArea", "prop-geosparqlhasmetricarea", "The area of a Spatial Object in square meters.", [6247], 0, [[6215, "geosparql:SpatialObject"]], [[6278, "xsd:double"]]], "6245": ["geosparql:hasMetricLength", "geosparql:hasMetricLength", "prop-geosparqlhasmetriclength", "The length of a Spatial Object in meters.", [6247], 0, [[6215, "geosparql:SpatialObject"]], [[6279, "xsd:double"]]], "6246": ["geosparql:hasMetricPerimeterLength", "geosparql:hasMetricPerimeterLength", "prop-geosparqlhasmetricperimeterlength", "The length of the perimeter of a Spatial Object in meters.", [6247], 0, [[6215, "geosparql:SpatialObject"]], [[6280, "xsd:double"]]], "6247": ["geosparql:hasMetricSize", "geosparql:hasMetricSize", "prop-geosparqlhasmetricsize", "Subproperties of this property are used to indicate the size of a Spatial Object, as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence. Units are always metric (meter, square meter or cubic meter).", [], 4, [[6215, "geosparql:SpatialObject"]], [[6281, "xsd:double"]]], "6248": ["geosparql:hasMetricSpatialAccuracy", "geosparql:hasMetricSpatialAccuracy", "prop-geosparqlhasmetricspatialaccuracy", "The positional accuracy of the coordinates of a Geometry in meters.", [], 0, [[6213, "geosparql:Geometry"]], [[6282, "xsd:double"]]], "6249": ["geosparql:hasMetricSpatialResolution", "geosparql:hasMetricSpatialResolution", "prop-geosparqlhasmetricspatialresolution", "The spatial resolution of a Geometry in meters.", [], 0, [[6213, "geosparql:Geometry"]], [[6283, "xsd:double"]]], "6250": ["geosparql:hasMetricVolume", "geosparql:hasMetricVolume", "prop-geosparqlhasmetricvolume", "The volume of a Spatial Object in cubic meters.", [6247], 0, [[6215, "geosparql:SpatialObject"]], [[6284, "xsd:double"]]], "6251": ["geosparql:hasPerimeterLength", "geosparql:hasPerimeterLength", "prop-geosparqlhasperimeterlength", "The length of the perimeter of a Spatial Object.", [6253], 0, [[6215, "geosparql:SpatialObject"]], []], "6252": ["geosparql:hasSerialization", "geosparql:hasSerialization", "prop-geosparqlhasserialization", "Connects a Geometry object with its text-based serialization.", [], 5, [[6213, "geosparql:Geometry"]], [[6285, "rdfs:Literal"]]], "6253": ["geosparql:hasSize", "geosparql:hasSize", "prop-geosparqlhassize", "Subproperties of this property are used to indicate the size of a Spatial Object as a measurement or estimate of one or more dimensions of the Spatial Object's spatial presence.", [], 4, [[6215, "geosparql:SpatialObject"]], []], "6254": ["geosparql:hasSpatialAccuracy", "geosparql:hasSpatialAccuracy", "prop-geosparqlhasspatialaccuracy", "The positional accuracy of the coordinates of a Geometry.", [], 0, [[6213, "geosparql:Geometry"]], []], "6255": ["geosparql:hasSpatialResolution", "geosparql:hasSpatialResolution", "prop-geosparqlhasspatialresolution", "The spatial resolution of a Geometry.", [], 0, [[6213, "geosparql:Geometry"]], []], "6256": ["geosparql:hasVolume", "geosparql:hasVolume", "prop-geosparqlhasvolume", "The volume of a three-dimensional Spatial Object.", [6253], 0, [[6215, "geosparql:SpatialObject"]], []], "6257": ["geosparql:isEmpty", "geosparql:isEmpty", "prop-geosparqlisempty", "(true) if this geometric object is the empty Geometry. If true, then this geometric object represents the empty point set for the coordinate space.", [], 0, [[6213, "geosparql:Geometry"]], [[6286, "xsd:boolean"]]], "6258": ["geosparql:isSimple", "geosparql:isSimple", "prop-geosparqlissimple", "(true) if this geometric object has no anomalous geometric points, such as self intersection or self tangency.", [], 0, [[6213, "geosparql:Geometry"]], [[6287, "xsd:boolean"]]], "6259": ["geosparql:rcc8dc", "geosparql:rcc8dc", "prop-geosparqlrcc8dc", "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FFTFFTTTT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6260": ["geosparql:rcc8ec", "geosparql:rcc8ec", "prop-geosparqlrcc8ec", "States that the subject SpatialObject spatially meets the object SpatialObject. DE-9IM: FFTFTTTTT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6261": ["geosparql:rcc8eq", "geosparql:rcc8eq", "prop-geosparqlrcc8eq", "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6262": ["geosparql:rcc8ntpp", "geosparql:rcc8ntpp", "prop-geosparqlrcc8ntpp", "States that the subject SpatialObject is spatially inside the object SpatialObject. DE-9IM: TFFTFFTTT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6263": ["geosparql:rcc8ntppi", "geosparql:rcc8ntppi", "prop-geosparqlrcc8ntppi", "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: TTTFFTFFT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6264": ["geosparql:rcc8po", "geosparql:rcc8po", "prop-geosparqlrcc8po", "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: TTTTTTTTT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6265": ["geosparql:rcc8tpp", "geosparql:rcc8tpp", "prop-geosparqlrcc8tpp", "States that the subject SpatialObject is spatially covered by the object SpatialObject. DE-9IM: TFFTTFTTT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6266": ["geosparql:rcc8tppi", "geosparql:rcc8tppi", "prop-geosparqlrcc8tppi", "States that the subject SpatialObject spatially covers the object SpatialObject. DE-9IM: TTTFTTFFT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6267": ["geosparql:sfContains", "geosparql:sfContains", "prop-geosparqlsfcontains", "States that the subject SpatialObject spatially contains the object SpatialObject. DE-9IM: T*****FF*", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6268": ["geosparql:sfCrosses", "geosparql:sfCrosses", "prop-geosparqlsfcrosses", "States that the subject SpatialObject spatially crosses the object SpatialObject. DE-9IM: T*T******", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6269": ["geosparql:sfDisjoint", "geosparql:sfDisjoint", "prop-geosparqlsfdisjoint", "States that the subject SpatialObject is spatially disjoint from the object SpatialObject. DE-9IM: FF*FF****", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6270": ["geosparql:sfEquals", "geosparql:sfEquals", "prop-geosparqlsfequals", "States that the subject SpatialObject spatially equals the object SpatialObject. DE-9IM: TFFFTFFFT", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6271": ["geosparql:sfIntersects", "geosparql:sfIntersects", "prop-geosparqlsfintersects", "States that the subject SpatialObject is not spatially disjoint from the object SpatialObject. DE-9IM: T******** ^ *T******* ^ ***T***** ^ ****T****", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6272": ["geosparql:sfOverlaps", "geosparql:sfOverlaps", "prop-geosparqlsfoverlaps", "States that the subject SpatialObject spatially overlaps the object SpatialObject. DE-9IM: T*T***T**", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6273": ["geosparql:sfTouches", "geosparql:sfTouches", "prop-geosparqlsftouches", "States that the subject SpatialObject spatially touches the object SpatialObject. DE-9IM: FT******* ^ F**T***** ^ F***T****", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6274": ["geosparql:sfWithin", "geosparql:sfWithin", "prop-geosparqlsfwithin", "States that the subject SpatialObject is spatially within the object SpatialObject. DE-9IM: T*F**F***", [], 0, [[6215, "geosparql:SpatialObject"]], [[6215, "geosparql:SpatialObject"]]], "6275": ["geosparql:spatialDimension", "geosparql:spatialDimension", "prop-geosparqlspatialdimension", "The number of measurements or axes needed to describe the spatial position of this Geometry in a coordinate system.", [], 0, [[6213, "geosparql:Geometry"]], [[6288, "xsd:integer"]]]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -849,143 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    2, 
-                    2, 
-                    0, 
-                    0, 
-                    0, 
-                    0, 
-                    0
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "geosparql:SpatialObject", 
-                "geosparql:SpatialObjectCollection", 
-                "geosparql:dggsLiteral", 
-                "geosparql:geoJSONLiteral", 
-                "geosparql:gmlLiteral", 
-                "geosparql:kmlLiteral", 
-                "geosparql:wktLiteral"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [772],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

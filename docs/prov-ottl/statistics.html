@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,250 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (30)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (30)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3403"><a  href="class-provactivity.html">prov:Activity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3404"><a  href="class-provactivityinfluence.html">prov:ActivityInfluence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3405"><a  href="class-provagent.html">prov:Agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3406"><a  href="class-provagentinfluence.html">prov:AgentInfluence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3407"><a  href="class-provassociation.html">prov:Association</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3408"><a  href="class-provattribution.html">prov:Attribution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3409"><a  href="class-provbundle.html">prov:Bundle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3410"><a  href="class-provcollection.html">prov:Collection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3411"><a  href="class-provcommunication.html">prov:Communication</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3412"><a  href="class-provdelegation.html">prov:Delegation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3413"><a  href="class-provderivation.html">prov:Derivation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3414"><a  href="class-provemptycollection.html">prov:EmptyCollection</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3415"><a  href="class-provend.html">prov:End</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3416"><a  href="class-proventity.html">prov:Entity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3417"><a  href="class-proventityinfluence.html">prov:EntityInfluence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3418"><a  href="class-provgeneration.html">prov:Generation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3419"><a  href="class-provinfluence.html">prov:Influence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3420"><a  href="class-provinstantaneousevent.html">prov:InstantaneousEvent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3421"><a  href="class-provinvalidation.html">prov:Invalidation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3422"><a  href="class-provlocation.html">prov:Location</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3423"><a  href="class-provorganization.html">prov:Organization</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3424"><a  href="class-provperson.html">prov:Person</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3425"><a  href="class-provplan.html">prov:Plan</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3426"><a  href="class-provprimarysource.html">prov:PrimarySource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3427"><a  href="class-provquotation.html">prov:Quotation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3428"><a  href="class-provrevision.html">prov:Revision</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3429"><a  href="class-provrole.html">prov:Role</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3430"><a  href="class-provsoftwareagent.html">prov:SoftwareAgent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3431"><a  href="class-provstart.html">prov:Start</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3432"><a  href="class-provusage.html">prov:Usage</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (70)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3437"><a   href="prop-owlversioninfo.html">owl:versionInfo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3461"><a   href="prop-provactedonbehalfof.html">prov:actedOnBehalfOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3462"><a   href="prop-provactivity.html">prov:activity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3463"><a   href="prop-provagent.html">prov:agent</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3464"><a   href="prop-provalternateof.html">prov:alternateOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3438"><a   href="prop-provaq.html">prov:aq</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3465"><a   href="prop-provatlocation.html">prov:atLocation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3455"><a   href="prop-provattime.html">prov:atTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3439"><a   href="prop-provcategory.html">prov:category</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3440"><a   href="prop-provcomponent.html">prov:component</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3441"><a   href="prop-provconstraints.html">prov:constraints</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3442"><a   href="prop-provdefinition.html">prov:definition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3443"><a   href="prop-provdm.html">prov:dm</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3444"><a   href="prop-proveditorialnote.html">prov:editorialNote</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3445"><a   href="prop-proveditorsdefinition.html">prov:editorsDefinition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3456"><a   href="prop-provendedattime.html">prov:endedAtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3466"><a   href="prop-proventity.html">prov:entity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3467"><a   href="prop-provgenerated.html">prov:generated</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3457"><a   href="prop-provgeneratedattime.html">prov:generatedAtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3468"><a   href="prop-provhadactivity.html">prov:hadActivity</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3469"><a   href="prop-provhadgeneration.html">prov:hadGeneration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3470"><a   href="prop-provhadmember.html">prov:hadMember</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3471"><a   href="prop-provhadplan.html">prov:hadPlan</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3472"><a   href="prop-provhadprimarysource.html">prov:hadPrimarySource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3473"><a   href="prop-provhadrole.html">prov:hadRole</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3474"><a   href="prop-provhadusage.html">prov:hadUsage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3475"><a   href="prop-provinfluenced.html">prov:influenced</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3476"><a   href="prop-provinfluencer.html">prov:influencer</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3477"><a   href="prop-provinvalidated.html">prov:invalidated</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3458"><a   href="prop-provinvalidatedattime.html">prov:invalidatedAtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3446"><a   href="prop-provinverse.html">prov:inverse</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3447"><a   href="prop-provn.html">prov:n</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3448"><a   href="prop-provorder.html">prov:order</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3478"><a   href="prop-provqualifiedassociation.html">prov:qualifiedAssociation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3479"><a   href="prop-provqualifiedattribution.html">prov:qualifiedAttribution</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3480"><a   href="prop-provqualifiedcommunication.html">prov:qualifiedCommunication</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3481"><a   href="prop-provqualifieddelegation.html">prov:qualifiedDelegation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3482"><a   href="prop-provqualifiedderivation.html">prov:qualifiedDerivation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3483"><a   href="prop-provqualifiedend.html">prov:qualifiedEnd</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3449"><a   href="prop-provqualifiedform.html">prov:qualifiedForm</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3484"><a   href="prop-provqualifiedgeneration.html">prov:qualifiedGeneration</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3485"><a   href="prop-provqualifiedinfluence.html">prov:qualifiedInfluence</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3486"><a   href="prop-provqualifiedinvalidation.html">prov:qualifiedInvalidation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3487"><a   href="prop-provqualifiedprimarysource.html">prov:qualifiedPrimarySource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3488"><a   href="prop-provqualifiedquotation.html">prov:qualifiedQuotation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3489"><a   href="prop-provqualifiedrevision.html">prov:qualifiedRevision</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3490"><a   href="prop-provqualifiedstart.html">prov:qualifiedStart</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3491"><a   href="prop-provqualifiedusage.html">prov:qualifiedUsage</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3450"><a   href="prop-provsharesdefinitionwith.html">prov:sharesDefinitionWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3451"><a   href="prop-provspecializationof.html">prov:specializationOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3459"><a   href="prop-provstartedattime.html">prov:startedAtTime</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3452"><a   href="prop-provtodo.html">prov:todo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3453"><a   href="prop-provunqualifiedform.html">prov:unqualifiedForm</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3492"><a   href="prop-provused.html">prov:used</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3460"><a   href="prop-provvalue.html">prov:value</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3493"><a   href="prop-provwasassociatedwith.html">prov:wasAssociatedWith</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3494"><a   href="prop-provwasattributedto.html">prov:wasAttributedTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3495"><a   href="prop-provwasderivedfrom.html">prov:wasDerivedFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3496"><a   href="prop-provwasendedby.html">prov:wasEndedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3497"><a   href="prop-provwasgeneratedby.html">prov:wasGeneratedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3498"><a   href="prop-provwasinfluencedby.html">prov:wasInfluencedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3499"><a   href="prop-provwasinformedby.html">prov:wasInformedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3500"><a   href="prop-provwasinvalidatedby.html">prov:wasInvalidatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3501"><a   href="prop-provwasquotedfrom.html">prov:wasQuotedFrom</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3454"><a   href="prop-provwasrevisionof.html">prov:wasRevisionOf</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3502"><a   href="prop-provwasstartedby.html">prov:wasStartedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3433"><a   href="prop-rdfscomment.html">rdfs:comment</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3434"><a   href="prop-rdfsisdefinedby.html">rdfs:isDefinedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3435"><a   href="prop-rdfslabel.html">rdfs:label</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3436"><a   href="prop-rdfsseealso.html">rdfs:seeAlso</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (70)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -588,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 1146</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">1,146</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -725,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:30 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -778,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "prov:Activity", "name": "prov:Activity", "objid": 7627, "size": 1, "realsize": 0}, {"qname": "prov:Agent", "name": "prov:Agent", "objid": 7629, "size": 8, "realsize": 3}, {"qname": "prov:Agent", "name": "prov:Agent", "objid": 7629, "children": [{"qname": "prov:Organization", "name": "prov:Organization", "objid": 7647, "size": 1, "realsize": 0}, {"qname": "prov:Person", "name": "prov:Person", "objid": 7648, "size": 1, "realsize": 0}, {"qname": "prov:SoftwareAgent", "name": "prov:SoftwareAgent", "objid": 7654, "size": 1, "realsize": 0}]}, {"qname": "prov:Entity", "name": "prov:Entity", "objid": 7640, "size": 8, "realsize": 3}, {"qname": "prov:Entity", "name": "prov:Entity", "objid": 7640, "children": [{"qname": "prov:Bundle", "name": "prov:Bundle", "objid": 7633, "size": 1, "realsize": 0}, {"qname": "prov:Collection", "name": "prov:Collection", "objid": 7634, "size": 6, "realsize": 1}, {"qname": "prov:Collection", "name": "prov:Collection", "objid": 7634, "children": [{"qname": "prov:EmptyCollection", "name": "prov:EmptyCollection", "objid": 7638, "size": 1, "realsize": 0}]}, {"qname": "prov:Plan", "name": "prov:Plan", "objid": 7649, "size": 1, "realsize": 0}]}, {"qname": "prov:Influence", "name": "prov:Influence", "objid": 7643, "size": 8, "realsize": 3}, {"qname": "prov:Influence", "name": "prov:Influence", "objid": 7643, "children": [{"qname": "prov:ActivityInfluence", "name": "prov:ActivityInfluence", "objid": 7628, "size": 8, "realsize": 3}, {"qname": "prov:ActivityInfluence", "name": "prov:ActivityInfluence", "objid": 7628, "children": [{"qname": "prov:Communication", "name": "prov:Communication", "objid": 7635, "size": 1, "realsize": 0}, {"qname": "prov:Generation", "name": "prov:Generation", "objid": 7642, "size": 1, "realsize": 0}, {"qname": "prov:Invalidation", "name": "prov:Invalidation", "objid": 7645, "size": 1, "realsize": 0}]}, {"qname": "prov:AgentInfluence", "name": "prov:AgentInfluence", "objid": 7630, "size": 8, "realsize": 3}, {"qname": "prov:AgentInfluence", "name": "prov:AgentInfluence", "objid": 7630, "children": [{"qname": "prov:Association", "name": "prov:Association", "objid": 7631, "size": 1, "realsize": 0}, {"qname": "prov:Attribution", "name": "prov:Attribution", "objid": 7632, "size": 1, "realsize": 0}, {"qname": "prov:Delegation", "name": "prov:Delegation", "objid": 7636, "size": 1, "realsize": 0}]}, {"qname": "prov:EntityInfluence", "name": "prov:EntityInfluence", "objid": 7641, "size": 9, "realsize": 4}, {"qname": "prov:EntityInfluence", "name": "prov:EntityInfluence", "objid": 7641, "children": [{"qname": "prov:Derivation", "name": "prov:Derivation", "objid": 7637, "size": 8, "realsize": 3}, {"qname": "prov:Derivation", "name": "prov:Derivation", "objid": 7637, "children": [{"qname": "prov:PrimarySource", "name": "prov:PrimarySource", "objid": 7650, "size": 1, "realsize": 0}, {"qname": "prov:Quotation", "name": "prov:Quotation", "objid": 7651, "size": 1, "realsize": 0}, {"qname": "prov:Revision", "name": "prov:Revision", "objid": 7652, "size": 1, "realsize": 0}]}, {"qname": "prov:End", "name": "prov:End", "objid": 7639, "size": 1, "realsize": 0}, {"qname": "prov:Start", "name": "prov:Start", "objid": 7655, "size": 1, "realsize": 0}, {"qname": "prov:Usage", "name": "prov:Usage", "objid": 7656, "size": 1, "realsize": 0}]}]}, {"qname": "prov:InstantaneousEvent", "name": "prov:InstantaneousEvent", "objid": 7644, "size": 10, "realsize": 5}, {"qname": "prov:InstantaneousEvent", "name": "prov:InstantaneousEvent", "objid": 7644, "children": []}, {"qname": "prov:Location", "name": "prov:Location", "objid": 7646, "size": 1, "realsize": 0}, {"qname": "prov:Role", "name": "prov:Role", "objid": 7653, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "prov:Activity", "name": "prov:Activity", "objid": 7627, "size": 1, "realsize": 0}, {"qname": "prov:Agent", "name": "prov:Agent", "objid": 7629, "size": 8, "realsize": 3, "children": [{"qname": "prov:Organization", "name": "prov:Organization", "objid": 7647, "size": 1, "realsize": 0}, {"qname": "prov:Person", "name": "prov:Person", "objid": 7648, "size": 1, "realsize": 0}, {"qname": "prov:SoftwareAgent", "name": "prov:SoftwareAgent", "objid": 7654, "size": 1, "realsize": 0}]}, {"qname": "prov:Entity", "name": "prov:Entity", "objid": 7640, "size": 8, "realsize": 3, "children": [{"qname": "prov:Bundle", "name": "prov:Bundle", "objid": 7633, "size": 1, "realsize": 0}, {"qname": "prov:Collection", "name": "prov:Collection", "objid": 7634, "size": 6, "realsize": 1, "children": [{"qname": "prov:EmptyCollection", "name": "prov:EmptyCollection", "objid": 7638, "size": 1, "realsize": 0}]}, {"qname": "prov:Plan", "name": "prov:Plan", "objid": 7649, "size": 1, "realsize": 0}]}, {"qname": "prov:Influence", "name": "prov:Influence", "objid": 7643, "size": 8, "realsize": 3, "children": [{"qname": "prov:ActivityInfluence", "name": "prov:ActivityInfluence", "objid": 7628, "size": 8, "realsize": 3, "children": [{"qname": "prov:Communication", "name": "prov:Communication", "objid": 7635, "size": 1, "realsize": 0}, {"qname": "prov:Generation", "name": "prov:Generation", "objid": 7642, "size": 1, "realsize": 0}, {"qname": "prov:Invalidation", "name": "prov:Invalidation", "objid": 7645, "size": 1, "realsize": 0}]}, {"qname": "prov:AgentInfluence", "name": "prov:AgentInfluence", "objid": 7630, "size": 8, "realsize": 3, "children": [{"qname": "prov:Association", "name": "prov:Association", "objid": 7631, "size": 1, "realsize": 0}, {"qname": "prov:Attribution", "name": "prov:Attribution", "objid": 7632, "size": 1, "realsize": 0}, {"qname": "prov:Delegation", "name": "prov:Delegation", "objid": 7636, "size": 1, "realsize": 0}]}, {"qname": "prov:EntityInfluence", "name": "prov:EntityInfluence", "objid": 7641, "size": 9, "realsize": 4, "children": [{"qname": "prov:Derivation", "name": "prov:Derivation", "objid": 7637, "size": 8, "realsize": 3, "children": [{"qname": "prov:PrimarySource", "name": "prov:PrimarySource", "objid": 7650, "size": 1, "realsize": 0}, {"qname": "prov:Quotation", "name": "prov:Quotation", "objid": 7651, "size": 1, "realsize": 0}, {"qname": "prov:Revision", "name": "prov:Revision", "objid": 7652, "size": 1, "realsize": 0}]}, {"qname": "prov:End", "name": "prov:End", "objid": 7639, "size": 1, "realsize": 0}, {"qname": "prov:Start", "name": "prov:Start", "objid": 7655, "size": 1, "realsize": 0}, {"qname": "prov:Usage", "name": "prov:Usage", "objid": 7656, "size": 1, "realsize": 0}]}]}, {"qname": "prov:InstantaneousEvent", "name": "prov:InstantaneousEvent", "objid": 7644, "size": 10, "realsize": 5, "children": [{"qname": "prov:End", "name": "prov:End", "objid": 7639, "size": 1, "realsize": 0}, {"qname": "prov:Generation", "name": "prov:Generation", "objid": 7642, "size": 1, "realsize": 0}, {"qname": "prov:Invalidation", "name": "prov:Invalidation", "objid": 7645, "size": 1, "realsize": 0}, {"qname": "prov:Start", "name": "prov:Start", "objid": 7655, "size": 1, "realsize": 0}, {"qname": "prov:Usage", "name": "prov:Usage", "objid": 7656, "size": 1, "realsize": 0}]}, {"qname": "prov:Location", "name": "prov:Location", "objid": 7646, "size": 1, "realsize": 0}, {"qname": "prov:Role", "name": "prov:Role", "objid": 7653, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 36}, "properties": {"bubble": {"children": [{"qname": "owl:versionInfo", "name": "owl:versionInfo", "objid": 7661, "size": 1, "realsize": 0}, {"qname": "prov:alternateOf", "name": "prov:alternateOf", "objid": 7688, "size": 6, "realsize": 1}, {"qname": "prov:alternateOf", "name": "prov:alternateOf", "objid": 7688, "children": [{"qname": "prov:specializationOf", "name": "prov:specializationOf", "objid": 7675, "size": 1, "realsize": 0}]}, {"qname": "prov:atLocation", "name": "prov:atLocation", "objid": 7689, "size": 1, "realsize": 0}, {"qname": "prov:atTime", "name": "prov:atTime", "objid": 7679, "size": 1, "realsize": 0}, {"qname": "prov:category", "name": "prov:category", "objid": 7663, "size": 1, "realsize": 0}, {"qname": "prov:component", "name": "prov:component", "objid": 7664, "size": 1, "realsize": 0}, {"qname": "prov:definition", "name": "prov:definition", "objid": 7666, "size": 6, "realsize": 1}, {"qname": "prov:definition", "name": "prov:definition", "objid": 7666, "children": [{"qname": "prov:editorsDefinition", "name": "prov:editorsDefinition", "objid": 7669, "size": 1, "realsize": 0}]}, {"qname": "prov:editorialNote", "name": "prov:editorialNote", "objid": 7668, "size": 1, "realsize": 0}, {"qname": "prov:endedAtTime", "name": "prov:endedAtTime", "objid": 7680, "size": 1, "realsize": 0}, {"qname": "prov:generatedAtTime", "name": "prov:generatedAtTime", "objid": 7681, "size": 1, "realsize": 0}, {"qname": "prov:hadActivity", "name": "prov:hadActivity", "objid": 7692, "size": 1, "realsize": 0}, {"qname": "prov:hadGeneration", "name": "prov:hadGeneration", "objid": 7693, "size": 1, "realsize": 0}, {"qname": "prov:hadPlan", "name": "prov:hadPlan", "objid": 7695, "size": 1, "realsize": 0}, {"qname": "prov:hadRole", "name": "prov:hadRole", "objid": 7697, "size": 1, "realsize": 0}, {"qname": "prov:hadUsage", "name": "prov:hadUsage", "objid": 7698, "size": 1, "realsize": 0}, {"qname": "prov:influenced", "name": "prov:influenced", "objid": 7699, "size": 7, "realsize": 2}, {"qname": "prov:influenced", "name": "prov:influenced", "objid": 7699, "children": [{"qname": "prov:generated", "name": "prov:generated", "objid": 7691, "size": 1, "realsize": 0}, {"qname": "prov:invalidated", "name": "prov:invalidated", "objid": 7701, "size": 1, "realsize": 0}]}, {"qname": "prov:influencer", "name": "prov:influencer", "objid": 7700, "size": 8, "realsize": 3}, {"qname": "prov:influencer", "name": "prov:influencer", "objid": 7700, "children": [{"qname": "prov:activity", "name": "prov:activity", "objid": 7686, "size": 1, "realsize": 0}, {"qname": "prov:agent", "name": "prov:agent", "objid": 7687, "size": 1, "realsize": 0}, {"qname": "prov:entity", "name": "prov:entity", "objid": 7690, "size": 1, "realsize": 0}]}, {"qname": "prov:invalidatedAtTime", "name": "prov:invalidatedAtTime", "objid": 7682, "size": 1, "realsize": 0}, {"qname": "prov:inverse", "name": "prov:inverse", "objid": 7670, "size": 1, "realsize": 0}, {"qname": "prov:order", "name": "prov:order", "objid": 7672, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedInfluence", "name": "prov:qualifiedInfluence", "objid": 7709, "size": 18, "realsize": 13}, {"qname": "prov:qualifiedInfluence", "name": "prov:qualifiedInfluence", "objid": 7709, "children": [{"qname": "prov:qualifiedAssociation", "name": "prov:qualifiedAssociation", "objid": 7702, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedAttribution", "name": "prov:qualifiedAttribution", "objid": 7703, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedCommunication", "name": "prov:qualifiedCommunication", "objid": 7704, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedDelegation", "name": "prov:qualifiedDelegation", "objid": 7705, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedDerivation", "name": "prov:qualifiedDerivation", "objid": 7706, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedEnd", "name": "prov:qualifiedEnd", "objid": 7707, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedGeneration", "name": "prov:qualifiedGeneration", "objid": 7708, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedInvalidation", "name": "prov:qualifiedInvalidation", "objid": 7710, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedPrimarySource", "name": "prov:qualifiedPrimarySource", "objid": 7711, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedQuotation", "name": "prov:qualifiedQuotation", "objid": 7712, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedRevision", "name": "prov:qualifiedRevision", "objid": 7713, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedStart", "name": "prov:qualifiedStart", "objid": 7714, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedUsage", "name": "prov:qualifiedUsage", "objid": 7715, "size": 1, "realsize": 0}]}, {"qname": "prov:startedAtTime", "name": "prov:startedAtTime", "objid": 7683, "size": 1, "realsize": 0}, {"qname": "prov:todo", "name": "prov:todo", "objid": 7676, "size": 1, "realsize": 0}, {"qname": "prov:value", "name": "prov:value", "objid": 7684, "size": 1, "realsize": 0}, {"qname": "prov:wasInfluencedBy", "name": "prov:wasInfluencedBy", "objid": 7722, "size": 16, "realsize": 11}, {"qname": "prov:wasInfluencedBy", "name": "prov:wasInfluencedBy", "objid": 7722, "children": [{"qname": "prov:actedOnBehalfOf", "name": "prov:actedOnBehalfOf", "objid": 7685, "size": 1, "realsize": 0}, {"qname": "prov:hadMember", "name": "prov:hadMember", "objid": 7694, "size": 1, "realsize": 0}, {"qname": "prov:used", "name": "prov:used", "objid": 7716, "size": 1, "realsize": 0}, {"qname": "prov:wasAssociatedWith", "name": "prov:wasAssociatedWith", "objid": 7717, "size": 1, "realsize": 0}, {"qname": "prov:wasAttributedTo", "name": "prov:wasAttributedTo", "objid": 7718, "size": 1, "realsize": 0}, {"qname": "prov:wasDerivedFrom", "name": "prov:wasDerivedFrom", "objid": 7719, "size": 8, "realsize": 3}, {"qname": "prov:wasDerivedFrom", "name": "prov:wasDerivedFrom", "objid": 7719, "children": [{"qname": "prov:wasRevisionOf", "name": "prov:wasRevisionOf", "objid": 7678, "size": 1, "realsize": 0}, {"qname": "prov:hadPrimarySource", "name": "prov:hadPrimarySource", "objid": 7696, "size": 1, "realsize": 0}, {"qname": "prov:wasQuotedFrom", "name": "prov:wasQuotedFrom", "objid": 7725, "size": 1, "realsize": 0}]}, {"qname": "prov:wasEndedBy", "name": "prov:wasEndedBy", "objid": 7720, "size": 1, "realsize": 0}, {"qname": "prov:wasGeneratedBy", "name": "prov:wasGeneratedBy", "objid": 7721, "size": 1, "realsize": 0}, {"qname": "prov:wasInformedBy", "name": "prov:wasInformedBy", "objid": 7723, "size": 1, "realsize": 0}, {"qname": "prov:wasInvalidatedBy", "name": "prov:wasInvalidatedBy", "objid": 7724, "size": 1, "realsize": 0}, {"qname": "prov:wasStartedBy", "name": "prov:wasStartedBy", "objid": 7726, "size": 1, "realsize": 0}]}, {"qname": "rdfs:comment", "name": "rdfs:comment", "objid": 7657, "size": 1, "realsize": 0}, {"qname": "rdfs:isDefinedBy", "name": "rdfs:isDefinedBy", "objid": 7658, "size": 1, "realsize": 0}, {"qname": "rdfs:label", "name": "rdfs:label", "objid": 7659, "size": 1, "realsize": 0}, {"qname": "rdfs:seeAlso", "name": "rdfs:seeAlso", "objid": 7660, "size": 12, "realsize": 7}, {"qname": "rdfs:seeAlso", "name": "rdfs:seeAlso", "objid": 7660, "children": [{"qname": "prov:aq", "name": "prov:aq", "objid": 7662, "size": 1, "realsize": 0}, {"qname": "prov:constraints", "name": "prov:constraints", "objid": 7665, "size": 1, "realsize": 0}, {"qname": "prov:dm", "name": "prov:dm", "objid": 7667, "size": 1, "realsize": 0}, {"qname": "prov:n", "name": "prov:n", "objid": 7671, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedForm", "name": "prov:qualifiedForm", "objid": 7673, "size": 1, "realsize": 0}, {"qname": "prov:sharesDefinitionWith", "name": "prov:sharesDefinitionWith", "objid": 7674, "size": 1, "realsize": 0}, {"qname": "prov:unqualifiedForm", "name": "prov:unqualifiedForm", "objid": 7677, "size": 1, "realsize": 0}]}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "owl:versionInfo", "name": "owl:versionInfo", "objid": 7661, "size": 1, "realsize": 0}, {"qname": "prov:alternateOf", "name": "prov:alternateOf", "objid": 7688, "size": 6, "realsize": 1, "children": [{"qname": "prov:specializationOf", "name": "prov:specializationOf", "objid": 7675, "size": 1, "realsize": 0}]}, {"qname": "prov:atLocation", "name": "prov:atLocation", "objid": 7689, "size": 1, "realsize": 0}, {"qname": "prov:atTime", "name": "prov:atTime", "objid": 7679, "size": 1, "realsize": 0}, {"qname": "prov:category", "name": "prov:category", "objid": 7663, "size": 1, "realsize": 0}, {"qname": "prov:component", "name": "prov:component", "objid": 7664, "size": 1, "realsize": 0}, {"qname": "prov:definition", "name": "prov:definition", "objid": 7666, "size": 6, "realsize": 1, "children": [{"qname": "prov:editorsDefinition", "name": "prov:editorsDefinition", "objid": 7669, "size": 1, "realsize": 0}]}, {"qname": "prov:editorialNote", "name": "prov:editorialNote", "objid": 7668, "size": 1, "realsize": 0}, {"qname": "prov:endedAtTime", "name": "prov:endedAtTime", "objid": 7680, "size": 1, "realsize": 0}, {"qname": "prov:generatedAtTime", "name": "prov:generatedAtTime", "objid": 7681, "size": 1, "realsize": 0}, {"qname": "prov:hadActivity", "name": "prov:hadActivity", "objid": 7692, "size": 1, "realsize": 0}, {"qname": "prov:hadGeneration", "name": "prov:hadGeneration", "objid": 7693, "size": 1, "realsize": 0}, {"qname": "prov:hadPlan", "name": "prov:hadPlan", "objid": 7695, "size": 1, "realsize": 0}, {"qname": "prov:hadRole", "name": "prov:hadRole", "objid": 7697, "size": 1, "realsize": 0}, {"qname": "prov:hadUsage", "name": "prov:hadUsage", "objid": 7698, "size": 1, "realsize": 0}, {"qname": "prov:influenced", "name": "prov:influenced", "objid": 7699, "size": 7, "realsize": 2, "children": [{"qname": "prov:generated", "name": "prov:generated", "objid": 7691, "size": 1, "realsize": 0}, {"qname": "prov:invalidated", "name": "prov:invalidated", "objid": 7701, "size": 1, "realsize": 0}]}, {"qname": "prov:influencer", "name": "prov:influencer", "objid": 7700, "size": 8, "realsize": 3, "children": [{"qname": "prov:activity", "name": "prov:activity", "objid": 7686, "size": 1, "realsize": 0}, {"qname": "prov:agent", "name": "prov:agent", "objid": 7687, "size": 1, "realsize": 0}, {"qname": "prov:entity", "name": "prov:entity", "objid": 7690, "size": 1, "realsize": 0}]}, {"qname": "prov:invalidatedAtTime", "name": "prov:invalidatedAtTime", "objid": 7682, "size": 1, "realsize": 0}, {"qname": "prov:inverse", "name": "prov:inverse", "objid": 7670, "size": 1, "realsize": 0}, {"qname": "prov:order", "name": "prov:order", "objid": 7672, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedInfluence", "name": "prov:qualifiedInfluence", "objid": 7709, "size": 18, "realsize": 13, "children": [{"qname": "prov:qualifiedAssociation", "name": "prov:qualifiedAssociation", "objid": 7702, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedAttribution", "name": "prov:qualifiedAttribution", "objid": 7703, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedCommunication", "name": "prov:qualifiedCommunication", "objid": 7704, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedDelegation", "name": "prov:qualifiedDelegation", "objid": 7705, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedDerivation", "name": "prov:qualifiedDerivation", "objid": 7706, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedEnd", "name": "prov:qualifiedEnd", "objid": 7707, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedGeneration", "name": "prov:qualifiedGeneration", "objid": 7708, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedInvalidation", "name": "prov:qualifiedInvalidation", "objid": 7710, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedPrimarySource", "name": "prov:qualifiedPrimarySource", "objid": 7711, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedQuotation", "name": "prov:qualifiedQuotation", "objid": 7712, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedRevision", "name": "prov:qualifiedRevision", "objid": 7713, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedStart", "name": "prov:qualifiedStart", "objid": 7714, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedUsage", "name": "prov:qualifiedUsage", "objid": 7715, "size": 1, "realsize": 0}]}, {"qname": "prov:startedAtTime", "name": "prov:startedAtTime", "objid": 7683, "size": 1, "realsize": 0}, {"qname": "prov:todo", "name": "prov:todo", "objid": 7676, "size": 1, "realsize": 0}, {"qname": "prov:value", "name": "prov:value", "objid": 7684, "size": 1, "realsize": 0}, {"qname": "prov:wasInfluencedBy", "name": "prov:wasInfluencedBy", "objid": 7722, "size": 16, "realsize": 11, "children": [{"qname": "prov:actedOnBehalfOf", "name": "prov:actedOnBehalfOf", "objid": 7685, "size": 1, "realsize": 0}, {"qname": "prov:hadMember", "name": "prov:hadMember", "objid": 7694, "size": 1, "realsize": 0}, {"qname": "prov:used", "name": "prov:used", "objid": 7716, "size": 1, "realsize": 0}, {"qname": "prov:wasAssociatedWith", "name": "prov:wasAssociatedWith", "objid": 7717, "size": 1, "realsize": 0}, {"qname": "prov:wasAttributedTo", "name": "prov:wasAttributedTo", "objid": 7718, "size": 1, "realsize": 0}, {"qname": "prov:wasDerivedFrom", "name": "prov:wasDerivedFrom", "objid": 7719, "size": 8, "realsize": 3, "children": [{"qname": "prov:wasRevisionOf", "name": "prov:wasRevisionOf", "objid": 7678, "size": 1, "realsize": 0}, {"qname": "prov:hadPrimarySource", "name": "prov:hadPrimarySource", "objid": 7696, "size": 1, "realsize": 0}, {"qname": "prov:wasQuotedFrom", "name": "prov:wasQuotedFrom", "objid": 7725, "size": 1, "realsize": 0}]}, {"qname": "prov:wasEndedBy", "name": "prov:wasEndedBy", "objid": 7720, "size": 1, "realsize": 0}, {"qname": "prov:wasGeneratedBy", "name": "prov:wasGeneratedBy", "objid": 7721, "size": 1, "realsize": 0}, {"qname": "prov:wasInformedBy", "name": "prov:wasInformedBy", "objid": 7723, "size": 1, "realsize": 0}, {"qname": "prov:wasInvalidatedBy", "name": "prov:wasInvalidatedBy", "objid": 7724, "size": 1, "realsize": 0}, {"qname": "prov:wasStartedBy", "name": "prov:wasStartedBy", "objid": 7726, "size": 1, "realsize": 0}]}, {"qname": "rdfs:comment", "name": "rdfs:comment", "objid": 7657, "size": 1, "realsize": 0}, {"qname": "rdfs:isDefinedBy", "name": "rdfs:isDefinedBy", "objid": 7658, "size": 1, "realsize": 0}, {"qname": "rdfs:label", "name": "rdfs:label", "objid": 7659, "size": 1, "realsize": 0}, {"qname": "rdfs:seeAlso", "name": "rdfs:seeAlso", "objid": 7660, "size": 12, "realsize": 7, "children": [{"qname": "prov:aq", "name": "prov:aq", "objid": 7662, "size": 1, "realsize": 0}, {"qname": "prov:constraints", "name": "prov:constraints", "objid": 7665, "size": 1, "realsize": 0}, {"qname": "prov:dm", "name": "prov:dm", "objid": 7667, "size": 1, "realsize": 0}, {"qname": "prov:n", "name": "prov:n", "objid": 7671, "size": 1, "realsize": 0}, {"qname": "prov:qualifiedForm", "name": "prov:qualifiedForm", "objid": 7673, "size": 1, "realsize": 0}, {"qname": "prov:sharesDefinitionWith", "name": "prov:sharesDefinitionWith", "objid": 7674, "size": 1, "realsize": 0}, {"qname": "prov:unqualifiedForm", "name": "prov:unqualifiedForm", "objid": 7677, "size": 1, "realsize": 0}]}], "name": "Properties", "id": "None"}, "pack_nodes": 71}};
+    var info = {"classes": {"7627": ["prov:Activity", "prov:Activity", "class-provactivity", "", [], 0], "7628": ["prov:ActivityInfluence", "prov:ActivityInfluence", "class-provactivityinfluence", "ActivityInfluence provides additional descriptions of an Activity's binary influence upon any other kind of resource. Instances of ActivityInfluence use the prov:activity property to cite the influencing Activity. - It is not recommended that the type ActivityInfluence be asserted without also…", [7643], 3], "7629": ["prov:Agent", "prov:Agent", "class-provagent", "", [], 3], "7630": ["prov:AgentInfluence", "prov:AgentInfluence", "class-provagentinfluence", "It is not recommended that the type AgentInfluence be asserted without also asserting one of its more specific subclasses. - AgentInfluence provides additional descriptions of an Agent's binary influence upon any other kind of resource. Instances of AgentInfluence use the prov:agent property to…", [7643], 3], "7631": ["prov:Association", "prov:Association", "class-provassociation", "An instance of prov:Association provides additional descriptions about the binary prov:wasAssociatedWith relation from an prov:Activity to some prov:Agent that had some responsiblity for it. For example, :baking prov:wasAssociatedWith :baker; prov:qualifiedAssociation [ a prov:Association;…", [7630], 0], "7632": ["prov:Attribution", "prov:Attribution", "class-provattribution", "An instance of prov:Attribution provides additional descriptions about the binary prov:wasAttributedTo relation from an prov:Entity to some prov:Agent that had some responsible for it. For example, :cake prov:wasAttributedTo :baker; prov:qualifiedAttribution [ a prov:Attribution; prov:entity…", [7630], 0], "7633": ["prov:Bundle", "prov:Bundle", "class-provbundle", "Note that there are kinds of bundles (e.g. handwritten letters, audio recordings, etc.) that are not expressed in PROV-O, but can be still be described by PROV-O.", [7640], 0], "7634": ["prov:Collection", "prov:Collection", "class-provcollection", "", [7640], 1], "7635": ["prov:Communication", "prov:Communication", "class-provcommunication", "An instance of prov:Communication provides additional descriptions about the binary prov:wasInformedBy relation from an informed prov:Activity to the prov:Activity that informed it. For example, :you_jumping_off_bridge prov:wasInformedBy :everyone_else_jumping_off_bridge;…", [7628], 0], "7636": ["prov:Delegation", "prov:Delegation", "class-provdelegation", "An instance of prov:Delegation provides additional descriptions about the binary prov:actedOnBehalfOf relation from a performing prov:Agent to some prov:Agent for whom it was performed. For example, :mixing prov:wasAssociatedWith :toddler . :toddler prov:actedOnBehalfOf :mother;…", [7630], 0], "7637": ["prov:Derivation", "prov:Derivation", "class-provderivation", "The more specific forms of prov:Derivation (i.e., prov:Revision, prov:Quotation, prov:PrimarySource) should be asserted if they apply. - An instance of prov:Derivation provides additional descriptions about the binary prov:wasDerivedFrom relation from some derived prov:Entity to another prov:Entity…", [7641], 3], "7638": ["prov:EmptyCollection", "prov:EmptyCollection", "class-provemptycollection", "", [7634], 0], "7639": ["prov:End", "prov:End", "class-provend", "An instance of prov:End provides additional descriptions about the binary prov:wasEndedBy relation from some ended prov:Activity to an prov:Entity that ended it. For example, :ball_game prov:wasEndedBy :buzzer; prov:qualifiedEnd [ a prov:End; prov:entity :buzzer; :foo :bar; prov:atTime…", [7641, 7644], 0], "7640": ["prov:Entity", "prov:Entity", "class-proventity", "", [], 3], "7641": ["prov:EntityInfluence", "prov:EntityInfluence", "class-proventityinfluence", "EntityInfluence provides additional descriptions of an Entity's binary influence upon any other kind of resource. Instances of EntityInfluence use the prov:entity property to cite the influencing Entity. - It is not recommended that the type EntityInfluence be asserted without also asserting one of…", [7643], 4], "7642": ["prov:Generation", "prov:Generation", "class-provgeneration", "An instance of prov:Generation provides additional descriptions about the binary prov:wasGeneratedBy relation from a generated prov:Entity to the prov:Activity that generated it. For example, :cake prov:wasGeneratedBy :baking; prov:qualifiedGeneration [ a prov:Generation; prov:activity :baking;…", [7628, 7644], 0], "7643": ["prov:Influence", "prov:Influence", "class-provinfluence", "Because prov:Influence is a broad relation, its most specific subclasses (e.g. prov:Communication, prov:Delegation, prov:End, prov:Revision, etc.) should be used when applicable. - An instance of prov:Influence provides additional descriptions about the binary prov:wasInfluencedBy relation from…", [], 3], "7644": ["prov:InstantaneousEvent", "prov:InstantaneousEvent", "class-provinstantaneousevent", "An instantaneous event, or event for short, happens in the world and marks a change in the world, in its activities and in its entities. The term 'event' is commonly used in process algebra with a similar meaning. Events represent communications or interactions; they are assumed to be atomic and…", [], 5], "7645": ["prov:Invalidation", "prov:Invalidation", "class-provinvalidation", "An instance of prov:Invalidation provides additional descriptions about the binary prov:wasInvalidatedBy relation from an invalidated prov:Entity to the prov:Activity that invalidated it. For example, :uncracked_egg prov:wasInvalidatedBy :baking; prov:qualifiedInvalidation [ a prov:Invalidation;…", [7628, 7644], 0], "7646": ["prov:Location", "prov:Location", "class-provlocation", "", [], 0], "7647": ["prov:Organization", "prov:Organization", "class-provorganization", "", [7629], 0], "7648": ["prov:Person", "prov:Person", "class-provperson", "", [7629], 0], "7649": ["prov:Plan", "prov:Plan", "class-provplan", "There exist no prescriptive requirement on the nature of plans, their representation, the actions or steps they consist of, or their intended goals. Since plans may evolve over time, it may become necessary to track their provenance, so plans themselves are entities. Representing the plan…", [7640], 0], "7650": ["prov:PrimarySource", "prov:PrimarySource", "class-provprimarysource", "An instance of prov:PrimarySource provides additional descriptions about the binary prov:hadPrimarySource relation from some secondary prov:Entity to an earlier, primary prov:Entity. For example, :blog prov:hadPrimarySource :newsArticle; prov:qualifiedPrimarySource [ a prov:PrimarySource;…", [7637], 0], "7651": ["prov:Quotation", "prov:Quotation", "class-provquotation", "An instance of prov:Quotation provides additional descriptions about the binary prov:wasQuotedFrom relation from some taken prov:Entity from an earlier, larger prov:Entity. For example, :here_is_looking_at_you_kid prov:wasQuotedFrom :casablanca_script; prov:qualifiedQuotation [ a prov:Quotation;…", [7637], 0], "7652": ["prov:Revision", "prov:Revision", "class-provrevision", "An instance of prov:Revision provides additional descriptions about the binary prov:wasRevisionOf relation from some newer prov:Entity to an earlier prov:Entity. For example, :draft_2 prov:wasRevisionOf :draft_1; prov:qualifiedRevision [ a prov:Revision; prov:entity :draft_1; :foo :bar ].", [7637], 0], "7653": ["prov:Role", "prov:Role", "class-provrole", "", [], 0], "7654": ["prov:SoftwareAgent", "prov:SoftwareAgent", "class-provsoftwareagent", "", [7629], 0], "7655": ["prov:Start", "prov:Start", "class-provstart", "An instance of prov:Start provides additional descriptions about the binary prov:wasStartedBy relation from some started prov:Activity to an prov:Entity that started it. For example, :foot_race prov:wasStartedBy :bang; prov:qualifiedStart [ a prov:Start; prov:entity :bang; :foo :bar; prov:atTime…", [7641, 7644], 0], "7656": ["prov:Usage", "prov:Usage", "class-provusage", "An instance of prov:Usage provides additional descriptions about the binary prov:used relation from some prov:Activity to an prov:Entity that it used. For example, :keynote prov:used :podium; prov:qualifiedUsage [ a prov:Usage; prov:entity :podium; :foo :bar ].", [7641, 7644], 0]}, "properties": {"7661": ["owl:versionInfo", "owl:versionInfo", "prop-owlversioninfo", "", [], 0, [], []], "7685": ["prov:actedOnBehalfOf", "prov:actedOnBehalfOf", "prop-provactedonbehalfof", "An object property to express the accountability of an agent towards another agent. The subordinate agent acted on behalf of the responsible agent in an actual activity.", [7722], 0, [[7629, "prov:Agent"]], [[7629, "prov:Agent"]]], "7686": ["prov:activity", "prov:activity", "prop-provactivity", "", [7700], 0, [[7628, "prov:ActivityInfluence"]], [[7627, "prov:Activity"]]], "7687": ["prov:agent", "prov:agent", "prop-provagent", "", [7700], 0, [[7630, "prov:AgentInfluence"]], [[7629, "prov:Agent"]]], "7688": ["prov:alternateOf", "prov:alternateOf", "prop-provalternateof", "", [], 1, [[7640, "prov:Entity"]], [[7640, "prov:Entity"]]], "7662": ["prov:aq", "prov:aq", "prop-provaq", "", [7660], 0, [], []], "7689": ["prov:atLocation", "prov:atLocation", "prop-provatlocation", "The Location of any resource.", [], 0, [[7732, "n7ff1d4b72ea342d986088b1a480b11f5b4"]], [[7646, "prov:Location"]]], "7679": ["prov:atTime", "prov:atTime", "prop-provattime", "The time at which an InstantaneousEvent occurred, in the form of xsd:dateTime.", [], 0, [[7644, "prov:InstantaneousEvent"]], [[7727, "xsd:dateTime"]]], "7663": ["prov:category", "prov:category", "prop-provcategory", "Classify prov-o terms into three categories, including 'starting-point', 'qualifed', and 'extended'. This classification is used by the prov-o html document to gently introduce prov-o terms to its users.", [], 0, [], []], "7664": ["prov:component", "prov:component", "prop-provcomponent", "Classify prov-o terms into six components according to prov-dm, including 'agents-responsibility', 'alternate', 'annotations', 'collections', 'derivations', and 'entities-activities'. This classification is used so that readers of prov-o specification can find its correspondence with the prov-dm…", [], 0, [], []], "7665": ["prov:constraints", "prov:constraints", "prop-provconstraints", "A reference to the principal section of the PROV-CONSTRAINTS document that describes this concept.", [7660], 0, [], []], "7666": ["prov:definition", "prov:definition", "prop-provdefinition", "A definition quoted from PROV-DM or PROV-CONSTRAINTS that describes the concept expressed with this OWL term.", [], 1, [], []], "7667": ["prov:dm", "prov:dm", "prop-provdm", "A reference to the principal section of the PROV-DM document that describes this concept.", [7660], 0, [], []], "7668": ["prov:editorialNote", "prov:editorialNote", "prop-proveditorialnote", "A note by the OWL development team about how this term expresses the PROV-DM concept, or how it should be used in context of semantic web or linked data.", [], 0, [], []], "7669": ["prov:editorsDefinition", "prov:editorsDefinition", "prop-proveditorsdefinition", "When the prov-o term does not have a definition drawn from prov-dm, and the prov-o editor provides one.", [7666], 0, [], []], "7680": ["prov:endedAtTime", "prov:endedAtTime", "prop-provendedattime", "The time at which an activity ended. See also prov:startedAtTime.", [], 0, [[7627, "prov:Activity"]], [[7728, "xsd:dateTime"]]], "7690": ["prov:entity", "prov:entity", "prop-proventity", "", [7700], 0, [[7641, "prov:EntityInfluence"]], [[7640, "prov:Entity"]]], "7691": ["prov:generated", "prov:generated", "prop-provgenerated", "", [7699], 0, [[7627, "prov:Activity"]], [[7640, "prov:Entity"]]], "7681": ["prov:generatedAtTime", "prov:generatedAtTime", "prop-provgeneratedattime", "The time at which an entity was completely created and is available for use.", [], 0, [[7640, "prov:Entity"]], [[7729, "xsd:dateTime"]]], "7692": ["prov:hadActivity", "prov:hadActivity", "prop-provhadactivity", "The _optional_ Activity of an Influence, which used, generated, invalidated, or was the responsibility of some Entity. This property is _not_ used by ActivityInfluence (use prov:activity instead).", [], 0, [[7643, "prov:Influence"], [7733, "n7ff1d4b72ea342d986088b1a480b11f5b9"]], [[7627, "prov:Activity"]]], "7693": ["prov:hadGeneration", "prov:hadGeneration", "prop-provhadgeneration", "The _optional_ Generation involved in an Entity's Derivation.", [], 0, [[7637, "prov:Derivation"]], [[7642, "prov:Generation"]]], "7694": ["prov:hadMember", "prov:hadMember", "prop-provhadmember", "", [7722], 0, [[7634, "prov:Collection"]], [[7640, "prov:Entity"]]], "7695": ["prov:hadPlan", "prov:hadPlan", "prop-provhadplan", "The _optional_ Plan adopted by an Agent in Association with some Activity. Plan specifications are out of the scope of this specification.", [], 0, [[7631, "prov:Association"]], [[7649, "prov:Plan"]]], "7696": ["prov:hadPrimarySource", "prov:hadPrimarySource", "prop-provhadprimarysource", "", [7719], 0, [[7640, "prov:Entity"]], [[7640, "prov:Entity"]]], "7697": ["prov:hadRole", "prov:hadRole", "prop-provhadrole", "The _optional_ Role that an Entity assumed in the context of an Activity. For example, :baking prov:used :spoon; prov:qualified [ a prov:Usage; prov:entity :spoon; prov:hadRole roles:mixing_implement ].", [], 0, [[7734, "n7ff1d4b72ea342d986088b1a480b11f5b16"], [7643, "prov:Influence"]], [[7653, "prov:Role"]]], "7698": ["prov:hadUsage", "prov:hadUsage", "prop-provhadusage", "The _optional_ Usage involved in an Entity's Derivation.", [], 0, [[7637, "prov:Derivation"]], [[7656, "prov:Usage"]]], "7699": ["prov:influenced", "prov:influenced", "prop-provinfluenced", "", [], 2, [], []], "7700": ["prov:influencer", "prov:influencer", "prop-provinfluencer", "Subproperties of prov:influencer are used to cite the object of an unqualified PROV-O triple whose predicate is a subproperty of prov:wasInfluencedBy (e.g. prov:used, prov:wasGeneratedBy). prov:influencer is used much like rdf:object is used.", [], 3, [[7643, "prov:Influence"]], [[7735, "owl:Thing"]]], "7701": ["prov:invalidated", "prov:invalidated", "prop-provinvalidated", "", [7699], 0, [[7627, "prov:Activity"]], [[7640, "prov:Entity"]]], "7682": ["prov:invalidatedAtTime", "prov:invalidatedAtTime", "prop-provinvalidatedattime", "The time at which an entity was invalidated (i.e., no longer usable).", [], 0, [[7640, "prov:Entity"]], [[7730, "xsd:dateTime"]]], "7670": ["prov:inverse", "prov:inverse", "prop-provinverse", "PROV-O does not define all property inverses. The directionalities defined in PROV-O should be given preference over those not defined. However, if users wish to name the inverse of a PROV-O property, the local name given by prov:inverse should be used.", [], 0, [], []], "7671": ["prov:n", "prov:n", "prop-provn", "A reference to the principal section of the PROV-DM document that describes this concept.", [7660], 0, [], []], "7672": ["prov:order", "prov:order", "prop-provorder", "The position that this OWL term should be listed within documentation. The scope of the documentation (e.g., among all terms, among terms within a prov:category, among properties applying to a particular class, etc.) is unspecified.", [], 0, [], []], "7702": ["prov:qualifiedAssociation", "prov:qualifiedAssociation", "prop-provqualifiedassociation", "If this Activity prov:wasAssociatedWith Agent :ag, then it can qualify the Association using prov:qualifiedAssociation [ a prov:Association; prov:agent :ag; :foo :bar ].", [7709], 0, [[7627, "prov:Activity"]], [[7631, "prov:Association"]]], "7703": ["prov:qualifiedAttribution", "prov:qualifiedAttribution", "prop-provqualifiedattribution", "If this Entity prov:wasAttributedTo Agent :ag, then it can qualify how it was influenced using prov:qualifiedAttribution [ a prov:Attribution; prov:agent :ag; :foo :bar ].", [7709], 0, [[7640, "prov:Entity"]], [[7632, "prov:Attribution"]]], "7704": ["prov:qualifiedCommunication", "prov:qualifiedCommunication", "prop-provqualifiedcommunication", "If this Activity prov:wasInformedBy Activity :a, then it can qualify how it was influenced using prov:qualifiedCommunication [ a prov:Communication; prov:activity :a; :foo :bar ].", [7709], 0, [[7627, "prov:Activity"]], [[7635, "prov:Communication"]]], "7705": ["prov:qualifiedDelegation", "prov:qualifiedDelegation", "prop-provqualifieddelegation", "If this Agent prov:actedOnBehalfOf Agent :ag, then it can qualify how with prov:qualifiedResponsibility [ a prov:Responsibility; prov:agent :ag; :foo :bar ].", [7709], 0, [[7629, "prov:Agent"]], [[7636, "prov:Delegation"]]], "7706": ["prov:qualifiedDerivation", "prov:qualifiedDerivation", "prop-provqualifiedderivation", "If this Entity prov:wasDerivedFrom Entity :e, then it can qualify how it was derived using prov:qualifiedDerivation [ a prov:Derivation; prov:entity :e; :foo :bar ].", [7709], 0, [[7640, "prov:Entity"]], [[7637, "prov:Derivation"]]], "7707": ["prov:qualifiedEnd", "prov:qualifiedEnd", "prop-provqualifiedend", "If this Activity prov:wasEndedBy Entity :e1, then it can qualify how it was ended using prov:qualifiedEnd [ a prov:End; prov:entity :e1; :foo :bar ].", [7709], 0, [[7627, "prov:Activity"]], [[7639, "prov:End"]]], "7673": ["prov:qualifiedForm", "prov:qualifiedForm", "prop-provqualifiedform", "This annotation property links a subproperty of prov:wasInfluencedBy with the subclass of prov:Influence and the qualifying property that are used to qualify it. Example annotation: prov:wasGeneratedBy prov:qualifiedForm prov:qualifiedGeneration, prov:Generation . Then this unqualified assertion:…", [7660], 0, [], []], "7708": ["prov:qualifiedGeneration", "prov:qualifiedGeneration", "prop-provqualifiedgeneration", "If this Activity prov:generated Entity :e, then it can qualify how it performed the Generation using prov:qualifiedGeneration [ a prov:Generation; prov:entity :e; :foo :bar ].", [7709], 0, [[7640, "prov:Entity"]], [[7642, "prov:Generation"]]], "7709": ["prov:qualifiedInfluence", "prov:qualifiedInfluence", "prop-provqualifiedinfluence", "Because prov:qualifiedInfluence is a broad relation, the more specific relations (qualifiedCommunication, qualifiedDelegation, qualifiedEnd, etc.) should be used when applicable.", [], 13, [[7736, "n7ff1d4b72ea342d986088b1a480b11f5b19"]], [[7643, "prov:Influence"]]], "7710": ["prov:qualifiedInvalidation", "prov:qualifiedInvalidation", "prop-provqualifiedinvalidation", "If this Entity prov:wasInvalidatedBy Activity :a, then it can qualify how it was invalidated using prov:qualifiedInvalidation [ a prov:Invalidation; prov:activity :a; :foo :bar ].", [7709], 0, [[7640, "prov:Entity"]], [[7645, "prov:Invalidation"]]], "7711": ["prov:qualifiedPrimarySource", "prov:qualifiedPrimarySource", "prop-provqualifiedprimarysource", "If this Entity prov:hadPrimarySource Entity :e, then it can qualify how using prov:qualifiedPrimarySource [ a prov:PrimarySource; prov:entity :e; :foo :bar ].", [7709], 0, [[7640, "prov:Entity"]], [[7650, "prov:PrimarySource"]]], "7712": ["prov:qualifiedQuotation", "prov:qualifiedQuotation", "prop-provqualifiedquotation", "If this Entity prov:wasQuotedFrom Entity :e, then it can qualify how using prov:qualifiedQuotation [ a prov:Quotation; prov:entity :e; :foo :bar ].", [7709], 0, [[7640, "prov:Entity"]], [[7651, "prov:Quotation"]]], "7713": ["prov:qualifiedRevision", "prov:qualifiedRevision", "prop-provqualifiedrevision", "If this Entity prov:wasRevisionOf Entity :e, then it can qualify how it was revised using prov:qualifiedRevision [ a prov:Revision; prov:entity :e; :foo :bar ].", [7709], 0, [[7640, "prov:Entity"]], [[7652, "prov:Revision"]]], "7714": ["prov:qualifiedStart", "prov:qualifiedStart", "prop-provqualifiedstart", "If this Activity prov:wasStartedBy Entity :e1, then it can qualify how it was started using prov:qualifiedStart [ a prov:Start; prov:entity :e1; :foo :bar ].", [7709], 0, [[7627, "prov:Activity"]], [[7655, "prov:Start"]]], "7715": ["prov:qualifiedUsage", "prov:qualifiedUsage", "prop-provqualifiedusage", "If this Activity prov:used Entity :e, then it can qualify how it used it using prov:qualifiedUsage [ a prov:Usage; prov:entity :e; :foo :bar ].", [7709], 0, [[7627, "prov:Activity"]], [[7656, "prov:Usage"]]], "7674": ["prov:sharesDefinitionWith", "prov:sharesDefinitionWith", "prop-provsharesdefinitionwith", "", [7660], 0, [], []], "7675": ["prov:specializationOf", "prov:specializationOf", "prop-provspecializationof", "", [7688], 0, [[7640, "prov:Entity"]], [[7640, "prov:Entity"]]], "7683": ["prov:startedAtTime", "prov:startedAtTime", "prop-provstartedattime", "The time at which an activity started. See also prov:endedAtTime.", [], 0, [[7627, "prov:Activity"]], [[7731, "xsd:dateTime"]]], "7676": ["prov:todo", "prov:todo", "prop-provtodo", "", [], 0, [], []], "7677": ["prov:unqualifiedForm", "prov:unqualifiedForm", "prop-provunqualifiedform", "Classes and properties used to qualify relationships are annotated with prov:unqualifiedForm to indicate the property used to assert an unqualified provenance relation.", [7660], 0, [], []], "7716": ["prov:used", "prov:used", "prop-provused", "A prov:Entity that was used by this prov:Activity. For example, :baking prov:used :spoon, :egg, :oven .", [7722], 0, [[7627, "prov:Activity"]], [[7640, "prov:Entity"]]], "7684": ["prov:value", "prov:value", "prop-provvalue", "", [], 0, [[7640, "prov:Entity"]], []], "7717": ["prov:wasAssociatedWith", "prov:wasAssociatedWith", "prop-provwasassociatedwith", "An prov:Agent that had some (unspecified) responsibility for the occurrence of this prov:Activity.", [7722], 0, [[7627, "prov:Activity"]], [[7629, "prov:Agent"]]], "7718": ["prov:wasAttributedTo", "prov:wasAttributedTo", "prop-provwasattributedto", "Attribution is the ascribing of an entity to an agent.", [7722], 0, [[7640, "prov:Entity"]], [[7629, "prov:Agent"]]], "7719": ["prov:wasDerivedFrom", "prov:wasDerivedFrom", "prop-provwasderivedfrom", "The more specific subproperties of prov:wasDerivedFrom (i.e., prov:wasQuotedFrom, prov:wasRevisionOf, prov:hadPrimarySource) should be used when applicable.", [7722], 3, [[7640, "prov:Entity"]], [[7640, "prov:Entity"]]], "7720": ["prov:wasEndedBy", "prov:wasEndedBy", "prop-provwasendedby", "End is when an activity is deemed to have ended. An end may refer to an entity, known as trigger, that terminated the activity.", [7722], 0, [[7627, "prov:Activity"]], [[7640, "prov:Entity"]]], "7721": ["prov:wasGeneratedBy", "prov:wasGeneratedBy", "prop-provwasgeneratedby", "", [7722], 0, [[7640, "prov:Entity"]], [[7627, "prov:Activity"]]], "7722": ["prov:wasInfluencedBy", "prov:wasInfluencedBy", "prop-provwasinfluencedby", "Because prov:wasInfluencedBy is a broad relation, its more specific subproperties (e.g. prov:wasInformedBy, prov:actedOnBehalfOf, prov:wasEndedBy, etc.) should be used when applicable.", [], 11, [[7737, "n7ff1d4b72ea342d986088b1a480b11f5b35"]], [[7738, "n7ff1d4b72ea342d986088b1a480b11f5b39"]]], "7723": ["prov:wasInformedBy", "prov:wasInformedBy", "prop-provwasinformedby", "An activity a2 is dependent on or informed by another activity a1, by way of some unspecified entity that is generated by a1 and used by a2.", [7722], 0, [[7627, "prov:Activity"]], [[7627, "prov:Activity"]]], "7724": ["prov:wasInvalidatedBy", "prov:wasInvalidatedBy", "prop-provwasinvalidatedby", "", [7722], 0, [[7640, "prov:Entity"]], [[7627, "prov:Activity"]]], "7725": ["prov:wasQuotedFrom", "prov:wasQuotedFrom", "prop-provwasquotedfrom", "An entity is derived from an original entity by copying, or 'quoting', some or all of it.", [7719], 0, [[7640, "prov:Entity"]], [[7640, "prov:Entity"]]], "7678": ["prov:wasRevisionOf", "prov:wasRevisionOf", "prop-provwasrevisionof", "A revision is a derivation that revises an entity into a revised version.", [7719], 0, [[7640, "prov:Entity"]], [[7640, "prov:Entity"]]], "7726": ["prov:wasStartedBy", "prov:wasStartedBy", "prop-provwasstartedby", "Start is when an activity is deemed to have started. A start may refer to an entity, known as trigger, that initiated the activity.", [7722], 0, [[7627, "prov:Activity"]], [[7640, "prov:Entity"]]], "7657": ["rdfs:comment", "rdfs:comment", "prop-rdfscomment", "", [], 0, [], []], "7658": ["rdfs:isDefinedBy", "rdfs:isDefinedBy", "prop-rdfsisdefinedby", "", [], 0, [], []], "7659": ["rdfs:label", "rdfs:label", "prop-rdfslabel", "", [], 0, [], []], "7660": ["rdfs:seeAlso", "rdfs:seeAlso", "prop-rdfsseealso", "", [], 7, [], []]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -919,143 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    0, 
-                    3, 
-                    4, 
-                    16, 
-                    5, 
-                    0, 
-                    0
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "prov:Activity", 
-                "prov:Agent", 
-                "prov:Entity", 
-                "prov:Influence", 
-                "prov:InstantaneousEvent", 
-                "prov:Location", 
-                "prov:Role"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [1146],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

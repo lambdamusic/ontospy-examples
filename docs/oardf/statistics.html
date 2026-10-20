@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -241,136 +243,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2859"><a  href="class-oaannotation.html">oa:#Annotation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2860"><a  href="class-oachoice.html">oa:#Choice</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2861"><a  href="class-oacomposite.html">oa:#Composite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2862"><a  href="class-oacssstyle.html">oa:#CssStyle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2863"><a  href="class-oadatapositionselector.html">oa:#DataPositionSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2864"><a  href="class-oafragmentselector.html">oa:#FragmentSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2865"><a  href="class-oahttprequeststate.html">oa:#HttpRequestState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2866"><a  href="class-oalist.html">oa:#List</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2867"><a  href="class-oamotivation.html">oa:#Motivation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2868"><a  href="class-oaselector.html">oa:#Selector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2869"><a  href="class-oasemantictag.html">oa:#SemanticTag</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2870"><a  href="class-oaspecificresource.html">oa:#SpecificResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2871"><a  href="class-oastate.html">oa:#State</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2872"><a  href="class-oastyle.html">oa:#Style</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2873"><a  href="class-oasvgselector.html">oa:#SvgSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2874"><a  href="class-oatag.html">oa:#Tag</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2875"><a  href="class-oatextpositionselector.html">oa:#TextPositionSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2876"><a  href="class-oatextquoteselector.html">oa:#TextQuoteSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2877"><a  href="class-oatimestate.html">oa:#TimeState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2858"><a  href="class-skosconcept.html">skos:Concept</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (23)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2878"><a   href="prop-oaannotatedat.html">oa:#annotatedAt</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2887"><a   href="prop-oaannotatedby.html">oa:#annotatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2888"><a   href="prop-oacachedsource.html">oa:#cachedSource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2889"><a   href="prop-oadefault.html">oa:#default</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2879"><a   href="prop-oaend.html">oa:#end</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2890"><a   href="prop-oaequivalentto.html">oa:#equivalentTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2880"><a   href="prop-oaexact.html">oa:#exact</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2891"><a   href="prop-oahasbody.html">oa:#hasBody</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2892"><a   href="prop-oahasscope.html">oa:#hasScope</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2893"><a   href="prop-oahasselector.html">oa:#hasSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2894"><a   href="prop-oahassource.html">oa:#hasSource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2895"><a   href="prop-oahasstate.html">oa:#hasState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2896"><a   href="prop-oahastarget.html">oa:#hasTarget</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2897"><a   href="prop-oaitem.html">oa:#item</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2898"><a   href="prop-oamotivatedby.html">oa:#motivatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2881"><a   href="prop-oaprefix.html">oa:#prefix</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2882"><a   href="prop-oaserializedat.html">oa:#serializedAt</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2899"><a   href="prop-oaserializedby.html">oa:#serializedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2883"><a   href="prop-oastart.html">oa:#start</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2884"><a   href="prop-oastyleclass.html">oa:#styleClass</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2900"><a   href="prop-oastyledby.html">oa:#styledBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2885"><a   href="prop-oasuffix.html">oa:#suffix</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2886"><a   href="prop-oawhen.html">oa:#when</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -474,114 +405,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 292</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">292</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -611,7 +538,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:29 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -664,6 +591,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "oa:#Annotation", "name": "oa:#Annotation", "objid": 7083, "size": 1, "realsize": 0}, {"qname": "oa:#Choice", "name": "oa:#Choice", "objid": 7084, "size": 1, "realsize": 0}, {"qname": "oa:#Composite", "name": "oa:#Composite", "objid": 7085, "size": 6, "realsize": 1}, {"qname": "oa:#Composite", "name": "oa:#Composite", "objid": 7085, "children": [{"qname": "oa:#List", "name": "oa:#List", "objid": 7090, "size": 1, "realsize": 0}]}, {"qname": "oa:#Selector", "name": "oa:#Selector", "objid": 7092, "size": 10, "realsize": 5}, {"qname": "oa:#Selector", "name": "oa:#Selector", "objid": 7092, "children": [{"qname": "oa:#DataPositionSelector", "name": "oa:#DataPositionSelector", "objid": 7087, "size": 1, "realsize": 0}, {"qname": "oa:#FragmentSelector", "name": "oa:#FragmentSelector", "objid": 7088, "size": 1, "realsize": 0}, {"qname": "oa:#SvgSelector", "name": "oa:#SvgSelector", "objid": 7097, "size": 1, "realsize": 0}, {"qname": "oa:#TextPositionSelector", "name": "oa:#TextPositionSelector", "objid": 7099, "size": 1, "realsize": 0}, {"qname": "oa:#TextQuoteSelector", "name": "oa:#TextQuoteSelector", "objid": 7100, "size": 1, "realsize": 0}]}, {"qname": "oa:#SpecificResource", "name": "oa:#SpecificResource", "objid": 7094, "size": 1, "realsize": 0}, {"qname": "oa:#State", "name": "oa:#State", "objid": 7095, "size": 7, "realsize": 2}, {"qname": "oa:#State", "name": "oa:#State", "objid": 7095, "children": [{"qname": "oa:#HttpRequestState", "name": "oa:#HttpRequestState", "objid": 7089, "size": 1, "realsize": 0}, {"qname": "oa:#TimeState", "name": "oa:#TimeState", "objid": 7101, "size": 1, "realsize": 0}]}, {"qname": "oa:#Style", "name": "oa:#Style", "objid": 7096, "size": 6, "realsize": 1}, {"qname": "oa:#Style", "name": "oa:#Style", "objid": 7096, "children": [{"qname": "oa:#CssStyle", "name": "oa:#CssStyle", "objid": 7086, "size": 1, "realsize": 0}]}, {"qname": "oa:#Tag", "name": "oa:#Tag", "objid": 7098, "size": 6, "realsize": 1}, {"qname": "oa:#Tag", "name": "oa:#Tag", "objid": 7098, "children": [{"qname": "oa:#SemanticTag", "name": "oa:#SemanticTag", "objid": 7093, "size": 1, "realsize": 0}]}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 7082, "size": 6, "realsize": 1}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 7082, "children": [{"qname": "oa:#Motivation", "name": "oa:#Motivation", "objid": 7091, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "oa:#Annotation", "name": "oa:#Annotation", "objid": 7083, "size": 1, "realsize": 0}, {"qname": "oa:#Choice", "name": "oa:#Choice", "objid": 7084, "size": 1, "realsize": 0}, {"qname": "oa:#Composite", "name": "oa:#Composite", "objid": 7085, "size": 6, "realsize": 1, "children": [{"qname": "oa:#List", "name": "oa:#List", "objid": 7090, "size": 1, "realsize": 0}]}, {"qname": "oa:#Selector", "name": "oa:#Selector", "objid": 7092, "size": 10, "realsize": 5, "children": [{"qname": "oa:#DataPositionSelector", "name": "oa:#DataPositionSelector", "objid": 7087, "size": 1, "realsize": 0}, {"qname": "oa:#FragmentSelector", "name": "oa:#FragmentSelector", "objid": 7088, "size": 1, "realsize": 0}, {"qname": "oa:#SvgSelector", "name": "oa:#SvgSelector", "objid": 7097, "size": 1, "realsize": 0}, {"qname": "oa:#TextPositionSelector", "name": "oa:#TextPositionSelector", "objid": 7099, "size": 1, "realsize": 0}, {"qname": "oa:#TextQuoteSelector", "name": "oa:#TextQuoteSelector", "objid": 7100, "size": 1, "realsize": 0}]}, {"qname": "oa:#SpecificResource", "name": "oa:#SpecificResource", "objid": 7094, "size": 1, "realsize": 0}, {"qname": "oa:#State", "name": "oa:#State", "objid": 7095, "size": 7, "realsize": 2, "children": [{"qname": "oa:#HttpRequestState", "name": "oa:#HttpRequestState", "objid": 7089, "size": 1, "realsize": 0}, {"qname": "oa:#TimeState", "name": "oa:#TimeState", "objid": 7101, "size": 1, "realsize": 0}]}, {"qname": "oa:#Style", "name": "oa:#Style", "objid": 7096, "size": 6, "realsize": 1, "children": [{"qname": "oa:#CssStyle", "name": "oa:#CssStyle", "objid": 7086, "size": 1, "realsize": 0}]}, {"qname": "oa:#Tag", "name": "oa:#Tag", "objid": 7098, "size": 6, "realsize": 1, "children": [{"qname": "oa:#SemanticTag", "name": "oa:#SemanticTag", "objid": 7093, "size": 1, "realsize": 0}]}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 7082, "size": 6, "realsize": 1, "children": [{"qname": "oa:#Motivation", "name": "oa:#Motivation", "objid": 7091, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 21}, "properties": {"bubble": {"children": [{"qname": "oa:#annotatedAt", "name": "oa:#annotatedAt", "objid": 7102, "size": 1, "realsize": 0}, {"qname": "oa:#annotatedBy", "name": "oa:#annotatedBy", "objid": 7111, "size": 1, "realsize": 0}, {"qname": "oa:#cachedSource", "name": "oa:#cachedSource", "objid": 7112, "size": 1, "realsize": 0}, {"qname": "oa:#end", "name": "oa:#end", "objid": 7103, "size": 1, "realsize": 0}, {"qname": "oa:#equivalentTo", "name": "oa:#equivalentTo", "objid": 7114, "size": 1, "realsize": 0}, {"qname": "oa:#exact", "name": "oa:#exact", "objid": 7104, "size": 1, "realsize": 0}, {"qname": "oa:#hasBody", "name": "oa:#hasBody", "objid": 7115, "size": 1, "realsize": 0}, {"qname": "oa:#hasScope", "name": "oa:#hasScope", "objid": 7116, "size": 1, "realsize": 0}, {"qname": "oa:#hasSelector", "name": "oa:#hasSelector", "objid": 7117, "size": 1, "realsize": 0}, {"qname": "oa:#hasSource", "name": "oa:#hasSource", "objid": 7118, "size": 1, "realsize": 0}, {"qname": "oa:#hasState", "name": "oa:#hasState", "objid": 7119, "size": 1, "realsize": 0}, {"qname": "oa:#hasTarget", "name": "oa:#hasTarget", "objid": 7120, "size": 1, "realsize": 0}, {"qname": "oa:#item", "name": "oa:#item", "objid": 7121, "size": 6, "realsize": 1}, {"qname": "oa:#item", "name": "oa:#item", "objid": 7121, "children": [{"qname": "oa:#default", "name": "oa:#default", "objid": 7113, "size": 1, "realsize": 0}]}, {"qname": "oa:#motivatedBy", "name": "oa:#motivatedBy", "objid": 7122, "size": 1, "realsize": 0}, {"qname": "oa:#prefix", "name": "oa:#prefix", "objid": 7105, "size": 1, "realsize": 0}, {"qname": "oa:#serializedAt", "name": "oa:#serializedAt", "objid": 7106, "size": 1, "realsize": 0}, {"qname": "oa:#serializedBy", "name": "oa:#serializedBy", "objid": 7123, "size": 1, "realsize": 0}, {"qname": "oa:#start", "name": "oa:#start", "objid": 7107, "size": 1, "realsize": 0}, {"qname": "oa:#styleClass", "name": "oa:#styleClass", "objid": 7108, "size": 1, "realsize": 0}, {"qname": "oa:#styledBy", "name": "oa:#styledBy", "objid": 7124, "size": 1, "realsize": 0}, {"qname": "oa:#suffix", "name": "oa:#suffix", "objid": 7109, "size": 1, "realsize": 0}, {"qname": "oa:#when", "name": "oa:#when", "objid": 7110, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "oa:#annotatedAt", "name": "oa:#annotatedAt", "objid": 7102, "size": 1, "realsize": 0}, {"qname": "oa:#annotatedBy", "name": "oa:#annotatedBy", "objid": 7111, "size": 1, "realsize": 0}, {"qname": "oa:#cachedSource", "name": "oa:#cachedSource", "objid": 7112, "size": 1, "realsize": 0}, {"qname": "oa:#end", "name": "oa:#end", "objid": 7103, "size": 1, "realsize": 0}, {"qname": "oa:#equivalentTo", "name": "oa:#equivalentTo", "objid": 7114, "size": 1, "realsize": 0}, {"qname": "oa:#exact", "name": "oa:#exact", "objid": 7104, "size": 1, "realsize": 0}, {"qname": "oa:#hasBody", "name": "oa:#hasBody", "objid": 7115, "size": 1, "realsize": 0}, {"qname": "oa:#hasScope", "name": "oa:#hasScope", "objid": 7116, "size": 1, "realsize": 0}, {"qname": "oa:#hasSelector", "name": "oa:#hasSelector", "objid": 7117, "size": 1, "realsize": 0}, {"qname": "oa:#hasSource", "name": "oa:#hasSource", "objid": 7118, "size": 1, "realsize": 0}, {"qname": "oa:#hasState", "name": "oa:#hasState", "objid": 7119, "size": 1, "realsize": 0}, {"qname": "oa:#hasTarget", "name": "oa:#hasTarget", "objid": 7120, "size": 1, "realsize": 0}, {"qname": "oa:#item", "name": "oa:#item", "objid": 7121, "size": 6, "realsize": 1, "children": [{"qname": "oa:#default", "name": "oa:#default", "objid": 7113, "size": 1, "realsize": 0}]}, {"qname": "oa:#motivatedBy", "name": "oa:#motivatedBy", "objid": 7122, "size": 1, "realsize": 0}, {"qname": "oa:#prefix", "name": "oa:#prefix", "objid": 7105, "size": 1, "realsize": 0}, {"qname": "oa:#serializedAt", "name": "oa:#serializedAt", "objid": 7106, "size": 1, "realsize": 0}, {"qname": "oa:#serializedBy", "name": "oa:#serializedBy", "objid": 7123, "size": 1, "realsize": 0}, {"qname": "oa:#start", "name": "oa:#start", "objid": 7107, "size": 1, "realsize": 0}, {"qname": "oa:#styleClass", "name": "oa:#styleClass", "objid": 7108, "size": 1, "realsize": 0}, {"qname": "oa:#styledBy", "name": "oa:#styledBy", "objid": 7124, "size": 1, "realsize": 0}, {"qname": "oa:#suffix", "name": "oa:#suffix", "objid": 7109, "size": 1, "realsize": 0}, {"qname": "oa:#when", "name": "oa:#when", "objid": 7110, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 24}};
+    var info = {"classes": {"7083": ["oa:#Annotation", "oa:#Annotation", "class-oaannotation", "Typically an Annotation has a single Body (oa:hasBody), which is the comment or other descriptive resource, and a single Target (oa:hasTarget) that the Body is somehow \"about\". The Body provides the information which is annotating the Target. This \"aboutness\" may be further clarified or extended to…", [], 0], "7084": ["oa:#Choice", "oa:#Choice", "class-oachoice", "A multiplicity construct that conveys to a consuming application that it should select one of the constituent resources to display to the user, and not render/use all of them. oa:Choice can be used as the object of the object of the oa:hasBody, oa:hasTarget, oa:hasSelector, oa:hasState, oa:styledBy…", [], 0], "7085": ["oa:#Composite", "oa:#Composite", "class-oacomposite", "A multiplicity construct that conveys to a consuming application that all of the constituent resources are required for the Annotation to be correctly interpreted. oa:Composite can be used as the object of the object of the oa:hasBody, oa:hasTarget, oa:hasSelector, oa:hasState, oa:styledBy and…", [], 1], "7086": ["oa:#CssStyle", "oa:#CssStyle", "class-oacssstyle", "A resource which describes styles for resources participating in the Annotation using CSS. Specific Resources MAY be assigned a CSS style class using oa:styleClass. The CSS resource MAY have its own dereferencable URI that provides the information. For example, \"Style1\" in the diagram below might…", [7096], 0], "7087": ["oa:#DataPositionSelector", "oa:#DataPositionSelector", "class-oadatapositionselector", "A Selector which describes a range of data based on its start and end positions within the byte stream of the representation. Each DataPositionSelector MUST have exactly 1 oa:start property. Each TextPositionSelector MUST have exactly 1 oa:end property. See oa:TextPositionSelector for selection at…", [7092], 0], "7088": ["oa:#FragmentSelector", "oa:#FragmentSelector", "class-oafragmentselector", "A Selector which describes the segment of interest in a representation, through the use of the fragment identifier component of a URI. It is RECOMMENDED to use oa:FragmentSelector as the selector on a Specific Resource rather than annotating the fragment URI directly, in order to improve…", [7092], 0], "7089": ["oa:#HttpRequestState", "oa:#HttpRequestState", "class-oahttprequeststate", "A resource which describes how to retrieve an appropriate representation of the Source resource for the Annotation, based on the HTTP Request headers to send to the server. There MUST be exactly 1 rdf:value property per HttpRequestState, containing HTTP request headers as a single, complete string,…", [7095], 0], "7090": ["oa:#List", "oa:#List", "class-oalist", "A multiplicity construct that conveys to a consuming application that all of the constituent resources are required for the Annotation to be correctly interpreted, and in a particular order. oa:List can be used as the object of the object of the oa:hasBody, oa:hasTarget, oa:hasSelector,…", [7085], 0], "7091": ["oa:#Motivation", "oa:#Motivation", "class-oamotivation", "The Motivation for creating an Annotation, indicated with oa:motivatedBy, is a reason for its creation, and might include things like oa:replying to another annotation, oa:commenting on a resource, or oa:linking to a related resource. Each Annotation SHOULD have at least one oa:motivatedBy…", [7082], 0], "7092": ["oa:#Selector", "oa:#Selector", "class-oaselector", "A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the Specific Resource. This class is not used directly in Annotations, only its subclasses are. The nature of the Selector will be dependent on the type of the…", [], 5], "7093": ["oa:#SemanticTag", "oa:#SemanticTag", "class-oasemantictag", "A class assigned to the Body when it is a semantic tagging resource; a URI that identifies a concept, rather than an embedded string, frequently a term from a controlled vocabulary. It is NOT RECOMMENDED to use the URI of a document as a Semantic Tag, as it might also be used as a regular Body in…", [7098], 0], "7094": ["oa:#SpecificResource", "oa:#SpecificResource", "class-oaspecificresource", "A resource identifies part of another Source resource, a particular representation of a resource, a resource with styling hints for renders, or any combination of these. The Specific Resource takes the role of oa:hasBody or oa:hasTarget in an oa:Annotation instead of the Source resource. There MUST…", [], 0], "7095": ["oa:#State", "oa:#State", "class-oastate", "A resource which describes how to retrieve an appropriate representation of the Source resource, indicated with oa:hasState from the Specific Resource. This class is not used directly in Annotations, only its subclasses are. The Specifier's description MAY be conveyed as an external or embedded…", [], 2], "7096": ["oa:#Style", "oa:#Style", "class-oastyle", "A resource which describes the style in which the selection or resource should be rendered, indicated with oa:styledBy from an oa:Annotation. This class is not used directly in Annotations, only its subclasses are. The content of the resource provides the rendering hints about the Annotation's…", [], 1], "7097": ["oa:#SvgSelector", "oa:#SvgSelector", "class-oasvgselector", "A Selector which selects an area specified as an SVG shape. The SVG document should either be retrievable by resolving the URI of this resource, or be included as an Embedded Resource using cnt:Content. It is RECOMMENDED that the document contain only a single shape element and that element SHOULD…", [7092], 0], "7098": ["oa:#Tag", "oa:#Tag", "class-oatag", "A class assigned to the Body when it is a tag, such as a embedded text string with cnt:chars. Tags are typically keywords or labels, and used for organization, description or discovery of the resource being tagged. In the Semantic Web, URIs are used instead of strings to avoid the issue of polysemy…", [], 1], "7099": ["oa:#TextPositionSelector", "oa:#TextPositionSelector", "class-oatextpositionselector", "An oa:Selector which describes a range of text based on its start and end positions. The text MUST be normalized before counting characters. For a Selector that works from the bitstream rather than the rendered characters, see oa:DataPositionSelector. Each oa:TextPositionSelector MUST have exactly…", [7092], 0], "7100": ["oa:#TextQuoteSelector", "oa:#TextQuoteSelector", "class-oatextquoteselector", "A Selector that describes a textual segment by means of quoting it, plus passages before or after it. For example, if the document were \"abcdefghijklmnopqrstuvwxyz\", one could select \"efg\" by a oa:prefix of \"abcd\", the quotation of oa:exact \"efg\" and a oa:suffix of \"hijk\". The text MUST be…", [7092], 0], "7101": ["oa:#TimeState", "oa:#TimeState", "class-oatimestate", "A resource which describes how to retrieve a representation of the Source resource that is temporally appropriate for the Annotation. There MUST be at least one of oa:cachedSource or oa:when specified. If there is more than 1, each gives an alternative copy of the representation.", [7095], 0], "7082": ["skos:Concept", "skos:Concept", "class-skosconcept", "", [], 1]}, "properties": {"7102": ["oa:#annotatedAt", "oa:#annotatedAt", "prop-oaannotatedat", "The time at which the Annotation was created. There SHOULD be exactly 1 oa:annotatedAt property per Annotation, and MUST NOT be more than 1. The datetime MUST be expressed in the xsd:dateTime format, and SHOULD have a timezone specified.", [], 0, [[7083, "oa:#Annotation"]], [[7125, "xsd:dateTimeStamp"]]], "7111": ["oa:#annotatedBy", "oa:#annotatedBy", "prop-oaannotatedby", "The object of the relationship is a resource that identifies the agent responsible for creating the Annotation. This may be either a human or software agent. There SHOULD be exactly 1 oa:annotatedBy relationship per Annotation, but MAY be 0 or more than 1, as the Annotation may be anonymous, or…", [], 0, [[7083, "oa:#Annotation"]], []], "7112": ["oa:#cachedSource", "oa:#cachedSource", "prop-oacachedsource", "A link to a copy of the Source resource's representation appropriate for the Annotation, typically a copy of the original at the time that the Annotation was created", [], 0, [[7101, "oa:#TimeState"]], []], "7113": ["oa:#default", "oa:#default", "prop-oadefault", "The constituent resource of a oa:Choice to use as a default option, if there is no other means to determine which would be most appropriate. There SHOULD be exactly 1 default relationship for each Choice.", [7121], 0, [[7084, "oa:#Choice"]], []], "7103": ["oa:#end", "oa:#end", "prop-oaend", "The end position of the segment of text or bytes. The first character/byte in the full text/stream is position 0. The character/byte indicated at position oa:end is NOT included within the selected segment. See oa:DataPositionSelector and oa:oa:TextPositionSelector.", [], 0, [[7092, "oa:#Selector"]], [[7126, "xsd:nonNegativeInteger"]]], "7114": ["oa:#equivalentTo", "oa:#equivalentTo", "prop-oaequivalentto", "The subject and object resources of the oa:equivalentTo relationship represent the same resource, but potentially have different metadata such as oa:serializedBy, oa:serializedAt and serialization format. oa:equivalentTo is a symmetrical and transitive relationship; if A oa:equivalentTo B, then it…", [], 0, [], []], "7104": ["oa:#exact", "oa:#exact", "prop-oaexact", "A copy of the text which is being selected, after normalization. See oa:TextQuoteSelector.", [], 0, [[7092, "oa:#Selector"]], []], "7115": ["oa:#hasBody", "oa:#hasBody", "prop-oahasbody", "The relationship between oa:Annotation and body. The body is somehow \"about\" the oa:hasTarget of the annotation. The Body may be of any media type, and contain any type of content. The Body SHOULD be identified by HTTP URIs unless they are embedded within the Annotation. Embedded bodies SHOULD be…", [], 0, [[7083, "oa:#Annotation"]], []], "7116": ["oa:#hasScope", "oa:#hasScope", "prop-oahasscope", "The relationship between a Specific Resource and the resource that provides the scope or context for it in this Annotation. There MAY be 0 or more hasScope relationships for each Specific Resource.", [], 0, [[7094, "oa:#SpecificResource"]], []], "7117": ["oa:#hasSelector", "oa:#hasSelector", "prop-oahasselector", "The relationship between a oa:SpecificResource and a oa:Selector. There MUST be exactly 0 or 1 oa:hasSelector relationship associated with a Specific Resource. If multiple Selectors are required, either to express a choice between different optional, equivalent selectors, or a chain of selectors…", [], 0, [[7094, "oa:#SpecificResource"]], [[7092, "oa:#Selector"]]], "7118": ["oa:#hasSource", "oa:#hasSource", "prop-oahassource", "The relationship between a oa:SpecificResource and the resource that it is a more specific representation of. There MUST be exactly 1 oa:hasSource relationship associated with a Specific Resource.", [], 0, [[7094, "oa:#SpecificResource"]], []], "7119": ["oa:#hasState", "oa:#hasState", "prop-oahasstate", "The relationship between a oa:SpecificResource and a oa:State resource. There MAY be 0 or 1 oa:hasState relationship for each SpecificResource. If there are multiple State resources that must be associated with the specific resource, then the use of the Multiplicity Constructs oa:Choice,…", [], 0, [[7094, "oa:#SpecificResource"]], [[7095, "oa:#State"]]], "7120": ["oa:#hasTarget", "oa:#hasTarget", "prop-oahastarget", "The relationship between oa:Annotation and target. The target resource is what the oa:hasBody is somewhat \"about\". The target may be of any media type, and contain any type of content. The target SHOULD be identified by HTTP URIs unless they are embedded within the Annotation. Embedded targets…", [], 0, [[7083, "oa:#Annotation"]], []], "7121": ["oa:#item", "oa:#item", "prop-oaitem", "The relationship between a multiplicity construct node and its constituent resources. There MUST be 1 or more item relationships for each multiplicity construct oa:Choice, oa:Composite and oa:List.", [], 1, [], []], "7122": ["oa:#motivatedBy", "oa:#motivatedBy", "prop-oamotivatedby", "The relationship between an Annotation and a Motivation, indicating the reasons why the Annotation was created. Each Annotation SHOULD have at least one oa:motivatedBy relationship, and MAY be more than 1.", [], 0, [[7083, "oa:#Annotation"]], [[7091, "oa:#Motivation"]]], "7105": ["oa:#prefix", "oa:#prefix", "prop-oaprefix", "A snippet of text that occurs immediately before the text which is being selected. See oa:TextQuoteSelector.", [], 0, [[7092, "oa:#Selector"]], []], "7106": ["oa:#serializedAt", "oa:#serializedAt", "prop-oaserializedat", "The time at which the agent referenced by oa:serializedBy generated the first serialization of the Annotation, and any subsequent substantially different one. The annotation graph MUST have changed for this property to be updated, and as such represents the last modified datestamp for the…", [], 0, [[7083, "oa:#Annotation"]], [[7127, "xsd:dateTimeStamp"]]], "7123": ["oa:#serializedBy", "oa:#serializedBy", "prop-oaserializedby", "The object of the relationship is the agent, likely software, responsible for generating the serialization of the Annotation's serialization. It is RECOMMENDED to use these and other FOAF terms to describe agents: foaf:Person, prov:SoftwareAgent, foaf:Organization, foaf:name, foaf:mbox,…", [], 0, [[7083, "oa:#Annotation"]], []], "7107": ["oa:#start", "oa:#start", "prop-oastart", "The starting position of the segment of text or bytes. The first character/byte in the full text/stream is position 0. The character/byte indicated at position oa:start is included within the selected segment. See oa:DataPositionSelector and oa:TextPositionSelector.", [], 0, [[7092, "oa:#Selector"]], [[7128, "xsd:nonNegativeInteger"]]], "7108": ["oa:#styleClass", "oa:#styleClass", "prop-oastyleclass", "The string name of the class used in the CSS description that should be applied to the Specific Resource. There MAY be 0 or more styleClass properties on a Specific Resource. See oa:CssStyle.", [], 0, [[7094, "oa:#SpecificResource"]], []], "7124": ["oa:#styledBy", "oa:#styledBy", "prop-oastyledby", "The relationship between a oa:Annotation and a oa:Style. There MAY be 0 or 1 styledBy relationships for each Annotation. If there are multiple Style resources that must be associated with the Annotation, then the use of the Multiplicity Constructs oa:Choice, oa:Composite or oa:List is RECOMMENDED.", [], 0, [[7083, "oa:#Annotation"]], [[7096, "oa:#Style"]]], "7109": ["oa:#suffix", "oa:#suffix", "prop-oasuffix", "The snippet of text that occurs immediately after the text which is being selected. See oa:TextQuoteSelector.", [], 0, [[7092, "oa:#Selector"]], []], "7110": ["oa:#when", "oa:#when", "prop-oawhen", "The timestamp at which the Source resource should be interpreted for the Annotation, typically the time that the Annotation was created.", [], 0, [[7101, "oa:#TimeState"]], [[7129, "xsd:dateTimeStamp"]]]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -805,147 +1233,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    0, 
-                    0, 
-                    1, 
-                    5, 
-                    0, 
-                    2, 
-                    1, 
-                    1, 
-                    1
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "oa:#Annotation", 
-                "oa:#Choice", 
-                "oa:#Composite", 
-                "oa:#Selector", 
-                "oa:#SpecificResource", 
-                "oa:#State", 
-                "oa:#Style", 
-                "oa:#Tag", 
-                "skos:Concept"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [292],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

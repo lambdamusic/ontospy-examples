@@ -58,6 +58,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -314,136 +316,65 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
   
     
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="oa:#DataPositionSelector">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (20)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (20)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2859"><a  href="class-oaannotation.html">oa:#Annotation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2860"><a  href="class-oachoice.html">oa:#Choice</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2861"><a  href="class-oacomposite.html">oa:#Composite</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2862"><a  href="class-oacssstyle.html">oa:#CssStyle</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2863"><a class="active" href="class-oadatapositionselector.html">oa:#DataPositionSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2864"><a  href="class-oafragmentselector.html">oa:#FragmentSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2865"><a  href="class-oahttprequeststate.html">oa:#HttpRequestState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2866"><a  href="class-oalist.html">oa:#List</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2867"><a  href="class-oamotivation.html">oa:#Motivation</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2868"><a  href="class-oaselector.html">oa:#Selector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2869"><a  href="class-oasemantictag.html">oa:#SemanticTag</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2870"><a  href="class-oaspecificresource.html">oa:#SpecificResource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2871"><a  href="class-oastate.html">oa:#State</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2872"><a  href="class-oastyle.html">oa:#Style</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2873"><a  href="class-oasvgselector.html">oa:#SvgSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2874"><a  href="class-oatag.html">oa:#Tag</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2875"><a  href="class-oatextpositionselector.html">oa:#TextPositionSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2876"><a  href="class-oatextquoteselector.html">oa:#TextQuoteSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2877"><a  href="class-oatimestate.html">oa:#TimeState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2858"><a  href="class-skosconcept.html">skos:Concept</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (23)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2878"><a   href="prop-oaannotatedat.html">oa:#annotatedAt</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2887"><a   href="prop-oaannotatedby.html">oa:#annotatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2888"><a   href="prop-oacachedsource.html">oa:#cachedSource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2889"><a   href="prop-oadefault.html">oa:#default</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2879"><a   href="prop-oaend.html">oa:#end</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2890"><a   href="prop-oaequivalentto.html">oa:#equivalentTo</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2880"><a   href="prop-oaexact.html">oa:#exact</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2891"><a   href="prop-oahasbody.html">oa:#hasBody</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2892"><a   href="prop-oahasscope.html">oa:#hasScope</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2893"><a   href="prop-oahasselector.html">oa:#hasSelector</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2894"><a   href="prop-oahassource.html">oa:#hasSource</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2895"><a   href="prop-oahasstate.html">oa:#hasState</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2896"><a   href="prop-oahastarget.html">oa:#hasTarget</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2897"><a   href="prop-oaitem.html">oa:#item</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2898"><a   href="prop-oamotivatedby.html">oa:#motivatedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2881"><a   href="prop-oaprefix.html">oa:#prefix</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2882"><a   href="prop-oaserializedat.html">oa:#serializedAt</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2899"><a   href="prop-oaserializedby.html">oa:#serializedBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2883"><a   href="prop-oastart.html">oa:#start</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2884"><a   href="prop-oastyleclass.html">oa:#styleClass</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2900"><a   href="prop-oastyledby.html">oa:#styledBy</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2885"><a   href="prop-oasuffix.html">oa:#suffix</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2886"><a   href="prop-oawhen.html">oa:#when</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (23)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
   
 
@@ -641,11 +572,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <h3 class="panel-title">Superclasses (1)</h3>
             </div>
             <div class="panel-body">
+              <ul class="entity-list">
               
                 
                   <li><a href="class-oaselector.html" title="http://www.w3.org/ns/oa#Selector">oa:#Selector</a></li>
                 
               
+              </ul>
             </div>
           </div>
         </div>
@@ -671,192 +604,18 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             </div>
             <div class="panel-body" style="overflow: auto;">
               <p>Instances of oa:#DataPositionSelector can have the following properties:</p>
+              <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
             </div>
-            <table class="table table-bordered" style="overflow: auto;">
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="7092 7080">
               <tr class="table-classproperties">
                 <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
               </tr>
-              
-                
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="oa:#Selector" href="class-oaselector.html" class="fromclass_link">oa:#Selector</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="oa:#end" href="prop-oaend.html">oa:#end</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The end position of the segment of text or bytes. The first character/byte in the full text/stream is position 0. The character/byte indicated at position oa:end is NOT included within the selected segment. 
-
-See oa:DataPositionSelector and oa:oa:TextPositionSelector.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:nonNegativeInteger</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="oa:#exact" href="prop-oaexact.html">oa:#exact</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A copy of the text which is being selected, after normalization.
-
-See oa:TextQuoteSelector.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="oa:#prefix" href="prop-oaprefix.html">oa:#prefix</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>A snippet of text that occurs immediately before the text which is being selected.
-
-See oa:TextQuoteSelector.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="oa:#start" href="prop-oastart.html">oa:#start</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The starting position of the segment of text or bytes. The first character/byte in the full text/stream is position 0. The character/byte indicated at position oa:start is included within the selected segment. 
-
-See oa:DataPositionSelector and oa:TextPositionSelector.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                            
-                                
-                                  <i>xsd:nonNegativeInteger</i>
-                                
-                            
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="oa:#suffix" href="prop-oasuffix.html">oa:#suffix</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:DatatypeProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The snippet of text that occurs immediately after the text which is being selected. 
-
-See oa:TextQuoteSelector.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
-                
-                  
-                      <tr class="table-inheritanceinfo">
-                        <th colspan="4" class="treeinfo">
-                          <span class="label label-default">From class <a title="owl:Thing" href="class-owlthing.html" class="fromclass_link">owl:Thing</a></span>
-                        </th>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="oa:#equivalentTo" href="prop-oaequivalentto.html">oa:#equivalentTo</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The subject and object resources of the oa:equivalentTo relationship represent the same resource, but potentially have different metadata such as oa:serializedBy, oa:serializedAt and serialization format.  oa:equivalentTo is a symmetrical and transitive relationship; if A oa:equivalentTo B, then it is also true that B oa:equivalent A; and that if B oa:equivalentTo C, then it is also true that A oa:equivalentTo C. 
-
-The Annotation MAY include 0 or more instances of the oa:equivalentTo relationship between copies of the Annotation or other resources, and SHOULD include as many as are available.
-
-If a system publishes an embedded resource (a cnt:Content) at a new HTTP URI, then it SHOULD express the oa:equivalentTo relationship between the resource&#39;s URN and the new URI from which it is available.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                      <tr>
-                        <td class="firsttd">
-                          <a class="propcolor" title="oa:#item" href="prop-oaitem.html">oa:#item</a>
-                        </td>
-                        <td class="secondtd">
-                          <i>owl:ObjectProperty<i>
-                        </td>
-                        <td class="thirdtd">
-                          <span>The relationship between a multiplicity construct node and its constituent resources.
-
-There MUST be 1 or more item relationships for each multiplicity construct oa:Choice, oa:Composite and oa:List.</span>
-                        </td>
-                        <td class="fourthtd">
-                          
-                          
-                              <i>owl:Thing</i>
-                          
-                        </td>
-                      </tr>
-                    
-                  
-                
-              
             </table>
           </div>
         </div>
       </div>
+      <script src="usage.js"></script>
+      <script src="../static/custom/js/usage.js"></script>
     
 
 
@@ -917,7 +676,7 @@ There MUST be 1 or more item relationships for each multiplicity construct oa:Ch
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:29 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -967,22 +726,6 @@ $('#search-input-sidebar').keyup(function() {
 </script>
 
 
-
-
-  <!-- Scroll Sidebar Script -->
-
-  
-  
-
-  <script type="text/javascript">
-
-    $(document).ready(function (){
-      $('#sidebar-wrapper').animate({
-          scrollTop: $("#sd_2863").offset().top - 100
-      }, 100);
-    });
-
-  </script>
 
 
 

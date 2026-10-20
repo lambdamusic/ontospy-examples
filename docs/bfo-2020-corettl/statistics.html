@@ -52,6 +52,8 @@
 
 
   .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
   .page-header  {margin-top: 30px;}
   #wrapper {margin-top: 50px;}
 
@@ -246,224 +248,65 @@
 
     
         
+
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="statistics">
 
         <li>
           <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
         </li>
 
         
-          <li class="-second-level" id="sd_classes"><a href="entities-tree-classes.html">Classes (36)</a>
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (36)</a>
           </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_2"><a  href="class-httppurlobolibraryorgobobfo_0000001.html">http://purl.obolibrary.org/obo/BFO_0000001</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_3"><a  href="class-httppurlobolibraryorgobobfo_0000002.html">http://purl.obolibrary.org/obo/BFO_0000002</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_4"><a  href="class-httppurlobolibraryorgobobfo_0000003.html">http://purl.obolibrary.org/obo/BFO_0000003</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_5"><a  href="class-httppurlobolibraryorgobobfo_0000004.html">http://purl.obolibrary.org/obo/BFO_0000004</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_6"><a  href="class-httppurlobolibraryorgobobfo_0000006.html">http://purl.obolibrary.org/obo/BFO_0000006</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_7"><a  href="class-httppurlobolibraryorgobobfo_0000008.html">http://purl.obolibrary.org/obo/BFO_0000008</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_8"><a  href="class-httppurlobolibraryorgobobfo_0000009.html">http://purl.obolibrary.org/obo/BFO_0000009</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_9"><a  href="class-httppurlobolibraryorgobobfo_0000011.html">http://purl.obolibrary.org/obo/BFO_0000011</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_10"><a  href="class-httppurlobolibraryorgobobfo_0000015.html">http://purl.obolibrary.org/obo/BFO_0000015</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_11"><a  href="class-httppurlobolibraryorgobobfo_0000016.html">http://purl.obolibrary.org/obo/BFO_0000016</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_12"><a  href="class-httppurlobolibraryorgobobfo_0000017.html">http://purl.obolibrary.org/obo/BFO_0000017</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_13"><a  href="class-httppurlobolibraryorgobobfo_0000018.html">http://purl.obolibrary.org/obo/BFO_0000018</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_14"><a  href="class-httppurlobolibraryorgobobfo_0000019.html">http://purl.obolibrary.org/obo/BFO_0000019</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_15"><a  href="class-httppurlobolibraryorgobobfo_0000020.html">http://purl.obolibrary.org/obo/BFO_0000020</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_16"><a  href="class-httppurlobolibraryorgobobfo_0000023.html">http://purl.obolibrary.org/obo/BFO_0000023</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_17"><a  href="class-httppurlobolibraryorgobobfo_0000024.html">http://purl.obolibrary.org/obo/BFO_0000024</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_18"><a  href="class-httppurlobolibraryorgobobfo_0000026.html">http://purl.obolibrary.org/obo/BFO_0000026</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_19"><a  href="class-httppurlobolibraryorgobobfo_0000027.html">http://purl.obolibrary.org/obo/BFO_0000027</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_20"><a  href="class-httppurlobolibraryorgobobfo_0000028.html">http://purl.obolibrary.org/obo/BFO_0000028</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_21"><a  href="class-httppurlobolibraryorgobobfo_0000029.html">http://purl.obolibrary.org/obo/BFO_0000029</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_22"><a  href="class-httppurlobolibraryorgobobfo_0000030.html">http://purl.obolibrary.org/obo/BFO_0000030</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_23"><a  href="class-httppurlobolibraryorgobobfo_0000031.html">http://purl.obolibrary.org/obo/BFO_0000031</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_24"><a  href="class-httppurlobolibraryorgobobfo_0000034.html">http://purl.obolibrary.org/obo/BFO_0000034</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_25"><a  href="class-httppurlobolibraryorgobobfo_0000035.html">http://purl.obolibrary.org/obo/BFO_0000035</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_26"><a  href="class-httppurlobolibraryorgobobfo_0000038.html">http://purl.obolibrary.org/obo/BFO_0000038</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_27"><a  href="class-httppurlobolibraryorgobobfo_0000040.html">http://purl.obolibrary.org/obo/BFO_0000040</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_28"><a  href="class-httppurlobolibraryorgobobfo_0000140.html">http://purl.obolibrary.org/obo/BFO_0000140</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_29"><a  href="class-httppurlobolibraryorgobobfo_0000141.html">http://purl.obolibrary.org/obo/BFO_0000141</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_30"><a  href="class-httppurlobolibraryorgobobfo_0000142.html">http://purl.obolibrary.org/obo/BFO_0000142</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_31"><a  href="class-httppurlobolibraryorgobobfo_0000145.html">http://purl.obolibrary.org/obo/BFO_0000145</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_32"><a  href="class-httppurlobolibraryorgobobfo_0000146.html">http://purl.obolibrary.org/obo/BFO_0000146</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_33"><a  href="class-httppurlobolibraryorgobobfo_0000147.html">http://purl.obolibrary.org/obo/BFO_0000147</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_34"><a  href="class-httppurlobolibraryorgobobfo_0000148.html">http://purl.obolibrary.org/obo/BFO_0000148</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_35"><a  href="class-httppurlobolibraryorgobobfo_0000182.html">http://purl.obolibrary.org/obo/BFO_0000182</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_36"><a  href="class-httppurlobolibraryorgobobfo_0000202.html">http://purl.obolibrary.org/obo/BFO_0000202</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_37"><a  href="class-httppurlobolibraryorgobobfo_0000203.html">http://purl.obolibrary.org/obo/BFO_0000203</a></li>
-          
         
 
         
-            <li class="-second-level" id="sd_properties"><a  href="entities-tree-properties.html">Properties (51)</a>
-            </li>
-
-            
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_38"><a   href="prop-dc1contributor.html">dc1:contributor</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_39"><a   href="prop-dc1identifier.html">dc1:identifier</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_40"><a   href="prop-dc1license.html">dc1:license</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_41"><a   href="prop-dcdescription.html">dc:description</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_42"><a   href="prop-dclicense.html">dc:license</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_43"><a   href="prop-dctitle.html">dc:title</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_55"><a   href="prop-httppurlobolibraryorgobobfo_0000054.html">http://purl.obolibrary.org/obo/BFO_0000054</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_56"><a   href="prop-httppurlobolibraryorgobobfo_0000055.html">http://purl.obolibrary.org/obo/BFO_0000055</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_57"><a   href="prop-httppurlobolibraryorgobobfo_0000056.html">http://purl.obolibrary.org/obo/BFO_0000056</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_58"><a   href="prop-httppurlobolibraryorgobobfo_0000057.html">http://purl.obolibrary.org/obo/BFO_0000057</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_59"><a   href="prop-httppurlobolibraryorgobobfo_0000058.html">http://purl.obolibrary.org/obo/BFO_0000058</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_60"><a   href="prop-httppurlobolibraryorgobobfo_0000059.html">http://purl.obolibrary.org/obo/BFO_0000059</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_61"><a   href="prop-httppurlobolibraryorgobobfo_0000062.html">http://purl.obolibrary.org/obo/BFO_0000062</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_62"><a   href="prop-httppurlobolibraryorgobobfo_0000063.html">http://purl.obolibrary.org/obo/BFO_0000063</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_63"><a   href="prop-httppurlobolibraryorgobobfo_0000066.html">http://purl.obolibrary.org/obo/BFO_0000066</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_64"><a   href="prop-httppurlobolibraryorgobobfo_0000084.html">http://purl.obolibrary.org/obo/BFO_0000084</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_65"><a   href="prop-httppurlobolibraryorgobobfo_0000101.html">http://purl.obolibrary.org/obo/BFO_0000101</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_66"><a   href="prop-httppurlobolibraryorgobobfo_0000108.html">http://purl.obolibrary.org/obo/BFO_0000108</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_67"><a   href="prop-httppurlobolibraryorgobobfo_0000115.html">http://purl.obolibrary.org/obo/BFO_0000115</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_68"><a   href="prop-httppurlobolibraryorgobobfo_0000117.html">http://purl.obolibrary.org/obo/BFO_0000117</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_69"><a   href="prop-httppurlobolibraryorgobobfo_0000121.html">http://purl.obolibrary.org/obo/BFO_0000121</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_70"><a   href="prop-httppurlobolibraryorgobobfo_0000124.html">http://purl.obolibrary.org/obo/BFO_0000124</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_71"><a   href="prop-httppurlobolibraryorgobobfo_0000127.html">http://purl.obolibrary.org/obo/BFO_0000127</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_72"><a   href="prop-httppurlobolibraryorgobobfo_0000129.html">http://purl.obolibrary.org/obo/BFO_0000129</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_73"><a   href="prop-httppurlobolibraryorgobobfo_0000132.html">http://purl.obolibrary.org/obo/BFO_0000132</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_74"><a   href="prop-httppurlobolibraryorgobobfo_0000139.html">http://purl.obolibrary.org/obo/BFO_0000139</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_49"><a   href="prop-httppurlobolibraryorgobobfo_0000153.html">http://purl.obolibrary.org/obo/BFO_0000153</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_75"><a   href="prop-httppurlobolibraryorgobobfo_0000171.html">http://purl.obolibrary.org/obo/BFO_0000171</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_76"><a   href="prop-httppurlobolibraryorgobobfo_0000176.html">http://purl.obolibrary.org/obo/BFO_0000176</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_77"><a   href="prop-httppurlobolibraryorgobobfo_0000178.html">http://purl.obolibrary.org/obo/BFO_0000178</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_78"><a   href="prop-httppurlobolibraryorgobobfo_0000183.html">http://purl.obolibrary.org/obo/BFO_0000183</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_50"><a   href="prop-httppurlobolibraryorgobobfo_0000184.html">http://purl.obolibrary.org/obo/BFO_0000184</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_79"><a   href="prop-httppurlobolibraryorgobobfo_0000185.html">http://purl.obolibrary.org/obo/BFO_0000185</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_80"><a   href="prop-httppurlobolibraryorgobobfo_0000194.html">http://purl.obolibrary.org/obo/BFO_0000194</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_81"><a   href="prop-httppurlobolibraryorgobobfo_0000195.html">http://purl.obolibrary.org/obo/BFO_0000195</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_82"><a   href="prop-httppurlobolibraryorgobobfo_0000196.html">http://purl.obolibrary.org/obo/BFO_0000196</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_83"><a   href="prop-httppurlobolibraryorgobobfo_0000197.html">http://purl.obolibrary.org/obo/BFO_0000197</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_51"><a   href="prop-httppurlobolibraryorgobobfo_0000199.html">http://purl.obolibrary.org/obo/BFO_0000199</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_52"><a   href="prop-httppurlobolibraryorgobobfo_0000200.html">http://purl.obolibrary.org/obo/BFO_0000200</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_84"><a   href="prop-httppurlobolibraryorgobobfo_0000210.html">http://purl.obolibrary.org/obo/BFO_0000210</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_85"><a   href="prop-httppurlobolibraryorgobobfo_0000216.html">http://purl.obolibrary.org/obo/BFO_0000216</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_86"><a   href="prop-httppurlobolibraryorgobobfo_0000218.html">http://purl.obolibrary.org/obo/BFO_0000218</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_87"><a   href="prop-httppurlobolibraryorgobobfo_0000221.html">http://purl.obolibrary.org/obo/BFO_0000221</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_53"><a   href="prop-httppurlobolibraryorgobobfo_0000222.html">http://purl.obolibrary.org/obo/BFO_0000222</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_88"><a   href="prop-httppurlobolibraryorgobobfo_0000223.html">http://purl.obolibrary.org/obo/BFO_0000223</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_54"><a   href="prop-httppurlobolibraryorgobobfo_0000224.html">http://purl.obolibrary.org/obo/BFO_0000224</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_44"><a   href="prop-skosaltlabel.html">skos:altLabel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_45"><a   href="prop-skosdefinition.html">skos:definition</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_46"><a   href="prop-skosexample.html">skos:example</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_47"><a   href="prop-skospreflabel.html">skos:prefLabel</a></li>
-          
-              <li class="second-level" style="line-height: 20px;" id="sd_48"><a   href="prop-skosscopenote.html">skos:scopeNote</a></li>
-          
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (51)</a>
+          </li>
+        
 
         
 
         
 
-
-        
-
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+        <li style="height: 140px;"></li>
 
     </ul>
-
 </div>
 
-
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
 <!-- /#sidebar-wrapper -->
     
 
@@ -567,114 +410,110 @@
 
 
 
-      <div class="row">
+      
+      <style>
+        .stats-top { display: flex; flex-wrap: wrap; }
+        .stats-top > [class*="col-"] { display: flex; }
+        .stats-top .panel { flex: 1; display: flex; flex-direction: column; }
+        .stats-top .panel-body { flex: 1; }
+        .stats-top .triples-total { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .stats-top .triples-total .number { font-size: 48px; font-weight: 300; line-height: 1.1; }
+        @media (max-width: 991px) { .stats-top > [class*="col-"] { width: 100%; } }
+      </style>
 
-        
-        <div class="col-md-6">
+      <div class="row stats-top">
 
-
-            <div class="row"><div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Entity Types</h3>
-              </div>
-              <div class="panel-body">
-
-
-                  <div class="row">
-
-
-                      <div class="col-md-12 ">
-                          <br />
-                          <canvas id="entitiesBarChart" ></canvas>
-                      </div>
-
-
-
-                  </div>
-
-
-              </div>
-            </div>
-             </div></div>
-
-
-
-
-
-              <div class="row"><div class="col-md-12">
-                 <div class="panel panel-default">
-               <div class="panel-heading">
-                 <h3 class="panel-title">Triples</h3>
-               </div>
-               <div class="panel-body">
-
-                   <div class="col-sm-3 col-md-3 ">
-                       <p id="chartsLegend">
-                           <span class="text-muted" style="text-transform: uppercase;">Triples</span>
-                           <br /><span style="font-size: 250%;"> 1014</span>
-                       </p>
-                   </div>
-
-   	        	<canvas id="triplesStats" ></canvas>
-
-               </div>
-             </div>
-              </div></div>
-
-
-
-
-        </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
-
-
-        
-            <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
+        <div class="col-md-4">
+          <div class="panel panel-default">
             <div class="panel-heading">
-              <h3 class="panel-title">Top Classes</h3>
+              <h3 class="panel-title">Triples</h3>
             </div>
             <div class="panel-body">
-
-                <div class="row">
-
-
-                    <div class="col-md-12 ">
-
-                        <span class="text-muted">NOTE: size = number of sub-classes</span>
-                        <br />
-                        <canvas id="toplayerChart" ></canvas>
-
-
-                    </div>
-
-
-
-                </div>
-
+              <div class="triples-total">
+                <span class="number">1,014</span>
+                <span class="text-muted">triples in the graph</span>
+              </div>
             </div>
           </div>
-          </div></div>
-        
-
-
-
-
-        
-
-
-
-
         </div>
-         
 
+        <div class="col-md-8">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Entity Types</h3>
+            </div>
+            <div class="panel-body">
+              <canvas id="entitiesBarChart" height="110"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+
+      
+      
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="bubble">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Density</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              A circle per entity, sized by its number of direct sub-entities and coloured by its parent: where the hierarchy is bushiest. Click a circle to see its details.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-bubble-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-bubble-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+      
+
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
@@ -704,7 +543,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Mon, 19 Oct 2026 15:49:21 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.6)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:14 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
 
     
     </div>
@@ -757,6 +596,507 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;
+    border-left: 1px solid #ddd;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("background", "white")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"bubble": {"children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000001", "name": "http://purl.obolibrary.org/obo/BFO_0000001", "objid": 2, "size": 7, "realsize": 2}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000001", "name": "http://purl.obolibrary.org/obo/BFO_0000001", "objid": 2, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000002", "name": "http://purl.obolibrary.org/obo/BFO_0000002", "objid": 3, "size": 8, "realsize": 3}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000002", "name": "http://purl.obolibrary.org/obo/BFO_0000002", "objid": 3, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000004", "name": "http://purl.obolibrary.org/obo/BFO_0000004", "objid": 5, "size": 7, "realsize": 2}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000004", "name": "http://purl.obolibrary.org/obo/BFO_0000004", "objid": 5, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000040", "name": "http://purl.obolibrary.org/obo/BFO_0000040", "objid": 27, "size": 8, "realsize": 3}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000040", "name": "http://purl.obolibrary.org/obo/BFO_0000040", "objid": 27, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000024", "name": "http://purl.obolibrary.org/obo/BFO_0000024", "objid": 17, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000027", "name": "http://purl.obolibrary.org/obo/BFO_0000027", "objid": 19, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000030", "name": "http://purl.obolibrary.org/obo/BFO_0000030", "objid": 22, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000141", "name": "http://purl.obolibrary.org/obo/BFO_0000141", "objid": 29, "size": 8, "realsize": 3}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000141", "name": "http://purl.obolibrary.org/obo/BFO_0000141", "objid": 29, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000006", "name": "http://purl.obolibrary.org/obo/BFO_0000006", "objid": 6, "size": 9, "realsize": 4}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000006", "name": "http://purl.obolibrary.org/obo/BFO_0000006", "objid": 6, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000009", "name": "http://purl.obolibrary.org/obo/BFO_0000009", "objid": 8, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000018", "name": "http://purl.obolibrary.org/obo/BFO_0000018", "objid": 13, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000026", "name": "http://purl.obolibrary.org/obo/BFO_0000026", "objid": 18, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000028", "name": "http://purl.obolibrary.org/obo/BFO_0000028", "objid": 20, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000029", "name": "http://purl.obolibrary.org/obo/BFO_0000029", "objid": 21, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000140", "name": "http://purl.obolibrary.org/obo/BFO_0000140", "objid": 28, "size": 8, "realsize": 3}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000140", "name": "http://purl.obolibrary.org/obo/BFO_0000140", "objid": 28, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000142", "name": "http://purl.obolibrary.org/obo/BFO_0000142", "objid": 30, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000146", "name": "http://purl.obolibrary.org/obo/BFO_0000146", "objid": 32, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000147", "name": "http://purl.obolibrary.org/obo/BFO_0000147", "objid": 33, "size": 1, "realsize": 0}]}]}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000020", "name": "http://purl.obolibrary.org/obo/BFO_0000020", "objid": 15, "size": 7, "realsize": 2}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000020", "name": "http://purl.obolibrary.org/obo/BFO_0000020", "objid": 15, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000017", "name": "http://purl.obolibrary.org/obo/BFO_0000017", "objid": 12, "size": 7, "realsize": 2}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000017", "name": "http://purl.obolibrary.org/obo/BFO_0000017", "objid": 12, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000016", "name": "http://purl.obolibrary.org/obo/BFO_0000016", "objid": 11, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000016", "name": "http://purl.obolibrary.org/obo/BFO_0000016", "objid": 11, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000034", "name": "http://purl.obolibrary.org/obo/BFO_0000034", "objid": 24, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000023", "name": "http://purl.obolibrary.org/obo/BFO_0000023", "objid": 16, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000019", "name": "http://purl.obolibrary.org/obo/BFO_0000019", "objid": 14, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000019", "name": "http://purl.obolibrary.org/obo/BFO_0000019", "objid": 14, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000145", "name": "http://purl.obolibrary.org/obo/BFO_0000145", "objid": 31, "size": 1, "realsize": 0}]}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000031", "name": "http://purl.obolibrary.org/obo/BFO_0000031", "objid": 23, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000003", "name": "http://purl.obolibrary.org/obo/BFO_0000003", "objid": 4, "size": 9, "realsize": 4}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000003", "name": "http://purl.obolibrary.org/obo/BFO_0000003", "objid": 4, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000008", "name": "http://purl.obolibrary.org/obo/BFO_0000008", "objid": 7, "size": 7, "realsize": 2}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000008", "name": "http://purl.obolibrary.org/obo/BFO_0000008", "objid": 7, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000038", "name": "http://purl.obolibrary.org/obo/BFO_0000038", "objid": 26, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000038", "name": "http://purl.obolibrary.org/obo/BFO_0000038", "objid": 26, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000202", "name": "http://purl.obolibrary.org/obo/BFO_0000202", "objid": 36, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000148", "name": "http://purl.obolibrary.org/obo/BFO_0000148", "objid": 34, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000148", "name": "http://purl.obolibrary.org/obo/BFO_0000148", "objid": 34, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000203", "name": "http://purl.obolibrary.org/obo/BFO_0000203", "objid": 37, "size": 1, "realsize": 0}]}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000011", "name": "http://purl.obolibrary.org/obo/BFO_0000011", "objid": 9, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000015", "name": "http://purl.obolibrary.org/obo/BFO_0000015", "objid": 10, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000015", "name": "http://purl.obolibrary.org/obo/BFO_0000015", "objid": 10, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000182", "name": "http://purl.obolibrary.org/obo/BFO_0000182", "objid": 35, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000035", "name": "http://purl.obolibrary.org/obo/BFO_0000035", "objid": 25, "size": 1, "realsize": 0}]}]}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000001", "name": "http://purl.obolibrary.org/obo/BFO_0000001", "objid": 2, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000002", "name": "http://purl.obolibrary.org/obo/BFO_0000002", "objid": 3, "size": 8, "realsize": 3, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000004", "name": "http://purl.obolibrary.org/obo/BFO_0000004", "objid": 5, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000040", "name": "http://purl.obolibrary.org/obo/BFO_0000040", "objid": 27, "size": 8, "realsize": 3, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000024", "name": "http://purl.obolibrary.org/obo/BFO_0000024", "objid": 17, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000027", "name": "http://purl.obolibrary.org/obo/BFO_0000027", "objid": 19, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000030", "name": "http://purl.obolibrary.org/obo/BFO_0000030", "objid": 22, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000141", "name": "http://purl.obolibrary.org/obo/BFO_0000141", "objid": 29, "size": 8, "realsize": 3, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000006", "name": "http://purl.obolibrary.org/obo/BFO_0000006", "objid": 6, "size": 9, "realsize": 4, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000009", "name": "http://purl.obolibrary.org/obo/BFO_0000009", "objid": 8, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000018", "name": "http://purl.obolibrary.org/obo/BFO_0000018", "objid": 13, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000026", "name": "http://purl.obolibrary.org/obo/BFO_0000026", "objid": 18, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000028", "name": "http://purl.obolibrary.org/obo/BFO_0000028", "objid": 20, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000029", "name": "http://purl.obolibrary.org/obo/BFO_0000029", "objid": 21, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000140", "name": "http://purl.obolibrary.org/obo/BFO_0000140", "objid": 28, "size": 8, "realsize": 3, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000142", "name": "http://purl.obolibrary.org/obo/BFO_0000142", "objid": 30, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000146", "name": "http://purl.obolibrary.org/obo/BFO_0000146", "objid": 32, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000147", "name": "http://purl.obolibrary.org/obo/BFO_0000147", "objid": 33, "size": 1, "realsize": 0}]}]}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000020", "name": "http://purl.obolibrary.org/obo/BFO_0000020", "objid": 15, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000017", "name": "http://purl.obolibrary.org/obo/BFO_0000017", "objid": 12, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000016", "name": "http://purl.obolibrary.org/obo/BFO_0000016", "objid": 11, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000034", "name": "http://purl.obolibrary.org/obo/BFO_0000034", "objid": 24, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000023", "name": "http://purl.obolibrary.org/obo/BFO_0000023", "objid": 16, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000019", "name": "http://purl.obolibrary.org/obo/BFO_0000019", "objid": 14, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000145", "name": "http://purl.obolibrary.org/obo/BFO_0000145", "objid": 31, "size": 1, "realsize": 0}]}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000031", "name": "http://purl.obolibrary.org/obo/BFO_0000031", "objid": 23, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000003", "name": "http://purl.obolibrary.org/obo/BFO_0000003", "objid": 4, "size": 9, "realsize": 4, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000008", "name": "http://purl.obolibrary.org/obo/BFO_0000008", "objid": 7, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000038", "name": "http://purl.obolibrary.org/obo/BFO_0000038", "objid": 26, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000202", "name": "http://purl.obolibrary.org/obo/BFO_0000202", "objid": 36, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000148", "name": "http://purl.obolibrary.org/obo/BFO_0000148", "objid": 34, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000203", "name": "http://purl.obolibrary.org/obo/BFO_0000203", "objid": 37, "size": 1, "realsize": 0}]}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000011", "name": "http://purl.obolibrary.org/obo/BFO_0000011", "objid": 9, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000015", "name": "http://purl.obolibrary.org/obo/BFO_0000015", "objid": 10, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000182", "name": "http://purl.obolibrary.org/obo/BFO_0000182", "objid": 35, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000035", "name": "http://purl.obolibrary.org/obo/BFO_0000035", "objid": 25, "size": 1, "realsize": 0}]}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 37}, "properties": {"bubble": {"children": [{"qname": "dc1:contributor", "name": "dc1:contributor", "objid": 38, "size": 1, "realsize": 0}, {"qname": "dc1:identifier", "name": "dc1:identifier", "objid": 39, "size": 1, "realsize": 0}, {"qname": "dc1:license", "name": "dc1:license", "objid": 40, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 41, "size": 1, "realsize": 0}, {"qname": "dc:license", "name": "dc:license", "objid": 42, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 43, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000054", "name": "http://purl.obolibrary.org/obo/BFO_0000054", "objid": 55, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000055", "name": "http://purl.obolibrary.org/obo/BFO_0000055", "objid": 56, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000056", "name": "http://purl.obolibrary.org/obo/BFO_0000056", "objid": 57, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000057", "name": "http://purl.obolibrary.org/obo/BFO_0000057", "objid": 58, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000058", "name": "http://purl.obolibrary.org/obo/BFO_0000058", "objid": 59, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000059", "name": "http://purl.obolibrary.org/obo/BFO_0000059", "objid": 60, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000062", "name": "http://purl.obolibrary.org/obo/BFO_0000062", "objid": 61, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000063", "name": "http://purl.obolibrary.org/obo/BFO_0000063", "objid": 62, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000066", "name": "http://purl.obolibrary.org/obo/BFO_0000066", "objid": 63, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000084", "name": "http://purl.obolibrary.org/obo/BFO_0000084", "objid": 64, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000101", "name": "http://purl.obolibrary.org/obo/BFO_0000101", "objid": 65, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000108", "name": "http://purl.obolibrary.org/obo/BFO_0000108", "objid": 66, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000117", "name": "http://purl.obolibrary.org/obo/BFO_0000117", "objid": 68, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000117", "name": "http://purl.obolibrary.org/obo/BFO_0000117", "objid": 68, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000121", "name": "http://purl.obolibrary.org/obo/BFO_0000121", "objid": 69, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000124", "name": "http://purl.obolibrary.org/obo/BFO_0000124", "objid": 70, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000127", "name": "http://purl.obolibrary.org/obo/BFO_0000127", "objid": 71, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000132", "name": "http://purl.obolibrary.org/obo/BFO_0000132", "objid": 73, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000132", "name": "http://purl.obolibrary.org/obo/BFO_0000132", "objid": 73, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000139", "name": "http://purl.obolibrary.org/obo/BFO_0000139", "objid": 74, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000153", "name": "http://purl.obolibrary.org/obo/BFO_0000153", "objid": 49, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000171", "name": "http://purl.obolibrary.org/obo/BFO_0000171", "objid": 75, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000176", "name": "http://purl.obolibrary.org/obo/BFO_0000176", "objid": 76, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000176", "name": "http://purl.obolibrary.org/obo/BFO_0000176", "objid": 76, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000129", "name": "http://purl.obolibrary.org/obo/BFO_0000129", "objid": 72, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000178", "name": "http://purl.obolibrary.org/obo/BFO_0000178", "objid": 77, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000178", "name": "http://purl.obolibrary.org/obo/BFO_0000178", "objid": 77, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000115", "name": "http://purl.obolibrary.org/obo/BFO_0000115", "objid": 67, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000183", "name": "http://purl.obolibrary.org/obo/BFO_0000183", "objid": 78, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000184", "name": "http://purl.obolibrary.org/obo/BFO_0000184", "objid": 50, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000185", "name": "http://purl.obolibrary.org/obo/BFO_0000185", "objid": 79, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000194", "name": "http://purl.obolibrary.org/obo/BFO_0000194", "objid": 80, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000194", "name": "http://purl.obolibrary.org/obo/BFO_0000194", "objid": 80, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000196", "name": "http://purl.obolibrary.org/obo/BFO_0000196", "objid": 82, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000195", "name": "http://purl.obolibrary.org/obo/BFO_0000195", "objid": 81, "size": 6, "realsize": 1}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000195", "name": "http://purl.obolibrary.org/obo/BFO_0000195", "objid": 81, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000197", "name": "http://purl.obolibrary.org/obo/BFO_0000197", "objid": 83, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000199", "name": "http://purl.obolibrary.org/obo/BFO_0000199", "objid": 51, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000200", "name": "http://purl.obolibrary.org/obo/BFO_0000200", "objid": 52, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000210", "name": "http://purl.obolibrary.org/obo/BFO_0000210", "objid": 84, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000216", "name": "http://purl.obolibrary.org/obo/BFO_0000216", "objid": 85, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000218", "name": "http://purl.obolibrary.org/obo/BFO_0000218", "objid": 86, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000221", "name": "http://purl.obolibrary.org/obo/BFO_0000221", "objid": 87, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000222", "name": "http://purl.obolibrary.org/obo/BFO_0000222", "objid": 53, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000223", "name": "http://purl.obolibrary.org/obo/BFO_0000223", "objid": 88, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000224", "name": "http://purl.obolibrary.org/obo/BFO_0000224", "objid": 54, "size": 1, "realsize": 0}, {"qname": "skos:altLabel", "name": "skos:altLabel", "objid": 44, "size": 1, "realsize": 0}, {"qname": "skos:definition", "name": "skos:definition", "objid": 45, "size": 1, "realsize": 0}, {"qname": "skos:example", "name": "skos:example", "objid": 46, "size": 1, "realsize": 0}, {"qname": "skos:prefLabel", "name": "skos:prefLabel", "objid": 47, "size": 1, "realsize": 0}, {"qname": "skos:scopeNote", "name": "skos:scopeNote", "objid": 48, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "dc1:contributor", "name": "dc1:contributor", "objid": 38, "size": 1, "realsize": 0}, {"qname": "dc1:identifier", "name": "dc1:identifier", "objid": 39, "size": 1, "realsize": 0}, {"qname": "dc1:license", "name": "dc1:license", "objid": 40, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 41, "size": 1, "realsize": 0}, {"qname": "dc:license", "name": "dc:license", "objid": 42, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 43, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000054", "name": "http://purl.obolibrary.org/obo/BFO_0000054", "objid": 55, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000055", "name": "http://purl.obolibrary.org/obo/BFO_0000055", "objid": 56, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000056", "name": "http://purl.obolibrary.org/obo/BFO_0000056", "objid": 57, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000057", "name": "http://purl.obolibrary.org/obo/BFO_0000057", "objid": 58, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000058", "name": "http://purl.obolibrary.org/obo/BFO_0000058", "objid": 59, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000059", "name": "http://purl.obolibrary.org/obo/BFO_0000059", "objid": 60, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000062", "name": "http://purl.obolibrary.org/obo/BFO_0000062", "objid": 61, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000063", "name": "http://purl.obolibrary.org/obo/BFO_0000063", "objid": 62, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000066", "name": "http://purl.obolibrary.org/obo/BFO_0000066", "objid": 63, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000084", "name": "http://purl.obolibrary.org/obo/BFO_0000084", "objid": 64, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000101", "name": "http://purl.obolibrary.org/obo/BFO_0000101", "objid": 65, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000108", "name": "http://purl.obolibrary.org/obo/BFO_0000108", "objid": 66, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000117", "name": "http://purl.obolibrary.org/obo/BFO_0000117", "objid": 68, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000121", "name": "http://purl.obolibrary.org/obo/BFO_0000121", "objid": 69, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000124", "name": "http://purl.obolibrary.org/obo/BFO_0000124", "objid": 70, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000127", "name": "http://purl.obolibrary.org/obo/BFO_0000127", "objid": 71, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000132", "name": "http://purl.obolibrary.org/obo/BFO_0000132", "objid": 73, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000139", "name": "http://purl.obolibrary.org/obo/BFO_0000139", "objid": 74, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000153", "name": "http://purl.obolibrary.org/obo/BFO_0000153", "objid": 49, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000171", "name": "http://purl.obolibrary.org/obo/BFO_0000171", "objid": 75, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000176", "name": "http://purl.obolibrary.org/obo/BFO_0000176", "objid": 76, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000129", "name": "http://purl.obolibrary.org/obo/BFO_0000129", "objid": 72, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000178", "name": "http://purl.obolibrary.org/obo/BFO_0000178", "objid": 77, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000115", "name": "http://purl.obolibrary.org/obo/BFO_0000115", "objid": 67, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000183", "name": "http://purl.obolibrary.org/obo/BFO_0000183", "objid": 78, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000184", "name": "http://purl.obolibrary.org/obo/BFO_0000184", "objid": 50, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000185", "name": "http://purl.obolibrary.org/obo/BFO_0000185", "objid": 79, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000194", "name": "http://purl.obolibrary.org/obo/BFO_0000194", "objid": 80, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000196", "name": "http://purl.obolibrary.org/obo/BFO_0000196", "objid": 82, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000195", "name": "http://purl.obolibrary.org/obo/BFO_0000195", "objid": 81, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.obolibrary.org/obo/BFO_0000197", "name": "http://purl.obolibrary.org/obo/BFO_0000197", "objid": 83, "size": 1, "realsize": 0}]}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000199", "name": "http://purl.obolibrary.org/obo/BFO_0000199", "objid": 51, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000200", "name": "http://purl.obolibrary.org/obo/BFO_0000200", "objid": 52, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000210", "name": "http://purl.obolibrary.org/obo/BFO_0000210", "objid": 84, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000216", "name": "http://purl.obolibrary.org/obo/BFO_0000216", "objid": 85, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000218", "name": "http://purl.obolibrary.org/obo/BFO_0000218", "objid": 86, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000221", "name": "http://purl.obolibrary.org/obo/BFO_0000221", "objid": 87, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000222", "name": "http://purl.obolibrary.org/obo/BFO_0000222", "objid": 53, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000223", "name": "http://purl.obolibrary.org/obo/BFO_0000223", "objid": 88, "size": 1, "realsize": 0}, {"qname": "http://purl.obolibrary.org/obo/BFO_0000224", "name": "http://purl.obolibrary.org/obo/BFO_0000224", "objid": 54, "size": 1, "realsize": 0}, {"qname": "skos:altLabel", "name": "skos:altLabel", "objid": 44, "size": 1, "realsize": 0}, {"qname": "skos:definition", "name": "skos:definition", "objid": 45, "size": 1, "realsize": 0}, {"qname": "skos:example", "name": "skos:example", "objid": 46, "size": 1, "realsize": 0}, {"qname": "skos:prefLabel", "name": "skos:prefLabel", "objid": 47, "size": 1, "realsize": 0}, {"qname": "skos:scopeNote", "name": "skos:scopeNote", "objid": 48, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 52}};
+    var info = {"classes": {"2": ["http://purl.obolibrary.org/obo/BFO_0000001", "http://purl.obolibrary.org/obo/BFO_0000001", "class-httppurlobolibraryorgobobfo_0000001", "(Elucidation) An entity is anything that exists or has existed or will exist", [], 2], "3": ["http://purl.obolibrary.org/obo/BFO_0000002", "http://purl.obolibrary.org/obo/BFO_0000002", "class-httppurlobolibraryorgobobfo_0000002", "(Elucidation) A continuant is an entity that persists, endures, or continues to exist through time while maintaining its identity", [2], 3], "4": ["http://purl.obolibrary.org/obo/BFO_0000003", "http://purl.obolibrary.org/obo/BFO_0000003", "class-httppurlobolibraryorgobobfo_0000003", "(Elucidation) An occurrent is an entity that unfolds itself in time or it is the start or end of such an entity or it is a temporal or spatiotemporal region", [2], 4], "5": ["http://purl.obolibrary.org/obo/BFO_0000004", "http://purl.obolibrary.org/obo/BFO_0000004", "class-httppurlobolibraryorgobobfo_0000004", "b is an independent continuant =Def b is a continuant & there is no c such that b specifically depends on c or b generically depends on c", [3], 2], "6": ["http://purl.obolibrary.org/obo/BFO_0000006", "http://purl.obolibrary.org/obo/BFO_0000006", "class-httppurlobolibraryorgobobfo_0000006", "(Elucidation) A spatial region is a continuant entity that is a continuant part of the spatial projection of a portion of spacetime at a given time", [29], 4], "7": ["http://purl.obolibrary.org/obo/BFO_0000008", "http://purl.obolibrary.org/obo/BFO_0000008", "class-httppurlobolibraryorgobobfo_0000008", "(Elucidation) A temporal region is an occurrent over which processes can unfold", [4], 2], "8": ["http://purl.obolibrary.org/obo/BFO_0000009", "http://purl.obolibrary.org/obo/BFO_0000009", "class-httppurlobolibraryorgobobfo_0000009", "(Elucidation) A two-dimensional spatial region is a spatial region that is a whole consisting of a surface together with zero or more surfaces which may have spatial regions of lower dimension as parts", [6], 0], "9": ["http://purl.obolibrary.org/obo/BFO_0000011", "http://purl.obolibrary.org/obo/BFO_0000011", "class-httppurlobolibraryorgobobfo_0000011", "(Elucidation) A spatiotemporal region is an occurrent that is an occurrent part of spacetime", [4], 0], "10": ["http://purl.obolibrary.org/obo/BFO_0000015", "http://purl.obolibrary.org/obo/BFO_0000015", "class-httppurlobolibraryorgobobfo_0000015", "(Elucidation) p is a process means p is an occurrent that has some temporal proper part and for some time t, p has some material entity as participant", [4], 1], "11": ["http://purl.obolibrary.org/obo/BFO_0000016", "http://purl.obolibrary.org/obo/BFO_0000016", "class-httppurlobolibraryorgobobfo_0000016", "(Elucidation) A disposition b is a realizable entity such that if b ceases to exist then its bearer is physically changed & b's realization occurs when and because this bearer is in some special physical circumstances & this realization occurs in virtue of the bearer's physical make-up", [12], 1], "12": ["http://purl.obolibrary.org/obo/BFO_0000017", "http://purl.obolibrary.org/obo/BFO_0000017", "class-httppurlobolibraryorgobobfo_0000017", "(Elucidation) A realizable entity is a specifically dependent continuant that inheres in some independent continuant which is not a spatial region & which is of a type some instances of which are realized in processes of a correlated type", [15], 2], "13": ["http://purl.obolibrary.org/obo/BFO_0000018", "http://purl.obolibrary.org/obo/BFO_0000018", "class-httppurlobolibraryorgobobfo_0000018", "(Elucidation) A zero-dimensional spatial region is one or a collection of more than one spatially disjoint points in space", [6], 0], "14": ["http://purl.obolibrary.org/obo/BFO_0000019", "http://purl.obolibrary.org/obo/BFO_0000019", "class-httppurlobolibraryorgobobfo_0000019", "(Elucidation) A quality is a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized", [15], 1], "15": ["http://purl.obolibrary.org/obo/BFO_0000020", "http://purl.obolibrary.org/obo/BFO_0000020", "class-httppurlobolibraryorgobobfo_0000020", "b is a specifically dependent continuant =Def b is a continuant & there is some independent continuant c which is not a spatial region & which is such that b specifically depends on c", [3], 2], "16": ["http://purl.obolibrary.org/obo/BFO_0000023", "http://purl.obolibrary.org/obo/BFO_0000023", "class-httppurlobolibraryorgobobfo_0000023", "(Elucidation) A role b is a realizable entity such that b exists because there is some single bearer that is in some special physical, social, or institutional set of circumstances in which this bearer does not have to be & b is not such that, if it ceases to exist, then the physical make-up of the…", [12], 0], "17": ["http://purl.obolibrary.org/obo/BFO_0000024", "http://purl.obolibrary.org/obo/BFO_0000024", "class-httppurlobolibraryorgobobfo_0000024", "(Elucidation) A fiat object part b is a material entity & such that if b exists then it is continuant part of some object c & demarcated from the remainder of c by one or more fiat surfaces", [27], 0], "18": ["http://purl.obolibrary.org/obo/BFO_0000026", "http://purl.obolibrary.org/obo/BFO_0000026", "class-httppurlobolibraryorgobobfo_0000026", "(Elucidation) A one-dimensional spatial region is a whole consisting of a line together with zero or more lines which may have points as parts", [6], 0], "19": ["http://purl.obolibrary.org/obo/BFO_0000027", "http://purl.obolibrary.org/obo/BFO_0000027", "class-httppurlobolibraryorgobobfo_0000027", "(Elucidation) An object aggregate is a material entity consisting exactly of a plurality (≥1) of objects as member parts which together form a unit", [27], 0], "20": ["http://purl.obolibrary.org/obo/BFO_0000028", "http://purl.obolibrary.org/obo/BFO_0000028", "class-httppurlobolibraryorgobobfo_0000028", "(Elucidation) A three-dimensional spatial region is a whole consisting of a spatial volume together with zero or more spatial volumes which may have spatial regions of lower dimension as parts", [6], 0], "21": ["http://purl.obolibrary.org/obo/BFO_0000029", "http://purl.obolibrary.org/obo/BFO_0000029", "class-httppurlobolibraryorgobobfo_0000029", "(Elucidation) A site is a three-dimensional immaterial entity whose boundaries either (partially or wholly) coincide with the boundaries of one or more material entities or have locations determined in relation to some material entity", [29], 0], "22": ["http://purl.obolibrary.org/obo/BFO_0000030", "http://purl.obolibrary.org/obo/BFO_0000030", "class-httppurlobolibraryorgobobfo_0000030", "(Elucidation) An object is a material entity which manifests causal unity & is of a type instances of which are maximal relative to the sort of causal unity manifested", [27], 0], "23": ["http://purl.obolibrary.org/obo/BFO_0000031", "http://purl.obolibrary.org/obo/BFO_0000031", "class-httppurlobolibraryorgobobfo_0000031", "(Elucidation) A generically dependent continuant is an entity that exists in virtue of the fact that there is at least one of what may be multiple copies which is the content or the pattern that multiple copies would share", [3], 0], "24": ["http://purl.obolibrary.org/obo/BFO_0000034", "http://purl.obolibrary.org/obo/BFO_0000034", "class-httppurlobolibraryorgobobfo_0000034", "(Elucidation) A function is a disposition that exists in virtue of its bearer's physical make-up & this physical make-up is something the bearer possesses because it came into being either through evolution (in the case of natural biological entities) or through intentional design (in the case of…", [11], 0], "25": ["http://purl.obolibrary.org/obo/BFO_0000035", "http://purl.obolibrary.org/obo/BFO_0000035", "class-httppurlobolibraryorgobobfo_0000035", "p is a process boundary =Def p is a temporal part of a process & p has no proper temporal parts", [4], 0], "26": ["http://purl.obolibrary.org/obo/BFO_0000038", "http://purl.obolibrary.org/obo/BFO_0000038", "class-httppurlobolibraryorgobobfo_0000038", "(Elucidation) A one-dimensional temporal region is a temporal region that is a whole that has a temporal interval and zero or more temporal intervals and temporal instants as parts", [7], 1], "27": ["http://purl.obolibrary.org/obo/BFO_0000040", "http://purl.obolibrary.org/obo/BFO_0000040", "class-httppurlobolibraryorgobobfo_0000040", "(Elucidation) A material entity is an independent continuant that at all times at which it exists has some portion of matter as continuant part", [5], 3], "28": ["http://purl.obolibrary.org/obo/BFO_0000140", "http://purl.obolibrary.org/obo/BFO_0000140", "class-httppurlobolibraryorgobobfo_0000140", "(Elucidation) A continuant fiat boundary b is an immaterial entity that is of zero, one or two dimensions & such that there is no time t when b has a spatial region as continuant part & whose location is determined in relation to some material entity", [29], 3], "29": ["http://purl.obolibrary.org/obo/BFO_0000141", "http://purl.obolibrary.org/obo/BFO_0000141", "class-httppurlobolibraryorgobobfo_0000141", "b is an immaterial entity =Def b is an independent continuant which is such that there is no time t when it has a material entity as continuant part", [5], 3], "30": ["http://purl.obolibrary.org/obo/BFO_0000142", "http://purl.obolibrary.org/obo/BFO_0000142", "class-httppurlobolibraryorgobobfo_0000142", "(Elucidation) A fiat line is a one-dimensional continuant fiat boundary that is continuous", [28], 0], "31": ["http://purl.obolibrary.org/obo/BFO_0000145", "http://purl.obolibrary.org/obo/BFO_0000145", "class-httppurlobolibraryorgobobfo_0000145", "b is a relational quality =Def b is a quality & there exists c and d such that c and d are not identical & b specifically depends on c & b specifically depends on d", [14], 0], "32": ["http://purl.obolibrary.org/obo/BFO_0000146", "http://purl.obolibrary.org/obo/BFO_0000146", "class-httppurlobolibraryorgobobfo_0000146", "(Elucidation) A fiat surface is a two-dimensional continuant fiat boundary that is self-connected", [28], 0], "33": ["http://purl.obolibrary.org/obo/BFO_0000147", "http://purl.obolibrary.org/obo/BFO_0000147", "class-httppurlobolibraryorgobobfo_0000147", "(Elucidation) A fiat point is a zero-dimensional continuant fiat boundary that consists of a single point", [28], 0], "34": ["http://purl.obolibrary.org/obo/BFO_0000148", "http://purl.obolibrary.org/obo/BFO_0000148", "class-httppurlobolibraryorgobobfo_0000148", "(Elucidation) A zero-dimensional temporal region is a temporal region that is a whole consisting of one or more separated temporal instants as parts", [7], 1], "35": ["http://purl.obolibrary.org/obo/BFO_0000182", "http://purl.obolibrary.org/obo/BFO_0000182", "class-httppurlobolibraryorgobobfo_0000182", "(Elucidation) A history is a process that is the sum of the totality of processes taking place in the spatiotemporal region occupied by the material part of a material entity", [10], 0], "36": ["http://purl.obolibrary.org/obo/BFO_0000202", "http://purl.obolibrary.org/obo/BFO_0000202", "class-httppurlobolibraryorgobobfo_0000202", "(Elucidation) A temporal interval is a one-dimensional temporal region that is continuous, thus without gaps or breaks", [26], 0], "37": ["http://purl.obolibrary.org/obo/BFO_0000203", "http://purl.obolibrary.org/obo/BFO_0000203", "class-httppurlobolibraryorgobobfo_0000203", "(Elucidation) A temporal instant is a zero-dimensional temporal region that has no proper temporal part", [34], 0]}, "properties": {"38": ["dc1:contributor", "dc1:contributor", "prop-dc1contributor", "", [], 0, [], []], "39": ["dc1:identifier", "dc1:identifier", "prop-dc1identifier", "", [], 0, [], []], "40": ["dc1:license", "dc1:license", "prop-dc1license", "", [], 0, [], []], "41": ["dc:description", "dc:description", "prop-dcdescription", "", [], 0, [], []], "42": ["dc:license", "dc:license", "prop-dclicense", "", [], 0, [], []], "43": ["dc:title", "dc:title", "prop-dctitle", "", [], 0, [], []], "55": ["http://purl.obolibrary.org/obo/BFO_0000054", "http://purl.obolibrary.org/obo/BFO_0000054", "prop-httppurlobolibraryorgobobfo_0000054", "b has realization c =Def c realizes b", [], 0, [[12, "http://purl.obolibrary.org/obo/BFO_0000017"]], [[10, "http://purl.obolibrary.org/obo/BFO_0000015"]]], "56": ["http://purl.obolibrary.org/obo/BFO_0000055", "http://purl.obolibrary.org/obo/BFO_0000055", "prop-httppurlobolibraryorgobobfo_0000055", "(Elucidation) realizes is a relation between a process b and realizable entity c such that c inheres in some d & for all t, if b has participant d then c exists & the type instantiated by b is correlated with the type instantiated by c", [], 0, [[10, "http://purl.obolibrary.org/obo/BFO_0000015"]], [[12, "http://purl.obolibrary.org/obo/BFO_0000017"]]], "57": ["http://purl.obolibrary.org/obo/BFO_0000056", "http://purl.obolibrary.org/obo/BFO_0000056", "prop-httppurlobolibraryorgobobfo_0000056", "(Elucidation) participates in holds between some b that is either a specifically dependent continuant or generically dependent continuant or independent continuant that is not a spatial region & some process p such that b participates in p some way", [], 0, [[91, "n55551f803e3f4fc786d4415d4e87e557b1"]], [[10, "http://purl.obolibrary.org/obo/BFO_0000015"]]], "58": ["http://purl.obolibrary.org/obo/BFO_0000057", "http://purl.obolibrary.org/obo/BFO_0000057", "prop-httppurlobolibraryorgobobfo_0000057", "p has participant c =Def c participates in p", [], 0, [[10, "http://purl.obolibrary.org/obo/BFO_0000015"]], [[92, "n55551f803e3f4fc786d4415d4e87e557b9"]]], "59": ["http://purl.obolibrary.org/obo/BFO_0000058", "http://purl.obolibrary.org/obo/BFO_0000058", "prop-httppurlobolibraryorgobobfo_0000058", "c is concretized by b =Def b concretizes c", [], 0, [[23, "http://purl.obolibrary.org/obo/BFO_0000031"]], [[93, "n55551f803e3f4fc786d4415d4e87e557b17"]]], "60": ["http://purl.obolibrary.org/obo/BFO_0000059", "http://purl.obolibrary.org/obo/BFO_0000059", "prop-httppurlobolibraryorgobobfo_0000059", "b concretizes c =Def b is a process or a specifically dependent continuant & c is a generically dependent continuant & there is some time t such that c is the pattern or content which b shares at t with actual or potential copies", [], 0, [[94, "n55551f803e3f4fc786d4415d4e87e557b20"]], [[23, "http://purl.obolibrary.org/obo/BFO_0000031"]]], "61": ["http://purl.obolibrary.org/obo/BFO_0000062", "http://purl.obolibrary.org/obo/BFO_0000062", "prop-httppurlobolibraryorgobobfo_0000062", "b preceded by c =Def b precedes c", [], 0, [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]], [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]]], "62": ["http://purl.obolibrary.org/obo/BFO_0000063", "http://purl.obolibrary.org/obo/BFO_0000063", "prop-httppurlobolibraryorgobobfo_0000063", "(Elucidation) precedes is a relation between occurrents o, o' such that if t is the temporal extent of o & t' is the temporal extent of o' then either the last instant of o is before the first instant of o' or the last instant of o is the first instant of o' & neither o nor o' are temporal instants", [], 0, [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]], [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]]], "63": ["http://purl.obolibrary.org/obo/BFO_0000066", "http://purl.obolibrary.org/obo/BFO_0000066", "prop-httppurlobolibraryorgobobfo_0000066", "b occurs in c =Def b is a process or a process boundary & c is a material entity or site & there exists a spatiotemporal region r & b occupies spatiotemporal region r & for all time t, if b exists at t then c exists at t & there exist spatial regions s and s' where b spatially projects onto s at t…", [], 0, [[95, "n55551f803e3f4fc786d4415d4e87e557b23"]], [[96, "n55551f803e3f4fc786d4415d4e87e557b26"]]], "64": ["http://purl.obolibrary.org/obo/BFO_0000084", "http://purl.obolibrary.org/obo/BFO_0000084", "prop-httppurlobolibraryorgobobfo_0000084", "b generically depends on c =Def b is a generically dependent continuant & c is an independent continuant that is not a spatial region & at some time t there inheres in c a specifically dependent continuant which concretizes b at t", [], 0, [[23, "http://purl.obolibrary.org/obo/BFO_0000031"]], [[97, "n55551f803e3f4fc786d4415d4e87e557b29"]]], "65": ["http://purl.obolibrary.org/obo/BFO_0000101", "http://purl.obolibrary.org/obo/BFO_0000101", "prop-httppurlobolibraryorgobobfo_0000101", "b is carrier of c =Def there is some time t such that c generically depends on b at t", [], 0, [[98, "n55551f803e3f4fc786d4415d4e87e557b33"]], [[23, "http://purl.obolibrary.org/obo/BFO_0000031"]]], "66": ["http://purl.obolibrary.org/obo/BFO_0000108", "http://purl.obolibrary.org/obo/BFO_0000108", "prop-httppurlobolibraryorgobobfo_0000108", "(Elucidation) exists at is a relation between a particular and some temporal region at which the particular exists", [], 0, [[2, "http://purl.obolibrary.org/obo/BFO_0000001"]], [[7, "http://purl.obolibrary.org/obo/BFO_0000008"]]], "67": ["http://purl.obolibrary.org/obo/BFO_0000115", "http://purl.obolibrary.org/obo/BFO_0000115", "prop-httppurlobolibraryorgobobfo_0000115", "b has member part c =Def c member part of b", [77], 0, [[27, "http://purl.obolibrary.org/obo/BFO_0000040"]], [[27, "http://purl.obolibrary.org/obo/BFO_0000040"]]], "68": ["http://purl.obolibrary.org/obo/BFO_0000117", "http://purl.obolibrary.org/obo/BFO_0000117", "prop-httppurlobolibraryorgobobfo_0000117", "b has occurrent part c =Def c occurrent part of b", [], 1, [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]], [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]]], "69": ["http://purl.obolibrary.org/obo/BFO_0000121", "http://purl.obolibrary.org/obo/BFO_0000121", "prop-httppurlobolibraryorgobobfo_0000121", "b has temporal part c =Def c temporal part of b", [68], 0, [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]], [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]]], "70": ["http://purl.obolibrary.org/obo/BFO_0000124", "http://purl.obolibrary.org/obo/BFO_0000124", "prop-httppurlobolibraryorgobobfo_0000124", "b location of c =Def c located in b", [], 0, [[99, "n55551f803e3f4fc786d4415d4e87e557b37"]], [[100, "n55551f803e3f4fc786d4415d4e87e557b41"]]], "71": ["http://purl.obolibrary.org/obo/BFO_0000127", "http://purl.obolibrary.org/obo/BFO_0000127", "prop-httppurlobolibraryorgobobfo_0000127", "b material basis of c =Def c has material basis b", [], 0, [[27, "http://purl.obolibrary.org/obo/BFO_0000040"]], [[11, "http://purl.obolibrary.org/obo/BFO_0000016"]]], "72": ["http://purl.obolibrary.org/obo/BFO_0000129", "http://purl.obolibrary.org/obo/BFO_0000129", "prop-httppurlobolibraryorgobobfo_0000129", "b member part of c =Def b is an object & c is a material entity & there is some time t such that b continuant part of c at t & there is a mutually exhaustive and pairwise disjoint partition of c into objects x1, ..., xn (for some n ≠ 1) with b = xi (for some 1 <= i <= n)", [76], 0, [[27, "http://purl.obolibrary.org/obo/BFO_0000040"]], [[27, "http://purl.obolibrary.org/obo/BFO_0000040"]]], "73": ["http://purl.obolibrary.org/obo/BFO_0000132", "http://purl.obolibrary.org/obo/BFO_0000132", "prop-httppurlobolibraryorgobobfo_0000132", "(Elucidation) occurrent part of is a relation between occurrents b and c when b is part of c", [], 1, [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]], [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]]], "74": ["http://purl.obolibrary.org/obo/BFO_0000139", "http://purl.obolibrary.org/obo/BFO_0000139", "prop-httppurlobolibraryorgobobfo_0000139", "b temporal part of c =Def b occurrent part of c & (b and c are temporal regions) or (b and c are spatiotemporal regions & b temporally projects onto an occurrent part of the temporal region that c temporally projects onto) or (b and c are processes or process boundaries & b occupies a temporal…", [73], 0, [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]], [[4, "http://purl.obolibrary.org/obo/BFO_0000003"]]], "49": ["http://purl.obolibrary.org/obo/BFO_0000153", "http://purl.obolibrary.org/obo/BFO_0000153", "prop-httppurlobolibraryorgobobfo_0000153", "(Elucidation) temporally projects onto is a relation between a spatiotemporal region s and some temporal region which is the temporal extent of s", [], 0, [[9, "http://purl.obolibrary.org/obo/BFO_0000011"]], [[7, "http://purl.obolibrary.org/obo/BFO_0000008"]]], "75": ["http://purl.obolibrary.org/obo/BFO_0000171", "http://purl.obolibrary.org/obo/BFO_0000171", "prop-httppurlobolibraryorgobobfo_0000171", "b located in c =Def b is an independent continuant & c is an independent & neither is a spatial region & there is some time t such that the spatial region which b occupies at t is continuant part of the spatial region which c occupies at t", [], 0, [[101, "n55551f803e3f4fc786d4415d4e87e557b45"]], [[102, "n55551f803e3f4fc786d4415d4e87e557b49"]]], "76": ["http://purl.obolibrary.org/obo/BFO_0000176", "http://purl.obolibrary.org/obo/BFO_0000176", "prop-httppurlobolibraryorgobobfo_0000176", "b continuant part of c =Def b and c are continuants & there is some time t such that b and c exist at t & b part of c at t", [], 1, [[3, "http://purl.obolibrary.org/obo/BFO_0000002"]], [[3, "http://purl.obolibrary.org/obo/BFO_0000002"]]], "77": ["http://purl.obolibrary.org/obo/BFO_0000178", "http://purl.obolibrary.org/obo/BFO_0000178", "prop-httppurlobolibraryorgobobfo_0000178", "b has continuant part c =Def c continuant part of b", [], 1, [[3, "http://purl.obolibrary.org/obo/BFO_0000002"]], [[3, "http://purl.obolibrary.org/obo/BFO_0000002"]]], "78": ["http://purl.obolibrary.org/obo/BFO_0000183", "http://purl.obolibrary.org/obo/BFO_0000183", "prop-httppurlobolibraryorgobobfo_0000183", "b environs c =Def c occurs in b", [], 0, [[103, "n55551f803e3f4fc786d4415d4e87e557b53"]], [[104, "n55551f803e3f4fc786d4415d4e87e557b56"]]], "50": ["http://purl.obolibrary.org/obo/BFO_0000184", "http://purl.obolibrary.org/obo/BFO_0000184", "prop-httppurlobolibraryorgobobfo_0000184", "(Elucidation) history of is a relation between history b and material entity c such that b is the unique history of c", [], 0, [[35, "http://purl.obolibrary.org/obo/BFO_0000182"]], [[27, "http://purl.obolibrary.org/obo/BFO_0000040"]]], "79": ["http://purl.obolibrary.org/obo/BFO_0000185", "http://purl.obolibrary.org/obo/BFO_0000185", "prop-httppurlobolibraryorgobobfo_0000185", "b has history c =Def c history of b", [], 0, [[27, "http://purl.obolibrary.org/obo/BFO_0000040"]], [[35, "http://purl.obolibrary.org/obo/BFO_0000182"]]], "80": ["http://purl.obolibrary.org/obo/BFO_0000194", "http://purl.obolibrary.org/obo/BFO_0000194", "prop-httppurlobolibraryorgobobfo_0000194", "b specifically depended on by c =Def c specifically depends on b", [], 1, [[105, "n55551f803e3f4fc786d4415d4e87e557b59"]], [[15, "http://purl.obolibrary.org/obo/BFO_0000020"]]], "81": ["http://purl.obolibrary.org/obo/BFO_0000195", "http://purl.obolibrary.org/obo/BFO_0000195", "prop-httppurlobolibraryorgobobfo_0000195", "(Elucidation) specifically depends on is a relation between a specifically dependent continuant b and specifically dependent continuant or independent continuant that is not a spatial region c such that b and c share no parts in common & b is of a nature such that at all times t it cannot exist…", [], 1, [[15, "http://purl.obolibrary.org/obo/BFO_0000020"]], [[106, "n55551f803e3f4fc786d4415d4e87e557b66"]]], "82": ["http://purl.obolibrary.org/obo/BFO_0000196", "http://purl.obolibrary.org/obo/BFO_0000196", "prop-httppurlobolibraryorgobobfo_0000196", "b bearer of c =Def c inheres in b", [80], 0, [[107, "n55551f803e3f4fc786d4415d4e87e557b73"]], [[15, "http://purl.obolibrary.org/obo/BFO_0000020"]]], "83": ["http://purl.obolibrary.org/obo/BFO_0000197", "http://purl.obolibrary.org/obo/BFO_0000197", "prop-httppurlobolibraryorgobobfo_0000197", "b inheres in c =Def b is a specifically dependent continuant & c is an independent continuant that is not a spatial region & b specifically depends on c", [81], 0, [[15, "http://purl.obolibrary.org/obo/BFO_0000020"]], [[108, "n55551f803e3f4fc786d4415d4e87e557b77"]]], "51": ["http://purl.obolibrary.org/obo/BFO_0000199", "http://purl.obolibrary.org/obo/BFO_0000199", "prop-httppurlobolibraryorgobobfo_0000199", "p occupies temporal region t =Def p is a process or process boundary & the spatiotemporal region occupied by p temporally projects onto t", [], 0, [[89, "n55551f803e3f4fc786d4415d4e87e557b81"]], [[7, "http://purl.obolibrary.org/obo/BFO_0000008"]]], "52": ["http://purl.obolibrary.org/obo/BFO_0000200", "http://purl.obolibrary.org/obo/BFO_0000200", "prop-httppurlobolibraryorgobobfo_0000200", "(Elucidation) occupies spatiotemporal region is a relation between a process or process boundary p and the spatiotemporal region s which is its spatiotemporal extent", [], 0, [[90, "n55551f803e3f4fc786d4415d4e87e557b84"]], [[9, "http://purl.obolibrary.org/obo/BFO_0000011"]]], "84": ["http://purl.obolibrary.org/obo/BFO_0000210", "http://purl.obolibrary.org/obo/BFO_0000210", "prop-httppurlobolibraryorgobobfo_0000210", "b occupies spatial region r =Def b is an independent continuant that is not a spatial region & r is a spatial region & there is some time t such that every continuant part of b occupies some continuant part of r at t and no continuant part of b occupies any spatial region that is not a continuant…", [], 0, [[109, "n55551f803e3f4fc786d4415d4e87e557b87"]], [[6, "http://purl.obolibrary.org/obo/BFO_0000006"]]], "85": ["http://purl.obolibrary.org/obo/BFO_0000216", "http://purl.obolibrary.org/obo/BFO_0000216", "prop-httppurlobolibraryorgobobfo_0000216", "(Elucidation) spatially projects onto is a relation between some spatiotemporal region b and spatial region c such that at some time t, c is the spatial extent of b at t", [], 0, [[9, "http://purl.obolibrary.org/obo/BFO_0000011"]], [[6, "http://purl.obolibrary.org/obo/BFO_0000006"]]], "86": ["http://purl.obolibrary.org/obo/BFO_0000218", "http://purl.obolibrary.org/obo/BFO_0000218", "prop-httppurlobolibraryorgobobfo_0000218", "b has material basis c =Def b is a disposition & c is a material entity & there is some d bearer of b & there is some time t such that c is a continuant part of d at t & d has disposition b because c is a continuant part of d at t", [], 0, [[11, "http://purl.obolibrary.org/obo/BFO_0000016"]], [[27, "http://purl.obolibrary.org/obo/BFO_0000040"]]], "87": ["http://purl.obolibrary.org/obo/BFO_0000221", "http://purl.obolibrary.org/obo/BFO_0000221", "prop-httppurlobolibraryorgobobfo_0000221", "t first instant of t' =Def t is a temporal instant & t' is a temporal region t' & t precedes all temporal parts of t' other than t", [], 0, [[37, "http://purl.obolibrary.org/obo/BFO_0000203"]], [[7, "http://purl.obolibrary.org/obo/BFO_0000008"]]], "53": ["http://purl.obolibrary.org/obo/BFO_0000222", "http://purl.obolibrary.org/obo/BFO_0000222", "prop-httppurlobolibraryorgobobfo_0000222", "t has first instant t' =Def t' first instant of t", [], 0, [[7, "http://purl.obolibrary.org/obo/BFO_0000008"]], [[37, "http://purl.obolibrary.org/obo/BFO_0000203"]]], "88": ["http://purl.obolibrary.org/obo/BFO_0000223", "http://purl.obolibrary.org/obo/BFO_0000223", "prop-httppurlobolibraryorgobobfo_0000223", "t last instant of t' =Def t is a temporal instant & t' is a temporal region & all temporal parts of t' other than t precede t", [], 0, [[37, "http://purl.obolibrary.org/obo/BFO_0000203"]], [[7, "http://purl.obolibrary.org/obo/BFO_0000008"]]], "54": ["http://purl.obolibrary.org/obo/BFO_0000224", "http://purl.obolibrary.org/obo/BFO_0000224", "prop-httppurlobolibraryorgobobfo_0000224", "t has last instant t' =Def t' last instant of t", [], 0, [[7, "http://purl.obolibrary.org/obo/BFO_0000008"]], [[37, "http://purl.obolibrary.org/obo/BFO_0000203"]]], "44": ["skos:altLabel", "skos:altLabel", "prop-skosaltlabel", "", [], 0, [], []], "45": ["skos:definition", "skos:definition", "prop-skosdefinition", "", [], 0, [], []], "46": ["skos:example", "skos:example", "prop-skosexample", "", [], 0, [], []], "47": ["skos:prefLabel", "skos:prefLabel", "prop-skospreflabel", "", [], 0, [], []], "48": ["skos:scopeNote", "skos:scopeNote", "prop-skosscopenote", "", [], 0, [], []]}, "concepts": {}};
+    var kinds = {
+      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
+      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
+        "<dl>";
+      if (e[4].length) {
+        html += "<dt>" + k.parents + "</dt><dd>" +
+          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+          }
+        });
+      }
+      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!drawn[id]) {
+        drawn[id] = true;
+        var onSelect = function(objid) { showEntity(kind, objid); };
+        if (chart == "bubble") {
+          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+        }
+      }
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 
@@ -898,135 +1238,6 @@ $('#search-input-sidebar').keyup(function() {
     options: {
         legend: {
             display: false,
-        }
-        }
-    });
-
-
-
-
-// SECOND CHART : top layer Classes
-
-	
-
-    var ctx2 = document.getElementById("toplayerChart").getContext("2d");
-
-    var data2 = {
-            datasets: [{
-                data: [
-                    35, 
-                    24, 
-                    9
-                    
-                ],
-                backgroundColor: [
-                  // navy
-                  "#000080",
-                  // blue
-                  "#0000FF",
-                  // teal
-                  "#008080",
-                  // aqua
-                  "#00FFFF",
-                    // maroon
-                    "#800000",
-                    // red
-                    "#FF0000",
-                    // purple
-                    "#800080",
-                    // fuchsia
-                    "#FF00FF",
-                    // green
-                    "#008000",
-                    // lime
-                    "#00FF00",
-                    // olive
-                    "#808000",
-                    // yellow
-                    "#FFFF00",
-                    // black
-                    "#000000",
-                    // silver
-                    "#C0C0C0",
-                    // gray
-                    "#808080",
-                    // white
-                    "#FFFFFF"
-                  ],
-                label: 'Top Layer' // for legend
-            }],
-            labels: [
-                "http://purl.obolibrary.org/obo/BFO_0000001", 
-                "http://purl.obolibrary.org/obo/BFO_0000002", 
-                "http://purl.obolibrary.org/obo/BFO_0000003"
-                
-            ]
-        };
-    var myPolarChart = new Chart(ctx2, {
-    type: 'polarArea',
-    data: data2,
-    options: {
-        legend: {
-            display: true,
-        }
-        }
-    });
-
-    
-
-
-
-
-// SECOND CHART : top layer SKOS
-
-
-
-
-
-
-
-
-// THIRD CHART: triples
-
-	var ctxTriples = document.getElementById("triplesStats").getContext("2d");
-	var dataTriples = {
-    labels: ["Triples"],
-    datasets: [
-                {
-                    label: "Triples Count",
-                    backgroundColor: [
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255,99,132,1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1,
-                    data: [1014],
-                }
-            ]
-        };
-
-    var myBarChart = new Chart(ctxTriples, {
-    type: 'bar',
-    data: dataTriples,
-    options: {
-        legend: {
-            display: false,
-            },
-        scales: {
-            yAxes: [{
-                stacked: true
-            }]
         }
         }
     });

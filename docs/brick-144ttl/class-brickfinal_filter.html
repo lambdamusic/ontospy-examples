@@ -1,0 +1,2068 @@
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="../static/custom/favicon.ico">
+
+	
+		<title>Ontospy > https://brickschema.org/schema/1.4/Brick</title>
+	
+
+    <!-- Bootstrap core CSS -->
+    <!-- <link href="../static/libs/bootstrap-3_3_7-dist/css/bootstrap.min.css" rel="stylesheet">  -->
+    <!-- Bootswatch:  -->
+    <!-- cerulean  | cyborg |  flatly |  lumen |  sandstone |   spacelab  |  yeti | cosmo |  darkly |  paper | simplex | superhero |  journal | readable  |   slate |  united -->
+    <link href="../static/libs/bootswatch3_2/flatly/bootstrap.min.css" rel="stylesheet">
+    <link href="../static/custom/css/simple-sidebar.css" rel="stylesheet">
+    <link href="../static/custom/css/familytree.css" rel="stylesheet">
+    <link href="../static/custom/css/tabletree.css" rel="stylesheet">
+
+    <!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+    <link href="../static/libs/bootstrap-3_3_7-dist/css/ie10-viewport-bug-workaround.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="../static/custom/css/sticky-footer-navbar.css" rel="stylesheet">
+
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+<style type="text/css">
+
+  .lead-plus {font-size: 26.5px;}
+  .label-xs {font-size: 10px;}
+  .label-dark {background: #2c3e50; color: white; padding: 1px;}
+  .margin50 {margin-top: 50px; margin-bottom: 50px;}
+
+  .namespaces {background: #ced2d6; width: 100%;}
+
+
+  /*so that the d3plus tooltip panel doesnt cover the top banner*/
+  .navbar {z-index: 3000;}
+
+
+  .panel-body dt {margin-top: 5px;}
+  /* the lists of entities in the panels (superclasses, shapes, instances...) */
+  .panel-body ul.entity-list {padding-left: 20px; margin-bottom: 0;}
+  .page-header  {margin-top: 30px;}
+  #wrapper {margin-top: 50px;}
+
+  .implementation-panel {
+    overflow: auto;
+    /*max-height: 500px;*/
+  }
+
+  tr.table-classproperties {
+      /*background: #f5f5f5;*/
+  }
+  tr.table-classproperties th {
+      font-size: 80%;
+      font-weight: normal;
+  }
+
+
+  tr.table-inheritanceinfo {
+      /*background: #f5f5f5;*/
+      text-align: left;
+  }
+
+  tr.table-inheritanceinfo th {
+      font-size: 90%;
+      font-weight: normal;
+  }
+
+
+  .breadcrumb {
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+
+  .breadcrumb a {
+      text-transform: capitalize;
+  }
+  .breadcrumb li {
+      text-transform: none;
+      /*so to catch the uri @todo improve*/
+  }
+
+
+  .fromclass_link {
+    /*color: white;
+    text-decoration: underline;*/
+    /*background: #1c1e52;*/
+    color: inherit;
+    /*padding: 1px;*/
+  }
+
+		.mythumbnail {
+			display: block;
+			padding: 13px;
+			margin-bottom: 30px;
+			line-height: 13.428571;
+			background-color: #fff;
+			border: 1px solid #ddd;
+			border-radius: 30px;
+		}
+
+		.mythumbnail:hover {
+			background: lightyellow;
+			text-decoration: none;
+		}
+
+
+		.img-container{
+		    height:100%;
+			overflow: hidden;
+		    max-height:200px;
+			padding: 10px;
+/*			margin: 20px 0px 20px 0px;*/
+			border: 1em #EAE5E5 solid;
+		}
+
+		.img-container:hover {
+			border: 1px grey solid;
+		}
+
+		img{
+/*		    height:100% !important;*/
+		}
+
+
+		.icon-xxs {
+			font-size: 15px;
+		}
+
+
+    /* dropdown open on hover */
+
+    @media (min-width: 979px) {
+      ul.nav li.dropdown:hover > ul.dropdown-menu {
+        display: block;
+      }
+    }
+
+
+
+/*pygments css*/
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+
+/*overloading this class from pygments*/
+.highlight {
+  overflow: auto;
+}
+
+
+
+
+
+
+
+
+</style>
+
+
+
+
+
+  </head>
+
+  <body>
+
+
+  
+<!-- Fixed navbar -->
+<nav class="navbar navbar-default navbar-fixed-top">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+
+      <a class="navbar-brand" id="menu-toggle" title="Toggle sidebar">
+        
+        <span class="glyphicon glyphicon-align-left" aria-hidden="true"></span>
+      </a>
+    </div>
+    <div id="navbar" class="collapse navbar-collapse">
+      <ul class="nav navbar-nav">
+        <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+
+        <li  ><a href="entities-az.html">Entities A-Z</a></li>
+        
+        <li ><a href="entities-tree-classes.html">Classes</a></li>
+        
+        
+        <li ><a href="entities-tree-properties.html">Properties</a></li>
+        
+        
+        
+        <li ><a href="entities-tree-shapes.html">Shapes</a></li>
+        
+        
+        <li  ><a href="statistics.html">Statistics</a></li>
+
+
+
+
+
+      </ul>
+      
+    </div><!--/.nav-collapse -->
+
+  </div>
+</nav>
+
+
+
+
+
+
+
+
+<div id="wrapper" class="toggled">
+
+
+    
+  
+    
+
+<!-- Sidebar -->
+<div id="sidebar-wrapper">
+    <ul class="sidebar-nav" id="sidebar-list" data-thispage="brick:Final_Filter">
+
+        <li>
+          <input style="margin-top: 30px;  margin-bottom: 20px;" type="text" id="search-input-sidebar" name="" value="" placeholder="Type to search">
+        </li>
+
+        
+          <li class="-second-level sidebar-section" id="sd_classes" data-section="classes"><a href="entities-tree-classes.html">Classes (1794)</a>
+          </li>
+        
+
+        
+          <li class="-second-level sidebar-section" id="sd_properties" data-section="properties"><a href="entities-tree-properties.html">Properties (206)</a>
+          </li>
+        
+
+        
+
+        
+
+        <li style="height: 140px;"></li>
+
+    </ul>
+</div>
+
+<script src="sidebar.js"></script>
+<script type="text/javascript">
+  // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
+  // the qname left out when it is the title; the entry of this page is highlighted
+  (function() {
+    var data = window.SIDEBAR;
+    var list = document.getElementById("sidebar-list");
+    if (!data || !list) return;
+    var thispage = list.getAttribute("data-thispage");
+    var escape = function(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+      });
+    };
+    list.querySelectorAll("li.sidebar-section").forEach(function(header) {
+      var items = data[header.getAttribute("data-section")] || [];
+      var html = items.map(function(e) {
+        var active = (e[3] || e[1]) === thispage;
+        return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
+          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+      }).join("");
+      header.insertAdjacentHTML("afterend", html);
+    });
+    // scroll the sidebar to the entry of this page, or to the section of a tree page
+    var active = list.querySelector("li.second-level a.active") || list.querySelector("li.sidebar-section a.active");
+    var wrapper = document.getElementById("sidebar-wrapper");
+    if (active && wrapper) {
+      wrapper.scrollTop = active.parentNode.offsetTop - 100;
+    }
+  })();
+</script>
+<!-- /#sidebar-wrapper -->
+  
+
+
+
+    <!-- Begin page content -->
+    <div class="container" id="page-content-wrapper">
+
+      
+
+	
+
+      
+
+    
+    
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <ol class="breadcrumb">
+    <li>
+      <a href="index.html">Home</a>
+    </li>
+    <li>
+          <a href="entities-az.html">Entities</a>
+    </li>
+    <li>
+          <a href="entities-tree-classes.html">Classes</a>
+    </li>
+      <li class="active">
+            brick:Final_Filter
+        </li>
+  </ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+    
+    <h1>
+      brick:Final_Filter
+      
+        <small class="label label-info label-xs">leaf node</small>
+      
+    </h1>
+
+    <hr>  
+
+    
+    <div class="tree-container">
+      <div class="tree">
+        <ul>
+          
+            
+              <li>
+                <a href="class-brickfilter.html" title="'Filter' - Device to remove gases from a mixture of gases or to remove solid material from a fluid">brick:Filter</a>
+                  <ul>
+                    <li><a style="font-weight: bold;" title="'Final Filter' - The last, high-efficiency filter installed in a sequence to remove the finest particulates from the substance being filtered">brick:Final_Filter</a>
+                    
+                  </li>
+                </ul>
+              </li>
+            
+          
+        </ul>
+      </div>
+    </div>
+
+
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">URI</h3>
+          </div>
+          <div class="panel-body">
+            <code>https://brickschema.org/schema/Brick#Final_Filter</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Label</h3>
+          </div>
+          <div class="panel-body">
+            Final Filter
+          </div>
+          </div>
+        </div>
+      </div>
+    
+
+
+    
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Description</h3>
+            </div>
+            <div class="panel-body">
+              <p>The last, high-efficiency filter installed in a sequence to remove the finest particulates from the substance being filtered</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+    
+    
+
+
+
+    
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Superclasses (6)</h3>
+            </div>
+            <div class="panel-body">
+              <ul class="entity-list">
+              
+                
+                  <li><a href="class-brickfilter.html" title="https://brickschema.org/schema/Brick#Filter">brick:Filter</a></li>
+                
+                  <li><a href="class-brickhvac_equipment.html" title="https://brickschema.org/schema/Brick#HVAC_Equipment">brick:HVAC_Equipment</a></li>
+                
+                  <li><a href="class-brickequipment.html" title="https://brickschema.org/schema/Brick#Equipment">brick:Equipment</a></li>
+                
+                  <li><a href="class-brickclass.html" title="https://brickschema.org/schema/Brick#Class">brick:Class</a></li>
+                
+                  <li><a href="class-brickentity.html" title="https://brickschema.org/schema/Brick#Entity">brick:Entity</a></li>
+                
+                  <li><a href="class-recasset.html" title="https://w3id.org/rec#Asset">rec:Asset</a></li>
+                
+              
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+
+    
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Shapes (1)</h3>
+            </div>
+            <div class="panel-body">
+              <ul class="entity-list">
+              
+                <li><a href="shape-brickfinal_filter.html" title="https://brickschema.org/schema/Brick#Final_Filter">brick:Final_Filter</a></li>
+              
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+
+    
+    
+
+
+    
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Usage</h3>
+            </div>
+            <div class="panel-body" style="overflow: auto;">
+              <p>Instances of brick:Final_Filter can have the following properties:</p>
+              <noscript><p><i>The list of properties needs JavaScript.</i></p></noscript>
+            </div>
+            <table class="table table-bordered" style="overflow: auto;" id="usage-table" data-groups="110">
+              <tr class="table-classproperties">
+                <th>PROPERTY</th><th>TYPE</th><th>DESCRIPTION</th><th>RANGE</th>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+      <script src="usage.js"></script>
+      <script src="../static/custom/js/usage.js"></script>
+    
+
+
+    
+    
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">
+              <h3 class="panel-title">Property Shapes</h3>
+            </div>
+            <div class="panel-body" style="overflow: auto;">
+              <p>By the associated SHACL property shapes, instances of brick:Final_Filter can have the following properties:</p>
+            </div>
+            <div style="overflow-x: auto;">
+  <table class="table table-bordered shacl-constraints">
+    <tr class="table-classproperties">
+      <th>PROPERTY</th>
+      <th>PROPERTY TYPE</th>
+      <th>DESCRIPTION</th>
+      <th>MIN</th>
+      <th>MAX</th>
+      <th>VALUE TYPE</th>
+      <th>OTHER CONSTRAINTS</th>
+      <th>GLOBAL RANGE</th>
+    </tr>
+    
+      <tr>
+        
+          <td colspan="8">
+            <small class="label label-info label-xs">brick:HVAC_Equipment</small>
+          </td>
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#feeds" href="prop-brickfeeds.html">brick:feeds</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The subject is upstream of the object in the context of some sequential process; some media is passed between them</td>
+          <td>0</td>
+          <td>*</td>
+          <td></td>
+          <td>
+    <div class="shacl-constraint"><small><b>sh:or</b></small>
+    ( <code>brick:HVAC_Equipment</code> | <code>brick:Valve</code> | <code>rec:Space</code> )
+    </div></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#hasPart" href="prop-brickhaspart.html">brick:hasPart</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The subject is composed in part of the entity given by the object</td>
+          <td>0</td>
+          <td>*</td>
+          <td></td>
+          <td>
+    <div class="shacl-constraint"><small><b>sh:or</b></small>
+    ( <code>brick:HVAC_Equipment</code> | <code>brick:Valve</code> )
+    </div></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td colspan="8">
+            <small class="label label-info label-xs">brick:Equipment</small>
+          </td>
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#azimuth" href="prop-brickazimuth.html">brick:azimuth</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>(Horizontal) angle between a projected vector and a reference vector (typically a compass bearing). The projected vector usually indicates the direction of a face or plane.</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#AzimuthShape" href="class-bshazimuthshape.html" class="rdfclass">bsh:AzimuthShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#conversionEfficiency" href="prop-brickconversionefficiency.html">brick:conversionEfficiency</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The percent efficiency of the conversion process (usually to power or energy) carried out by the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#EfficiencyShape" href="class-bshefficiencyshape.html" class="rdfclass">bsh:EfficiencyShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#coordinates" href="prop-brickcoordinates.html">brick:coordinates</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The location of an entity in latitude/longitude</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#CoordinateShape" href="class-bshcoordinateshape.html" class="rdfclass">bsh:CoordinateShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#currentFlowType" href="prop-brickcurrentflowtype.html">brick:currentFlowType</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The current flow type of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#CurrentFlowTypeShape" href="class-bshcurrentflowtypeshape.html" class="rdfclass">bsh:CurrentFlowTypeShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#electricalComplexPower" href="prop-brickelectricalcomplexpower.html">brick:electricalComplexPower</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Associated electrical complexity with the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#ElectricalComplexPowerShape" href="class-bshelectricalcomplexpowershape.html" class="rdfclass">bsh:ElectricalComplexPowerShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#electricalFlow" href="prop-brickelectricalflow.html">brick:electricalFlow</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Entity has this electrical flow relative to the building&#39;</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#ElectricalFlowShape" href="class-bshelectricalflowshape.html" class="rdfclass">bsh:ElectricalFlowShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#electricalPhaseCount" href="prop-brickelectricalphasecount.html">brick:electricalPhaseCount</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Entity has these phases</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#PhaseCountShape" href="class-bshphasecountshape.html" class="rdfclass">bsh:PhaseCountShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#electricalPhases" href="prop-brickelectricalphases.html">brick:electricalPhases</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Entity has these electrical AC phases</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#PhasesShape" href="class-bshphasesshape.html" class="rdfclass">bsh:PhasesShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#feeds" href="prop-brickfeeds.html">brick:feeds</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The subject is upstream of the object in the context of some sequential process; some media is passed between them<div><small><b>sh:message</b> A piece of Equipment can feed a Equipment or Location/Space.</small></div></td>
+          <td>0</td>
+          <td>*</td>
+          <td></td>
+          <td>
+    <div class="shacl-constraint"><small><b>sh:or</b></small>
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
+    </div></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#hasInputSubstance" href="prop-brickhasinputsubstance.html">brick:hasInputSubstance</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The subject receives the given substance as an input to its internal process</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Substance" href="class-bricksubstance.html" class="rdfclass">brick:Substance</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#hasLocation" href="prop-brickhaslocation.html">brick:hasLocation</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Subject is physically located in the location given by the object<div><small><b>sh:message</b> A piece of Equipment can be located only at a Location/Space</small></div></td>
+          <td>0</td>
+          <td>*</td>
+          <td></td>
+          <td>
+    <div class="shacl-constraint"><small><b>sh:or</b></small>
+    ( <code>brick:Location</code> | <code>rec:Space</code> )
+    </div></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#hasOutputSubstance" href="prop-brickhasoutputsubstance.html">brick:hasOutputSubstance</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The subject produces or exports the given substance from its internal process</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Substance" href="class-bricksubstance.html" class="rdfclass">brick:Substance</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#hasPart" href="prop-brickhaspart.html">brick:hasPart</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The subject is composed in part of the entity given by the object<div><small><b>sh:message</b> A piece of Equipment&#39;s parts should be always other Equipment.</small></div></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Equipment" href="class-brickequipment.html" class="rdfclass">brick:Equipment</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#hasPoint" href="prop-brickhaspoint.html">brick:hasPoint</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The subject has a source of telemetry identified by the object. In some systems the source of telemetry may be represented as a digital/analog input/output point<div><small><b>sh:message</b> A piece of Equipment can have Points.</small></div></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Point" href="class-brickpoint.html" class="rdfclass">brick:Point</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#isMeteredBy" href="prop-brickismeteredby.html">brick:isMeteredBy</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Indicates the meter measuring the consumption/production of some substance by the subject entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Meter" href="class-brickmeter.html" class="rdfclass">brick:Meter</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#isPartOf" href="prop-brickispartof.html">brick:isPartOf</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><div><small><b>sh:message</b> Equipment can be part of a Collection, System or other Equipment.</small></div></td>
+          <td>0</td>
+          <td>*</td>
+          <td></td>
+          <td>
+    <div class="shacl-constraint"><small><b>sh:or</b></small>
+    ( <code>brick:System</code> | <code>brick:Equipment</code> | <code>brick:Collection</code> )
+    </div></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#measuredPowerInput" href="prop-brickmeasuredpowerinput.html">brick:measuredPowerInput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The nominal measured power input of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#PowerQuantityShape" href="class-bshpowerquantityshape.html" class="rdfclass">bsh:PowerQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#measuredPowerOutput" href="prop-brickmeasuredpoweroutput.html">brick:measuredPowerOutput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The nominal measured power output of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#PowerQuantityShape" href="class-bshpowerquantityshape.html" class="rdfclass">bsh:PowerQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#operationalStage" href="prop-brickoperationalstage.html">brick:operationalStage</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The associated operational stage</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#StageShape" href="class-bshstageshape.html" class="rdfclass">bsh:StageShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#operationalStageCount" href="prop-brickoperationalstagecount.html">brick:operationalStageCount</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The number of operational stages supported by this equipment</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#StageShape" href="class-bshstageshape.html" class="rdfclass">bsh:StageShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#panelArea" href="prop-brickpanelarea.html">brick:panelArea</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Surface area of a panel, such as a PV panel</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#AreaShape" href="class-bshareashape.html" class="rdfclass">bsh:AreaShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedCurrentInput" href="prop-brickratedcurrentinput.html">brick:ratedCurrentInput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The nominal rated current input of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#Electric_CurrentQuantityShape" href="class-bshelectric_currentquantityshape.html" class="rdfclass">bsh:Electric_CurrentQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedCurrentOutput" href="prop-brickratedcurrentoutput.html">brick:ratedCurrentOutput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The nominal rated current output of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#Electric_CurrentQuantityShape" href="class-bshelectric_currentquantityshape.html" class="rdfclass">bsh:Electric_CurrentQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedMaximumCurrentInput" href="prop-brickratedmaximumcurrentinput.html">brick:ratedMaximumCurrentInput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The maximum current that can be input to the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#Electric_CurrentQuantityShape" href="class-bshelectric_currentquantityshape.html" class="rdfclass">bsh:Electric_CurrentQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedMaximumCurrentOutput" href="prop-brickratedmaximumcurrentoutput.html">brick:ratedMaximumCurrentOutput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The maximum current that can be output by the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#Electric_CurrentQuantityShape" href="class-bshelectric_currentquantityshape.html" class="rdfclass">bsh:Electric_CurrentQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedMaximumVoltageInput" href="prop-brickratedmaximumvoltageinput.html">brick:ratedMaximumVoltageInput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The maximum voltage that can be input to the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#VoltageQuantityShape" href="class-bshvoltagequantityshape.html" class="rdfclass">bsh:VoltageQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedMaximumVoltageOutput" href="prop-brickratedmaximumvoltageoutput.html">brick:ratedMaximumVoltageOutput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The maximum voltage that can be output by the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#VoltageQuantityShape" href="class-bshvoltagequantityshape.html" class="rdfclass">bsh:VoltageQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedMinimumCurrentInput" href="prop-brickratedminimumcurrentinput.html">brick:ratedMinimumCurrentInput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The minimum current that can be input to the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#Electric_CurrentQuantityShape" href="class-bshelectric_currentquantityshape.html" class="rdfclass">bsh:Electric_CurrentQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedMinimumCurrentOutput" href="prop-brickratedminimumcurrentoutput.html">brick:ratedMinimumCurrentOutput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The minimum current that can be output by the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#Electric_CurrentQuantityShape" href="class-bshelectric_currentquantityshape.html" class="rdfclass">bsh:Electric_CurrentQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedMinimumVoltageInput" href="prop-brickratedminimumvoltageinput.html">brick:ratedMinimumVoltageInput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The minimum voltage that can be input to the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#VoltageQuantityShape" href="class-bshvoltagequantityshape.html" class="rdfclass">bsh:VoltageQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedMinimumVoltageOutput" href="prop-brickratedminimumvoltageoutput.html">brick:ratedMinimumVoltageOutput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The minimum voltage that can be output by the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#VoltageQuantityShape" href="class-bshvoltagequantityshape.html" class="rdfclass">bsh:VoltageQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedPowerInput" href="prop-brickratedpowerinput.html">brick:ratedPowerInput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The nominal rated power input of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#PowerQuantityShape" href="class-bshpowerquantityshape.html" class="rdfclass">bsh:PowerQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedPowerOutput" href="prop-brickratedpoweroutput.html">brick:ratedPowerOutput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The nominal rated power output of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#PowerQuantityShape" href="class-bshpowerquantityshape.html" class="rdfclass">bsh:PowerQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedVoltageInput" href="prop-brickratedvoltageinput.html">brick:ratedVoltageInput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The nominal rated voltage input of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#VoltageQuantityShape" href="class-bshvoltagequantityshape.html" class="rdfclass">bsh:VoltageQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#ratedVoltageOutput" href="prop-brickratedvoltageoutput.html">brick:ratedVoltageOutput</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The nominal rated voltage output of the entity</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#VoltageQuantityShape" href="class-bshvoltagequantityshape.html" class="rdfclass">bsh:VoltageQuantityShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#temperatureCoefficientofPmax" href="prop-bricktemperaturecoefficientofpmax.html">brick:temperatureCoefficientofPmax</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The % change in power output for every degree celsius that the entity is hotter than 25 degrees celsius</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#TemperatureCoefficientPerDegreeCelsiusShape" href="class-bshtemperaturecoefficientperdegreecelsiusshape.html" class="rdfclass">bsh:TemperatureCoefficientPerDegreeCelsiusShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#tilt" href="prop-bricktilt.html">brick:tilt</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>The direction an entity is facing in degrees above the horizon</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#TiltShape" href="class-bshtiltshape.html" class="rdfclass">bsh:TiltShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#volume" href="prop-brickvolume.html">brick:volume</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Entity has 3-dimensional volume</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#VolumeShape" href="class-bshvolumeshape.html" class="rdfclass">bsh:VolumeShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><code title="https://w3id.org/rec#feeds">rec:feeds</code></td>
+          
+            <td>--</td>
+          
+          <td><b>feeds</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#isFedBy" href="prop-recisfedby.html">rec:isFedBy</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>is fed by</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td colspan="8">
+            <small class="label label-info label-xs">brick:Entity</small>
+          </td>
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#aliasOf" href="prop-brickaliasof.html">brick:aliasOf</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Entity" href="class-brickentity.html" class="rdfclass">brick:Entity</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#deprecation" href="prop-brickdeprecation.html">brick:deprecation</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Marks a concept as deprecated</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/BrickShape#DeprecationShape" href="class-bshdeprecationshape.html" class="rdfclass">bsh:DeprecationShape</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#hasLocation" href="prop-brickhaslocation.html">brick:hasLocation</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td>Subject is physically located in the location given by the object</td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass">brick:Location</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#isReplacedBy" href="prop-brickisreplacedby.html">brick:isReplacedBy</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Entity" href="class-brickentity.html" class="rdfclass">brick:Entity</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#latitude" href="prop-bricklatitude.html">brick:latitude</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td></td>
+          <td>0</td>
+          <td>*</td>
+          <td></td>
+          <td>
+    <div class="shacl-constraint"><small><b>sh:or</b></small>
+    ( <code>xsd:float</code> | <code>xsd:decimal</code> | <code>xsd:integer</code> | <code>xsd:double</code> )
+    </div></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#longitude" href="prop-bricklongitude.html">brick:longitude</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td></td>
+          <td>0</td>
+          <td>*</td>
+          <td></td>
+          <td>
+    <div class="shacl-constraint"><small><b>sh:or</b></small>
+    ( <code>xsd:float</code> | <code>xsd:decimal</code> | <code>xsd:integer</code> | <code>xsd:double</code> )
+    </div></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://brickschema.org/schema/Brick#timestamp" href="prop-bricktimestamp.html">brick:timestamp</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#dateTime">xsd:dateTime</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td colspan="8">
+            <small class="label label-info label-xs">rec:Asset</small>
+          </td>
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#IPAddress" href="prop-recipaddress.html">rec:IPAddress</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>IP address</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#string">xsd:string</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#MACAddress" href="prop-recmacaddress.html">rec:MACAddress</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>MAC address</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#string">xsd:string</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#assetTag" href="prop-recassettag.html">rec:assetTag</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>asset tag</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#string">xsd:string</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#commissionedBy" href="prop-reccommissionedby.html">rec:commissionedBy</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>commissioned by</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://w3id.org/rec#Agent" href="class-recagent.html" class="rdfclass">rec:Agent</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#commissioningDate" href="prop-reccommissioningdate.html">rec:commissioningDate</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>commissioning date</b><br></td>
+          <td>0</td>
+          <td>1</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#date">xsd:date</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#documentation" href="prop-recdocumentation.html">rec:documentation</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>documentation</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://w3id.org/rec#Document" href="class-recdocument.html" class="rdfclass">rec:Document</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><code title="https://w3id.org/rec#geometry">rec:geometry</code></td>
+          
+            <td>--</td>
+          
+          <td><b>geometry</b><br>A GeoJSON Geometry representing the position or extent of the asset.</td>
+          <td>0</td>
+          <td>1</td>
+          <td><a title="https://w3id.org/rec#Geometry" href="class-recgeometry.html" class="rdfclass">rec:Geometry</a></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#hasPart" href="prop-rechaspart.html">rec:hasPart</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>has part</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://w3id.org/rec#Asset" href="class-recasset.html" class="rdfclass">rec:Asset</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#hasPoint" href="prop-rechaspoint.html">rec:hasPoint</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>has point</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://brickschema.org/schema/Brick#Point" href="class-brickpoint.html" class="rdfclass">brick:Point</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#initialCost" href="prop-recinitialcost.html">rec:initialCost</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>initial cost</b><br></td>
+          <td>0</td>
+          <td>1</td>
+          <td><i title="http://www.w3.org/ns/shacl#Literal">sh:Literal</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#installationDate" href="prop-recinstallationdate.html">rec:installationDate</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>installation date</b><br></td>
+          <td>0</td>
+          <td>1</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#date">xsd:date</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#installedBy" href="prop-recinstalledby.html">rec:installedBy</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>installed by</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://w3id.org/rec#Agent" href="class-recagent.html" class="rdfclass">rec:Agent</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#isPartOf" href="prop-recispartof.html">rec:isPartOf</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>is part of</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://w3id.org/rec#Asset" href="class-recasset.html" class="rdfclass">rec:Asset</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#locatedIn" href="prop-reclocatedin.html">rec:locatedIn</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>located in</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://w3id.org/rec#Space" href="class-recspace.html" class="rdfclass">rec:Space</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#maintenanceInterval" href="prop-recmaintenanceinterval.html">rec:maintenanceInterval</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>maintenance interval</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#duration">xsd:duration</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#manufacturedBy" href="prop-recmanufacturedby.html">rec:manufacturedBy</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>manufactured by</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://w3id.org/rec#Agent" href="class-recagent.html" class="rdfclass">rec:Agent</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#modelNumber" href="prop-recmodelnumber.html">rec:modelNumber</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>model number</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#string">xsd:string</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#mountedOn" href="prop-recmountedon.html">rec:mountedOn</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>mounted on</b><br>An asset may be mounted on some part of the building construction (e.g., a blind on a facade, a camera on a wall, etc).</td>
+          <td>0</td>
+          <td>1</td>
+          <td><a title="https://w3id.org/rec#BuildingElement" href="class-recbuildingelement.html" class="rdfclass">rec:BuildingElement</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#serialNumber" href="prop-recserialnumber.html">rec:serialNumber</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>serial number</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#string">xsd:string</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#servicedBy" href="prop-recservicedby.html">rec:servicedBy</a></td>
+          
+            <td>owl:ObjectProperty</td>
+          
+          <td><b>serviced by</b><br></td>
+          <td>0</td>
+          <td>*</td>
+          <td><a title="https://w3id.org/rec#Agent" href="class-recagent.html" class="rdfclass">rec:Agent</a><br><i title="http://www.w3.org/ns/shacl#IRI">sh:IRI</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#turnoverDate" href="prop-recturnoverdate.html">rec:turnoverDate</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>turnover date</b><br></td>
+          <td>0</td>
+          <td>1</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#date">xsd:date</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+      <tr>
+        
+          <td><a class="propcolor" title="https://w3id.org/rec#weight" href="prop-recweight.html">rec:weight</a></td>
+          
+            <td>owl:DatatypeProperty</td>
+          
+          <td><b>weight</b><br></td>
+          <td>0</td>
+          <td>1</td>
+          <td><i title="http://www.w3.org/2001/XMLSchema#decimal">xsd:decimal</i></td>
+          <td></td>
+          
+            <td><i>--</i></td>
+          
+        
+      </tr>
+    
+  </table>
+  </div>
+          </div>
+        </div>
+      </div>
+    
+
+
+    
+    <div class="row">
+      <div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Implementation</h3>
+          </div>
+          <div class="panel-body implementation-panel">
+            
+              <div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">brick:</span><span class="w"> </span><span class="nv">&lt;https://brickschema.org/schema/Brick#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">sh:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/ns/shacl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">tag:</span><span class="w"> </span><span class="nv">&lt;https://brickschema.org/schema/BrickTag#&gt;</span><span class="w"> </span><span class="p">.</span>
+
+<span class="nn">brick</span><span class="p">:</span><span class="nt">Final_Filter</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Class</span><span class="p">,</span>
+        <span class="nn">sh</span><span class="p">:</span><span class="nt">NodeShape</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Final Filter"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="nn">brick</span><span class="p">:</span><span class="nt">Filter</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"The last, high-efficiency filter installed in a sequence to remove the finest particulates from the substance being filtered"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">sh</span><span class="p">:</span><span class="nt">rule</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">TripleRule</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">object</span> <span class="nn">tag</span><span class="p">:</span><span class="nt">Equipment</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">predicate</span> <span class="nn">brick</span><span class="p">:</span><span class="nt">hasTag</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">subject</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">this</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">TripleRule</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">object</span> <span class="nn">tag</span><span class="p">:</span><span class="nt">Filter</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">predicate</span> <span class="nn">brick</span><span class="p">:</span><span class="nt">hasTag</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">subject</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">this</span> <span class="p">],</span>
+        <span class="p">[</span> <span class="kt">a</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">TripleRule</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">object</span> <span class="nn">tag</span><span class="p">:</span><span class="nt">Final</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">predicate</span> <span class="nn">brick</span><span class="p">:</span><span class="nt">hasTag</span> <span class="p">;</span>
+            <span class="nn">sh</span><span class="p">:</span><span class="nt">subject</span> <span class="nn">sh</span><span class="p">:</span><span class="nt">this</span> <span class="p">]</span> <span class="p">;</span>
+    <span class="nn">brick</span><span class="p">:</span><span class="nt">hasAssociatedTag</span> <span class="nn">tag</span><span class="p">:</span><span class="nt">Equipment</span><span class="p">,</span>
+        <span class="nn">tag</span><span class="p">:</span><span class="nt">Filter</span><span class="p">,</span>
+        <span class="nn">tag</span><span class="p">:</span><span class="nt">Final</span> <span class="p">.</span>
+</pre></div>
+
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+        
+
+
+
+
+	</div><!-- /#page-content-wrapper -->
+
+
+  
+
+
+
+  
+
+
+
+
+  <footer class="footer">
+    <div class="container">
+    
+      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 10:46:19 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+
+    
+    </div>
+  </footer>
+
+
+</div><!-- /#wrapper -->
+
+
+<!-- Bootstrap core JavaScript
+================================================== -->
+<!-- Placed at the end of the document so the pages load faster -->
+<script src="../static/libs/jquery/1_12_4/jquery.min.js"></script>
+<script src="../static/libs/bootstrap-3_3_7-dist/js/bootstrap.min.js"></script>
+
+<!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+<script src="../static/libs/bootstrap-3_3_7-dist/js/ie10-viewport-bug-workaround.js"></script>
+
+<script src="../static/libs/chartjs-2_4_0/chart.bundle.js"></script>
+
+
+<!-- Menu Toggle Script -->
+<script>
+$("#menu-toggle").click(function(e) {
+    e.preventDefault();
+    $("#wrapper").toggleClass("toggled");
+});
+</script>
+
+
+
+
+<script type="text/javascript">
+
+$('#search-input-sidebar').keyup(function() {
+
+  var val = $.trim($(this).val()).replace(/ +/g, ' ').toLowerCase();
+  // var $rows = $(this).next(".entities-list").find("div");
+  var $rows = $(this).parent().parent().find("li.second-level");
+
+  $rows.show().filter(function() {
+      var text = $(this).text().replace(/\s+/g, ' ').toLowerCase();
+      return !~text.indexOf(val);
+  }).hide();
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  </body>
+</html>
