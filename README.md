@@ -42,6 +42,9 @@ The files added or updated in October 2026, and where they come from (all publis
 
 ## Changelog
 
+- **2026-12-15**: regenerated with Ontospy 2.8, still 35 ontologies (328 MB).
+    - A class with no triples of its own (one only referred to, eg a superclass defined in another ontology) no longer shows another entity's Turtle in its Implementation panel: its page says it's defined elsewhere. In FIBO BE, 53 class pages had the wrong code.
+    - Labels in several languages are chosen in a fixed order, so titles no longer change between builds.
 - **2026-10-20**: regenerated with Ontospy 2.7, now 35 ontologies (331 MB).
     - Added schema.org 30.1 and Brick 1.4.4, see Sources above. They were too large before: each page repeated the sidebar's list of every entity, and each class page the properties of all its superclasses, which Ontospy 2.7 writes once instead (`sidebar.js`, `usage.js`). With 2.6, Brick alone came to 1.6 GB, over GitHub Pages' 1 GB limit; now 141 MB, and schema.org 64 MB.
     - The statistics pages show the hierarchy and the density of the classes, properties and concepts, with a drawer for each entity's details.

@@ -656,15 +656,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="s">    """ ;</span>
 <span class="s">    rdfs:comment "A subclass of FRBR Item, restricted to exemplars of `fabio:Manifestation`."@en ;</span>
 <span class="s">    rdfs:isDefinedBy &lt;http://purl.org/spar/fabio/&gt; ;</span>
-<span class="s">    rdfs:subClassOf [ a owl:Class ;</span>
+<span class="s">    rdfs:subClassOf [ a owl:Restriction ;</span>
+<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Manifestation&gt; ;</span>
+<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#exemplarOf&gt; ],</span>
+<span class="s">        [ a owl:Class ;</span>
 <span class="s">            owl:intersectionOf ( [ a owl:Restriction ;</span>
 <span class="s">                        owl:allValuesFrom &lt;http://purl.org/vocab/frbr/core#Item&gt; ;</span>
 <span class="s">                        owl:onProperty &lt;http://purl.org/vocab/frbr/core#part&gt; ] [ a owl:Restriction ;</span>
 <span class="s">                        owl:allValuesFrom &lt;http://purl.org/vocab/frbr/core#Item&gt; ;</span>
 <span class="s">                        owl:onProperty &lt;http://purl.org/vocab/frbr/core#partOf&gt; ] ) ],</span>
-<span class="s">        [ a owl:Restriction ;</span>
-<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Manifestation&gt; ;</span>
-<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#exemplarOf&gt; ],</span>
 <span class="s">        &lt;http://purl.org/vocab/frbr/core#Item&gt; ;</span>
 <span class="s">    vs:term_status &lt;http://purl.org/linked-data/registry#statusStable&gt; ;</span>
 <span class="s">    skos:note """</span>
@@ -701,7 +701,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:04:59 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
 
     
     </div>

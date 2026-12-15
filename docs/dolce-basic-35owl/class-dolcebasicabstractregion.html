@@ -642,13 +642,13 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">comment</span> <span class="s">"An Abstract Region is a region in the abstract quality space for abstract qualities (example: the conventional value of 1 Euro)."</span> <span class="p">;</span>
     <span class="nn">rdfs</span><span class="p">:</span><span class="nt">subClassOf</span> <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">allValuesFrom</span> <span class="p">:</span><span class="nt">AbstractRegion</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">partOf</span> <span class="p">],</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">[</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">inverseOf</span> <span class="p">:</span><span class="nt">partOf</span> <span class="p">]</span> <span class="p">],</span>
         <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">allValuesFrom</span> <span class="p">:</span><span class="nt">AbstractQuality</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">constantQualeOf</span> <span class="p">],</span>
         <span class="p">[</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Restriction</span> <span class="p">;</span>
             <span class="nn">owl</span><span class="p">:</span><span class="nt">allValuesFrom</span> <span class="p">:</span><span class="nt">AbstractRegion</span> <span class="p">;</span>
-            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">[</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">inverseOf</span> <span class="p">:</span><span class="nt">partOf</span> <span class="p">]</span> <span class="p">],</span>
+            <span class="nn">owl</span><span class="p">:</span><span class="nt">onProperty</span> <span class="p">:</span><span class="nt">partOf</span> <span class="p">],</span>
         <span class="p">:</span><span class="nt">Region</span> <span class="p">;</span>
     <span class="nn">owl</span><span class="p">:</span><span class="nt">disjointWith</span> <span class="p">:</span><span class="nt">PhysicalRegion</span><span class="p">,</span>
         <span class="p">:</span><span class="nt">TemporalRegion</span> <span class="p">.</span>
@@ -681,7 +681,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 20 Oct 2026 11:04:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.7)</p>
+      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:47 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
 
     
     </div>
