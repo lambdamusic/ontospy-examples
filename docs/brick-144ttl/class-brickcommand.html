@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -479,99 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       brick:Command
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-brickpoint.html" title="'Point'">brick:Point</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Command' - A Command is an output point that directly determines the behavior of equipment and/or affects relevant operational points.">brick:Command</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-brickboiler_command.html" title="'Boiler Command' - A command to control a boiler">brick:Boiler_Command</a></li>
-                      
-                        <li><a href="class-brickbypass_command.html" title="'Bypass Command'">brick:Bypass_Command</a></li>
-                      
-                        <li><a href="class-brickcooling_command.html" title="'Cooling Command' - Controls the amount of cooling to be delivered (typically as a proportion of total cooling output)">brick:Cooling_Command</a></li>
-                      
-                        <li><a href="class-brickdamper_command.html" title="'Damper Command' - Controls properties of dampers">brick:Damper_Command</a></li>
-                      
-                        <li><a href="class-brickdehumidify_command.html" title="'Dehumidify Command' - Triggers the dehumidification process, actively removing moisture from the air to achieve desired humidity levels">brick:Dehumidify_Command</a></li>
-                      
-                        <li><a href="class-brickdirection_command.html" title="'Direction Command' - Commands that affect the direction of some phenomenon">brick:Direction_Command</a></li>
-                      
-                        <li><a href="class-brickdisable_command.html" title="'Disable Command' - Commands that disable functionality">brick:Disable_Command</a></li>
-                      
-                        <li><a href="class-brickenable_command.html" title="'Enable Command' - Commands that enable functionality">brick:Enable_Command</a></li>
-                      
-                        <li><a href="class-brickexhaust_fan_disable_command.html" title="'Exhaust Fan Disable Command'">brick:Exhaust_Fan_Disable_Command</a></li>
-                      
-                        <li><a href="class-brickfan_command.html" title="'Fan Command' - Controls properties of fans">brick:Fan_Command</a></li>
-                      
-                        <li><a href="class-brickfrequency_command.html" title="'Frequency Command' - Controls the frequency of a device&#39;s operation (e.g. rotational frequency)">brick:Frequency_Command</a></li>
-                      
-                        <li><a href="class-brickheating_command.html" title="'Heating Command' - Controls the amount of heating to be delivered (typically as a proportion of total heating output)">brick:Heating_Command</a></li>
-                      
-                        <li><a href="class-brickhumidify_command.html" title="'Humidify Command'">brick:Humidify_Command</a></li>
-                      
-                        <li><a href="class-bricklead_lag_command.html" title="'Lead Lag Command' - Enables lead/lag operation">brick:Lead_Lag_Command</a></li>
-                      
-                        <li><a href="class-bricklevel_command.html" title="'Level Command' - Adjusts the operational state to a specific level within a predefined range.">brick:Level_Command</a></li>
-                      
-                        <li><a href="class-bricklight_command.html" title="'Light Command'">brick:Light_Command</a></li>
-                      
-                        <li><a href="class-bricklighting_correlated_color_temperature_command.html" title="'Lighting Correlated Color Temperature Command' - A command to set correlated color temperature (CCT) which is the temperature of the Planckian radiator whose perceived color most..">brick:Lighting_Correlated_Color_Temperature_Command</a></li>
-                      
-                        <li><a href="class-bricklighting_level_command.html" title="'Lighting Level Command' - Controls the amount of the light provided by the device typically in percentages.">brick:Lighting_Level_Command</a></li>
-                      
-                        <li><a href="class-brickload_shed_command.html" title="'Load Shed Command' - Controls load shedding behavior provided by a control system">brick:Load_Shed_Command</a></li>
-                      
-                        <li><a href="class-brickluminance_command.html" title="'Luminance Command' - Controls the amount of luminance delivered by a lighting system">brick:Luminance_Command</a></li>
-                      
-                        <li><a href="class-brickmode_command.html" title="'Mode Command' - Controls the operating mode of a device or controller">brick:Mode_Command</a></li>
-                      
-                        <li><a href="class-brickoccupancy_command.html" title="'Occupancy Command' - Controls whether or not a device or controller is operating in &#34;Occupied&#34; mode">brick:Occupancy_Command</a></li>
-                      
-                        <li><a href="class-brickon_off_command.html" title="'On Off Command' - An On/Off Command controls or reports the binary status of a control loop, relay or equipment activity">brick:On_Off_Command</a></li>
-                      
-                        <li><a href="class-brickoverride_command.html" title="'Override Command' - Controls or reports whether or not a device or control loop is in &#39;override&#39;">brick:Override_Command</a></li>
-                      
-                        <li><a href="class-brickposition_command.html" title="'Position Command' - Controls or reports the position of some object">brick:Position_Command</a></li>
-                      
-                        <li><a href="class-brickpreheat_command.html" title="'Preheat Command' - A command to activate preheating. Typically used to preheat cool air coming from a mixing box or economizer">brick:Preheat_Command</a></li>
-                      
-                        <li><a href="class-brickpump_command.html" title="'Pump Command' - Controls or reports the speed of a pump (typically as a proportion of its full pumping capacity)">brick:Pump_Command</a></li>
-                      
-                        <li><a href="class-brickreheat_command.html" title="'Reheat Command' - A command to activate reheating, which is used for either heating or for dehumidification purposes">brick:Reheat_Command</a></li>
-                      
-                        <li><a href="class-brickrelay_command.html" title="'Relay Command' - Commands to switch the relay">brick:Relay_Command</a></li>
-                      
-                        <li><a href="class-brickreset_command.html" title="'Reset Command' - Commands that reset a flag, property or value to its default">brick:Reset_Command</a></li>
-                      
-                        <li><a href="class-brickspeed_command.html" title="'Speed Command' - A command to set speed to a certain degree.">brick:Speed_Command</a></li>
-                      
-                        <li><a href="class-bricktint_command.html" title="'Tint Command' - The target level of window tint.">brick:Tint_Command</a></li>
-                      
-                        <li><a href="class-brickvalve_command.html" title="'Valve Command' - Controls or reports the openness of a valve (typically as a proportion of its full range of motion)">brick:Valve_Command</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-brickpoint.html" title="brick:Point: 'Point'">brick:Point</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:Command: 'Command' - A Command is an output point that directly determines the behavior of equipment and/or affects relevant operational points.">brick:Command</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickboiler_command.html" title="brick:Boiler_Command: 'Boiler Command' - A command to control a boiler">brick:Boiler_Command</a></li><li><a href="class-brickbypass_command.html" title="brick:Bypass_Command: 'Bypass Command'">brick:Bypass_Command</a></li><li><a href="class-brickcooling_command.html" title="brick:Cooling_Command: 'Cooling Command' - Controls the amount of cooling to be delivered (typically as a proportion of total cooling output)">brick:Cooling_Command</a></li><li><a href="class-brickdamper_command.html" title="brick:Damper_Command: 'Damper Command' - Controls properties of dampers">brick:Damper_Command</a></li><li><a href="class-brickdehumidify_command.html" title="brick:Dehumidify_Command: 'Dehumidify Command' - Triggers the dehumidification process, actively removing moisture from the air to achieve desired humidity levels">brick:Dehumidify_Command</a></li><li><a href="class-brickdirection_command.html" title="brick:Direction_Command: 'Direction Command' - Commands that affect the direction of some phenomenon">brick:Direction_Command</a></li><li><a href="class-brickdisable_command.html" title="brick:Disable_Command: 'Disable Command' - Commands that disable functionality">brick:Disable_Command</a></li><li><a href="class-brickenable_command.html" title="brick:Enable_Command: 'Enable Command' - Commands that enable functionality">brick:Enable_Command</a></li><li><a href="class-brickexhaust_fan_disable_command.html" class="deprecated" title="brick:Exhaust_Fan_Disable_Command: 'Exhaust Fan Disable Command'">brick:Exhaust_Fan_Disable_Command</a></li><li><a href="class-brickfan_command.html" title="brick:Fan_Command: 'Fan Command' - Controls properties of fans">brick:Fan_Command</a></li><li><a href="class-brickfrequency_command.html" title="brick:Frequency_Command: 'Frequency Command' - Controls the frequency of a device&#39;s operation (e.g. rotational frequency)">brick:Frequency_Command</a></li><li><a href="class-brickheating_command.html" title="brick:Heating_Command: 'Heating Command' - Controls the amount of heating to be delivered (typically as a proportion of total heating output)">brick:Heating_Command</a></li><li><a href="class-brickhumidify_command.html" title="brick:Humidify_Command: 'Humidify Command'">brick:Humidify_Command</a></li><li><a href="class-bricklead_lag_command.html" title="brick:Lead_Lag_Command: 'Lead Lag Command' - Enables lead/lag operation">brick:Lead_Lag_Command</a></li><li><a href="class-bricklevel_command.html" title="brick:Level_Command: 'Level Command' - Adjusts the operational state to a specific level within a predefined range.">brick:Level_Command</a></li><li><a href="class-bricklight_command.html" class="deprecated" title="brick:Light_Command: 'Light Command'">brick:Light_Command</a></li><li><a href="class-bricklighting_correlated_color_temperature_command.html" title="brick:Lighting_Correlated_Color_Temperature_Command: 'Lighting Correlated Color Temperature Command' - A command to set correlated color temperature (CCT) which is the temperature of the Planckian radiator whose perceived color most..">brick:Lighting_Correlated_Color_Temperature_Command</a></li><li><a href="class-bricklighting_level_command.html" title="brick:Lighting_Level_Command: 'Lighting Level Command' - Controls the amount of the light provided by the device typically in percentages.">brick:Lighting_Level_Command</a></li><li><a href="class-brickload_shed_command.html" title="brick:Load_Shed_Command: 'Load Shed Command' - Controls load shedding behavior provided by a control system">brick:Load_Shed_Command</a></li><li><a href="class-brickluminance_command.html" title="brick:Luminance_Command: 'Luminance Command' - Controls the amount of luminance delivered by a lighting system">brick:Luminance_Command</a></li><li class="ft-extra"><a href="class-brickmode_command.html" title="brick:Mode_Command: 'Mode Command' - Controls the operating mode of a device or controller">brick:Mode_Command</a></li><li class="ft-extra"><a href="class-brickoccupancy_command.html" title="brick:Occupancy_Command: 'Occupancy Command' - Controls whether or not a device or controller is operating in &#34;Occupied&#34; mode">brick:Occupancy_Command</a></li><li class="ft-extra"><a href="class-brickon_off_command.html" title="brick:On_Off_Command: 'On Off Command' - An On/Off Command controls or reports the binary status of a control loop, relay or equipment activity">brick:On_Off_Command</a></li><li class="ft-extra"><a href="class-brickoverride_command.html" title="brick:Override_Command: 'Override Command' - Controls or reports whether or not a device or control loop is in &#39;override&#39;">brick:Override_Command</a></li><li class="ft-extra"><a href="class-brickposition_command.html" title="brick:Position_Command: 'Position Command' - Controls or reports the position of some object">brick:Position_Command</a></li><li class="ft-extra"><a href="class-brickpreheat_command.html" title="brick:Preheat_Command: 'Preheat Command' - A command to activate preheating. Typically used to preheat cool air coming from a mixing box or economizer">brick:Preheat_Command</a></li><li class="ft-extra"><a href="class-brickpump_command.html" title="brick:Pump_Command: 'Pump Command' - Controls or reports the speed of a pump (typically as a proportion of its full pumping capacity)">brick:Pump_Command</a></li><li class="ft-extra"><a href="class-brickreheat_command.html" title="brick:Reheat_Command: 'Reheat Command' - A command to activate reheating, which is used for either heating or for dehumidification purposes">brick:Reheat_Command</a></li><li class="ft-extra"><a href="class-brickrelay_command.html" title="brick:Relay_Command: 'Relay Command' - Commands to switch the relay">brick:Relay_Command</a></li><li class="ft-extra"><a href="class-brickreset_command.html" title="brick:Reset_Command: 'Reset Command' - Commands that reset a flag, property or value to its default">brick:Reset_Command</a></li><li class="ft-extra"><a href="class-brickspeed_command.html" title="brick:Speed_Command: 'Speed Command' - A command to set speed to a certain degree.">brick:Speed_Command</a></li><li class="ft-extra"><a href="class-bricktint_command.html" title="brick:Tint_Command: 'Tint Command' - The target level of window tint.">brick:Tint_Command</a></li><li class="ft-extra"><a href="class-brickvalve_command.html" title="brick:Valve_Command: 'Valve Command' - Controls or reports the openness of a valve (typically as a proportion of its full range of motion)">brick:Valve_Command</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 33</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -582,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Command</code>
+            <a href="https://brickschema.org/schema/Brick#Command" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Command</code></a>
           </div>
         </div>
       </div>
@@ -895,10 +845,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <td></td>
           <td>
     <div class="shacl-constraint"><small><b>sh:or</b></small>
-    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> )
     </div>
     <div class="shacl-constraint"><small><b>sh:or</b></small>
-    ( <code>brick:Equipment</code> | <code>brick:Location</code> )
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
     </div></td>
           
             <td><i>--</i></td>
@@ -1008,7 +958,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <td>Subject is physically located in the location given by the object</td>
           <td>0</td>
           <td>*</td>
-          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass">brick:Location</a></td>
+          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass deprecated">brick:Location</a></td>
           <td></td>
           
             <td><i>--</i></td>
@@ -1171,7 +1121,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:37 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:28 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

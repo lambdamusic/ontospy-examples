@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -154,7 +160,81 @@
 
 
 /*pygments css*/
-
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */
 
 /*overloading this class from pygments*/
 .highlight {
@@ -179,9 +259,7 @@
   <body>
 
 
-
     
-
     
 <!-- Fixed navbar -->
 <nav class="navbar navbar-default navbar-fixed-top">
@@ -202,30 +280,25 @@
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li class="active"><a href="index.html"><code style="font-size: 115%;">http://ns.nature.com/article-types/</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
         
         
-        <li ><a href="entities-tree-concepts.html">SKOS</a></li>
+        <li ><a href="entities-tree-concepts.html">Concepts</a></li>
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
 </nav>
-
-    
-
 
 
 
@@ -238,9 +311,8 @@
 
 
     
-
     
-        
+    
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
@@ -261,6 +333,8 @@
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -269,12 +343,15 @@
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -284,8 +361,9 @@
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -298,21 +376,17 @@
   })();
 </script>
 <!-- /#sidebar-wrapper -->
-    
-
 
 
 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
-
     
-        
+    
 
 
 <ol class="breadcrumb">
@@ -380,58 +454,163 @@
 
 
 
+
+
+
+
+
+    <div class="page-header">
+      <h3>Home</h3>
+    </div>
+
+    <style>
+      .ontology-panel details { margin-top: 8px; }
+      .ontology-panel .highlight pre { max-height: 500px; overflow: auto; margin-bottom: 15px; }
+      .ontology-panel .source-toggle { margin-top: -2px; }
+      /* the metadata as rows, label left and value right (not the nested lists, eg a
+         creator's details, which stay under their value) */
+      @media (min-width: 768px) {
+        .ontology-panel .panel-body > dl > dt { float: left; clear: left; width: 230px; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl > dd { margin-left: 245px; margin-bottom: 6px; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl::after { content: ""; display: table; clear: both; }
+        /* nested lists too, with a narrower label column */
+        .ontology-panel .panel-body > dl > dd dl > dt { float: left; clear: left; width: 140px; font-weight: normal; opacity: 0.75; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl > dd dl > dd { margin-left: 150px; overflow-wrap: anywhere; }
+        /* its own block context, so that its labels' clear doesn't clear the outer label */
+        .ontology-panel .panel-body > dl > dd dl { display: flow-root; }
+        /* label and value rows of the same height, so they stay level */
+        .ontology-panel .panel-body > dl > dd dl > dt,
+        .ontology-panel .panel-body > dl > dd dl > dd { line-height: 22px; margin-top: 0; margin-bottom: 4px; }
+        .ontology-panel .panel-body > dl > dd dl > dd p { margin: 0; }
+      }
+      .info-tip { cursor: help; }
+      .ontology-panel .meta-group { text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; opacity: 0.6;
+        margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(128, 128, 128, 0.25); }
+      /* display: list-item brings back the disclosure triangle, which Bootstrap 3 hides */
+      .ontology-panel summary, .ontologies-group > summary { display: list-item; cursor: pointer; }
+      .ontologies-group > summary { margin: 30px 0 15px; font-size: 18px; }
+      /* a long panel cut short, fading out, with a "Show all" link (cap_script) */
+      .capped > .panel-body { max-height: var(--cap, 420px); overflow: hidden; position: relative; }
+      .capped > .panel-body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px;
+        background: linear-gradient(to bottom, transparent, var(--panel-bg, #fff)); pointer-events: none; }
+      .cap-toggle { display: none; padding: 4px 15px 12px; }
+      .capped > .cap-toggle, .uncapped > .cap-toggle { display: block; }
+    </style>
+
+    
+    <style>
+      @media (min-width: 992px) {
+        .home-grid { display: flex; flex-wrap: wrap; }
+        .home-grid > [class*="col-"] { display: flex; flex-direction: column; }
+        .home-grid > [class*="col-"] > .panel { flex: 1 1 auto; }
+        .home-grid > [class*="col-"] > .panel + .panel { flex: 0 0 auto; }
+        /* a panel shown in full: the others in its row keep their own height */
+        .home-grid.uneven, .home-grid.measuring { align-items: flex-start; }
+        .home-grid.uneven > [class*="col-"] > .panel, .home-grid.measuring > [class*="col-"] > .panel { flex: 0 0 auto; }
+      }
+      /* the metadata rows in a narrower column */
+      @media (min-width: 768px) {
+        .home-grid .ontology-panel .panel-body > dl > dt { width: 150px; }
+        .home-grid .ontology-panel .panel-body > dl > dd { margin-left: 165px; }
+      }
+      /* the metrics: labels left aligned, like the other panels */
+      .metrics-panel .dl-horizontal dt { width: 200px; text-align: left; font-weight: normal; }
+      .metrics-panel .dl-horizontal dd { margin-left: 210px; }
+      .metrics-panel .dl-horizontal dt, .metrics-panel .dl-horizontal dd { line-height: 26px; margin-top: 0; margin-bottom: 0; }
+    </style>
+
+    
+    
+    
+    <div class="row home-grid">
+      <div class="col-md-7">
+      
+        
+    
     
 
+    
 
+    
+      <div class="panel panel-default ontology-panel" id="ontology-httpnsnaturecomarticle-types">
+  <div class="panel-heading">
+    <button type="button" class="btn btn-default btn-xs pull-right source-toggle" aria-expanded="false">Turtle source</button>
+    <h3 class="panel-title">Ontology Metadata</h3>
+  </div>
+  <div class="panel-body">
+    <div class="ontology-source" hidden><div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">article-types:</span><span class="w"> </span><span class="nv">&lt;http://ns.nature.com/article-types/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">dc:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/elements/1.1/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">dcterms:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/terms/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">npg:</span><span class="w"> </span><span class="nv">&lt;http://ns.nature.com/terms/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">skos:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2004/02/skos/core#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">vann:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/vocab/vann/&gt;</span><span class="w"> </span><span class="p">.</span>
 
-        <div class="page-header">
+<span class="nn">article-types</span><span class="p">:</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Ontology</span><span class="p">,</span>
+        <span class="nn">skos</span><span class="p">:</span><span class="nt">ConceptScheme</span> <span class="p">;</span>
+    <span class="nn">npg</span><span class="p">:</span><span class="nt">webpage</span> <span class="nv">&lt;http://www.nature.com/ontologies/models/article-types/&gt;</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">date</span> <span class="s">"2015-08-17T06:12:02.390-04:00"</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">publisher</span> <span class="s">"Macmillan Publishers Limited"</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">rights</span> <span class="s">"This work is distributed under a Creative Commons Zero 1.0 (CC0 1.0) Public Domain Dedication &lt;http://creativecommons.org/publicdomain/zero/1.0/&gt;."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">license</span> <span class="nv">&lt;http://creativecommons.org/publicdomain/zero/1.0/&gt;</span> <span class="p">;</span>
+    <span class="nn">vann</span><span class="p">:</span><span class="nt">preferredNamespacePrefix</span> <span class="s">"article-types"</span> <span class="p">;</span>
+    <span class="nn">vann</span><span class="p">:</span><span class="nt">preferredNamespaceUri</span> <span class="s">"http://ns.nature.com/article-types/"</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">imports</span> <span class="nn">npg</span><span class="p">:</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">versionInfo</span> <span class="s">"1.9.45"</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">definition</span> <span class="s">"The ArticleTypes Ontology is a categorization of kinds of publication which are used to index and group content published by Macmillan Science and Education."</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">skos</span><span class="p">:</span><span class="nt">prefLabel</span> <span class="s">"ArticleTypes Ontology"</span><span class="o">@</span><span class="ge">en</span> <span class="p">.</span>
+</pre></div>
+</div>
+    <dl>
+      <dt>URI</dt>
+      <dd><a href="http://ns.nature.com/article-types/" class="code-link" target="_blank" rel="noopener"><code>http://ns.nature.com/article-types/</code></a></dd>
+    </dl>
 
-            <h3>Home
+    
+    <h5 class="meta-group">Versions</h5>
+    <dl>
+    
+      <dt>owl:versionInfo</dt>
+      <dd>1.9.45</dd>
+    
+    </dl>
+    
 
-            </h3>
-
-        </div>
-
-
-
-
-      <div class="row">
-
-        
-        <div class="col-md-6">
-
-           
-
-           
-
-           <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title">Ontology Metadata</h3>
-            </div>
-            <div class="panel-body">
-              
-              <dl>
-                <dt>URI</dt>
-                <dd><code>http://ns.nature.com/article-types/</code></dd>
-              </dl>
-                
-                    
-                    <dl>
-  <dt>dc:date</dt>
-  <dd><p>2015-08-17T06:12:02.390-04:00</p></dd>
+    
+    
+    <h5 class="meta-group">Credits</h5>
+    <dl>
   <dt>dc:publisher</dt>
   <dd><p>Macmillan Publishers Limited</p></dd>
+</dl>
+    
+
+    
+    <h5 class="meta-group">Imports</h5>
+    
+    <dl>
+      <dt>owl:imports</dt>
+      <dd>
+        <ul class="list-unstyled" style="margin-bottom: 0;">
+          <li><a href="http://ns.nature.com/terms/" target="_blank">http://ns.nature.com/terms/</a></li>
+        </ul>
+        
+      </dd>
+    </dl>
+    
+
+    
+    <h5 class="meta-group">Other</h5>
+    
+      <dl>
+  <dt>dc:date</dt>
+  <dd><p>2015-08-17T06:12:02.390-04:00</p></dd>
   <dt>dc:rights</dt>
   <dd><p>This work is distributed under a Creative Commons Zero 1.0 (CC0 1.0) Public Domain Dedication &lt;http://creativecommons.org/publicdomain/zero/1.0/&gt;.</p></dd>
   <dt>dcterms:license</dt>
   <dd><a href="http://creativecommons.org/publicdomain/zero/1.0/" target="_blank">http://creativecommons.org/publicdomain/zero/1.0/</a></dd>
   <dt>npg:webpage</dt>
   <dd><a href="http://www.nature.com/ontologies/models/article-types/" target="_blank">http://www.nature.com/ontologies/models/article-types/</a></dd>
-  <dt>owl:imports</dt>
-  <dd><a href="http://ns.nature.com/terms/" target="_blank">http://ns.nature.com/terms/</a></dd>
-  <dt>owl:versionInfo</dt>
-  <dd><p>1.9.45</p></dd>
   <dt>rdf:type</dt>
   <dd><a href="http://www.w3.org/2002/07/owl#Ontology" target="_blank">http://www.w3.org/2002/07/owl#Ontology</a></dd>
   <dd><a href="http://www.w3.org/2004/02/skos/core#ConceptScheme" target="_blank">http://www.w3.org/2004/02/skos/core#ConceptScheme</a></dd>
@@ -444,220 +623,155 @@
   <dt>vann:preferredNamespaceUri</dt>
   <dd><a href="http://ns.nature.com/article-types/" target="_blank">http://ns.nature.com/article-types/</a></dd>
 </dl>
-                
+    
 
+    <h5 class="meta-group">Defines</h5>
+    <p>67 concepts</p>
+    <details><summary>The entities</summary><dl>
+  <dt>Concepts (67)</dt>
+  <dd><a href="concept-article-typesabstracts-collection.html">article-types:abstracts-collection</a>, <a href="concept-article-typesaddendum.html">article-types:addendum</a>, <a href="concept-article-typesadvertising-feature.html">article-types:advertising-feature</a>, <a href="concept-article-typesadvertorial.html">article-types:advertorial</a>, <a href="concept-article-typesamendments-and-corrections.html">article-types:amendments-and-corrections</a>, <a href="concept-article-typesanalysis.html">article-types:analysis</a>, <a href="concept-article-typesarticle.html">article-types:article</a>, <a href="concept-article-typesblog-post.html">article-types:blog-post</a>, <a href="concept-article-typesblogs.html">article-types:blogs</a>, <a href="concept-article-typesbook-review.html">article-types:book-review</a>, <a href="concept-article-typesbooks-and-arts.html">article-types:books-and-arts</a>, <a href="concept-article-typesbrief-communication.html">article-types:brief-communication</a>, <a href="concept-article-typesbrief-communications-arising.html">article-types:brief-communications-arising</a>, <a href="concept-article-typescase-based-learning.html">article-types:case-based-learning</a>, <a href="concept-article-typescase-report.html">article-types:case-report</a>, <a href="concept-article-typesclinical-cases.html">article-types:clinical-cases</a>, <a href="concept-article-typescomment.html">article-types:comment</a>, <a href="concept-article-typescomments-and-opinion.html">article-types:comments-and-opinion</a>, <a href="concept-article-typesconference-proceeding.html">article-types:conference-proceeding</a>, <a href="concept-article-typesconsensus-statement.html">article-types:consensus-statement</a>, <a href="concept-article-typescorrection.html">article-types:correction</a>, <a href="concept-article-typescorrespondence.html">article-types:correspondence</a>, <a href="concept-article-typescorrigendum.html">article-types:corrigendum</a>, <a href="concept-article-typescrossword.html">article-types:crossword</a>, <a href="concept-article-typesdata-descriptor.html">article-types:data-descriptor</a>, <a href="concept-article-typeseditorial.html">article-types:editorial</a>, <a href="concept-article-typeserratum.html">article-types:erratum</a>, <a href="concept-article-typesfeature.html">article-types:feature</a>, <a href="concept-article-typesfiction.html">article-types:fiction</a>, <a href="concept-article-typeshypothesis.html">article-types:hypothesis</a>, <a href="concept-article-typesimage.html">article-types:image</a>, <a href="concept-article-typesjournal-club.html">article-types:journal-club</a>, <a href="concept-article-typeslaboratory-methods.html">article-types:laboratory-methods</a>, <a href="concept-article-typesletter.html">article-types:letter</a>, <a href="concept-article-typesmeeting-report.html">article-types:meeting-report</a>, <a href="concept-article-typesmini-review.html">article-types:mini-review</a>, <a href="concept-article-typesmiscellaneous.html">article-types:miscellaneous</a>, <a href="concept-article-typesmultimedia.html">article-types:multimedia</a>, <a href="concept-article-typesnews.html">article-types:news</a>, <a href="concept-article-typesnews-analysis.html">article-types:news-analysis</a>, <a href="concept-article-typesnews-and-comment.html">article-types:news-and-comment</a>, <a href="concept-article-typesnews-and-views.html">article-types:news-and-views</a>, <a href="concept-article-typesnews-in-brief.html">article-types:news-in-brief</a>, <a href="concept-article-typesobituary.html">article-types:obituary</a>, <a href="concept-article-typespatent.html">article-types:patent</a>, <a href="concept-article-typesperspective.html">article-types:perspective</a>, <a href="concept-article-typespodcast.html">article-types:podcast</a>, <a href="concept-article-typesposter.html">article-types:poster</a>, <a href="concept-article-typesprime-view.html">article-types:prime-view</a>, <a href="concept-article-typesprimer.html">article-types:primer</a>, <a href="concept-article-typesprotocol.html">article-types:protocol</a>, <a href="concept-article-typesprotocols.html">article-types:protocols</a>, <a href="concept-article-typesq-and-a.html">article-types:q-and-a</a>, <a href="concept-article-typesresearch.html">article-types:research</a>, <a href="concept-article-typesresearch-and-reviews.html">article-types:research-and-reviews</a>, <a href="concept-article-typesresearch-highlight.html">article-types:research-highlight</a>, <a href="concept-article-typesresearch-highlights.html">article-types:research-highlights</a>, <a href="concept-article-typesresource.html">article-types:resource</a>, <a href="concept-article-typesretraction.html">article-types:retraction</a>, <a href="concept-article-typesreview-article.html">article-types:review-article</a>, <a href="concept-article-typesreviews.html">article-types:reviews</a>, <a href="concept-article-typesspecial-features.html">article-types:special-features</a>, <a href="concept-article-typestechnical-report.html">article-types:technical-report</a>, <a href="concept-article-typestechnology-feature.html">article-types:technology-feature</a>, <a href="concept-article-typesthread.html">article-types:thread</a>, <a href="concept-article-typesvideo.html">article-types:video</a>, <a href="concept-article-typeswebcast.html">article-types:webcast</a></dd>
+</dl></details>
+  </div>
+</div>
+    
 
-            </div>
+    
+
+    
+      
+      </div>
+
+      <div class="col-md-5">
+      
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Namespaces (15)</h3>
           </div>
-           </div></div>
-           
-        
-
-
-           <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title">Metrics</h3>
-            </div>
-            <div class="panel-body">
-                <dl>
-
-                 
-
-                  
-
-                      <dt>Ontologies</dt>
-                      <dd>1</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Triples</dt>
-                      <dd>902</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Classes</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Properties</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Annotation Properties</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Object Properties</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Datatype Properties</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Skos Concepts</dt>
-                      <dd>67</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Data Shapes</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                    
-
-                </dl>
-            </div>
+          <div class="panel-body">
+            <table class="table table-condensed namespaces-table">
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">article-types</span></td><td style="word-break: break-all;"><a href="http://ns.nature.com/article-types/" target="_blank">http://ns.nature.com/article-types/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">bibo</span></td><td style="word-break: break-all;"><a href="http://purl.org/ontology/bibo/" target="_blank">http://purl.org/ontology/bibo/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">dc</span></td><td style="word-break: break-all;"><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">dcterms</span></td><td style="word-break: break-all;"><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">foaf</span></td><td style="word-break: break-all;"><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">npg</span></td><td style="word-break: break-all;"><a href="http://ns.nature.com/terms/" target="_blank">http://ns.nature.com/terms/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">npgd</span></td><td style="word-break: break-all;"><a href="http://ns.nature.com/datasets/" target="_blank">http://ns.nature.com/datasets/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">npgg</span></td><td style="word-break: break-all;"><a href="http://ns.nature.com/graphs/" target="_blank">http://ns.nature.com/graphs/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">owl</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">prism</span></td><td style="word-break: break-all;"><a href="http://prismstandard.org/namespaces/basic/2.1/" target="_blank">http://prismstandard.org/namespaces/basic/2.1/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">rdf</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">rdfs</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">skos</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2004/02/skos/core#" target="_blank">http://www.w3.org/2004/02/skos/core#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">vann</span></td><td style="word-break: break-all;"><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">xsd</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></td></tr>
+              
+            </table>
           </div>
-           </div></div>
-
-
-
-
         </div>
-         
-
-
-        
-        <div class="col-md-6">
-
-
+      
+      
+      <div class="panel panel-default metrics-panel">
+        <div class="panel-heading">
+          <h3 class="panel-title">Metrics</h3>
+        </div>
+        <div class="panel-body">
+          <dl class="dl-horizontal">
           
-            <div class="row">
-              <div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Namespaces</h3>
-              </div>
-              <div class="panel-body" style="overflow: auto;">
-                 <dl class="-dl-horizontal" style="--margin-left: -100px;">
-
-                 
-                     <dt><span class="label label-info">article-types</span></dt>
-                     <dd><a href="http://ns.nature.com/article-types/" target="_blank">http://ns.nature.com/article-types/</a></dd>
-
-                 
-                     <dt><span class="label label-info">bibo</span></dt>
-                     <dd><a href="http://purl.org/ontology/bibo/" target="_blank">http://purl.org/ontology/bibo/</a></dd>
-
-                 
-                     <dt><span class="label label-info">dc</span></dt>
-                     <dd><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></dd>
-
-                 
-                     <dt><span class="label label-info">dcterms</span></dt>
-                     <dd><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></dd>
-
-                 
-                     <dt><span class="label label-info">foaf</span></dt>
-                     <dd><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></dd>
-
-                 
-                     <dt><span class="label label-info">npg</span></dt>
-                     <dd><a href="http://ns.nature.com/terms/" target="_blank">http://ns.nature.com/terms/</a></dd>
-
-                 
-                     <dt><span class="label label-info">npgd</span></dt>
-                     <dd><a href="http://ns.nature.com/datasets/" target="_blank">http://ns.nature.com/datasets/</a></dd>
-
-                 
-                     <dt><span class="label label-info">npgg</span></dt>
-                     <dd><a href="http://ns.nature.com/graphs/" target="_blank">http://ns.nature.com/graphs/</a></dd>
-
-                 
-                     <dt><span class="label label-info">owl</span></dt>
-                     <dd><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></dd>
-
-                 
-                     <dt><span class="label label-info">prism</span></dt>
-                     <dd><a href="http://prismstandard.org/namespaces/basic/2.1/" target="_blank">http://prismstandard.org/namespaces/basic/2.1/</a></dd>
-
-                 
-                     <dt><span class="label label-info">rdf</span></dt>
-                     <dd><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></dd>
-
-                 
-                     <dt><span class="label label-info">rdfs</span></dt>
-                     <dd><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></dd>
-
-                 
-                     <dt><span class="label label-info">skos</span></dt>
-                     <dd><a href="http://www.w3.org/2004/02/skos/core#" target="_blank">http://www.w3.org/2004/02/skos/core#</a></dd>
-
-                 
-                     <dt><span class="label label-info">vann</span></dt>
-                     <dd><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></dd>
-
-                 
-                     <dt><span class="label label-info">xsd</span></dt>
-                     <dd><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></dd>
-
-                 
-
-                </dl>
-              </div>
-            </div>
-              </div>
-            </div>
-            
+            <dt>Ontologies</dt>
+            <dd>1</dd>
+          
+            <dt>Triples</dt>
+            <dd>902</dd>
+          
+            <dt>Classes</dt>
+            <dd>0</dd>
+          
+            <dt>Properties</dt>
+            <dd>0</dd>
+          
+            <dt>Annotation Properties</dt>
+            <dd>0</dd>
+          
+            <dt>Object Properties</dt>
+            <dd>0</dd>
+          
+            <dt>Datatype Properties</dt>
+            <dd>0</dd>
+          
+            <dt>Skos Concepts</dt>
+            <dd>67</dd>
+          
+            <dt>Data Shapes</dt>
+            <dd>0</dd>
+          
+          </dl>
         </div>
-         
+      </div>
+    
+      </div>
+    </div>
 
+    
+
+    
+    
+    
+
+
+
+
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="concepts">Concepts</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-concepts" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="btn btn-default btn-xs pull-right" id="entity-drawer-close" title="Close (Escape key)">Esc &times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
 
 
-    <div class="container margin50">
+
+    <div class="container margin50"></div>
 
 
-    </div> <!-- /container -->
-
-
-  
 
 
 	</div><!-- /#page-content-wrapper -->
@@ -675,7 +789,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:52 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:43 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>
@@ -731,6 +845,726 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+<script type="text/javascript">
+  // the button in an ontology's heading shows or hides its RDF source
+  document.querySelectorAll(".source-toggle").forEach(function(button) {
+    button.addEventListener("click", function() {
+      var source = this.closest(".ontology-panel").querySelector(".ontology-source");
+      source.hidden = !source.hidden;
+      this.classList.toggle("active", !source.hidden);
+      this.setAttribute("aria-expanded", String(!source.hidden));
+    });
+  });
+
+  // a link to an ontology in the folded group of headers opens the group first
+  (function() {
+    function reveal() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      for (var el = target.parentNode; el; el = el.parentNode) {
+        if (el.tagName == "DETAILS") el.open = true;
+      }
+      target.scrollIntoView();
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
+<script type="text/javascript">
+  (function() {
+    var panels = document.querySelectorAll(".home-grid \u003e [class*=\u0027col-\u0027] \u003e .panel");
+    panels.forEach(function(panel) {
+      // the fade ends in the panel's own background, whatever the theme
+      var bg = getComputedStyle(panel).backgroundColor;
+      if (bg && bg != "rgba(0, 0, 0, 0)") panel.style.setProperty("--panel-bg", bg);
+      var link = document.createElement("div");
+      link.className = "cap-toggle";
+      link.innerHTML = '<a href="#">Show all</a>';
+      panel.appendChild(link);
+      link.firstChild.addEventListener("click", function(e) {
+        e.preventDefault();
+        setCapped(panel, !panel.classList.contains("capped"));
+      });
+      panel.classList.add("capped");
+      // opening something inside (the Turtle source, a folded list) shows it in full
+      panel.addEventListener("toggle", function() { expand(panel); uneven(panel); }, true);
+      panel.querySelectorAll(".source-toggle").forEach(function(b) {
+        b.addEventListener("click", function() { expand(panel); });
+      });
+    });
+    // home page: a capped panel alone in its column takes the height of the column beside it
+    document.querySelectorAll(".home-grid").forEach(function(row) {
+      row.classList.add("measuring");
+      var cols = [].slice.call(row.children);
+      var heights = cols.map(function(c) { return c.getBoundingClientRect().height; });
+      cols.forEach(function(col, i) {
+        var own = col.querySelectorAll(":scope > .panel");
+        var extra = Math.max.apply(null, heights) - heights[i];
+        if (own.length == 1 && extra > 0) {
+          var body = own[0].querySelector(":scope > .panel-body");
+          own[0].style.setProperty("--cap", (body.clientHeight + extra) + "px");
+        }
+      });
+      row.classList.remove("measuring");
+    });
+    // no link for the panels short enough; those in a closed group are measured when it opens
+    function fit(panel) {
+      if (panel.classList.contains("uncapped") || !panel.offsetParent) return;
+      var body = panel.querySelector(":scope > .panel-body");
+      panel.classList.toggle("capped", body.scrollHeight > body.clientHeight + 1);
+    }
+    panels.forEach(fit);
+    document.querySelectorAll("details.ontologies-group").forEach(function(group) {
+      group.addEventListener("toggle", function() {
+        group.querySelectorAll(".capped, .ontology-panel:not(.uncapped)").forEach(function(p) {
+          if ([].indexOf.call(panels, p) >= 0) { p.classList.add("capped"); fit(p); }
+        });
+      });
+    });
+    function setCapped(panel, capped) {
+      panel.classList.toggle("capped", capped);
+      panel.classList.toggle("uncapped", !capped);
+      panel.querySelector(":scope > .cap-toggle a").textContent = capped ? "Show all" : "Show less";
+      uneven(panel);
+      if (capped) panel.scrollIntoView({block: "nearest"});
+    }
+    // home page: with a panel shown in full or a list opened, the others in its row keep their height
+    function uneven(panel) {
+      var row = panel.closest(".home-grid");
+      if (row) row.classList.toggle("uneven", !!row.querySelector(".uncapped, details[open]"));
+    }
+    function expand(panel) {
+      if (panel.classList.contains("capped")) setCapped(panel, false);
+    }
+    // a link to something inside a capped panel shows the panel in full
+    function reveal() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      var panel = target && target.closest(".capped");
+      if (panel && panel != target) { expand(panel); target.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;  /* the page's own, set below: dark themes have light text */
+    border-left: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+  #entity-drawer dd ul {
+    margin-bottom: 0;
+  }
+  #entity-drawer .entity-uri code {
+    word-break: break-all;
+  }
+  #entity-drawer .description {
+    white-space: pre-line;  /* the description's own line breaks */
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.bubble circle.selected, .pack circle.selected {
+		stroke: #ff7f0e;
+		stroke-width: 3px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+
+		return {
+			select: function(objid) {
+				var found = null;
+				node.select("circle").classed("selected", function(d) {
+					var hit = String(d.data.objid) === String(objid);
+					if (hit) found = this;
+					return hit;
+				});
+				return found;
+			}
+		};
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		// mark an entity's circle (its first, as one with several parents appears under
+		// each) and, with zoom, zoom to it, or to its parent's for a leaf
+		function select(objid, withZoom) {
+			var found = root.descendants().find(function(d) { return String(d.data.objid) === String(objid); });
+			circle.classed("selected", function(d) { return d === found; });
+			if (objid == null) {
+				if (withZoom) zoom(null, root);
+				return svg.node();
+			}
+			if (!found) return null;
+			if (withZoom) zoom(null, found.children ? found : (found.parent || root));
+			return svg.node();
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+
+		return {select: select};
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"concepts": {"pack": {"children": [{"qname": "article-types:miscellaneous", "name": "article-types:miscellaneous", "objid": 6861, "size": 9, "realsize": 4, "children": [{"qname": "article-types:advertorial", "name": "article-types:advertorial", "objid": 6828, "size": 6, "realsize": 1, "children": [{"qname": "article-types:advertising-feature", "name": "article-types:advertising-feature", "objid": 6827, "size": 1, "realsize": 0}]}, {"qname": "article-types:blogs", "name": "article-types:blogs", "objid": 6833, "size": 6, "realsize": 1, "children": [{"qname": "article-types:blog-post", "name": "article-types:blog-post", "objid": 6832, "size": 1, "realsize": 0}]}, {"qname": "article-types:multimedia", "name": "article-types:multimedia", "objid": 6862, "size": 9, "realsize": 4, "children": [{"qname": "article-types:podcast", "name": "article-types:podcast", "objid": 6871, "size": 1, "realsize": 0}, {"qname": "article-types:poster", "name": "article-types:poster", "objid": 6872, "size": 6, "realsize": 1, "children": [{"qname": "article-types:prime-view", "name": "article-types:prime-view", "objid": 6873, "size": 1, "realsize": 0}]}, {"qname": "article-types:video", "name": "article-types:video", "objid": 6890, "size": 1, "realsize": 0}, {"qname": "article-types:webcast", "name": "article-types:webcast", "objid": 6891, "size": 1, "realsize": 0}]}, {"qname": "article-types:special-features", "name": "article-types:special-features", "objid": 6886, "size": 7, "realsize": 2, "children": [{"qname": "article-types:feature", "name": "article-types:feature", "objid": 6852, "size": 1, "realsize": 0}, {"qname": "article-types:technology-feature", "name": "article-types:technology-feature", "objid": 6888, "size": 1, "realsize": 0}]}]}, {"qname": "article-types:news-and-comment", "name": "article-types:news-and-comment", "objid": 6865, "size": 12, "realsize": 7, "children": [{"qname": "article-types:books-and-arts", "name": "article-types:books-and-arts", "objid": 6835, "size": 6, "realsize": 1, "children": [{"qname": "article-types:book-review", "name": "article-types:book-review", "objid": 6834, "size": 1, "realsize": 0}]}, {"qname": "article-types:comments-and-opinion", "name": "article-types:comments-and-opinion", "objid": 6842, "size": 10, "realsize": 5, "children": [{"qname": "article-types:comment", "name": "article-types:comment", "objid": 6841, "size": 6, "realsize": 1, "children": [{"qname": "article-types:patent", "name": "article-types:patent", "objid": 6869, "size": 1, "realsize": 0}]}, {"qname": "article-types:crossword", "name": "article-types:crossword", "objid": 6848, "size": 1, "realsize": 0}, {"qname": "article-types:fiction", "name": "article-types:fiction", "objid": 6853, "size": 1, "realsize": 0}, {"qname": "article-types:obituary", "name": "article-types:obituary", "objid": 6868, "size": 1, "realsize": 0}, {"qname": "article-types:q-and-a", "name": "article-types:q-and-a", "objid": 6877, "size": 1, "realsize": 0}]}, {"qname": "article-types:correspondence", "name": "article-types:correspondence", "objid": 6846, "size": 1, "realsize": 0}, {"qname": "article-types:editorial", "name": "article-types:editorial", "objid": 6850, "size": 1, "realsize": 0}, {"qname": "article-types:news", "name": "article-types:news", "objid": 6863, "size": 7, "realsize": 2, "children": [{"qname": "article-types:news-analysis", "name": "article-types:news-analysis", "objid": 6864, "size": 1, "realsize": 0}, {"qname": "article-types:news-in-brief", "name": "article-types:news-in-brief", "objid": 6867, "size": 1, "realsize": 0}]}, {"qname": "article-types:news-and-views", "name": "article-types:news-and-views", "objid": 6866, "size": 7, "realsize": 2, "children": [{"qname": "article-types:meeting-report", "name": "article-types:meeting-report", "objid": 6859, "size": 1, "realsize": 0}, {"qname": "article-types:thread", "name": "article-types:thread", "objid": 6889, "size": 1, "realsize": 0}]}, {"qname": "article-types:research-highlights", "name": "article-types:research-highlights", "objid": 6881, "size": 8, "realsize": 3, "children": [{"qname": "article-types:abstracts-collection", "name": "article-types:abstracts-collection", "objid": 6825, "size": 1, "realsize": 0}, {"qname": "article-types:journal-club", "name": "article-types:journal-club", "objid": 6856, "size": 1, "realsize": 0}, {"qname": "article-types:research-highlight", "name": "article-types:research-highlight", "objid": 6880, "size": 1, "realsize": 0}]}]}, {"qname": "article-types:research-and-reviews", "name": "article-types:research-and-reviews", "objid": 6879, "size": 9, "realsize": 4, "children": [{"qname": "article-types:amendments-and-corrections", "name": "article-types:amendments-and-corrections", "objid": 6829, "size": 10, "realsize": 5, "children": [{"qname": "article-types:addendum", "name": "article-types:addendum", "objid": 6826, "size": 1, "realsize": 0}, {"qname": "article-types:correction", "name": "article-types:correction", "objid": 6845, "size": 1, "realsize": 0}, {"qname": "article-types:corrigendum", "name": "article-types:corrigendum", "objid": 6847, "size": 1, "realsize": 0}, {"qname": "article-types:erratum", "name": "article-types:erratum", "objid": 6851, "size": 1, "realsize": 0}, {"qname": "article-types:retraction", "name": "article-types:retraction", "objid": 6883, "size": 1, "realsize": 0}]}, {"qname": "article-types:protocols", "name": "article-types:protocols", "objid": 6876, "size": 6, "realsize": 1, "children": [{"qname": "article-types:protocol", "name": "article-types:protocol", "objid": 6875, "size": 6, "realsize": 1, "children": [{"qname": "article-types:laboratory-methods", "name": "article-types:laboratory-methods", "objid": 6857, "size": 1, "realsize": 0}]}]}, {"qname": "article-types:research", "name": "article-types:research", "objid": 6878, "size": 16, "realsize": 11, "children": [{"qname": "article-types:analysis", "name": "article-types:analysis", "objid": 6830, "size": 1, "realsize": 0}, {"qname": "article-types:article", "name": "article-types:article", "objid": 6831, "size": 6, "realsize": 1, "children": [{"qname": "article-types:letter", "name": "article-types:letter", "objid": 6858, "size": 1, "realsize": 0}]}, {"qname": "article-types:brief-communication", "name": "article-types:brief-communication", "objid": 6836, "size": 1, "realsize": 0}, {"qname": "article-types:brief-communications-arising", "name": "article-types:brief-communications-arising", "objid": 6837, "size": 1, "realsize": 0}, {"qname": "article-types:case-report", "name": "article-types:case-report", "objid": 6839, "size": 7, "realsize": 2, "children": [{"qname": "article-types:case-based-learning", "name": "article-types:case-based-learning", "objid": 6838, "size": 1, "realsize": 0}, {"qname": "article-types:clinical-cases", "name": "article-types:clinical-cases", "objid": 6840, "size": 1, "realsize": 0}]}, {"qname": "article-types:conference-proceeding", "name": "article-types:conference-proceeding", "objid": 6843, "size": 1, "realsize": 0}, {"qname": "article-types:data-descriptor", "name": "article-types:data-descriptor", "objid": 6849, "size": 1, "realsize": 0}, {"qname": "article-types:hypothesis", "name": "article-types:hypothesis", "objid": 6854, "size": 1, "realsize": 0}, {"qname": "article-types:image", "name": "article-types:image", "objid": 6855, "size": 1, "realsize": 0}, {"qname": "article-types:resource", "name": "article-types:resource", "objid": 6882, "size": 1, "realsize": 0}, {"qname": "article-types:technical-report", "name": "article-types:technical-report", "objid": 6887, "size": 1, "realsize": 0}]}, {"qname": "article-types:reviews", "name": "article-types:reviews", "objid": 6885, "size": 9, "realsize": 4, "children": [{"qname": "article-types:consensus-statement", "name": "article-types:consensus-statement", "objid": 6844, "size": 1, "realsize": 0}, {"qname": "article-types:perspective", "name": "article-types:perspective", "objid": 6870, "size": 1, "realsize": 0}, {"qname": "article-types:primer", "name": "article-types:primer", "objid": 6874, "size": 1, "realsize": 0}, {"qname": "article-types:review-article", "name": "article-types:review-article", "objid": 6884, "size": 6, "realsize": 1, "children": [{"qname": "article-types:mini-review", "name": "article-types:mini-review", "objid": 6860, "size": 1, "realsize": 0}]}]}]}], "name": "Concepts", "id": "None"}, "pack_nodes": 68}};
+    var info = {"classes": {}, "properties": {}, "concepts": {"6825": ["article-types:abstracts-collection", "article-types:abstracts-collection", "concept-article-typesabstracts-collection", "The :abstracts-collection article-type denotes a collection of abstracts from a recent conference.", [6881], [], 0, "Abstracts Collection"], "6826": ["article-types:addendum", "article-types:addendum", "concept-article-typesaddendum", "The :addendum article-type denotes a notification of a (usually) peer-reviewed addition of information to a paper, usually in response to readers' request for clarification. Addenda are published only rarely and only when the editors decide that the addendum is crucial to the reader's understanding of a significant part of the published contribution. An addendum can consist of: (i) information not available at the time of publication (but not merely because more data has become available), or (ii) an editor’s note concerning breaches of policy (such as refusal to share reagents).", [6829], [], 0, "Addendum"], "6827": ["article-types:advertising-feature", "article-types:advertising-feature", "concept-article-typesadvertising-feature", "The :advertising-feature article-type denotes an article describing an organisation's involvement in a field of likely interest to a substantial sector of the target readership. The content, for which the advertiser retains full responsibility, should summarise the work of the organisation, without providing any details of primary research findings.", [6828], [], 0, "Advertising Feature"], "6828": ["article-types:advertorial", "article-types:advertorial", "concept-article-typesadvertorial", "The :advertorial article-type groups together article-types including the :advertising-feature article-type.", [6861], [6827], 0, "Advertorial"], "6829": ["article-types:amendments-and-corrections", "article-types:amendments-and-corrections", "concept-article-typesamendments-and-corrections", "The :amendments-and-corrections article-type groups together article-types including the :addendum, :corrigendum, :erratum, :correction and :retraction article-types.", [6879], [6826, 6845, 6847, 6851, 6883], 0, "Amendments and Corrections"], "6830": ["article-types:analysis", "article-types:analysis", "concept-article-typesanalysis", "The :analysis article-type denotes an article describing analysis of existing data (typically large data sets from high-throughput platforms) or new data obtained through comparative analysis of technologies, methods or reagents of key importance to the field of research. The conclusions should be sufficiently novel and arresting to appeal to a substantial sector of the target audience.", [6878], [], 0, "Analysis"], "6831": ["article-types:article", "article-types:article", "concept-article-typesarticle", "The :article article-type denotes a relatively complete, comprehensive report of original research. An article usually has a fairly complex narrative that is based on multiple techniques and/or approaches.", [6878], [6858], 0, "Article"], "6832": ["article-types:blog-post", "article-types:blog-post", "concept-article-typesblog-post", "The :blog-post article-type denotes an article published on a blog. A blog is an internet-based discussion or informational site that comprises discrete entries (blog posts) typically displayed in reverse chronological order.", [6833], [], 0, "Blog Post"], "6833": ["article-types:blogs", "article-types:blogs", "concept-article-typesblogs", "The :blogs article-type groups together article-types including the :blog-post article-type.", [6861], [6832], 0, "Blogs"], "6834": ["article-types:book-review", "article-types:book-review", "concept-article-typesbook-review", "The :book-review article-type denotes a review of an agenda-setting book.", [6835], [], 0, "Book Review"], "6835": ["article-types:books-and-arts", "article-types:books-and-arts", "concept-article-typesbooks-and-arts", "The :books-and-arts article-type denotes an essay or review of an agenda-setting book, film, or cultural event. The :books-and-arts article-type also groups together article-types including the :books-and-arts and :book-review article-types.", [6865], [6834], 0, "Books and Arts"], "6836": ["article-types:brief-communication", "article-types:brief-communication", "concept-article-typesbrief-communication", "The :brief-communication article-type denotes a concise report of research of high quality and broad interest to a journal’s target audience. Given that a brief communication is less substantial than an article, authors should be able to justify why a focused report of their original research findings is warranted instead of the more comprehensive coverage suitable for an article.", [6878], [], 0, "Brief Communication"], "6837": ["article-types:brief-communications-arising", "article-types:brief-communications-arising", "concept-article-typesbrief-communications-arising", "The :brief-communications-arising article-type denotes a peer-reviewed communication published in response to a previously published research article.", [6878], [], 0, "Brief Communications Arising"], "6838": ["article-types:case-based-learning", "article-types:case-based-learning", "concept-article-typescase-based-learning", "The :case-based-learning article-type denotes a case report with a particular educational focus.", [6839], [], 0, "Case-based Learning"], "6839": ["article-types:case-report", "article-types:case-report", "concept-article-typescase-report", "The :case-report article-type denotes a detailed report of the symptoms, signs, diagnosis, treatment, and follow-up of an individual patient. A case report may contain a demographic profile of the patient and usually describes an unusual or novel occurrence. Some case reports also contain a literature review of other reported cases.", [6878], [6838, 6840], 0, "Case Report"], "6840": ["article-types:clinical-cases", "article-types:clinical-cases", "concept-article-typesclinical-cases", "The :clinical-cases article-type denotes a report, which describes the findings, clinical course, and prognosis of a case. The :clinical-cases article-type is an alternative to the :case-report article-type.", [6839], [], 0, "Clinical Cases"], "6841": ["article-types:comment", "article-types:comment", "concept-article-typescomment", "The :comment article-type generally denotes an agenda-setting, authoritative, informed and often provocative expert piece calling for action on topical issues pertaining to scientific research and its political, ethical and social ramifications. They are written to be accessible and appealing to the entire target readership of the journal and propose a detailed solution rather than simply providing a snapshot of the problem. Alternatively the :comment article-type can denote a writerly historical narrative or conceptual or philosophical argument of pressing contemporary relevance, told with authority, colour, vivacity and personal voice. These attempt to bring an original perspective before the widest readership, through erudite reasoning and telling examples.", [6842], [6869], 0, "Comment"], "6842": ["article-types:comments-and-opinion", "article-types:comments-and-opinion", "concept-article-typescomments-and-opinion", "The :comments-and-opinion article-type groups together article-types including the :comment, :obituary, :q-and-a article-types, etc.", [6865], [6841, 6848, 6853, 6868, 6877], 0, "Comments and Opinion"], "6843": ["article-types:conference-proceeding", "article-types:conference-proceeding", "concept-article-typesconference-proceeding", "The :conference-proceeding article-type denotes an article of original research published in the context of an academic conference.", [6878], [], 0, "Conference Proceeding"], "6844": ["article-types:consensus-statement", "article-types:consensus-statement", "concept-article-typesconsensus-statement", "The :consensus-statement article-type denotes an article with the form of a diagnosis/treatment/management guideline (usually society-endorsed), expert consensus document, position paper, scientific statement, standards paper, or white paper. A consensus statement should present a balanced review put together by a taskforce of people from various institutes, rather than from one group, and can be evidence-based or eminence-based. It represents a consensus recommendation.", [6885], [], 0, "Consensus Statement"], "6845": ["article-types:correction", "article-types:correction", "concept-article-typescorrection", "The :correction article-type denotes a notification of errors in less scholarly article-types (e.g., :editorial, :comment, :correspondence, :news-and-views) compared with the :erratum and :corrigendum article-types which are used to indicate errors related to primary research. A correction might, for instance, be used to denote inaccuracies in author names and affiliations, errors that affect the credit given to a person or damage someone’s reputation, or significant misquotations.", [6829], [], 0, "Correction"], "6846": ["article-types:correspondence", "article-types:correspondence", "concept-article-typescorrespondence", "The :correspondence article-type denotes arresting and timely comments on material published in the journal (including right-of-reply) as well as anything of likely interest to the readers, such as policy debates and community announcements.", [6865], [], 0, "Correspondence"], "6847": ["article-types:corrigendum", "article-types:corrigendum", "concept-article-typescorrigendum", "The :corrigendum article-type denotes a notification of an important error made by the author(s) that affects the publication record or the scientific integrity of the paper, or the reputation of the authors or the journal. In cases where co-authors disagree, the editors will take advice from independent peer-reviewers and impose the appropriate amendment, noting the dissenting author(s) in the text of the published version.", [6829], [], 0, "Corrigendum"], "6848": ["article-types:crossword", "article-types:crossword", "concept-article-typescrossword", "The :crossword article-type denotes a word puzzle, usually focused on a particular theme relevant to the target readership.", [6842], [], 0, "Crossword"], "6849": ["article-types:data-descriptor", "article-types:data-descriptor", "concept-article-typesdata-descriptor", "The :data-descriptor article-type denotes an article describing one or more unprocessed experimental or observational data sets, with a strong emphasis on the adequacy of the methods used to collect the data and technical analysis to support its suitability for re-use by others. A data descriptor will never describe tests of new hypotheses or include extensive analyses aimed at providing conceptual insights.", [6878], [], 0, "Data Descriptor"], "6850": ["article-types:editorial", "article-types:editorial", "concept-article-typeseditorial", "The :editorial article-type denotes an article conveying an authoritative opinion that will, at the least, crystallize a current issue of concern and, at best, inspire action by key individuals or groups. Editorial articles are the voice of the journal. An editorial can also deliver an introduction or overview of the content of an issue.", [6865], [], 0, "Editorial"], "6851": ["article-types:erratum", "article-types:erratum", "concept-article-typeserratum", "The :erratum article-type denotes a notification of an important error made by the journal that affects the publication record or the scientific integrity of the paper, or the reputation of the authors, or of the journal.", [6829], [], 0, "Erratum"], "6852": ["article-types:feature", "article-types:feature", "concept-article-typesfeature", "The :feature article-type denotes an article of long-form journalism that provides an in-depth account of new ideas and approaches in science, the dynamics of the research community, and interactions between science and society. Intended to complement the emerging scientific developments reported in research articles, this format provides ‘inside’ access to topical subjects in science and scientific research: how it works, its challenges and its controversies.", [6886], [], 0, "Feature"], "6853": ["article-types:fiction", "article-types:fiction", "concept-article-typesfiction", "The :fiction article-type denotes a fictional self-contained story, typically with a stronger scientific basis than fiction characteristic of the outright fantasy, slipstream, or horror genres.", [6842], [], 0, "Fiction"], "6854": ["article-types:hypothesis", "article-types:hypothesis", "concept-article-typeshypothesis", "The :hypothesis article-type denotes a proposal that is consistent with published literature, but for which empirical evidence has not yet been obtained. The purpose would be to inspire experimental research.", [6878], [], 0, "Hypothesis"], "6855": ["article-types:image", "article-types:image", "concept-article-typesimage", "The :image article-type denotes a striking photograph or composite figure, accompanied by a limited amount of explanatory text, which highlights a notable phenomenon likely to be of general interest to the target readership.", [6878], [], 0, "Image"], "6856": ["article-types:journal-club", "article-types:journal-club", "concept-article-typesjournal-club", "The :journal-club article-type denotes an article that conveys a summary of achievements of selected new research papers.", [6881], [], 0, "Journal Club"], "6857": ["article-types:laboratory-methods", "article-types:laboratory-methods", "concept-article-typeslaboratory-methods", "The :laboratory-methods article-type denotes an article that provides step-by-step descriptions of procedures that readers can take to the laboratory or clinic and immediately apply in their own research. The :laboratory-methods article-type is an alternative to the :protocol article-type.", [6875], [], 0, "Laboratory Methods"], "6858": ["article-types:letter", "article-types:letter", "concept-article-typesletter", "The :letter article-type denotes a report of original research that is shorter in format than an article.", [6831], [], 0, "Letter"], "6859": ["article-types:meeting-report", "article-types:meeting-report", "concept-article-typesmeeting-report", "The :meeting-report article-type denotes an account of proceedings at a recent conference of broad interest to the target readership of the journal.", [6866], [], 0, "Meeting Report"], "6860": ["article-types:mini-review", "article-types:mini-review", "concept-article-typesmini-review", "The :mini-review article-type denotes a review with a more concise format compared with a standard review article.", [6884], [], 0, "Mini Review"], "6861": ["article-types:miscellaneous", "article-types:miscellaneous", "concept-article-typesmiscellaneous", "The :miscellaneous article-type is a high-level grouping of article-types that do not fit under the :news-and-comment or :research-and-reviews article-types.", [], [6828, 6833, 6862, 6886], 0, "Miscellaneous"], "6862": ["article-types:multimedia", "article-types:multimedia", "concept-article-typesmultimedia", "The :multimedia article-type groups together article-types including the :video, :podcast and :webcast article-types.", [6861], [6871, 6872, 6890, 6891], 0, "Multimedia"], "6863": ["article-types:news", "article-types:news", "concept-article-typesnews", "The :news article-type denotes timely briefings and analysis on a wide range of topics (research, policy, business, society, academic communities) important to the target audience of a journal. The :news article-type also groups together all news article-types including the :news and :news-analysis article-types.", [6865], [6864, 6867], 0, "News"], "6864": ["article-types:news-analysis", "article-types:news-analysis", "concept-article-typesnews-analysis", "The :news-analysis article-type denotes in-depth analysis of the most important news.", [6863], [], 0, "News Analysis"], "6865": ["article-types:news-and-comment", "article-types:news-and-comment", "concept-article-typesnews-and-comment", "The :news-and-comment article-type is a high level grouping of article-types including the :news, :editorial, :correspondence, :comments-and-opinion, :news-and-views, :research-highlights, and :books-and-arts article-types.", [], [6835, 6842, 6846, 6850, 6863, 6866, 6881], 0, "News and Comment"], "6866": ["article-types:news-and-views", "article-types:news-and-views", "concept-article-typesnews-and-views", "The :news-and-views article-type denotes an authoritative, but readable and objective, account of cutting-edge research, usually as originally reported in a paper published in the same issue or elsewhere. It is not peer-reviewed and, depending on the preference of the journal, may always be invited/commissioned by the editor(s). The :news-and-views article-type also groups together article-types including the :news-and-views, :thread and :meeting-report article-types.", [6865], [6859, 6889], 0, "News and Views"], "6867": ["article-types:news-in-brief", "article-types:news-in-brief", "concept-article-typesnews-in-brief", "The :news-in-brief article-type denotes a succinct summary of all the most important news stories that emerged since the previous issue. It might include teasers to stories that appear at greater length elsewhere and will devote briefs to stories that address key reader interests.", [6863], [], 0, "News in Brief"], "6868": ["article-types:obituary", "article-types:obituary", "concept-article-typesobituary", "The :obituary article-type denotes a snapshot of the work and influence of a prominent figure who had a major impact on their field.", [6842], [], 0, "Obituary"], "6869": ["article-types:patent", "article-types:patent", "concept-article-typespatent", "The :patent article-type denotes an article containing expert insight and analysis of legal issues including patenting and licensing. Written by specialists in the field, patent articles are an informative guide to these legal aspects of research and industry.", [6841], [], 0, "Patent"], "6870": ["article-types:perspective", "article-types:perspective", "concept-article-typesperspective", "The :perspective article-type denotes a scholarly review and discussion of the primary research literature that does not meet the criteria for a review article - either because the scope is too narrow, or a primary purpose of the piece is to advocate a controversial position or a speculative hypothesis, or to discuss work primarily from one or a few research groups. Perspectives tend to be more forward looking and/or speculative than reviews and may take a narrower field of view. They may be opinionated but should remain balanced, and are intended to stimulate discussion and consideration of new approaches to investigation and understanding of a field.", [6885], [], 0, "Perspective"], "6871": ["article-types:podcast", "article-types:podcast", "concept-article-typespodcast", "The :podcast article-type denotes an episode of a podcast: a series of audio or video files subscribed to and downloaded through web syndication or streamed online to a computer or mobile device. An episode might be produced on a routine (e.g. weekly or monthly) basis or associated with a particular subject.", [6862], [], 0, "Podcast"], "6872": ["article-types:poster", "article-types:poster", "concept-article-typesposter", "The :poster article-type denotes an illustrated summary of a topic of broad interest to the target readership of the journal.", [6862], [6873], 0, "Poster"], "6873": ["article-types:prime-view", "article-types:prime-view", "concept-article-typesprime-view", "The :prime-view article-type denotes an illustrated summary of a primer article that is prepared by in-house editors. 'PrimeView' is a brand exclusive to Nature Reviews Disease Primers.", [6872], [], 0, "PrimeView"], "6874": ["article-types:primer", "article-types:primer", "concept-article-typesprimer", "The :primer article-type denotes a review that describes an important, but usually technically complex, concept in an easily understood way. Accessibility to an audience with a relatively low level of expertise in the subject (no more than basic undergraduate training) is a defining feature.", [6885], [], 0, "Primer"], "6875": ["article-types:protocol", "article-types:protocol", "concept-article-typesprotocol", "The :protocol article-type denotes a 'recipe'-style step-by-step description of a procedure of potentially broad interest to the target readership of the journal.", [6876], [6857], 0, "Protocol"], "6876": ["article-types:protocols", "article-types:protocols", "concept-article-typesprotocols", "The :protocols article-type groups together article-types including the :protocol article-type.", [6879], [6875], 0, "Protocols"], "6877": ["article-types:q-and-a", "article-types:q-and-a", "concept-article-typesq-and-a", "The :q-and-a article-type denotes an interview that is presented in the format of a series of questions and answers.", [6842], [], 0, "Q&A"], "6878": ["article-types:research", "article-types:research", "concept-article-typesresearch", "The :research article-type groups together primary research article-types including the :article, :brief-communication and :case-report article-types.", [6879], [6830, 6831, 6836, 6837, 6839, 6843, 6849, 6854, 6855, 6882, 6887], 0, "Research"], "6879": ["article-types:research-and-reviews", "article-types:research-and-reviews", "concept-article-typesresearch-and-reviews", "The :research-and-reviews article-type is a high-level grouping of article-types that includes all research and reviews content.", [], [6829, 6876, 6878, 6885], 0, "Research and Reviews"], "6880": ["article-types:research-highlight", "article-types:research-highlight", "concept-article-typesresearch-highlight", "The :research-highlight article-type denotes an article written by journalists to convey a summary of achievements of selected new research papers. A research highlight explains a complex, important piece of research in a way that makes it enticingly comprehensible to all readers.", [6881], [], 0, "Research Highlight"], "6881": ["article-types:research-highlights", "article-types:research-highlights", "concept-article-typesresearch-highlights", "The :research-highlights article-type groups together article-types including the :research-highlights and :abstracts-collection article-types.", [6865], [6825, 6856, 6880], 0, "Research Highlights"], "6882": ["article-types:resource", "article-types:resource", "concept-article-typesresource", "The :resource article-type denotes a large data set or collection of physical entities (e.g., cell lines, mutants, or antibodies) likely to be of broad significance to a community. In contrast with a data descriptor, a resource will usually include data and analysis that demonstrates its enabling potential.", [6878], [], 0, "Resource"], "6883": ["article-types:retraction", "article-types:retraction", "concept-article-typesretraction", "The :retraction article-type denotes a notification of invalid results, which is necessary when either the main point of the paper or most of the paper is either based on artefact or found to be a result of scientific misconduct. All authors must be notified and either sign the retraction or provide a short statement explaining why they will not, which is also published. In some cases authors may refuse to retract. If, for example, an institutional investigation has found the authors guilty of fraud or fabrication and determined that the integrity of the paper is completely undermined, and the editors cannot obtain an author retraction, then editors (or 'the journal') may retract the paper themselves.", [6829], [], 0, "Retraction"], "6884": ["article-types:review-article", "article-types:review-article", "concept-article-typesreview-article", "The :review-article article-type denotes an authoritative, balanced, and scholarly survey aimed at informing a broad readership of developments in a field in which there have been recent, important advances. The requirement for balance need not prevent authors from proposing specific viewpoints, but if there are controversies in the field, the authors must treat them in an even-handed way. Language should be simple, novel concepts defined and specialist terminology explained.", [6885], [6860], 0, "Review Article"], "6885": ["article-types:reviews", "article-types:reviews", "concept-article-typesreviews", "The :reviews article-type groups together article-types including the :review-article, :perspective, :primer, and :consensus-statement article-types.", [6879], [6844, 6870, 6874, 6884], 0, "Reviews"], "6886": ["article-types:special-features", "article-types:special-features", "concept-article-typesspecial-features", "The :special-features article-type groups together article-types including the :feature and :technology-feature article-types.", [6861], [6852, 6888], 0, "Special Features"], "6887": ["article-types:technical-report", "article-types:technical-report", "concept-article-typestechnical-report", "The :technical-report article-type denotes a first report of a technique that is likely to be influential to a substantial sector of the journal audience, and which might include a discovery that demonstrates the usefulness of the technique.", [6878], [], 0, "Technical Report"], "6888": ["article-types:technology-feature", "article-types:technology-feature", "concept-article-typestechnology-feature", "The :technology-feature article-type denotes a review of the latest technologies, products, and instruments in fast-moving fields of research. A technology feature presents an in-depth explanation of a specific area of technology development along with examples of the latest advances taking place in both the academic and commercial spaces.", [6886], [], 0, "Technology Feature"], "6889": ["article-types:thread", "article-types:thread", "concept-article-typesthread", "The :thread article-type denotes an editorial synthesis composed of content excerpted from a group of current papers (typically at least five), and tied together by a minimal supporting narrative. The purpose of a thread is to display editorial content in a new way, which facilitates discovery and provides a snapshot of a specific scientific theme across multiple papers. It is not intended to present a new analysis, the evolution of a concept over time, or to editorialize the articles. Therefore, the narrative itself should not contain figures or data tables, although it may contain an illustration if it helps the primary purpose of synthesis. Typically, the proportion of narrative should not exceed 20% of the thread. The article excerpts are verbatim quotes and display items. They can be sourced from NPG journals and from other publishers as long as the appropriate rights have been obtained and the provenance is fully referenced. The narrative is written by an external author or an editor and its primary function is to help readers navigate across this horizontal slice of content.", [6866], [], 0, "Thread"], "6890": ["article-types:video", "article-types:video", "concept-article-typesvideo", "The :video article-type denotes a broadcast of moving visual images.", [6862], [], 0, "Video"], "6891": ["article-types:webcast", "article-types:webcast", "concept-article-typeswebcast", "The :webcast article-type denotes a media presentation distributed over the Internet using streaming media technology to distribute a single content source to many simultaneous viewers.", [6862], [], 0, "Webcast"]}, "deprecated": [], "namespaces": {"article-types": "http://ns.nature.com/article-types/", "bibo": "http://purl.org/ontology/bibo/", "dc": "http://purl.org/dc/elements/1.1/", "dcterms": "http://purl.org/dc/terms/", "foaf": "http://xmlns.com/foaf/0.1/", "npg": "http://ns.nature.com/terms/", "npgd": "http://ns.nature.com/datasets/", "npgg": "http://ns.nature.com/graphs/", "owl": "http://www.w3.org/2002/07/owl#", "prism": "http://prismstandard.org/namespaces/basic/2.1/", "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "skos": "http://www.w3.org/2004/02/skos/core#", "vann": "http://purl.org/vocab/vann/", "xsd": "http://www.w3.org/2001/XMLSchema#"}};
+    var kinds = {
+      classes: {name: "Class", parents: "Superclasses", children: "Subclasses"},
+      properties: {name: "Property", parents: "Superproperties", children: "Subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "Narrower"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+    var pageBackground = getComputedStyle(document.body).backgroundColor;
+    if (pageBackground && pageBackground != "transparent" && pageBackground != "rgba(0, 0, 0, 0)") {
+      drawer.style.background = pageBackground;
+    }
+
+    // deprecated entities aren't in the charts, but the drawer can link to them, struck
+    // through as on the other pages
+    var deprecated = {};
+    info.deprecated.forEach(function(id) { deprecated[id] = true; });
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'" +
+          (deprecated[id] ? " class='deprecated'" : "") + ">" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    // a list of links, one per line, the first 10 shown, the rest behind a "N more" link
+    var SHOWN = 10;
+    function linkList(links) {
+      var items = links.map(function(link, i) {
+        return "<li" + (i >= SHOWN ? " hidden" : "") + ">" + link + "</li>";
+      });
+      if (links.length > SHOWN) {
+        items.push("<li><a href='#' class='show-more text-muted'>and " + (links.length - SHOWN) + " more</a></li>");
+      }
+      return "<ul class='list-unstyled'>" + items.join("") + "</ul>";
+    }
+
+    // the entity's URI: written in full only when its qname doesn't expand to it
+    function entityUri(e) {
+      if (e[6]) return e[6];
+      var i = e[1].lastIndexOf(":");
+      return info.namespaces[e[1].slice(0, i)] + e[1].slice(i + 1);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var uri = entityUri(e);
+      var label = e[7] === 1 ? e[1].slice(e[1].lastIndexOf(":") + 1) : e[7];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        (deprecated[id] ? " <span class='label label-default'>deprecated</span>" : "") +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        "<dl>" +
+        "<dt>URI</dt><dd class='entity-uri'><a href='" + escapeHtml(uri) + "' class='code-link' target='_blank' rel='noopener'><code>" + escapeHtml(uri) + "</code></a></dd>" +
+        "<dt>Label</dt><dd>" + (label ? escapeHtml(label) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "<dt>Description</dt><dd>" +
+        (e[3] ? "<span class='description'>" + escapeHtml(e[3]) + "</span>" : "<span class='text-muted'>None</span>") + "</dd>";
+      // the parents; a top class's is owl:Thing, a link that zooms the hierarchy out
+      if (e[4].length) {
+        html += "<dt>" + k.parents + " (" + e[4].length + ")</dt><dd>" +
+          linkList(e[4].map(function(p) { return entityLink(kind, p); })) + "</dd>";
+      } else if (kind == "classes") {
+        html += "<dt>" + k.parents + " (1)</dt><dd><a href='#' class='zoom-out'>owl:Thing</a></dd>";
+      } else {
+        html += "<dt>" + k.parents + " (0)</dt><dd><span class='text-muted'>None</span></dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[8]], ["Range", e[9]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              linkList(row[1].map(function(c) { return entityLink("classes", c[0], c[1]); })) + "</dd>";
+          }
+        });
+      }
+      html += "<dt>" + k.children + " (" + e[5].length + ")</dt><dd>" +
+        (e[5].length ? linkList(e[5].map(function(c) { return entityLink(kind, c); })) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "</dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html' target='_blank' rel='noopener'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      drawer.scrollTop = 0;
+      // a related entity: shown in the drawer, and in the charts
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var kind = this.getAttribute("data-kind"), id = this.getAttribute("data-id");
+          showEntity(kind, id);
+          focusCharts(kind, id);
+        });
+      });
+      contents.querySelectorAll(".show-more").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var item = this.parentNode;
+          item.parentNode.querySelectorAll("li[hidden]").forEach(function(li) { li.hidden = false; });
+          item.remove();
+        });
+      });
+      contents.querySelectorAll(".zoom-out").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          focusCharts(kind, null);
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};  // chart id: what drawBubbleChart / drawPackChart return, or null
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!(id in drawn)) {
+        drawn[id] = null;
+        // a click on a circle: the entity in the drawer, its circle marked
+        var onSelect = function(objid) {
+          showEntity(kind, objid);
+          if (drawn[id]) drawn[id].select(objid);
+        };
+        if (chart == "bubble") {
+          drawn[id] = drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawn[id] = drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart on the <a href='statistics.html'>Statistics</a> page.</i></p>";
+        }
+      }
+    }
+
+    // a link in the drawer moves the charts to that entity: a chart showing another kind
+    // switches to its kind, the pack zooms to it (or to its parent, for a leaf), the
+    // bubble chart marks it; scrolled into view if need be (backlog #68)
+    function focusCharts(kind, objid) {
+      document.querySelectorAll(".chart-switch").forEach(function(group) {
+        var chart = group.getAttribute("data-chart");
+        if (!group.querySelector("button[data-entities='" + kind + "']")) return;
+        show(chart, kind);
+        var handle = drawn["chart-" + chart + "-" + kind];
+        var el = handle && handle.select(objid, true);
+        if (el) el.scrollIntoView({block: "nearest", behavior: "smooth"});
+      });
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 

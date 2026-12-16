@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,81 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:Event
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemathing.html" title="'Thing' - The most generic type of item.">schema:Thing</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Event' - An event happening at a certain time and location, such as a concert, lecture, or festival. Ticketing information may be..">schema:Event</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemabusinessevent.html" title="'BusinessEvent' - Event type: Business event.">schema:BusinessEvent</a></li>
-                      
-                        <li><a href="class-schemachildrensevent.html" title="'ChildrensEvent' - Event type: Children&#39;s event.">schema:ChildrensEvent</a></li>
-                      
-                        <li><a href="class-schemacomedyevent.html" title="'ComedyEvent' - Event type: Comedy event.">schema:ComedyEvent</a></li>
-                      
-                        <li><a href="class-schemaconferenceevent.html" title="'ConferenceEvent' - Event type: Conference event.">schema:ConferenceEvent</a></li>
-                      
-                        <li><a href="class-schemacourseinstance.html" title="'CourseInstance' - An instance of a [[Course]] which is distinct from other instances because it is offered at a different time or..">schema:CourseInstance</a></li>
-                      
-                        <li><a href="class-schemadanceevent.html" title="'DanceEvent' - Event type: A social dance.">schema:DanceEvent</a></li>
-                      
-                        <li><a href="class-schemadeliveryevent.html" title="'DeliveryEvent' - An event involving the delivery of an item.">schema:DeliveryEvent</a></li>
-                      
-                        <li><a href="class-schemaeducationevent.html" title="'EducationEvent' - Event type: Education event.">schema:EducationEvent</a></li>
-                      
-                        <li><a href="class-schemaeventseries.html" title="'EventSeries' - A series of [[Event]]s. Included events can relate with the series using the [[superEvent]] property. An EventSeries is a collection..">schema:EventSeries</a></li>
-                      
-                        <li><a href="class-schemaexhibitionevent.html" title="'ExhibitionEvent' - Event type: Exhibition event, e.g. at a museum, library, archive, tradeshow, ...">schema:ExhibitionEvent</a></li>
-                      
-                        <li><a href="class-schemafestival.html" title="'Festival' - Event type: Festival.">schema:Festival</a></li>
-                      
-                        <li><a href="class-schemafoodevent.html" title="'FoodEvent' - Event type: Food event.">schema:FoodEvent</a></li>
-                      
-                        <li><a href="class-schemahackathon.html" title="'Hackathon' - A [hackathon](https://en.wikipedia.org/wiki/Hackathon) event.">schema:Hackathon</a></li>
-                      
-                        <li><a href="class-schemaliteraryevent.html" title="'LiteraryEvent' - Event type: Literary event.">schema:LiteraryEvent</a></li>
-                      
-                        <li><a href="class-schemamusicevent.html" title="'MusicEvent' - Event type: Music event.">schema:MusicEvent</a></li>
-                      
-                        <li><a href="class-schemaperformingartsevent.html" title="'PerformingArtsEvent' - Live performance &lt;a class=&#34;localLink&#34; href=&#34;http://schema.org/Event&#34;&gt;Event of the performing arts (music, theatre, dance, acrobatics, spoken word), including performance art and performative..">schema:PerformingArtsEvent</a></li>
-                      
-                        <li><a href="class-schemapublicationevent.html" title="'PublicationEvent' - A PublicationEvent corresponds indifferently to the event of publication for a CreativeWork of any type, e.g. a broadcast event, an..">schema:PublicationEvent</a></li>
-                      
-                        <li><a href="class-schemasaleevent.html" title="'SaleEvent' - Event type: Sales event.">schema:SaleEvent</a></li>
-                      
-                        <li><a href="class-schemascreeningevent.html" title="'ScreeningEvent' - A screening of a movie or other video.">schema:ScreeningEvent</a></li>
-                      
-                        <li><a href="class-schemasocialevent.html" title="'SocialEvent' - Event type: Social event.">schema:SocialEvent</a></li>
-                      
-                        <li><a href="class-schemasportsevent.html" title="'SportsEvent' - Event type: Sports event.">schema:SportsEvent</a></li>
-                      
-                        <li><a href="class-schematheaterevent.html" title="'TheaterEvent' - Event type: Theater performance.">schema:TheaterEvent</a></li>
-                      
-                        <li><a href="class-schemauserinteraction.html" title="'UserInteraction' - UserInteraction and its subtypes is an old way of talking about users interacting with pages. It is generally better to..">schema:UserInteraction</a></li>
-                      
-                        <li><a href="class-schemavisualartsevent.html" title="'VisualArtsEvent' - Event type: Visual arts event.">schema:VisualArtsEvent</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemathing.html" title="schema:Thing: 'Thing' - The most generic type of item.">schema:Thing</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:Event: 'Event' - An event happening at a certain time and location, such as a concert, lecture, or festival. Ticketing information may be..">schema:Event</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemabusinessevent.html" title="schema:BusinessEvent: 'BusinessEvent' - Event type: Business event.">schema:BusinessEvent</a></li><li><a href="class-schemachildrensevent.html" title="schema:ChildrensEvent: 'ChildrensEvent' - Event type: Children&#39;s event.">schema:ChildrensEvent</a></li><li><a href="class-schemacomedyevent.html" title="schema:ComedyEvent: 'ComedyEvent' - Event type: Comedy event.">schema:ComedyEvent</a></li><li><a href="class-schemaconferenceevent.html" title="schema:ConferenceEvent: 'ConferenceEvent' - Event type: Conference event.">schema:ConferenceEvent</a></li><li><a href="class-schemacourseinstance.html" title="schema:CourseInstance: 'CourseInstance' - An instance of a [[Course]] which is distinct from other instances because it is offered at a different time or..">schema:CourseInstance</a></li><li><a href="class-schemadanceevent.html" title="schema:DanceEvent: 'DanceEvent' - Event type: A social dance.">schema:DanceEvent</a></li><li><a href="class-schemadeliveryevent.html" title="schema:DeliveryEvent: 'DeliveryEvent' - An event involving the delivery of an item.">schema:DeliveryEvent</a></li><li><a href="class-schemaeducationevent.html" title="schema:EducationEvent: 'EducationEvent' - Event type: Education event.">schema:EducationEvent</a></li><li><a href="class-schemaeventseries.html" title="schema:EventSeries: 'EventSeries' - A series of [[Event]]s. Included events can relate with the series using the [[superEvent]] property. An EventSeries is a collection..">schema:EventSeries</a></li><li><a href="class-schemaexhibitionevent.html" title="schema:ExhibitionEvent: 'ExhibitionEvent' - Event type: Exhibition event, e.g. at a museum, library, archive, tradeshow, ...">schema:ExhibitionEvent</a></li><li><a href="class-schemafestival.html" title="schema:Festival: 'Festival' - Event type: Festival.">schema:Festival</a></li><li><a href="class-schemafoodevent.html" title="schema:FoodEvent: 'FoodEvent' - Event type: Food event.">schema:FoodEvent</a></li><li><a href="class-schemahackathon.html" title="schema:Hackathon: 'Hackathon' - A [hackathon](https://en.wikipedia.org/wiki/Hackathon) event.">schema:Hackathon</a></li><li><a href="class-schemaliteraryevent.html" title="schema:LiteraryEvent: 'LiteraryEvent' - Event type: Literary event.">schema:LiteraryEvent</a></li><li><a href="class-schemamusicevent.html" title="schema:MusicEvent: 'MusicEvent' - Event type: Music event.">schema:MusicEvent</a></li><li><a href="class-schemaperformingartsevent.html" title="schema:PerformingArtsEvent: 'PerformingArtsEvent' - Live performance &lt;a class=&#34;localLink&#34; href=&#34;http://schema.org/Event&#34;&gt;Event of the performing arts (music, theatre, dance, acrobatics, spoken word), including performance art and performative..">schema:PerformingArtsEvent</a></li><li><a href="class-schemapublicationevent.html" title="schema:PublicationEvent: 'PublicationEvent' - A PublicationEvent corresponds indifferently to the event of publication for a CreativeWork of any type, e.g. a broadcast event, an..">schema:PublicationEvent</a></li><li><a href="class-schemasaleevent.html" title="schema:SaleEvent: 'SaleEvent' - Event type: Sales event.">schema:SaleEvent</a></li><li><a href="class-schemascreeningevent.html" title="schema:ScreeningEvent: 'ScreeningEvent' - A screening of a movie or other video.">schema:ScreeningEvent</a></li><li><a href="class-schemasocialevent.html" title="schema:SocialEvent: 'SocialEvent' - Event type: Social event.">schema:SocialEvent</a></li><li><a href="class-schemasportsevent.html" title="schema:SportsEvent: 'SportsEvent' - Event type: Sports event.">schema:SportsEvent</a></li><li><a href="class-schematheaterevent.html" title="schema:TheaterEvent: 'TheaterEvent' - Event type: Theater performance.">schema:TheaterEvent</a></li><li><a href="class-schemauserinteraction.html" title="schema:UserInteraction: 'UserInteraction' - UserInteraction and its subtypes is an old way of talking about users interacting with pages. It is generally better to..">schema:UserInteraction</a></li><li><a href="class-schemavisualartsevent.html" title="schema:VisualArtsEvent: 'VisualArtsEvent' - Event type: Visual arts event.">schema:VisualArtsEvent</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -562,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/Event</code>
+            <a href="https://schema.org/Event" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/Event</code></a>
           </div>
         </div>
       </div>
@@ -717,7 +682,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

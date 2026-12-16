@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -201,6 +207,8 @@
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://www.w3.org/ns/odrl/2/</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -210,18 +218,14 @@
         <li ><a href="entities-tree-properties.html">Properties</a></li>
         
         
-        <li class="active"><a href="entities-tree-concepts.html">SKOS</a></li>
+        <li class="active"><a href="entities-tree-concepts.html">Concepts</a></li>
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -269,6 +273,8 @@
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -277,12 +283,15 @@
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -292,8 +301,9 @@
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -314,7 +324,6 @@
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -322,6 +331,10 @@
 
     
         
+
+
+
+
 
 
 
@@ -440,13 +453,13 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Agreement" class="treelinks" href="concept-odrlagreement.html">odrl:Agreement</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/All" class="treelinks" href="concept-odrlall.html">odrl:All</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/All" class="treelinks deprecated" href="concept-odrlall.html">odrl:All</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/All2ndConnections" class="treelinks" href="concept-odrlall2ndconnections.html">odrl:All2ndConnections</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/All2ndConnections" class="treelinks deprecated" href="concept-odrlall2ndconnections.html">odrl:All2ndConnections</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/AllConnections" class="treelinks" href="concept-odrlallconnections.html">odrl:AllConnections</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/AllConnections" class="treelinks deprecated" href="concept-odrlallconnections.html">odrl:AllConnections</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/AllGroups" class="treelinks" href="concept-odrlallgroups.html">odrl:AllGroups</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/AllGroups" class="treelinks deprecated" href="concept-odrlallgroups.html">odrl:AllGroups</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Assertion" class="treelinks" href="concept-odrlassertion.html">odrl:Assertion</a></td>
 						  </tr><tr>
@@ -454,7 +467,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/AssetCollection" class="treelinks" href="concept-odrlassetcollection.html">odrl:AssetCollection</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/AssetScope" class="treelinks" href="concept-odrlassetscope.html">odrl:AssetScope</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/AssetScope" class="treelinks deprecated" href="concept-odrlassetscope.html">odrl:AssetScope</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/ConflictTerm" class="treelinks" href="concept-odrlconflictterm.html">odrl:ConflictTerm</a></td>
 						  </tr><tr>
@@ -462,9 +475,9 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Duty" class="treelinks" href="concept-odrlduty.html">odrl:Duty</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Group" class="treelinks" href="concept-odrlgroup.html">odrl:Group</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Group" class="treelinks deprecated" href="concept-odrlgroup.html">odrl:Group</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Individual" class="treelinks" href="concept-odrlindividual.html">odrl:Individual</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Individual" class="treelinks deprecated" href="concept-odrlindividual.html">odrl:Individual</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/LeftOperand" class="treelinks" href="concept-odrlleftoperand.html">odrl:LeftOperand</a></td>
 						  </tr><tr>
@@ -478,7 +491,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/PartyCollection" class="treelinks" href="concept-odrlpartycollection.html">odrl:PartyCollection</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/PartyScope" class="treelinks" href="concept-odrlpartyscope.html">odrl:PartyScope</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/PartyScope" class="treelinks deprecated" href="concept-odrlpartyscope.html">odrl:PartyScope</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Permission" class="treelinks" href="concept-odrlpermission.html">odrl:Permission</a></td>
 						  </tr><tr>
@@ -498,7 +511,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/Ticket" class="treelinks" href="concept-odrlticket.html">odrl:Ticket</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/UndefinedTerm" class="treelinks" href="concept-odrlundefinedterm.html">odrl:UndefinedTerm</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/UndefinedTerm" class="treelinks deprecated" href="concept-odrlundefinedterm.html">odrl:UndefinedTerm</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/absolutePosition" class="treelinks" href="concept-odrlabsoluteposition.html">odrl:absolutePosition</a></td>
 						  </tr> <tr>
@@ -515,7 +528,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/acceptTracking" class="treelinks" href="concept-odrlaccepttracking.html">odrl:acceptTracking</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/adHocShare" class="treelinks" href="concept-odrladhocshare.html">odrl:adHocShare</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/adHocShare" class="treelinks deprecated" href="concept-odrladhocshare.html">odrl:adHocShare</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/aggregate" class="treelinks" href="concept-odrlaggregate.html">odrl:aggregate</a></td>
 						  </tr><tr>
@@ -527,9 +540,9 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/anonymize" class="treelinks" href="concept-odrlanonymize.html">odrl:anonymize</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/append" class="treelinks" href="concept-odrlappend.html">odrl:append</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/append" class="treelinks deprecated" href="concept-odrlappend.html">odrl:append</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/appendTo" class="treelinks" href="concept-odrlappendto.html">odrl:appendTo</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/appendTo" class="treelinks deprecated" href="concept-odrlappendto.html">odrl:appendTo</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/archive" class="treelinks" href="concept-odrlarchive.html">odrl:archive</a></td>
 						  </tr><tr>
@@ -541,9 +554,9 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/assignerOf" class="treelinks" href="concept-odrlassignerof.html">odrl:assignerOf</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/attachPolicy" class="treelinks" href="concept-odrlattachpolicy.html">odrl:attachPolicy</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/attachPolicy" class="treelinks deprecated" href="concept-odrlattachpolicy.html">odrl:attachPolicy</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/attachSource" class="treelinks" href="concept-odrlattachsource.html">odrl:attachSource</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/attachSource" class="treelinks deprecated" href="concept-odrlattachsource.html">odrl:attachSource</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/attribute" class="treelinks" href="concept-odrlattribute.html">odrl:attribute</a></td>
 						  </tr><tr>
@@ -551,7 +564,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/attributingParty" class="treelinks" href="concept-odrlattributingparty.html">odrl:attributingParty</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/commercialize" class="treelinks" href="concept-odrlcommercialize.html">odrl:commercialize</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/commercialize" class="treelinks deprecated" href="concept-odrlcommercialize.html">odrl:commercialize</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/compensate" class="treelinks" href="concept-odrlcompensate.html">odrl:compensate</a></td>
 						  </tr><tr>
@@ -573,7 +586,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/contractingParty" class="treelinks" href="concept-odrlcontractingparty.html">odrl:contractingParty</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/copy" class="treelinks" href="concept-odrlcopy.html">odrl:copy</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/copy" class="treelinks deprecated" href="concept-odrlcopy.html">odrl:copy</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/core" class="treelinks" href="concept-odrlcore.html">odrl:core</a></td>
 						  </tr><tr>
@@ -591,7 +604,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/derive" class="treelinks" href="concept-odrlderive.html">odrl:derive</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/device" class="treelinks" href="concept-odrldevice.html">odrl:device</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/device" class="treelinks deprecated" href="concept-odrldevice.html">odrl:device</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/digitize" class="treelinks" href="concept-odrldigitize.html">odrl:digitize</a></td>
 						  </tr><tr>
@@ -609,15 +622,15 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/execute" class="treelinks" href="concept-odrlexecute.html">odrl:execute</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/export" class="treelinks" href="concept-odrlexport.html">odrl:export</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/export" class="treelinks deprecated" href="concept-odrlexport.html">odrl:export</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/extract" class="treelinks" href="concept-odrlextract.html">odrl:extract</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/extractChar" class="treelinks" href="concept-odrlextractchar.html">odrl:extractChar</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/extractChar" class="treelinks deprecated" href="concept-odrlextractchar.html">odrl:extractChar</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/extractPage" class="treelinks" href="concept-odrlextractpage.html">odrl:extractPage</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/extractPage" class="treelinks deprecated" href="concept-odrlextractpage.html">odrl:extractPage</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/extractWord" class="treelinks" href="concept-odrlextractword.html">odrl:extractWord</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/extractWord" class="treelinks deprecated" href="concept-odrlextractword.html">odrl:extractWord</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/failure" class="treelinks" href="concept-odrlfailure.html">odrl:failure</a></td>
 						  </tr><tr>
@@ -637,7 +650,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/hasPolicy" class="treelinks" href="concept-odrlhaspolicy.html">odrl:hasPolicy</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/ignore" class="treelinks" href="concept-odrlignore.html">odrl:ignore</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/ignore" class="treelinks deprecated" href="concept-odrlignore.html">odrl:ignore</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/implies" class="treelinks" href="concept-odrlimplies.html">odrl:implies</a></td>
 						  </tr><tr>
@@ -655,11 +668,11 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/informingParty" class="treelinks" href="concept-odrlinformingparty.html">odrl:informingParty</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/inheritAllowed" class="treelinks" href="concept-odrlinheritallowed.html">odrl:inheritAllowed</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/inheritAllowed" class="treelinks deprecated" href="concept-odrlinheritallowed.html">odrl:inheritAllowed</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/inheritFrom" class="treelinks" href="concept-odrlinheritfrom.html">odrl:inheritFrom</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/inheritRelation" class="treelinks" href="concept-odrlinheritrelation.html">odrl:inheritRelation</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/inheritRelation" class="treelinks deprecated" href="concept-odrlinheritrelation.html">odrl:inheritRelation</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/install" class="treelinks" href="concept-odrlinstall.html">odrl:install</a></td>
 						  </tr><tr>
@@ -677,11 +690,11 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/language" class="treelinks" href="concept-odrllanguage.html">odrl:language</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/lease" class="treelinks" href="concept-odrllease.html">odrl:lease</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/lease" class="treelinks deprecated" href="concept-odrllease.html">odrl:lease</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/lend" class="treelinks" href="concept-odrllend.html">odrl:lend</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/lend" class="treelinks deprecated" href="concept-odrllend.html">odrl:lend</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/license" class="treelinks" href="concept-odrllicense.html">odrl:license</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/license" class="treelinks deprecated" href="concept-odrllicense.html">odrl:license</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/lt" class="treelinks" href="concept-odrllt.html">odrl:lt</a></td>
 						  </tr><tr>
@@ -711,11 +724,11 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/partOf" class="treelinks" href="concept-odrlpartof.html">odrl:partOf</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/pay" class="treelinks" href="concept-odrlpay.html">odrl:pay</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/pay" class="treelinks deprecated" href="concept-odrlpay.html">odrl:pay</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/payAmount" class="treelinks" href="concept-odrlpayamount.html">odrl:payAmount</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/payeeParty" class="treelinks" href="concept-odrlpayeeparty.html">odrl:payeeParty</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/payeeParty" class="treelinks deprecated" href="concept-odrlpayeeparty.html">odrl:payeeParty</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/percentage" class="treelinks" href="concept-odrlpercentage.html">odrl:percentage</a></td>
 						  </tr><tr>
@@ -727,7 +740,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/present" class="treelinks" href="concept-odrlpresent.html">odrl:present</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/preview" class="treelinks" href="concept-odrlpreview.html">odrl:preview</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/preview" class="treelinks deprecated" href="concept-odrlpreview.html">odrl:preview</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/print" class="treelinks" href="concept-odrlprint.html">odrl:print</a></td>
 						  </tr><tr>
@@ -737,7 +750,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/prohibit" class="treelinks" href="concept-odrlprohibit.html">odrl:prohibit</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/proximity" class="treelinks" href="concept-odrlproximity.html">odrl:proximity</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/proximity" class="treelinks deprecated" href="concept-odrlproximity.html">odrl:proximity</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/purpose" class="treelinks" href="concept-odrlpurpose.html">odrl:purpose</a></td>
 						  </tr><tr>
@@ -772,15 +785,15 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/rightOperandReference" class="treelinks" href="concept-odrlrightoperandreference.html">odrl:rightOperandReference</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/scope" class="treelinks" href="concept-odrlscope.html">odrl:scope</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/scope" class="treelinks deprecated" href="concept-odrlscope.html">odrl:scope</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/secondaryUse" class="treelinks" href="concept-odrlsecondaryuse.html">odrl:secondaryUse</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/secondaryUse" class="treelinks deprecated" href="concept-odrlsecondaryuse.html">odrl:secondaryUse</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/sell" class="treelinks" href="concept-odrlsell.html">odrl:sell</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/share" class="treelinks" href="concept-odrlshare.html">odrl:share</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/share" class="treelinks deprecated" href="concept-odrlshare.html">odrl:share</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/shareAlike" class="treelinks" href="concept-odrlsharealike.html">odrl:shareAlike</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/shareAlike" class="treelinks deprecated" href="concept-odrlsharealike.html">odrl:shareAlike</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/source" class="treelinks" href="concept-odrlsource.html">odrl:source</a></td>
 						  </tr><tr>
@@ -797,11 +810,11 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/stream" class="treelinks" href="concept-odrlstream.html">odrl:stream</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/support" class="treelinks" href="concept-odrlsupport.html">odrl:support</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/support" class="treelinks deprecated" href="concept-odrlsupport.html">odrl:support</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/synchronize" class="treelinks" href="concept-odrlsynchronize.html">odrl:synchronize</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/system" class="treelinks" href="concept-odrlsystem.html">odrl:system</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/system" class="treelinks deprecated" href="concept-odrlsystem.html">odrl:system</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/systemDevice" class="treelinks" href="concept-odrlsystemdevice.html">odrl:systemDevice</a></td>
 						  </tr><tr>
@@ -811,7 +824,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/timeInterval" class="treelinks" href="concept-odrltimeinterval.html">odrl:timeInterval</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/timedCount" class="treelinks" href="concept-odrltimedcount.html">odrl:timedCount</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/timedCount" class="treelinks deprecated" href="concept-odrltimedcount.html">odrl:timedCount</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/trackedParty" class="treelinks" href="concept-odrltrackedparty.html">odrl:trackedParty</a></td>
 						  </tr><tr>
@@ -825,7 +838,7 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/uid" class="treelinks" href="concept-odrluid.html">odrl:uid</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/undefined" class="treelinks" href="concept-odrlundefined.html">odrl:undefined</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/undefined" class="treelinks deprecated" href="concept-odrlundefined.html">odrl:undefined</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/uninstall" class="treelinks" href="concept-odrluninstall.html">odrl:uninstall</a></td>
 						  </tr><tr>
@@ -839,9 +852,9 @@
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/watermark" class="treelinks" href="concept-odrlwatermark.html">odrl:watermark</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/write" class="treelinks" href="concept-odrlwrite.html">odrl:write</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/write" class="treelinks deprecated" href="concept-odrlwrite.html">odrl:write</a></td>
 						  </tr><tr>
-							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/writeTo" class="treelinks" href="concept-odrlwriteto.html">odrl:writeTo</a></td>
+							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/writeTo" class="treelinks deprecated" href="concept-odrlwriteto.html">odrl:writeTo</a></td>
 						  </tr><tr>
 							<td class="tc" colspan=4><a title="http://www.w3.org/ns/odrl/2/xone" class="treelinks" href="concept-odrlxone.html">odrl:xone</a></td>
 						  </tr></table>
@@ -880,7 +893,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:53 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:44 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

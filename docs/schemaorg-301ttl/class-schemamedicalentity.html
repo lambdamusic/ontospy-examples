@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,71 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:MedicalEntity
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemathing.html" title="'Thing' - The most generic type of item.">schema:Thing</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'MedicalEntity' - The most generic type of entity related to health and the practice of medicine.">schema:MedicalEntity</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaanatomicalstructure.html" title="'AnatomicalStructure' - Any part of the human body, typically a component of an anatomical system. Organs, tissues, and cells are all anatomical..">schema:AnatomicalStructure</a></li>
-                      
-                        <li><a href="class-schemaanatomicalsystem.html" title="'AnatomicalSystem' - An anatomical system is a group of anatomical structures that work together to perform a certain task. Anatomical systems, such..">schema:AnatomicalSystem</a></li>
-                      
-                        <li><a href="class-schemadrugclass.html" title="'DrugClass' - A class of medical drugs, e.g., statins. Classes can represent general pharmacological class, common mechanisms of action, common physiological effects,..">schema:DrugClass</a></li>
-                      
-                        <li><a href="class-schemadrugcost.html" title="'DrugCost' - The cost per unit of a medical drug. Note that this type is not meant to represent the price in..">schema:DrugCost</a></li>
-                      
-                        <li><a href="class-schemalifestylemodification.html" title="'LifestyleModification' - A process of care involving exercise, changes to diet, fitness routines, and other lifestyle changes aimed at improving a health..">schema:LifestyleModification</a></li>
-                      
-                        <li><a href="class-schemamedicalcause.html" title="'MedicalCause' - The causative agent(s) that are responsible for the pathophysiologic process that eventually results in a medical condition, symptom or sign...">schema:MedicalCause</a></li>
-                      
-                        <li><a href="class-schemamedicalcondition.html" title="'MedicalCondition' - Any condition of the human body that affects the normal functioning of a person, whether physically or mentally. Includes diseases,..">schema:MedicalCondition</a></li>
-                      
-                        <li><a href="class-schemamedicalcontraindication.html" title="'MedicalContraindication' - A condition or factor that serves as a reason to withhold a certain medical therapy. Contraindications can be absolute (there..">schema:MedicalContraindication</a></li>
-                      
-                        <li><a href="class-schemamedicaldevice.html" title="'MedicalDevice' - Any object used in a medical capacity, such as to diagnose or treat a patient.">schema:MedicalDevice</a></li>
-                      
-                        <li><a href="class-schemamedicalguideline.html" title="'MedicalGuideline' - Any recommendation made by a standard society (e.g. ACC/AHA) or consensus statement that denotes how to diagnose and treat a..">schema:MedicalGuideline</a></li>
-                      
-                        <li><a href="class-schemamedicalindication.html" title="'MedicalIndication' - A condition or factor that indicates use of a medical therapy, including signs, symptoms, risk factors, anatomical states, etc.">schema:MedicalIndication</a></li>
-                      
-                        <li><a href="class-schemamedicalintangible.html" title="'MedicalIntangible' - A utility class that serves as the umbrella for a number of &#39;intangible&#39; things in the medical space.">schema:MedicalIntangible</a></li>
-                      
-                        <li><a href="class-schemamedicalprocedure.html" title="'MedicalProcedure' - A process of care used in either a diagnostic, therapeutic, preventive or palliative capacity that relies on invasive (surgical), non-invasive,..">schema:MedicalProcedure</a></li>
-                      
-                        <li><a href="class-schemamedicalriskestimator.html" title="'MedicalRiskEstimator' - Any rule set or interactive tool for estimating the risk of developing a complication or condition.">schema:MedicalRiskEstimator</a></li>
-                      
-                        <li><a href="class-schemamedicalriskfactor.html" title="'MedicalRiskFactor' - A risk factor is anything that increases a person&#39;s likelihood of developing or contracting a disease, medical condition, or complication.">schema:MedicalRiskFactor</a></li>
-                      
-                        <li><a href="class-schemamedicalstudy.html" title="'MedicalStudy' - A medical study is an umbrella type covering all kinds of research studies relating to human medicine or health, including..">schema:MedicalStudy</a></li>
-                      
-                        <li><a href="class-schemamedicaltest.html" title="'MedicalTest' - Any medical test, typically performed for diagnostic purposes.">schema:MedicalTest</a></li>
-                      
-                        <li><a href="class-schemasubstance.html" title="'Substance' - Any matter of defined composition that has discrete existence, whose origin may be biological, mineral or chemical.">schema:Substance</a></li>
-                      
-                        <li><a href="class-schemasuperficialanatomy.html" title="'SuperficialAnatomy' - Anatomical features that can be observed by sight (without dissection), including the form and proportions of the human body as..">schema:SuperficialAnatomy</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemathing.html" title="schema:Thing: 'Thing' - The most generic type of item.">schema:Thing</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:MedicalEntity: 'MedicalEntity' - The most generic type of entity related to health and the practice of medicine.">schema:MedicalEntity</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaanatomicalstructure.html" title="schema:AnatomicalStructure: 'AnatomicalStructure' - Any part of the human body, typically a component of an anatomical system. Organs, tissues, and cells are all anatomical..">schema:AnatomicalStructure</a></li><li><a href="class-schemaanatomicalsystem.html" title="schema:AnatomicalSystem: 'AnatomicalSystem' - An anatomical system is a group of anatomical structures that work together to perform a certain task. Anatomical systems, such..">schema:AnatomicalSystem</a></li><li><a href="class-schemadrugclass.html" title="schema:DrugClass: 'DrugClass' - A class of medical drugs, e.g., statins. Classes can represent general pharmacological class, common mechanisms of action, common physiological effects,..">schema:DrugClass</a></li><li><a href="class-schemadrugcost.html" title="schema:DrugCost: 'DrugCost' - The cost per unit of a medical drug. Note that this type is not meant to represent the price in..">schema:DrugCost</a></li><li><a href="class-schemalifestylemodification.html" title="schema:LifestyleModification: 'LifestyleModification' - A process of care involving exercise, changes to diet, fitness routines, and other lifestyle changes aimed at improving a health..">schema:LifestyleModification</a></li><li><a href="class-schemamedicalcause.html" title="schema:MedicalCause: 'MedicalCause' - The causative agent(s) that are responsible for the pathophysiologic process that eventually results in a medical condition, symptom or sign...">schema:MedicalCause</a></li><li><a href="class-schemamedicalcondition.html" title="schema:MedicalCondition: 'MedicalCondition' - Any condition of the human body that affects the normal functioning of a person, whether physically or mentally. Includes diseases,..">schema:MedicalCondition</a></li><li><a href="class-schemamedicalcontraindication.html" title="schema:MedicalContraindication: 'MedicalContraindication' - A condition or factor that serves as a reason to withhold a certain medical therapy. Contraindications can be absolute (there..">schema:MedicalContraindication</a></li><li><a href="class-schemamedicaldevice.html" title="schema:MedicalDevice: 'MedicalDevice' - Any object used in a medical capacity, such as to diagnose or treat a patient.">schema:MedicalDevice</a></li><li><a href="class-schemamedicalguideline.html" title="schema:MedicalGuideline: 'MedicalGuideline' - Any recommendation made by a standard society (e.g. ACC/AHA) or consensus statement that denotes how to diagnose and treat a..">schema:MedicalGuideline</a></li><li><a href="class-schemamedicalindication.html" title="schema:MedicalIndication: 'MedicalIndication' - A condition or factor that indicates use of a medical therapy, including signs, symptoms, risk factors, anatomical states, etc.">schema:MedicalIndication</a></li><li><a href="class-schemamedicalintangible.html" title="schema:MedicalIntangible: 'MedicalIntangible' - A utility class that serves as the umbrella for a number of &#39;intangible&#39; things in the medical space.">schema:MedicalIntangible</a></li><li><a href="class-schemamedicalprocedure.html" title="schema:MedicalProcedure: 'MedicalProcedure' - A process of care used in either a diagnostic, therapeutic, preventive or palliative capacity that relies on invasive (surgical), non-invasive,..">schema:MedicalProcedure</a></li><li><a href="class-schemamedicalriskestimator.html" title="schema:MedicalRiskEstimator: 'MedicalRiskEstimator' - Any rule set or interactive tool for estimating the risk of developing a complication or condition.">schema:MedicalRiskEstimator</a></li><li><a href="class-schemamedicalriskfactor.html" title="schema:MedicalRiskFactor: 'MedicalRiskFactor' - A risk factor is anything that increases a person&#39;s likelihood of developing or contracting a disease, medical condition, or complication.">schema:MedicalRiskFactor</a></li><li><a href="class-schemamedicalstudy.html" title="schema:MedicalStudy: 'MedicalStudy' - A medical study is an umbrella type covering all kinds of research studies relating to human medicine or health, including..">schema:MedicalStudy</a></li><li><a href="class-schemamedicaltest.html" title="schema:MedicalTest: 'MedicalTest' - Any medical test, typically performed for diagnostic purposes.">schema:MedicalTest</a></li><li><a href="class-schemasubstance.html" title="schema:Substance: 'Substance' - Any matter of defined composition that has discrete existence, whose origin may be biological, mineral or chemical.">schema:Substance</a></li><li><a href="class-schemasuperficialanatomy.html" title="schema:SuperficialAnatomy: 'SuperficialAnatomy' - Anatomical features that can be observed by sight (without dissection), including the form and proportions of the human body as..">schema:SuperficialAnatomy</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -552,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/MedicalEntity</code>
+            <a href="https://schema.org/MedicalEntity" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/MedicalEntity</code></a>
           </div>
         </div>
       </div>
@@ -703,7 +678,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

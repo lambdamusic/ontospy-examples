@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,93 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:Store
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemalocalbusiness.html" title="'LocalBusiness' - A particular physical business or branch of an organization. Examples of LocalBusiness include a restaurant, a particular branch of a..">schema:LocalBusiness</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Store' - A retail good store.">schema:Store</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaautopartsstore.html" title="'AutoPartsStore' - An auto parts store.">schema:AutoPartsStore</a></li>
-                      
-                        <li><a href="class-schemabikestore.html" title="'BikeStore' - A bike store.">schema:BikeStore</a></li>
-                      
-                        <li><a href="class-schemabookstore.html" title="'BookStore' - A bookstore.">schema:BookStore</a></li>
-                      
-                        <li><a href="class-schemaclothingstore.html" title="'ClothingStore' - A clothing store.">schema:ClothingStore</a></li>
-                      
-                        <li><a href="class-schemacomputerstore.html" title="'ComputerStore' - A computer store.">schema:ComputerStore</a></li>
-                      
-                        <li><a href="class-schemaconveniencestore.html" title="'ConvenienceStore' - A convenience store.">schema:ConvenienceStore</a></li>
-                      
-                        <li><a href="class-schemadepartmentstore.html" title="'DepartmentStore' - A department store.">schema:DepartmentStore</a></li>
-                      
-                        <li><a href="class-schemaelectronicsstore.html" title="'ElectronicsStore' - An electronics store.">schema:ElectronicsStore</a></li>
-                      
-                        <li><a href="class-schemaflorist.html" title="'Florist' - A florist.">schema:Florist</a></li>
-                      
-                        <li><a href="class-schemafurniturestore.html" title="'FurnitureStore' - A furniture store.">schema:FurnitureStore</a></li>
-                      
-                        <li><a href="class-schemagardenstore.html" title="'GardenStore' - A garden store.">schema:GardenStore</a></li>
-                      
-                        <li><a href="class-schemagrocerystore.html" title="'GroceryStore' - A grocery store.">schema:GroceryStore</a></li>
-                      
-                        <li><a href="class-schemahardwarestore.html" title="'HardwareStore' - A hardware store.">schema:HardwareStore</a></li>
-                      
-                        <li><a href="class-schemahobbyshop.html" title="'HobbyShop' - A store that sells materials useful or necessary for various hobbies.">schema:HobbyShop</a></li>
-                      
-                        <li><a href="class-schemahomegoodsstore.html" title="'HomeGoodsStore' - A home goods store.">schema:HomeGoodsStore</a></li>
-                      
-                        <li><a href="class-schemajewelrystore.html" title="'JewelryStore' - A jewelry store.">schema:JewelryStore</a></li>
-                      
-                        <li><a href="class-schemaliquorstore.html" title="'LiquorStore' - A shop that sells alcoholic drinks such as wine, beer, whisky and other spirits.">schema:LiquorStore</a></li>
-                      
-                        <li><a href="class-schemamensclothingstore.html" title="'MensClothingStore' - A men&#39;s clothing store.">schema:MensClothingStore</a></li>
-                      
-                        <li><a href="class-schemamobilephonestore.html" title="'MobilePhoneStore' - A store that sells mobile phones and related accessories.">schema:MobilePhoneStore</a></li>
-                      
-                        <li><a href="class-schemamovierentalstore.html" title="'MovieRentalStore' - A movie rental store.">schema:MovieRentalStore</a></li>
-                      
-                        <li><a href="class-schemamusicstore.html" title="'MusicStore' - A music store.">schema:MusicStore</a></li>
-                      
-                        <li><a href="class-schemaofficeequipmentstore.html" title="'OfficeEquipmentStore' - An office equipment store.">schema:OfficeEquipmentStore</a></li>
-                      
-                        <li><a href="class-schemaoutletstore.html" title="'OutletStore' - An outlet store.">schema:OutletStore</a></li>
-                      
-                        <li><a href="class-schemapawnshop.html" title="'PawnShop' - A shop that will buy, or lend money against the security of, personal possessions.">schema:PawnShop</a></li>
-                      
-                        <li><a href="class-schemapetstore.html" title="'PetStore' - A pet store.">schema:PetStore</a></li>
-                      
-                        <li><a href="class-schemashoestore.html" title="'ShoeStore' - A shoe store.">schema:ShoeStore</a></li>
-                      
-                        <li><a href="class-schemasportinggoodsstore.html" title="'SportingGoodsStore' - A sporting goods store.">schema:SportingGoodsStore</a></li>
-                      
-                        <li><a href="class-schematireshop.html" title="'TireShop' - A tire shop.">schema:TireShop</a></li>
-                      
-                        <li><a href="class-schematoystore.html" title="'ToyStore' - A toy store.">schema:ToyStore</a></li>
-                      
-                        <li><a href="class-schemawholesalestore.html" title="'WholesaleStore' - A wholesale store.">schema:WholesaleStore</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemalocalbusiness.html" title="schema:LocalBusiness: 'LocalBusiness' - A particular physical business or branch of an organization. Examples of LocalBusiness include a restaurant, a particular branch of a..">schema:LocalBusiness</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:Store: 'Store' - A retail good store.">schema:Store</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaautopartsstore.html" title="schema:AutoPartsStore: 'AutoPartsStore' - An auto parts store.">schema:AutoPartsStore</a></li><li><a href="class-schemabikestore.html" title="schema:BikeStore: 'BikeStore' - A bike store.">schema:BikeStore</a></li><li><a href="class-schemabookstore.html" title="schema:BookStore: 'BookStore' - A bookstore.">schema:BookStore</a></li><li><a href="class-schemaclothingstore.html" title="schema:ClothingStore: 'ClothingStore' - A clothing store.">schema:ClothingStore</a></li><li><a href="class-schemacomputerstore.html" title="schema:ComputerStore: 'ComputerStore' - A computer store.">schema:ComputerStore</a></li><li><a href="class-schemaconveniencestore.html" title="schema:ConvenienceStore: 'ConvenienceStore' - A convenience store.">schema:ConvenienceStore</a></li><li><a href="class-schemadepartmentstore.html" title="schema:DepartmentStore: 'DepartmentStore' - A department store.">schema:DepartmentStore</a></li><li><a href="class-schemaelectronicsstore.html" title="schema:ElectronicsStore: 'ElectronicsStore' - An electronics store.">schema:ElectronicsStore</a></li><li><a href="class-schemaflorist.html" title="schema:Florist: 'Florist' - A florist.">schema:Florist</a></li><li><a href="class-schemafurniturestore.html" title="schema:FurnitureStore: 'FurnitureStore' - A furniture store.">schema:FurnitureStore</a></li><li><a href="class-schemagardenstore.html" title="schema:GardenStore: 'GardenStore' - A garden store.">schema:GardenStore</a></li><li><a href="class-schemagrocerystore.html" title="schema:GroceryStore: 'GroceryStore' - A grocery store.">schema:GroceryStore</a></li><li><a href="class-schemahardwarestore.html" title="schema:HardwareStore: 'HardwareStore' - A hardware store.">schema:HardwareStore</a></li><li><a href="class-schemahobbyshop.html" title="schema:HobbyShop: 'HobbyShop' - A store that sells materials useful or necessary for various hobbies.">schema:HobbyShop</a></li><li><a href="class-schemahomegoodsstore.html" title="schema:HomeGoodsStore: 'HomeGoodsStore' - A home goods store.">schema:HomeGoodsStore</a></li><li><a href="class-schemajewelrystore.html" title="schema:JewelryStore: 'JewelryStore' - A jewelry store.">schema:JewelryStore</a></li><li><a href="class-schemaliquorstore.html" title="schema:LiquorStore: 'LiquorStore' - A shop that sells alcoholic drinks such as wine, beer, whisky and other spirits.">schema:LiquorStore</a></li><li><a href="class-schemamensclothingstore.html" title="schema:MensClothingStore: 'MensClothingStore' - A men&#39;s clothing store.">schema:MensClothingStore</a></li><li><a href="class-schemamobilephonestore.html" title="schema:MobilePhoneStore: 'MobilePhoneStore' - A store that sells mobile phones and related accessories.">schema:MobilePhoneStore</a></li><li><a href="class-schemamovierentalstore.html" title="schema:MovieRentalStore: 'MovieRentalStore' - A movie rental store.">schema:MovieRentalStore</a></li><li class="ft-extra"><a href="class-schemamusicstore.html" title="schema:MusicStore: 'MusicStore' - A music store.">schema:MusicStore</a></li><li class="ft-extra"><a href="class-schemaofficeequipmentstore.html" title="schema:OfficeEquipmentStore: 'OfficeEquipmentStore' - An office equipment store.">schema:OfficeEquipmentStore</a></li><li class="ft-extra"><a href="class-schemaoutletstore.html" title="schema:OutletStore: 'OutletStore' - An outlet store.">schema:OutletStore</a></li><li class="ft-extra"><a href="class-schemapawnshop.html" title="schema:PawnShop: 'PawnShop' - A shop that will buy, or lend money against the security of, personal possessions.">schema:PawnShop</a></li><li class="ft-extra"><a href="class-schemapetstore.html" title="schema:PetStore: 'PetStore' - A pet store.">schema:PetStore</a></li><li class="ft-extra"><a href="class-schemashoestore.html" title="schema:ShoeStore: 'ShoeStore' - A shoe store.">schema:ShoeStore</a></li><li class="ft-extra"><a href="class-schemasportinggoodsstore.html" title="schema:SportingGoodsStore: 'SportingGoodsStore' - A sporting goods store.">schema:SportingGoodsStore</a></li><li class="ft-extra"><a href="class-schematireshop.html" title="schema:TireShop: 'TireShop' - A tire shop.">schema:TireShop</a></li><li class="ft-extra"><a href="class-schematoystore.html" title="schema:ToyStore: 'ToyStore' - A toy store.">schema:ToyStore</a></li><li class="ft-extra"><a href="class-schemawholesalestore.html" title="schema:WholesaleStore: 'WholesaleStore' - A wholesale store.">schema:WholesaleStore</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 30</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -574,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/Store</code>
+            <a href="https://schema.org/Store" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/Store</code></a>
           </div>
         </div>
       </div>
@@ -730,7 +683,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

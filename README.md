@@ -42,6 +42,10 @@ The files added or updated in October 2026, and where they come from (all publis
 
 ## Changelog
 
+- **2026-12-16**: regenerated with Ontospy 2.9, still 35 ontologies (345 MB).
+    - A new home page per ontology, with its metadata, namespaces and statistics, and an Ontologies tab for sources with several ontologies (eg FIBO BE's 45 modules); deprecated entities are marked.
+    - The small tree at the top of each entity page shows a class with several parents once, and no longer makes the pages scroll sideways.
+    - Brick's 388 SHACL shapes without a URI are named after the shape that uses them and their path (eg `shape-brickadjust_sensor-bricklastknownvalue.html`), so their pages keep their names from now on; this rebuild renames them one last time.
 - **2026-12-15**: regenerated with Ontospy 2.8, still 35 ontologies (328 MB).
     - A class with no triples of its own (one only referred to, eg a superclass defined in another ontology) no longer shows another entity's Turtle in its Implementation panel: its page says it's defined elsewhere. In FIBO BE, 53 class pages had the wrong code.
     - Labels in several languages are chosen in a fixed order, so titles no longer change between builds.

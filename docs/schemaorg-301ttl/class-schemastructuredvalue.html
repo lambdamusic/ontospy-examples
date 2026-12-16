@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,93 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:StructuredValue
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemaintangible.html" title="'Intangible' - A utility class that serves as the umbrella for a number of &#39;intangible&#39; things such as quantities, structured values, etc.">schema:Intangible</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'StructuredValue' - Structured values are used when the value of a property has a more complex structure than simply being a textual..">schema:StructuredValue</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemacdcpmdrecord.html" title="'CDCPMDRecord' - A CDCPMDRecord is a data structure representing a record in a CDC tabular data format used for hospital data reporting...">schema:CDCPMDRecord</a></li>
-                      
-                        <li><a href="class-schemacontactpoint.html" title="'ContactPoint' - A contact point&amp;#x2014;for example, a Customer Complaints department.">schema:ContactPoint</a></li>
-                      
-                        <li><a href="class-schemadatedmoneyspecification.html" title="'DatedMoneySpecification' - A DatedMoneySpecification represents monetary values with optional start and end dates. For example, this could represent an employee&#39;s salary over..">schema:DatedMoneySpecification</a></li>
-                      
-                        <li><a href="class-schemadefinedregion.html" title="'DefinedRegion' - A DefinedRegion is a geographic area defined by potentially arbitrary (rather than political, administrative or natural geographical) criteria. Properties are..">schema:DefinedRegion</a></li>
-                      
-                        <li><a href="class-schemadeliverytimesettings.html" title="'DeliveryTimeSettings' - A DeliveryTimeSettings represents re-usable pieces of shipping information, relating to timing. It is designed for publication on an URL that..">schema:DeliveryTimeSettings</a></li>
-                      
-                        <li><a href="class-schemaenginespecification.html" title="'EngineSpecification' - Information about the engine of the vehicle. A vehicle can have multiple engines represented by multiple engine specification entities.">schema:EngineSpecification</a></li>
-                      
-                        <li><a href="class-schemaexchangeratespecification.html" title="'ExchangeRateSpecification' - A structured value representing exchange rate.">schema:ExchangeRateSpecification</a></li>
-                      
-                        <li><a href="class-schemageocoordinates.html" title="'GeoCoordinates' - The geographic coordinates of a place or event.">schema:GeoCoordinates</a></li>
-                      
-                        <li><a href="class-schemageoshape.html" title="'GeoShape' - The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude..">schema:GeoShape</a></li>
-                      
-                        <li><a href="class-schemainstantaneousevent.html" title="'InstantaneousEvent' - An event with no duration, like for instance a computer log entry.">schema:InstantaneousEvent</a></li>
-                      
-                        <li><a href="class-schemainteractioncounter.html" title="'InteractionCounter' - A summary of how users have interacted with this CreativeWork. In most cases, authors will use a subtype to specify..">schema:InteractionCounter</a></li>
-                      
-                        <li><a href="class-schemamonetaryamount.html" title="'MonetaryAmount' - A monetary value or range. This type can be used to describe an amount of money such as $50 USD,..">schema:MonetaryAmount</a></li>
-                      
-                        <li><a href="class-schemanutritioninformation.html" title="'NutritionInformation' - Nutritional information about the recipe.">schema:NutritionInformation</a></li>
-                      
-                        <li><a href="class-schemaoffershippingdetails.html" title="'OfferShippingDetails' - OfferShippingDetails represents information about shipping destinations. Multiple of these entities can be used to represent different shipping rates for different..">schema:OfferShippingDetails</a></li>
-                      
-                        <li><a href="class-schemaopeninghoursspecification.html" title="'OpeningHoursSpecification' - A structured value providing information about the opening hours of a place or a certain service inside a place.\n\n The..">schema:OpeningHoursSpecification</a></li>
-                      
-                        <li><a href="class-schemaorderitem.html" title="'OrderItem' - An order item is a line of an order. It includes the quantity and shipping details of a bought offer.">schema:OrderItem</a></li>
-                      
-                        <li><a href="class-schemaownershipinfo.html" title="'OwnershipInfo' - A structured value providing information about when a certain organization or person owned a certain product.">schema:OwnershipInfo</a></li>
-                      
-                        <li><a href="class-schemapostalcoderangespecification.html" title="'PostalCodeRangeSpecification' - Indicates a range of postal codes, usually defined as the set of valid codes between [[postalCodeBegin]] and [[postalCodeEnd]], inclusively.">schema:PostalCodeRangeSpecification</a></li>
-                      
-                        <li><a href="class-schemapricespecification.html" title="'PriceSpecification' - A structured value representing a price or price range. Typically, only the subclasses of this type are used for markup...">schema:PriceSpecification</a></li>
-                      
-                        <li><a href="class-schemapropertyvalue.html" title="'PropertyValue' - A property-value pair, e.g. representing a feature of a product or place. Use the &#39;name&#39; property for the name of..">schema:PropertyValue</a></li>
-                      
-                        <li><a href="class-schemaquantitativevalue.html" title="'QuantitativeValue' -  A point value or interval for product characteristics and other purposes.">schema:QuantitativeValue</a></li>
-                      
-                        <li><a href="class-schemaquantitativevaluedistribution.html" title="'QuantitativeValueDistribution' - A statistical distribution of values.">schema:QuantitativeValueDistribution</a></li>
-                      
-                        <li><a href="class-schemarepaymentspecification.html" title="'RepaymentSpecification' - A structured value representing repayment.">schema:RepaymentSpecification</a></li>
-                      
-                        <li><a href="class-schemaserviceperiod.html" title="'ServicePeriod' - ServicePeriod represents a duration with some constraints about cutoff time and business days. This is used e.g. in shipping for..">schema:ServicePeriod</a></li>
-                      
-                        <li><a href="class-schemashippingconditions.html" title="'ShippingConditions' - ShippingConditions represent a set of constraints and information about the conditions of shipping a product. Such conditions may apply to..">schema:ShippingConditions</a></li>
-                      
-                        <li><a href="class-schemashippingdeliverytime.html" title="'ShippingDeliveryTime' - ShippingDeliveryTime provides various pieces of information about delivery times for shipping.">schema:ShippingDeliveryTime</a></li>
-                      
-                        <li><a href="class-schemashippingratesettings.html" title="'ShippingRateSettings' - A ShippingRateSettings represents re-usable pieces of shipping information. It is designed for publication on an URL that may be referenced..">schema:ShippingRateSettings</a></li>
-                      
-                        <li><a href="class-schemashippingservice.html" title="'ShippingService' - ShippingService represents the criteria used to determine if and how an offer could be shipped to a customer.">schema:ShippingService</a></li>
-                      
-                        <li><a href="class-schematypeandquantitynode.html" title="'TypeAndQuantityNode' - A structured value indicating the quantity, unit of measurement, and business function of goods included in a bundle offer.">schema:TypeAndQuantityNode</a></li>
-                      
-                        <li><a href="class-schemawarrantypromise.html" title="'WarrantyPromise' - A structured value representing the duration and scope of services that will be provided to a customer free of charge..">schema:WarrantyPromise</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemaintangible.html" title="schema:Intangible: 'Intangible' - A utility class that serves as the umbrella for a number of &#39;intangible&#39; things such as quantities, structured values, etc.">schema:Intangible</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:StructuredValue: 'StructuredValue' - Structured values are used when the value of a property has a more complex structure than simply being a textual..">schema:StructuredValue</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemacdcpmdrecord.html" title="schema:CDCPMDRecord: 'CDCPMDRecord' - A CDCPMDRecord is a data structure representing a record in a CDC tabular data format used for hospital data reporting...">schema:CDCPMDRecord</a></li><li><a href="class-schemacontactpoint.html" title="schema:ContactPoint: 'ContactPoint' - A contact point&amp;#x2014;for example, a Customer Complaints department.">schema:ContactPoint</a></li><li><a href="class-schemadatedmoneyspecification.html" title="schema:DatedMoneySpecification: 'DatedMoneySpecification' - A DatedMoneySpecification represents monetary values with optional start and end dates. For example, this could represent an employee&#39;s salary over..">schema:DatedMoneySpecification</a></li><li><a href="class-schemadefinedregion.html" title="schema:DefinedRegion: 'DefinedRegion' - A DefinedRegion is a geographic area defined by potentially arbitrary (rather than political, administrative or natural geographical) criteria. Properties are..">schema:DefinedRegion</a></li><li><a href="class-schemadeliverytimesettings.html" title="schema:DeliveryTimeSettings: 'DeliveryTimeSettings' - A DeliveryTimeSettings represents re-usable pieces of shipping information, relating to timing. It is designed for publication on an URL that..">schema:DeliveryTimeSettings</a></li><li><a href="class-schemaenginespecification.html" title="schema:EngineSpecification: 'EngineSpecification' - Information about the engine of the vehicle. A vehicle can have multiple engines represented by multiple engine specification entities.">schema:EngineSpecification</a></li><li><a href="class-schemaexchangeratespecification.html" title="schema:ExchangeRateSpecification: 'ExchangeRateSpecification' - A structured value representing exchange rate.">schema:ExchangeRateSpecification</a></li><li><a href="class-schemageocoordinates.html" title="schema:GeoCoordinates: 'GeoCoordinates' - The geographic coordinates of a place or event.">schema:GeoCoordinates</a></li><li><a href="class-schemageoshape.html" title="schema:GeoShape: 'GeoShape' - The geographic shape of a place. A GeoShape can be described using several properties whose values are based on latitude/longitude..">schema:GeoShape</a></li><li><a href="class-schemainstantaneousevent.html" title="schema:InstantaneousEvent: 'InstantaneousEvent' - An event with no duration, like for instance a computer log entry.">schema:InstantaneousEvent</a></li><li><a href="class-schemainteractioncounter.html" title="schema:InteractionCounter: 'InteractionCounter' - A summary of how users have interacted with this CreativeWork. In most cases, authors will use a subtype to specify..">schema:InteractionCounter</a></li><li><a href="class-schemamonetaryamount.html" title="schema:MonetaryAmount: 'MonetaryAmount' - A monetary value or range. This type can be used to describe an amount of money such as $50 USD,..">schema:MonetaryAmount</a></li><li><a href="class-schemanutritioninformation.html" title="schema:NutritionInformation: 'NutritionInformation' - Nutritional information about the recipe.">schema:NutritionInformation</a></li><li><a href="class-schemaoffershippingdetails.html" title="schema:OfferShippingDetails: 'OfferShippingDetails' - OfferShippingDetails represents information about shipping destinations. Multiple of these entities can be used to represent different shipping rates for different..">schema:OfferShippingDetails</a></li><li><a href="class-schemaopeninghoursspecification.html" title="schema:OpeningHoursSpecification: 'OpeningHoursSpecification' - A structured value providing information about the opening hours of a place or a certain service inside a place.\n\n The..">schema:OpeningHoursSpecification</a></li><li><a href="class-schemaorderitem.html" title="schema:OrderItem: 'OrderItem' - An order item is a line of an order. It includes the quantity and shipping details of a bought offer.">schema:OrderItem</a></li><li><a href="class-schemaownershipinfo.html" title="schema:OwnershipInfo: 'OwnershipInfo' - A structured value providing information about when a certain organization or person owned a certain product.">schema:OwnershipInfo</a></li><li><a href="class-schemapostalcoderangespecification.html" title="schema:PostalCodeRangeSpecification: 'PostalCodeRangeSpecification' - Indicates a range of postal codes, usually defined as the set of valid codes between [[postalCodeBegin]] and [[postalCodeEnd]], inclusively.">schema:PostalCodeRangeSpecification</a></li><li><a href="class-schemapricespecification.html" title="schema:PriceSpecification: 'PriceSpecification' - A structured value representing a price or price range. Typically, only the subclasses of this type are used for markup...">schema:PriceSpecification</a></li><li><a href="class-schemapropertyvalue.html" title="schema:PropertyValue: 'PropertyValue' - A property-value pair, e.g. representing a feature of a product or place. Use the &#39;name&#39; property for the name of..">schema:PropertyValue</a></li><li class="ft-extra"><a href="class-schemaquantitativevalue.html" title="schema:QuantitativeValue: 'QuantitativeValue' -  A point value or interval for product characteristics and other purposes.">schema:QuantitativeValue</a></li><li class="ft-extra"><a href="class-schemaquantitativevaluedistribution.html" title="schema:QuantitativeValueDistribution: 'QuantitativeValueDistribution' - A statistical distribution of values.">schema:QuantitativeValueDistribution</a></li><li class="ft-extra"><a href="class-schemarepaymentspecification.html" title="schema:RepaymentSpecification: 'RepaymentSpecification' - A structured value representing repayment.">schema:RepaymentSpecification</a></li><li class="ft-extra"><a href="class-schemaserviceperiod.html" title="schema:ServicePeriod: 'ServicePeriod' - ServicePeriod represents a duration with some constraints about cutoff time and business days. This is used e.g. in shipping for..">schema:ServicePeriod</a></li><li class="ft-extra"><a href="class-schemashippingconditions.html" title="schema:ShippingConditions: 'ShippingConditions' - ShippingConditions represent a set of constraints and information about the conditions of shipping a product. Such conditions may apply to..">schema:ShippingConditions</a></li><li class="ft-extra"><a href="class-schemashippingdeliverytime.html" title="schema:ShippingDeliveryTime: 'ShippingDeliveryTime' - ShippingDeliveryTime provides various pieces of information about delivery times for shipping.">schema:ShippingDeliveryTime</a></li><li class="ft-extra"><a href="class-schemashippingratesettings.html" title="schema:ShippingRateSettings: 'ShippingRateSettings' - A ShippingRateSettings represents re-usable pieces of shipping information. It is designed for publication on an URL that may be referenced..">schema:ShippingRateSettings</a></li><li class="ft-extra"><a href="class-schemashippingservice.html" title="schema:ShippingService: 'ShippingService' - ShippingService represents the criteria used to determine if and how an offer could be shipped to a customer.">schema:ShippingService</a></li><li class="ft-extra"><a href="class-schematypeandquantitynode.html" title="schema:TypeAndQuantityNode: 'TypeAndQuantityNode' - A structured value indicating the quantity, unit of measurement, and business function of goods included in a bundle offer.">schema:TypeAndQuantityNode</a></li><li class="ft-extra"><a href="class-schemawarrantypromise.html" title="schema:WarrantyPromise: 'WarrantyPromise' - A structured value representing the duration and scope of services that will be provided to a customer free of charge..">schema:WarrantyPromise</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 30</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -574,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/StructuredValue</code>
+            <a href="https://schema.org/StructuredValue" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/StructuredValue</code></a>
           </div>
         </div>
       </div>
@@ -726,7 +679,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

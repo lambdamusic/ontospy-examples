@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -479,75 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       brick:Alarm
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-brickpoint.html" title="'Point'">brick:Point</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Alarm' - Alarm points are signals (either audible or visual) that alert an operator to an off-normal condition which requires some form..">brick:Alarm</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-brickair_alarm.html" title="'Air Alarm'">brick:Air_Alarm</a></li>
-                      
-                        <li><a href="class-brickco2_alarm.html" title="'CO2 Alarm' - An alarm that indicates the off-normal conditions associated with the presence of carbon dioxide.">brick:CO2_Alarm</a></li>
-                      
-                        <li><a href="class-brickchange_filter_alarm.html" title="'Change Filter Alarm' - An alarm that indicates that a filter must be changed">brick:Change_Filter_Alarm</a></li>
-                      
-                        <li><a href="class-brickcommunication_loss_alarm.html" title="'Communication Loss Alarm' - An alarm that indicates a loss of communication e.g. with a device or controller">brick:Communication_Loss_Alarm</a></li>
-                      
-                        <li><a href="class-brickcycle_alarm.html" title="'Cycle Alarm' - An alarm that indicates off-normal conditions associated with HVAC cycles">brick:Cycle_Alarm</a></li>
-                      
-                        <li><a href="class-brickemergency_alarm.html" title="'Emergency Alarm' - Alarms that indicate off-normal conditions associated with emergency systems">brick:Emergency_Alarm</a></li>
-                      
-                        <li><a href="class-brickfailure_alarm.html" title="'Failure Alarm' - Alarms that indicate the failure of devices, equipment, systems and control loops">brick:Failure_Alarm</a></li>
-                      
-                        <li><a href="class-brickhumidity_alarm.html" title="'Humidity Alarm' - An alarm that indicates the off-normal conditions associated with the concentration of water vapor in the air.">brick:Humidity_Alarm</a></li>
-                      
-                        <li><a href="class-brickleak_alarm.html" title="'Leak Alarm' - An alarm that indicates leaks occured in systems containing fluids">brick:Leak_Alarm</a></li>
-                      
-                        <li><a href="class-brickliquid_detection_alarm.html" title="'Liquid Detection Alarm'">brick:Liquid_Detection_Alarm</a></li>
-                      
-                        <li><a href="class-bricklow_battery_alarm.html" title="'Low Battery Alarm' - An alarm that indicates the battery is low.">brick:Low_Battery_Alarm</a></li>
-                      
-                        <li><a href="class-brickluminance_alarm.html" title="'Luminance Alarm'">brick:Luminance_Alarm</a></li>
-                      
-                        <li><a href="class-brickmaintenance_required_alarm.html" title="'Maintenance Required Alarm' - An alarm that indicates that repair/maintenance is required on an associated device or equipment">brick:Maintenance_Required_Alarm</a></li>
-                      
-                        <li><a href="class-brickoverload_alarm.html" title="'Overload Alarm' - An alarm that can indicate when a full-load current is exceeded.">brick:Overload_Alarm</a></li>
-                      
-                        <li><a href="class-brickpower_alarm.html" title="'Power Alarm' - An alarm that indicates the off-normal conditions associated with electrical power.">brick:Power_Alarm</a></li>
-                      
-                        <li><a href="class-brickpressure_alarm.html" title="'Pressure Alarm' - An alarm that indicates the off-normal conditions associated with pressure.">brick:Pressure_Alarm</a></li>
-                      
-                        <li><a href="class-bricksmoke_alarm.html" title="'Smoke Alarm' - An alarm that indicates the off-normal conditions associated with smoke.">brick:Smoke_Alarm</a></li>
-                      
-                        <li><a href="class-bricktemperature_alarm.html" title="'Temperature Alarm' - An alarm that indicates the off-normal conditions associated with temperature.">brick:Temperature_Alarm</a></li>
-                      
-                        <li><a href="class-brickvalve_position_alarm.html" title="'Valve Position Alarm' - An alarm that indicates that the valve position is not in a normal state.">brick:Valve_Position_Alarm</a></li>
-                      
-                        <li><a href="class-brickvoltage_alarm.html" title="'Voltage Alarm' - An alarm that indicates the voltage is not in a normal state.">brick:Voltage_Alarm</a></li>
-                      
-                        <li><a href="class-brickwater_alarm.html" title="'Water Alarm' - Alarm that indicates an undesirable event with a pipe, container, or equipment carrying water e.g. water leak">brick:Water_Alarm</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-brickpoint.html" title="brick:Point: 'Point'">brick:Point</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:Alarm: 'Alarm' - Alarm points are signals (either audible or visual) that alert an operator to an off-normal condition which requires some form..">brick:Alarm</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickair_alarm.html" title="brick:Air_Alarm: 'Air Alarm'">brick:Air_Alarm</a></li><li><a href="class-brickco2_alarm.html" title="brick:CO2_Alarm: 'CO2 Alarm' - An alarm that indicates the off-normal conditions associated with the presence of carbon dioxide.">brick:CO2_Alarm</a></li><li><a href="class-brickchange_filter_alarm.html" title="brick:Change_Filter_Alarm: 'Change Filter Alarm' - An alarm that indicates that a filter must be changed">brick:Change_Filter_Alarm</a></li><li><a href="class-brickcommunication_loss_alarm.html" title="brick:Communication_Loss_Alarm: 'Communication Loss Alarm' - An alarm that indicates a loss of communication e.g. with a device or controller">brick:Communication_Loss_Alarm</a></li><li><a href="class-brickcycle_alarm.html" title="brick:Cycle_Alarm: 'Cycle Alarm' - An alarm that indicates off-normal conditions associated with HVAC cycles">brick:Cycle_Alarm</a></li><li><a href="class-brickemergency_alarm.html" title="brick:Emergency_Alarm: 'Emergency Alarm' - Alarms that indicate off-normal conditions associated with emergency systems">brick:Emergency_Alarm</a></li><li><a href="class-brickfailure_alarm.html" title="brick:Failure_Alarm: 'Failure Alarm' - Alarms that indicate the failure of devices, equipment, systems and control loops">brick:Failure_Alarm</a></li><li><a href="class-brickhumidity_alarm.html" title="brick:Humidity_Alarm: 'Humidity Alarm' - An alarm that indicates the off-normal conditions associated with the concentration of water vapor in the air.">brick:Humidity_Alarm</a></li><li><a href="class-brickleak_alarm.html" title="brick:Leak_Alarm: 'Leak Alarm' - An alarm that indicates leaks occured in systems containing fluids">brick:Leak_Alarm</a></li><li><a href="class-brickliquid_detection_alarm.html" title="brick:Liquid_Detection_Alarm: 'Liquid Detection Alarm'">brick:Liquid_Detection_Alarm</a></li><li><a href="class-bricklow_battery_alarm.html" title="brick:Low_Battery_Alarm: 'Low Battery Alarm' - An alarm that indicates the battery is low.">brick:Low_Battery_Alarm</a></li><li><a href="class-brickluminance_alarm.html" title="brick:Luminance_Alarm: 'Luminance Alarm'">brick:Luminance_Alarm</a></li><li><a href="class-brickmaintenance_required_alarm.html" title="brick:Maintenance_Required_Alarm: 'Maintenance Required Alarm' - An alarm that indicates that repair/maintenance is required on an associated device or equipment">brick:Maintenance_Required_Alarm</a></li><li><a href="class-brickoverload_alarm.html" title="brick:Overload_Alarm: 'Overload Alarm' - An alarm that can indicate when a full-load current is exceeded.">brick:Overload_Alarm</a></li><li><a href="class-brickpower_alarm.html" title="brick:Power_Alarm: 'Power Alarm' - An alarm that indicates the off-normal conditions associated with electrical power.">brick:Power_Alarm</a></li><li><a href="class-brickpressure_alarm.html" title="brick:Pressure_Alarm: 'Pressure Alarm' - An alarm that indicates the off-normal conditions associated with pressure.">brick:Pressure_Alarm</a></li><li><a href="class-bricksmoke_alarm.html" title="brick:Smoke_Alarm: 'Smoke Alarm' - An alarm that indicates the off-normal conditions associated with smoke.">brick:Smoke_Alarm</a></li><li><a href="class-bricktemperature_alarm.html" title="brick:Temperature_Alarm: 'Temperature Alarm' - An alarm that indicates the off-normal conditions associated with temperature.">brick:Temperature_Alarm</a></li><li><a href="class-brickvalve_position_alarm.html" title="brick:Valve_Position_Alarm: 'Valve Position Alarm' - An alarm that indicates that the valve position is not in a normal state.">brick:Valve_Position_Alarm</a></li><li><a href="class-brickvoltage_alarm.html" title="brick:Voltage_Alarm: 'Voltage Alarm' - An alarm that indicates the voltage is not in a normal state.">brick:Voltage_Alarm</a></li><li><a href="class-brickwater_alarm.html" title="brick:Water_Alarm: 'Water Alarm' - Alarm that indicates an undesirable event with a pipe, container, or equipment carrying water e.g. water leak">brick:Water_Alarm</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -558,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Alarm</code>
+            <a href="https://brickschema.org/schema/Brick#Alarm" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Alarm</code></a>
           </div>
         </div>
       </div>
@@ -888,10 +862,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <td></td>
           <td>
     <div class="shacl-constraint"><small><b>sh:or</b></small>
-    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> )
     </div>
     <div class="shacl-constraint"><small><b>sh:or</b></small>
-    ( <code>brick:Equipment</code> | <code>brick:Location</code> )
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
     </div></td>
           
             <td><i>--</i></td>
@@ -1001,7 +975,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <td>Subject is physically located in the location given by the object</td>
           <td>0</td>
           <td>*</td>
-          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass">brick:Location</a></td>
+          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass deprecated">brick:Location</a></td>
           <td></td>
           
             <td><i>--</i></td>
@@ -1165,7 +1139,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:36 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:28 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

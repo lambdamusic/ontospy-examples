@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -179,9 +185,7 @@
   <body>
 
 
-
     
-
     
 <!-- Fixed navbar -->
 <nav class="navbar navbar-default navbar-fixed-top">
@@ -202,6 +206,8 @@
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://www.w3.org/ns/org#</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -213,21 +219,14 @@
         
         
         
-        <li class="active" ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li class="active"><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
 </nav>
-
-    
-
 
 
 
@@ -240,9 +239,8 @@
 
 
     
-
     
-        
+    
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
@@ -266,6 +264,8 @@
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -274,12 +274,15 @@
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -289,8 +292,9 @@
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -303,22 +307,21 @@
   })();
 </script>
 <!-- /#sidebar-wrapper -->
-    
-
 
 
 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
-
-
     
-        
+    
+
+
+
+
 
 
 
@@ -389,21 +392,10 @@
 
 
 
-    
 
-
-
-
-        <div class="page-header">
-
-            <h3>Statistics
-
-            </h3>
-
-        </div>
-
-
-
+    <div class="page-header">
+      <h3>Statistics</h3>
+    </div>
 
       
       <style>
@@ -445,36 +437,12 @@
 
       </div>
 
+    
+    
 
-      
-      
-      
-      <div class="row"><div class="col-md-12">
-        <div class="panel panel-default">
-          <div class="panel-heading">
-            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
-              
-              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
-              
-              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
-              
-            </div>
-            <h3 class="panel-title">Entity Hierarchy</h3>
-          </div>
-          <div class="panel-body">
-            <p class="text-muted chart-hint">
-              
-              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
-              
-            </p>
-            
-            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
-            
-            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
-            
-          </div>
-        </div>
-      </div></div>
+
+
+
       
       <div class="row"><div class="col-md-12">
         <div class="panel panel-default">
@@ -503,24 +471,18 @@
         </div>
       </div></div>
       
-      
-
 
       <div id="entity-drawer" aria-hidden="true">
-        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <button type="button" class="btn btn-default btn-xs pull-right" id="entity-drawer-close" title="Close (Escape key)">Esc &times;</button>
         <div id="entity-drawer-contents"></div>
       </div>
 
 
 
 
-    <div class="container margin50">
+    <div class="container margin50"></div>
 
 
-    </div> <!-- /container -->
-
-
-  
 
 
 	</div><!-- /#page-content-wrapper -->
@@ -538,7 +500,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:53 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:44 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>
@@ -598,6 +560,8 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
 <style type="text/css">
   .entity-chart svg {
     display: block;
@@ -614,8 +578,8 @@ $('#search-input-sidebar').keyup(function() {
     z-index: 1040;
     overflow-y: auto;
     padding: 20px;
-    background: white;
-    border-left: 1px solid #ddd;
+    background: white;  /* the page's own, set below: dark themes have light text */
+    border-left: 1px solid rgba(128, 128, 128, 0.3);
     box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
     transform: translateX(105%);
     visibility: hidden;
@@ -631,6 +595,15 @@ $('#search-input-sidebar').keyup(function() {
   }
   #entity-drawer dt {
     margin-top: 10px;
+  }
+  #entity-drawer dd ul {
+    margin-bottom: 0;
+  }
+  #entity-drawer .entity-uri code {
+    word-break: break-all;
+  }
+  #entity-drawer .description {
+    white-space: pre-line;  /* the description's own line breaks */
   }
 </style>
 
@@ -748,6 +721,11 @@ $('#search-input-sidebar').keyup(function() {
 		stroke-width: 1.5px;
 	}
 
+	.bubble circle.selected, .pack circle.selected {
+		stroke: #ff7f0e;
+		stroke-width: 3px;
+	}
+
 	.pack circle.focus {
 		stroke: #555;
 		stroke-width: 1px;
@@ -840,6 +818,18 @@ $('#search-input-sidebar').keyup(function() {
 					d3.select(this).remove();
 				}
 			});
+
+		return {
+			select: function(objid) {
+				var found = null;
+				node.select("circle").classed("selected", function(d) {
+					var hit = String(d.data.objid) === String(objid);
+					if (hit) found = this;
+					return hit;
+				});
+				return found;
+			}
+		};
 	}
 
 
@@ -871,7 +861,6 @@ $('#search-input-sidebar').keyup(function() {
 			.attr("width", size)
 			.style("max-width", "100%")
 			.style("height", "auto")
-			.style("background", "white")
 			.style("cursor", "pointer")
 			.on("click", function(event) { zoom(event, focus.parent || root); });
 
@@ -968,6 +957,20 @@ $('#search-input-sidebar').keyup(function() {
 			});
 		}
 
+		// mark an entity's circle (its first, as one with several parents appears under
+		// each) and, with zoom, zoom to it, or to its parent's for a leaf
+		function select(objid, withZoom) {
+			var found = root.descendants().find(function(d) { return String(d.data.objid) === String(objid); });
+			circle.classed("selected", function(d) { return d === found; });
+			if (objid == null) {
+				if (withZoom) zoom(null, root);
+				return svg.node();
+			}
+			if (!found) return null;
+			if (withZoom) zoom(null, found.children ? found : (found.parent || root));
+			return svg.node();
+		}
+
 		function zoom(event, d) {
 			focus = d;
 			label.style("display", "none");
@@ -979,6 +982,8 @@ $('#search-input-sidebar').keyup(function() {
 				});
 			transition.on("end", showLabels);
 		}
+
+		return {select: select};
 	}
 
 </script>
@@ -986,23 +991,52 @@ $('#search-input-sidebar').keyup(function() {
 <script type="text/javascript">
 
   (function() {
-    var data = {"classes": {"bubble": {"children": [{"qname": "foaf:Agent", "name": "foaf:Agent", "objid": 7573, "size": 6, "realsize": 1}, {"qname": "foaf:Agent", "name": "foaf:Agent", "objid": 7573, "children": [{"qname": "org:Organization", "name": "org:Organization", "objid": 7566, "size": 8, "realsize": 3}, {"qname": "org:Organization", "name": "org:Organization", "objid": 7566, "children": [{"qname": "org:FormalOrganization", "name": "org:FormalOrganization", "objid": 7564, "size": 6, "realsize": 1}, {"qname": "org:FormalOrganization", "name": "org:FormalOrganization", "objid": 7564, "children": [{"qname": "gr:BusinessEntity", "name": "gr:BusinessEntity", "objid": 7561, "size": 1, "realsize": 0}]}, {"qname": "org:OrganizationalCollaboration", "name": "org:OrganizationalCollaboration", "objid": 7567, "size": 1, "realsize": 0}, {"qname": "org:OrganizationalUnit", "name": "org:OrganizationalUnit", "objid": 7568, "size": 1, "realsize": 0}]}]}, {"qname": "foaf:Organization", "name": "foaf:Organization", "objid": 7574, "size": 6, "realsize": 1}, {"qname": "foaf:Organization", "name": "foaf:Organization", "objid": 7574, "children": []}, {"qname": "foaf:Person", "name": "foaf:Person", "objid": 7575, "size": 1, "realsize": 0}, {"qname": "org:Membership", "name": "org:Membership", "objid": 7565, "size": 1, "realsize": 0}, {"qname": "org:Post", "name": "org:Post", "objid": 7569, "size": 1, "realsize": 0}, {"qname": "org:Site", "name": "org:Site", "objid": 7571, "size": 1, "realsize": 0}, {"qname": "prov:Activity", "name": "prov:Activity", "objid": 7572, "size": 6, "realsize": 1}, {"qname": "prov:Activity", "name": "prov:Activity", "objid": 7572, "children": [{"qname": "org:ChangeEvent", "name": "org:ChangeEvent", "objid": 7563, "size": 1, "realsize": 0}]}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 7562, "size": 6, "realsize": 1}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 7562, "children": [{"qname": "org:Role", "name": "org:Role", "objid": 7570, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "foaf:Agent", "name": "foaf:Agent", "objid": 7573, "size": 6, "realsize": 1, "children": [{"qname": "org:Organization", "name": "org:Organization", "objid": 7566, "size": 8, "realsize": 3, "children": [{"qname": "org:FormalOrganization", "name": "org:FormalOrganization", "objid": 7564, "size": 6, "realsize": 1, "children": [{"qname": "gr:BusinessEntity", "name": "gr:BusinessEntity", "objid": 7561, "size": 1, "realsize": 0}]}, {"qname": "org:OrganizationalCollaboration", "name": "org:OrganizationalCollaboration", "objid": 7567, "size": 1, "realsize": 0}, {"qname": "org:OrganizationalUnit", "name": "org:OrganizationalUnit", "objid": 7568, "size": 1, "realsize": 0}]}]}, {"qname": "foaf:Organization", "name": "foaf:Organization", "objid": 7574, "size": 6, "realsize": 1, "children": [{"qname": "org:FormalOrganization", "name": "org:FormalOrganization", "objid": 7564, "size": 6, "realsize": 1, "children": [{"qname": "gr:BusinessEntity", "name": "gr:BusinessEntity", "objid": 7561, "size": 1, "realsize": 0}]}]}, {"qname": "foaf:Person", "name": "foaf:Person", "objid": 7575, "size": 1, "realsize": 0}, {"qname": "org:Membership", "name": "org:Membership", "objid": 7565, "size": 1, "realsize": 0}, {"qname": "org:Post", "name": "org:Post", "objid": 7569, "size": 1, "realsize": 0}, {"qname": "org:Site", "name": "org:Site", "objid": 7571, "size": 1, "realsize": 0}, {"qname": "prov:Activity", "name": "prov:Activity", "objid": 7572, "size": 6, "realsize": 1, "children": [{"qname": "org:ChangeEvent", "name": "org:ChangeEvent", "objid": 7563, "size": 1, "realsize": 0}]}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 7562, "size": 6, "realsize": 1, "children": [{"qname": "org:Role", "name": "org:Role", "objid": 7570, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 18}, "properties": {"bubble": {"children": [{"qname": "org:basedAt", "name": "org:basedAt", "objid": 7576, "size": 1, "realsize": 0}, {"qname": "org:changedBy", "name": "org:changedBy", "objid": 7577, "size": 1, "realsize": 0}, {"qname": "org:classification", "name": "org:classification", "objid": 7578, "size": 1, "realsize": 0}, {"qname": "org:hasMember", "name": "org:hasMember", "objid": 7579, "size": 1, "realsize": 0}, {"qname": "org:hasMembership", "name": "org:hasMembership", "objid": 7580, "size": 1, "realsize": 0}, {"qname": "org:hasPost", "name": "org:hasPost", "objid": 7581, "size": 1, "realsize": 0}, {"qname": "org:hasSite", "name": "org:hasSite", "objid": 7584, "size": 6, "realsize": 1}, {"qname": "org:hasSite", "name": "org:hasSite", "objid": 7584, "children": [{"qname": "org:hasPrimarySite", "name": "org:hasPrimarySite", "objid": 7582, "size": 6, "realsize": 1}, {"qname": "org:hasPrimarySite", "name": "org:hasPrimarySite", "objid": 7582, "children": [{"qname": "org:hasRegisteredSite", "name": "org:hasRegisteredSite", "objid": 7583, "size": 1, "realsize": 0}]}]}, {"qname": "org:hasSubOrganization", "name": "org:hasSubOrganization", "objid": 7585, "size": 6, "realsize": 1}, {"qname": "org:hasSubOrganization", "name": "org:hasSubOrganization", "objid": 7585, "children": [{"qname": "org:hasUnit", "name": "org:hasUnit", "objid": 7586, "size": 1, "realsize": 0}]}, {"qname": "org:heldBy", "name": "org:heldBy", "objid": 7588, "size": 1, "realsize": 0}, {"qname": "org:holds", "name": "org:holds", "objid": 7589, "size": 1, "realsize": 0}, {"qname": "org:identifier", "name": "org:identifier", "objid": 7590, "size": 1, "realsize": 0}, {"qname": "org:linkedTo", "name": "org:linkedTo", "objid": 7591, "size": 1, "realsize": 0}, {"qname": "org:location", "name": "org:location", "objid": 7592, "size": 1, "realsize": 0}, {"qname": "org:member", "name": "org:member", "objid": 7593, "size": 1, "realsize": 0}, {"qname": "org:memberDuring", "name": "org:memberDuring", "objid": 7594, "size": 1, "realsize": 0}, {"qname": "org:memberOf", "name": "org:memberOf", "objid": 7595, "size": 6, "realsize": 1}, {"qname": "org:memberOf", "name": "org:memberOf", "objid": 7595, "children": [{"qname": "org:headOf", "name": "org:headOf", "objid": 7587, "size": 1, "realsize": 0}]}, {"qname": "org:organization", "name": "org:organization", "objid": 7596, "size": 1, "realsize": 0}, {"qname": "org:originalOrganization", "name": "org:originalOrganization", "objid": 7597, "size": 1, "realsize": 0}, {"qname": "org:postIn", "name": "org:postIn", "objid": 7598, "size": 1, "realsize": 0}, {"qname": "org:purpose", "name": "org:purpose", "objid": 7599, "size": 1, "realsize": 0}, {"qname": "org:remuneration", "name": "org:remuneration", "objid": 7600, "size": 1, "realsize": 0}, {"qname": "org:reportsTo", "name": "org:reportsTo", "objid": 7601, "size": 1, "realsize": 0}, {"qname": "org:resultedFrom", "name": "org:resultedFrom", "objid": 7602, "size": 1, "realsize": 0}, {"qname": "org:resultingOrganization", "name": "org:resultingOrganization", "objid": 7603, "size": 1, "realsize": 0}, {"qname": "org:role", "name": "org:role", "objid": 7604, "size": 1, "realsize": 0}, {"qname": "org:roleProperty", "name": "org:roleProperty", "objid": 7605, "size": 1, "realsize": 0}, {"qname": "org:siteAddress", "name": "org:siteAddress", "objid": 7606, "size": 1, "realsize": 0}, {"qname": "org:siteOf", "name": "org:siteOf", "objid": 7607, "size": 1, "realsize": 0}, {"qname": "org:transitiveSubOrganizationOf", "name": "org:transitiveSubOrganizationOf", "objid": 7609, "size": 6, "realsize": 1}, {"qname": "org:transitiveSubOrganizationOf", "name": "org:transitiveSubOrganizationOf", "objid": 7609, "children": [{"qname": "org:subOrganizationOf", "name": "org:subOrganizationOf", "objid": 7608, "size": 6, "realsize": 1}, {"qname": "org:subOrganizationOf", "name": "org:subOrganizationOf", "objid": 7608, "children": [{"qname": "org:unitOf", "name": "org:unitOf", "objid": 7610, "size": 1, "realsize": 0}]}]}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "org:basedAt", "name": "org:basedAt", "objid": 7576, "size": 1, "realsize": 0}, {"qname": "org:changedBy", "name": "org:changedBy", "objid": 7577, "size": 1, "realsize": 0}, {"qname": "org:classification", "name": "org:classification", "objid": 7578, "size": 1, "realsize": 0}, {"qname": "org:hasMember", "name": "org:hasMember", "objid": 7579, "size": 1, "realsize": 0}, {"qname": "org:hasMembership", "name": "org:hasMembership", "objid": 7580, "size": 1, "realsize": 0}, {"qname": "org:hasPost", "name": "org:hasPost", "objid": 7581, "size": 1, "realsize": 0}, {"qname": "org:hasSite", "name": "org:hasSite", "objid": 7584, "size": 6, "realsize": 1, "children": [{"qname": "org:hasPrimarySite", "name": "org:hasPrimarySite", "objid": 7582, "size": 6, "realsize": 1, "children": [{"qname": "org:hasRegisteredSite", "name": "org:hasRegisteredSite", "objid": 7583, "size": 1, "realsize": 0}]}]}, {"qname": "org:hasSubOrganization", "name": "org:hasSubOrganization", "objid": 7585, "size": 6, "realsize": 1, "children": [{"qname": "org:hasUnit", "name": "org:hasUnit", "objid": 7586, "size": 1, "realsize": 0}]}, {"qname": "org:heldBy", "name": "org:heldBy", "objid": 7588, "size": 1, "realsize": 0}, {"qname": "org:holds", "name": "org:holds", "objid": 7589, "size": 1, "realsize": 0}, {"qname": "org:identifier", "name": "org:identifier", "objid": 7590, "size": 1, "realsize": 0}, {"qname": "org:linkedTo", "name": "org:linkedTo", "objid": 7591, "size": 1, "realsize": 0}, {"qname": "org:location", "name": "org:location", "objid": 7592, "size": 1, "realsize": 0}, {"qname": "org:member", "name": "org:member", "objid": 7593, "size": 1, "realsize": 0}, {"qname": "org:memberDuring", "name": "org:memberDuring", "objid": 7594, "size": 1, "realsize": 0}, {"qname": "org:memberOf", "name": "org:memberOf", "objid": 7595, "size": 6, "realsize": 1, "children": [{"qname": "org:headOf", "name": "org:headOf", "objid": 7587, "size": 1, "realsize": 0}]}, {"qname": "org:organization", "name": "org:organization", "objid": 7596, "size": 1, "realsize": 0}, {"qname": "org:originalOrganization", "name": "org:originalOrganization", "objid": 7597, "size": 1, "realsize": 0}, {"qname": "org:postIn", "name": "org:postIn", "objid": 7598, "size": 1, "realsize": 0}, {"qname": "org:purpose", "name": "org:purpose", "objid": 7599, "size": 1, "realsize": 0}, {"qname": "org:remuneration", "name": "org:remuneration", "objid": 7600, "size": 1, "realsize": 0}, {"qname": "org:reportsTo", "name": "org:reportsTo", "objid": 7601, "size": 1, "realsize": 0}, {"qname": "org:resultedFrom", "name": "org:resultedFrom", "objid": 7602, "size": 1, "realsize": 0}, {"qname": "org:resultingOrganization", "name": "org:resultingOrganization", "objid": 7603, "size": 1, "realsize": 0}, {"qname": "org:role", "name": "org:role", "objid": 7604, "size": 1, "realsize": 0}, {"qname": "org:roleProperty", "name": "org:roleProperty", "objid": 7605, "size": 1, "realsize": 0}, {"qname": "org:siteAddress", "name": "org:siteAddress", "objid": 7606, "size": 1, "realsize": 0}, {"qname": "org:siteOf", "name": "org:siteOf", "objid": 7607, "size": 1, "realsize": 0}, {"qname": "org:transitiveSubOrganizationOf", "name": "org:transitiveSubOrganizationOf", "objid": 7609, "size": 6, "realsize": 1, "children": [{"qname": "org:subOrganizationOf", "name": "org:subOrganizationOf", "objid": 7608, "size": 6, "realsize": 1, "children": [{"qname": "org:unitOf", "name": "org:unitOf", "objid": 7610, "size": 1, "realsize": 0}]}]}], "name": "Properties", "id": "None"}, "pack_nodes": 36}};
-    var info = {"classes": {"7573": ["foaf:Agent", "foaf:Agent", "class-foafagent", "", [], 1], "7574": ["foaf:Organization", "foaf:Organization", "class-foaforganization", "", [], 1], "7575": ["foaf:Person", "foaf:Person", "class-foafperson", "", [], 0], "7561": ["gr:BusinessEntity", "gr:BusinessEntity", "class-grbusinessentity", "", [7564], 0], "7563": ["org:ChangeEvent", "org:ChangeEvent", "class-orgchangeevent", "Represents an event which resulted in a major change to an organization such as a merger or complete restructuring. It is intended for situations where the resulting organization is sufficient distinct from the original organizations that it has a distinct identity and distinct URI. Extension…", [7572], 0], "7564": ["org:FormalOrganization", "org:FormalOrganization", "class-orgformalorganization", "An Organization which is recognized in the world at large, in particular in legal jurisdictions, with associated rights and responsibilities. Examples include a Corporation, Charity, Government or Church. Note that this is a super class of `gr:BusinessEntity` and it is recommended to use the…", [7566, 7574], 1], "7565": ["org:Membership", "org:Membership", "class-orgmembership", "Indicates the nature of an Agent's membership of an organization. Represents an n-ary relation between an Agent, an Organization and a Role. It is possible to directly indicate membership, independent of the specific Role, through use of the `org:memberOf` property.", [], 0], "7566": ["org:Organization", "org:Organization", "class-orgorganization", "Represents a collection of people organized together into a community or other social, commercial or political structure. The group has some common purpose or reason for existence which goes beyond the set of people belonging to it and can act as an Agent. Organizations are often decomposable into…", [7573], 3], "7567": ["org:OrganizationalCollaboration", "org:OrganizationalCollaboration", "class-orgorganizationalcollaboration", "A collaboration between two or more Organizations such as a project. It meets the criteria for being an Organization in that it has an identity and defining purpose independent of its particular members but is neither a formally recognized legal entity nor a sub-unit within some larger…", [7566], 0], "7568": ["org:OrganizationalUnit", "org:OrganizationalUnit", "class-orgorganizationalunit", "An Organization such as a University Support Unit which is part of some larger FormalOrganization and only has full recognition within the context of that FormalOrganization, it is not a Legal Entity in its own right. Units can be large and complex containing other Units and even…", [7566], 0], "7569": ["org:Post", "org:Post", "class-orgpost", "A Post represents some position within an organization that exists independently of the person or persons filling it. Posts may be used to represent situations where a person is a member of an organization ex officio (for example the Secretary of State for Scotland is part of UK Cabinet by virtue…", [], 0], "7570": ["org:Role", "org:Role", "class-orgrole", "Denotes a role that a Person or other Agent can take in an organization. Instances of this class describe the abstract role; to denote a specific instance of a person playing that role in a specific organization use an instance of `org:Membership`. It is common for roles to be arranged in some…", [7562], 0], "7571": ["org:Site", "org:Site", "class-orgsite", "An office or other premise at which the organization is located. Many organizations are spread across multiple sites and many sites will host multiple locations. In most cases a Site will be a physical location. However, we don't exclude the possibility of non-physical sites such as a virtual…", [], 0], "7572": ["prov:Activity", "prov:Activity", "class-provactivity", "", [], 1], "7562": ["skos:Concept", "skos:Concept", "class-skosconcept", "", [], 1]}, "properties": {"7576": ["org:basedAt", "org:basedAt", "prop-orgbasedat", "Indicates the site at which a person is based. We do not restrict the possibility that a person is based at multiple sites.", [], 0, [[7575, "foaf:Person"]], [[7571, "org:Site"]]], "7577": ["org:changedBy", "org:changedBy", "prop-orgchangedby", "Indicates a change event which resulted in a change to this organization. Depending on the event the organization may or may not have continued to exist after the event. Inverse of `org:originalOrganization`.", [], 0, [[7566, "org:Organization"]], [[7563, "org:ChangeEvent"]]], "7578": ["org:classification", "org:classification", "prop-orgclassification", "Indicates a classification for this Organization within some classification scheme. Extension vocabularies may wish to specialize this property to have a range corresponding to a specific `skos:ConceptScheme`. This property is under discussion and may be revised or removed - in many cases…", [], 0, [[7566, "org:Organization"]], [[7562, "skos:Concept"]]], "7579": ["org:hasMember", "org:hasMember", "prop-orghasmember", "Indicates a person who is a member of the subject Organization. Inverse of `org:memberOf`, see that property for further clarification. Provided for compatibility with `foaf:member`.", [], 0, [[7566, "org:Organization"]], [[7573, "foaf:Agent"]]], "7580": ["org:hasMembership", "org:hasMembership", "prop-orghasmembership", "Indicates a membership relationship that the Agent plays. Inverse of `org:member`.", [], 0, [[7573, "foaf:Agent"]], [[7565, "org:Membership"]]], "7581": ["org:hasPost", "org:hasPost", "prop-orghaspost", "Indicates a Post which exists within the Organization.", [], 0, [[7566, "org:Organization"]], [[7569, "org:Post"]]], "7582": ["org:hasPrimarySite", "org:hasPrimarySite", "prop-orghasprimarysite", "Indicates a primary site for the Organization, this is the default means by which an Organization can be contacted and is not necessarily the formal headquarters.", [7584], 1, [[7566, "org:Organization"]], [[7571, "org:Site"]]], "7583": ["org:hasRegisteredSite", "org:hasRegisteredSite", "prop-orghasregisteredsite", "Indicates the legally registered site for the organization, in many legal jurisdictions there is a requirement that FormalOrganizations such as Companies or Charities have such a primary designed site.", [7582], 0, [[7564, "org:FormalOrganization"]], [[7571, "org:Site"]]], "7584": ["org:hasSite", "org:hasSite", "prop-orghassite", "Indicates a site at which the Organization has some presence even if only indirect (e.g. virtual office or a professional service which is acting as the registered address for a company). Inverse of `org:siteOf`.", [], 1, [[7566, "org:Organization"]], [[7571, "org:Site"]]], "7585": ["org:hasSubOrganization", "org:hasSubOrganization", "prop-orghassuborganization", "Represents hierarchical containment of Organizations or Organizational Units; indicates an organization which is a sub-part or child of this organization. Inverse of `org:subOrganizationOf`.", [], 1, [[7566, "org:Organization"]], [[7566, "org:Organization"]]], "7586": ["org:hasUnit", "org:hasUnit", "prop-orghasunit", "Indicates a unit which is part of this Organization, e.g. a Department within a larger FormalOrganization. Inverse of `org:unitOf`.", [7585], 0, [[7564, "org:FormalOrganization"]], [[7568, "org:OrganizationalUnit"]]], "7587": ["org:headOf", "org:headOf", "prop-orgheadof", "Indicates that a person is the leader or formal head of the Organization. This will normally mean that they are the root of the `org:reportsTo` (acyclic) graph, though an organization may have more than one head.", [7595], 0, [[7573, "foaf:Agent"]], [[7566, "org:Organization"]]], "7588": ["org:heldBy", "org:heldBy", "prop-orgheldby", "Indicates an Agent which holds a Post.", [], 0, [[7569, "org:Post"]], [[7573, "foaf:Agent"]]], "7589": ["org:holds", "org:holds", "prop-orgholds", "Indicates a Post held by some Agent.", [], 0, [[7573, "foaf:Agent"]], [[7569, "org:Post"]]], "7590": ["org:identifier", "org:identifier", "prop-orgidentifier", "Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be…", [], 0, [[7566, "org:Organization"]], []], "7591": ["org:linkedTo", "org:linkedTo", "prop-orglinkedto", "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships.", [], 0, [[7566, "org:Organization"]], [[7566, "org:Organization"]]], "7592": ["org:location", "org:location", "prop-orglocation", "Gives a location description for a person within the organization, for example a _Mail Stop_ for internal posting purposes.", [], 0, [[7575, "foaf:Person"]], [[7611, "xsd:string"]]], "7593": ["org:member", "org:member", "prop-orgmember", "Indicates the Person (or other Agent including Organization) involved in the Membership relationship. Inverse of `org:hasMembership`", [], 0, [[7565, "org:Membership"]], [[7573, "foaf:Agent"]]], "7594": ["org:memberDuring", "org:memberDuring", "prop-orgmemberduring", "Optional property to indicate the interval for which the membership is/was valid.", [], 0, [[7565, "org:Membership"]], []], "7595": ["org:memberOf", "org:memberOf", "prop-orgmemberof", "Indicates that a person is a member of the Organization with no indication of the nature of that membership or the role played. Note that the choice of property name is not meant to limit the property to only formal membership arrangements, it is also indended to cover related concepts such as…", [], 1, [[7573, "foaf:Agent"]], [[7566, "org:Organization"]]], "7596": ["org:organization", "org:organization", "prop-orgorganization", "Indicates Organization in which the Agent is a member.", [], 0, [[7565, "org:Membership"]], [[7566, "org:Organization"]]], "7597": ["org:originalOrganization", "org:originalOrganization", "prop-orgoriginalorganization", "Indicates one or more organizations that existed before the change event. Depending on the event they may or may not have continued to exist after the event. Inverse of `org:changedBy`.", [], 0, [[7563, "org:ChangeEvent"]], [[7566, "org:Organization"]]], "7598": ["org:postIn", "org:postIn", "prop-orgpostin", "Indicates the Organization in which the Post exists.", [], 0, [[7569, "org:Post"]], [[7566, "org:Organization"]]], "7599": ["org:purpose", "org:purpose", "prop-orgpurpose", "Indicates the purpose of this Organization. There can be many purposes at different levels of abstraction but the nature of an organization is to have a reason for existence and this property is a means to document that reason. An Organization may have multiple purposes. It is recommended that the…", [], 0, [[7566, "org:Organization"]], []], "7600": ["org:remuneration", "org:remuneration", "prop-orgremuneration", "Indicates a salary or other reward associated with the role. Typically this will be denoted using an existing representation scheme such as `gr:PriceSpecification` but the range is left open to allow applications to specialize it (e.g. to remunerationInGBP).", [], 0, [[7570, "org:Role"]], []], "7601": ["org:reportsTo", "org:reportsTo", "prop-orgreportsto", "Indicates a reporting relationship as might be depicted on an organizational chart. The precise semantics of the reporting relationship will vary by organization but is intended to encompass both direct supervisory relationships (e.g. carrying objective and salary setting authority) and more…", [], 0, [[7612, "n294ad283a39a4ab8a4aff8603d54dcd9b11"]], [[7613, "n294ad283a39a4ab8a4aff8603d54dcd9b14"]]], "7602": ["org:resultedFrom", "org:resultedFrom", "prop-orgresultedfrom", "Indicates an event which resulted in this organization. Inverse of `org:resultingOrganization`.", [], 0, [[7566, "org:Organization"]], [[7563, "org:ChangeEvent"]]], "7603": ["org:resultingOrganization", "org:resultingOrganization", "prop-orgresultingorganization", "Indicates an organization which was created or changed as a result of the event. Inverse of `org:resultedFrom`.", [], 0, [[7563, "org:ChangeEvent"]], [[7566, "org:Organization"]]], "7604": ["org:role", "org:role", "prop-orgrole", "Indicates the Role that the Agent plays in a Membership relationship with an Organization.", [], 0, [[7614, "n294ad283a39a4ab8a4aff8603d54dcd9b17"]], [[7570, "org:Role"]]], "7605": ["org:roleProperty", "org:roleProperty", "prop-orgroleproperty", "This is a metalevel property which is used to annotate an `org:Role` instance with a sub-property of `org:memberOf` that can be used to directly indicate the role for easy of query. The intended semantics is a Membership relation involving the Role implies the existence of a direct property…", [], 0, [[7570, "org:Role"]], [[7615, "rdf:Property"]]], "7606": ["org:siteAddress", "org:siteAddress", "prop-orgsiteaddress", "Indicates an address for the site in a suitable encoding. Use of vCard (using the http://www.w3.org/TR/vcard-rdf/ vocabulary) is encouraged but the range is left open to allow other encodings to be used. The address may include email, telephone, and geo-location information and is not restricted to…", [], 0, [[7571, "org:Site"]], []], "7607": ["org:siteOf", "org:siteOf", "prop-orgsiteof", "Indicates an Organization which has some presence at the given site. This is the inverse of `org:hasSite`.", [], 0, [[7571, "org:Site"]], [[7566, "org:Organization"]]], "7608": ["org:subOrganizationOf", "org:subOrganizationOf", "prop-orgsuborganizationof", "Represents hierarchical containment of Organizations or OrganizationalUnits; indicates an Organization which contains this Organization. Inverse of `org:hasSubOrganization`.", [7609], 1, [[7566, "org:Organization"]], [[7566, "org:Organization"]]], "7609": ["org:transitiveSubOrganizationOf", "org:transitiveSubOrganizationOf", "prop-orgtransitivesuborganizationof", "The transitive closure of subOrganizationOf, giving a representation of all organizations that contain this one. Note that technically this is a super property of the transitive closure so it could contain additional assertions but such usage is discouraged.", [], 1, [[7566, "org:Organization"]], [[7566, "org:Organization"]]], "7610": ["org:unitOf", "org:unitOf", "prop-orgunitof", "Indicates an Organization of which this Unit is a part, e.g. a Department within a larger FormalOrganization. This is the inverse of `org:hasUnit`.", [7608], 0, [[7568, "org:OrganizationalUnit"]], [[7564, "org:FormalOrganization"]]]}, "concepts": {}};
+    var data = {"classes": {"bubble": {"children": [{"qname": "foaf:Agent", "name": "foaf:Agent", "objid": 7573, "size": 6, "realsize": 1}, {"qname": "foaf:Agent", "name": "foaf:Agent", "objid": 7573, "children": [{"qname": "org:Organization", "name": "org:Organization", "objid": 7566, "size": 8, "realsize": 3}, {"qname": "org:Organization", "name": "org:Organization", "objid": 7566, "children": [{"qname": "org:FormalOrganization", "name": "org:FormalOrganization", "objid": 7564, "size": 6, "realsize": 1}, {"qname": "org:FormalOrganization", "name": "org:FormalOrganization", "objid": 7564, "children": [{"qname": "gr:BusinessEntity", "name": "gr:BusinessEntity", "objid": 7561, "size": 1, "realsize": 0}]}, {"qname": "org:OrganizationalCollaboration", "name": "org:OrganizationalCollaboration", "objid": 7567, "size": 1, "realsize": 0}, {"qname": "org:OrganizationalUnit", "name": "org:OrganizationalUnit", "objid": 7568, "size": 1, "realsize": 0}]}]}, {"qname": "foaf:Organization", "name": "foaf:Organization", "objid": 7574, "size": 6, "realsize": 1}, {"qname": "foaf:Organization", "name": "foaf:Organization", "objid": 7574, "size": 1}, {"qname": "foaf:Person", "name": "foaf:Person", "objid": 7575, "size": 1, "realsize": 0}, {"qname": "org:Membership", "name": "org:Membership", "objid": 7565, "size": 1, "realsize": 0}, {"qname": "org:Post", "name": "org:Post", "objid": 7569, "size": 1, "realsize": 0}, {"qname": "org:Site", "name": "org:Site", "objid": 7571, "size": 1, "realsize": 0}, {"qname": "prov:Activity", "name": "prov:Activity", "objid": 7572, "size": 6, "realsize": 1}, {"qname": "prov:Activity", "name": "prov:Activity", "objid": 7572, "children": [{"qname": "org:ChangeEvent", "name": "org:ChangeEvent", "objid": 7563, "size": 1, "realsize": 0}]}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 7562, "size": 6, "realsize": 1}, {"qname": "skos:Concept", "name": "skos:Concept", "objid": 7562, "children": [{"qname": "org:Role", "name": "org:Role", "objid": 7570, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}}, "properties": {"bubble": {"children": [{"qname": "org:basedAt", "name": "org:basedAt", "objid": 7576, "size": 1, "realsize": 0}, {"qname": "org:changedBy", "name": "org:changedBy", "objid": 7577, "size": 1, "realsize": 0}, {"qname": "org:classification", "name": "org:classification", "objid": 7578, "size": 1, "realsize": 0}, {"qname": "org:hasMember", "name": "org:hasMember", "objid": 7579, "size": 1, "realsize": 0}, {"qname": "org:hasMembership", "name": "org:hasMembership", "objid": 7580, "size": 1, "realsize": 0}, {"qname": "org:hasPost", "name": "org:hasPost", "objid": 7581, "size": 1, "realsize": 0}, {"qname": "org:hasSite", "name": "org:hasSite", "objid": 7584, "size": 6, "realsize": 1}, {"qname": "org:hasSite", "name": "org:hasSite", "objid": 7584, "children": [{"qname": "org:hasPrimarySite", "name": "org:hasPrimarySite", "objid": 7582, "size": 6, "realsize": 1}, {"qname": "org:hasPrimarySite", "name": "org:hasPrimarySite", "objid": 7582, "children": [{"qname": "org:hasRegisteredSite", "name": "org:hasRegisteredSite", "objid": 7583, "size": 1, "realsize": 0}]}]}, {"qname": "org:hasSubOrganization", "name": "org:hasSubOrganization", "objid": 7585, "size": 6, "realsize": 1}, {"qname": "org:hasSubOrganization", "name": "org:hasSubOrganization", "objid": 7585, "children": [{"qname": "org:hasUnit", "name": "org:hasUnit", "objid": 7586, "size": 1, "realsize": 0}]}, {"qname": "org:heldBy", "name": "org:heldBy", "objid": 7588, "size": 1, "realsize": 0}, {"qname": "org:holds", "name": "org:holds", "objid": 7589, "size": 1, "realsize": 0}, {"qname": "org:identifier", "name": "org:identifier", "objid": 7590, "size": 1, "realsize": 0}, {"qname": "org:linkedTo", "name": "org:linkedTo", "objid": 7591, "size": 1, "realsize": 0}, {"qname": "org:location", "name": "org:location", "objid": 7592, "size": 1, "realsize": 0}, {"qname": "org:member", "name": "org:member", "objid": 7593, "size": 1, "realsize": 0}, {"qname": "org:memberDuring", "name": "org:memberDuring", "objid": 7594, "size": 1, "realsize": 0}, {"qname": "org:memberOf", "name": "org:memberOf", "objid": 7595, "size": 6, "realsize": 1}, {"qname": "org:memberOf", "name": "org:memberOf", "objid": 7595, "children": [{"qname": "org:headOf", "name": "org:headOf", "objid": 7587, "size": 1, "realsize": 0}]}, {"qname": "org:organization", "name": "org:organization", "objid": 7596, "size": 1, "realsize": 0}, {"qname": "org:originalOrganization", "name": "org:originalOrganization", "objid": 7597, "size": 1, "realsize": 0}, {"qname": "org:postIn", "name": "org:postIn", "objid": 7598, "size": 1, "realsize": 0}, {"qname": "org:purpose", "name": "org:purpose", "objid": 7599, "size": 1, "realsize": 0}, {"qname": "org:remuneration", "name": "org:remuneration", "objid": 7600, "size": 1, "realsize": 0}, {"qname": "org:reportsTo", "name": "org:reportsTo", "objid": 7601, "size": 1, "realsize": 0}, {"qname": "org:resultedFrom", "name": "org:resultedFrom", "objid": 7602, "size": 1, "realsize": 0}, {"qname": "org:resultingOrganization", "name": "org:resultingOrganization", "objid": 7603, "size": 1, "realsize": 0}, {"qname": "org:role", "name": "org:role", "objid": 7604, "size": 1, "realsize": 0}, {"qname": "org:roleProperty", "name": "org:roleProperty", "objid": 7605, "size": 1, "realsize": 0}, {"qname": "org:siteAddress", "name": "org:siteAddress", "objid": 7606, "size": 1, "realsize": 0}, {"qname": "org:siteOf", "name": "org:siteOf", "objid": 7607, "size": 1, "realsize": 0}, {"qname": "org:transitiveSubOrganizationOf", "name": "org:transitiveSubOrganizationOf", "objid": 7609, "size": 6, "realsize": 1}, {"qname": "org:transitiveSubOrganizationOf", "name": "org:transitiveSubOrganizationOf", "objid": 7609, "children": [{"qname": "org:subOrganizationOf", "name": "org:subOrganizationOf", "objid": 7608, "size": 6, "realsize": 1}, {"qname": "org:subOrganizationOf", "name": "org:subOrganizationOf", "objid": 7608, "children": [{"qname": "org:unitOf", "name": "org:unitOf", "objid": 7610, "size": 1, "realsize": 0}]}]}], "name": "Properties", "id": "None"}}};
+    var info = {"classes": {"7573": ["foaf:Agent", "foaf:Agent", "class-foafagent", "", [], [7566], 0, 0], "7574": ["foaf:Organization", "foaf:Organization", "class-foaforganization", "", [], [7564], 0, 0], "7575": ["foaf:Person", "foaf:Person", "class-foafperson", "", [], [], 0, 0], "7561": ["gr:BusinessEntity", "gr:BusinessEntity", "class-grbusinessentity", "", [7564], [], 0, 0], "7563": ["org:ChangeEvent", "org:ChangeEvent", "class-orgchangeevent", "Represents an event which resulted in a major change to an organization such as a merger or complete restructuring. It is intended for situations where the resulting organization is sufficient distinct from the original organizations that it has a distinct identity and distinct URI. Extension vocabularies should define sub-classes of this to denote particular categories of event. The instant or interval at which the event occurred should be given by `prov:startAtTime` and `prov:endedAtTime`, a description should be given by `dct:description`.", [7572], [], "http://www.w3.org/ns/org#ChangeEvent", "Change Event"], "7564": ["org:FormalOrganization", "org:FormalOrganization", "class-orgformalorganization", "An Organization which is recognized in the world at large, in particular in legal jurisdictions, with associated rights and responsibilities. Examples include a Corporation, Charity, Government or Church. Note that this is a super class of `gr:BusinessEntity` and it is recommended to use the GoodRelations vocabulary to denote Business classifications such as DUNS or NAICS.", [7566, 7574], [7561], "http://www.w3.org/ns/org#FormalOrganization", "Formal Organization"], "7565": ["org:Membership", "org:Membership", "class-orgmembership", "Indicates the nature of an Agent's membership of an organization. Represents an n-ary relation between an Agent, an Organization and a Role. It is possible to directly indicate membership, independent of the specific Role, through use of the `org:memberOf` property.", [], [], "http://www.w3.org/ns/org#Membership", 1], "7566": ["org:Organization", "org:Organization", "class-orgorganization", "Represents a collection of people organized together into a community or other social, commercial or political structure. The group has some common purpose or reason for existence which goes beyond the set of people belonging to it and can act as an Agent. Organizations are often decomposable into hierarchical structures. It is recommended that SKOS lexical labels should be used to label the Organization. In particular `skos:prefLabel` for the primary (possibly legally recognized name), `skos:altLabel` for alternative names (trading names, colloquial names) and `skos:notation` to denote a code from a code list. Alternative names: _Collective_ _Body_ _Org_ _Group_", [7573], [7564, 7567, 7568], "http://www.w3.org/ns/org#Organization", 1], "7567": ["org:OrganizationalCollaboration", "org:OrganizationalCollaboration", "class-orgorganizationalcollaboration", "A collaboration between two or more Organizations such as a project. It meets the criteria for being an Organization in that it has an identity and defining purpose independent of its particular members but is neither a formally recognized legal entity nor a sub-unit within some larger organization. Might typically have a shorter lifetime than the Organizations within it, but not necessarily. All members are `org:Organization`s rather than individuals and those Organizations can play particular roles within the venture. Alternative names: _Project_ _Venture_ _Endeavour_ _Consortium_ _Endeavour_", [7566], [], "http://www.w3.org/ns/org#OrganizationalCollaboration", "Endeavour"], "7568": ["org:OrganizationalUnit", "org:OrganizationalUnit", "class-orgorganizationalunit", "An Organization such as a University Support Unit which is part of some larger FormalOrganization and only has full recognition within the context of that FormalOrganization, it is not a Legal Entity in its own right. Units can be large and complex containing other Units and even FormalOrganizations. Alternative names: _OU_ _Unit_ _Department_", [7566], [], "http://www.w3.org/ns/org#OrganizationalUnit", 1], "7569": ["org:Post", "org:Post", "class-orgpost", "A Post represents some position within an organization that exists independently of the person or persons filling it. Posts may be used to represent situations where a person is a member of an organization ex officio (for example the Secretary of State for Scotland is part of UK Cabinet by virtue of being Secretary of State for Scotland, not as an individual person). A post can be held by multiple people and hence can be treated as a organization in its own right.", [], [], "http://www.w3.org/ns/org#Post", 1], "7570": ["org:Role", "org:Role", "class-orgrole", "Denotes a role that a Person or other Agent can take in an organization. Instances of this class describe the abstract role; to denote a specific instance of a person playing that role in a specific organization use an instance of `org:Membership`. It is common for roles to be arranged in some taxonomic structure and we use SKOS to represent that. The normal SKOS lexical properties should be used when labelling the Role. Additional descriptive properties for the Role, such as a Salary band, may be added by extension vocabularies.", [7562], [], "http://www.w3.org/ns/org#Role", 1], "7571": ["org:Site", "org:Site", "class-orgsite", "An office or other premise at which the organization is located. Many organizations are spread across multiple sites and many sites will host multiple locations. In most cases a Site will be a physical location. However, we don't exclude the possibility of non-physical sites such as a virtual office with an associated post box and phone reception service. Extensions may provide subclasses to denote particular types of site.", [], [], "http://www.w3.org/ns/org#Site", 1], "7572": ["prov:Activity", "prov:Activity", "class-provactivity", "", [], [7563], 0, 0], "7562": ["skos:Concept", "skos:Concept", "class-skosconcept", "", [], [7570], 0, 0]}, "properties": {"7576": ["org:basedAt", "org:basedAt", "prop-orgbasedat", "Indicates the site at which a person is based. We do not restrict the possibility that a person is based at multiple sites.", [], [], "http://www.w3.org/ns/org#basedAt", "based At", [[7575, "foaf:Person"]], [[7571, "org:Site"]]], "7577": ["org:changedBy", "org:changedBy", "prop-orgchangedby", "Indicates a change event which resulted in a change to this organization. Depending on the event the organization may or may not have continued to exist after the event. Inverse of `org:originalOrganization`.", [], [], "http://www.w3.org/ns/org#changedBy", "changed by", [[7566, "org:Organization"]], [[7563, "org:ChangeEvent"]]], "7578": ["org:classification", "org:classification", "prop-orgclassification", "Indicates a classification for this Organization within some classification scheme. Extension vocabularies may wish to specialize this property to have a range corresponding to a specific `skos:ConceptScheme`. This property is under discussion and may be revised or removed - in many cases organizations are best categorized by defining a sub-class hierarchy in an extension vocabulary.", [], [], "http://www.w3.org/ns/org#classification", 1, [[7566, "org:Organization"]], [[7562, "skos:Concept"]]], "7579": ["org:hasMember", "org:hasMember", "prop-orghasmember", "Indicates a person who is a member of the subject Organization. Inverse of `org:memberOf`, see that property for further clarification. Provided for compatibility with `foaf:member`.", [], [], "http://www.w3.org/ns/org#hasMember", "has member", [[7566, "org:Organization"]], [[7573, "foaf:Agent"]]], "7580": ["org:hasMembership", "org:hasMembership", "prop-orghasmembership", "Indicates a membership relationship that the Agent plays. Inverse of `org:member`.", [], [], "http://www.w3.org/ns/org#hasMembership", "membership", [[7573, "foaf:Agent"]], [[7565, "org:Membership"]]], "7581": ["org:hasPost", "org:hasPost", "prop-orghaspost", "Indicates a Post which exists within the Organization.", [], [], "http://www.w3.org/ns/org#hasPost", "post", [[7566, "org:Organization"]], [[7569, "org:Post"]]], "7582": ["org:hasPrimarySite", "org:hasPrimarySite", "prop-orghasprimarysite", "Indicates a primary site for the Organization, this is the default means by which an Organization can be contacted and is not necessarily the formal headquarters.", [7584], [7583], "http://www.w3.org/ns/org#hasPrimarySite", "primary Site", [[7566, "org:Organization"]], [[7571, "org:Site"]]], "7583": ["org:hasRegisteredSite", "org:hasRegisteredSite", "prop-orghasregisteredsite", "Indicates the legally registered site for the organization, in many legal jurisdictions there is a requirement that FormalOrganizations such as Companies or Charities have such a primary designed site.", [7582], [], "http://www.w3.org/ns/org#hasRegisteredSite", "registered Site", [[7564, "org:FormalOrganization"]], [[7571, "org:Site"]]], "7584": ["org:hasSite", "org:hasSite", "prop-orghassite", "Indicates a site at which the Organization has some presence even if only indirect (e.g. virtual office or a professional service which is acting as the registered address for a company). Inverse of `org:siteOf`.", [], [7582], "http://www.w3.org/ns/org#hasSite", "has site", [[7566, "org:Organization"]], [[7571, "org:Site"]]], "7585": ["org:hasSubOrganization", "org:hasSubOrganization", "prop-orghassuborganization", "Represents hierarchical containment of Organizations or Organizational Units; indicates an organization which is a sub-part or child of this organization. Inverse of `org:subOrganizationOf`.", [], [7586], "http://www.w3.org/ns/org#hasSubOrganization", "has SubOrganization", [[7566, "org:Organization"]], [[7566, "org:Organization"]]], "7586": ["org:hasUnit", "org:hasUnit", "prop-orghasunit", "Indicates a unit which is part of this Organization, e.g. a Department within a larger FormalOrganization. Inverse of `org:unitOf`.", [7585], [], "http://www.w3.org/ns/org#hasUnit", "has Unit", [[7564, "org:FormalOrganization"]], [[7568, "org:OrganizationalUnit"]]], "7587": ["org:headOf", "org:headOf", "prop-orgheadof", "Indicates that a person is the leader or formal head of the Organization. This will normally mean that they are the root of the `org:reportsTo` (acyclic) graph, though an organization may have more than one head.", [7595], [], "http://www.w3.org/ns/org#headOf", "head of", [[7573, "foaf:Agent"]], [[7566, "org:Organization"]]], "7588": ["org:heldBy", "org:heldBy", "prop-orgheldby", "Indicates an Agent which holds a Post.", [], [], "http://www.w3.org/ns/org#heldBy", "held by", [[7569, "org:Post"]], [[7573, "foaf:Agent"]]], "7589": ["org:holds", "org:holds", "prop-orgholds", "Indicates a Post held by some Agent.", [], [], "http://www.w3.org/ns/org#holds", 1, [[7573, "foaf:Agent"]], [[7569, "org:Post"]]], "7590": ["org:identifier", "org:identifier", "prop-orgidentifier", "Gives an identifier, such as a company registration number, that can be used to used to uniquely identify the organization. Many different national and international identier schemes are available. The org ontology is neutral to which schemes are used. The particular identifier scheme should be indicated by the datatype of the identifier value. Using datatypes to distinguish the notation scheme used is consistent with recommended best practice for `skos:notation` of which this property is a specialization.", [], [], "http://www.w3.org/ns/org#identifier", 1, [[7566, "org:Organization"]], []], "7591": ["org:linkedTo", "org:linkedTo", "prop-orglinkedto", "Indicates an arbitrary relationship between two organizations. Specializations of this can be used to, for example, denote funding or supply chain relationships.", [], [], "http://www.w3.org/ns/org#linkedTo", "linked to", [[7566, "org:Organization"]], [[7566, "org:Organization"]]], "7592": ["org:location", "org:location", "prop-orglocation", "Gives a location description for a person within the organization, for example a _Mail Stop_ for internal posting purposes.", [], [], "http://www.w3.org/ns/org#location", 1, [[7575, "foaf:Person"]], [[7611, "xsd:string"]]], "7593": ["org:member", "org:member", "prop-orgmember", "Indicates the Person (or other Agent including Organization) involved in the Membership relationship. Inverse of `org:hasMembership`", [], [], "http://www.w3.org/ns/org#member", 1, [[7565, "org:Membership"]], [[7573, "foaf:Agent"]]], "7594": ["org:memberDuring", "org:memberDuring", "prop-orgmemberduring", "Optional property to indicate the interval for which the membership is/was valid.", [], [], "http://www.w3.org/ns/org#memberDuring", "member During", [[7565, "org:Membership"]], []], "7595": ["org:memberOf", "org:memberOf", "prop-orgmemberof", "Indicates that a person is a member of the Organization with no indication of the nature of that membership or the role played. Note that the choice of property name is not meant to limit the property to only formal membership arrangements, it is also indended to cover related concepts such as affilliation or other involvement in the organization. Extensions can specialize this relationship to indicate particular roles within the organization or more nuanced relationships to the organization. Has an optional inverse, `org:hasmember`.", [], [7587], "http://www.w3.org/ns/org#memberOf", "member of", [[7573, "foaf:Agent"]], [[7566, "org:Organization"]]], "7596": ["org:organization", "org:organization", "prop-orgorganization", "Indicates Organization in which the Agent is a member.", [], [], "http://www.w3.org/ns/org#organization", 1, [[7565, "org:Membership"]], [[7566, "org:Organization"]]], "7597": ["org:originalOrganization", "org:originalOrganization", "prop-orgoriginalorganization", "Indicates one or more organizations that existed before the change event. Depending on the event they may or may not have continued to exist after the event. Inverse of `org:changedBy`.", [], [], "http://www.w3.org/ns/org#originalOrganization", "original organization", [[7563, "org:ChangeEvent"]], [[7566, "org:Organization"]]], "7598": ["org:postIn", "org:postIn", "prop-orgpostin", "Indicates the Organization in which the Post exists.", [], [], "http://www.w3.org/ns/org#postIn", "post in", [[7569, "org:Post"]], [[7566, "org:Organization"]]], "7599": ["org:purpose", "org:purpose", "prop-orgpurpose", "Indicates the purpose of this Organization. There can be many purposes at different levels of abstraction but the nature of an organization is to have a reason for existence and this property is a means to document that reason. An Organization may have multiple purposes. It is recommended that the purpose be denoted by a controlled term or code list, ideally a `skos:Concept`. However, the range is left open to allow for other types of descriptive schemes. It is expected that specializations or application profiles of this vocabulary will constrain the range of the purpose. Alternative names: _remit_ _responsibility_ (esp. if applied to OrganizationalUnits such as Government Departments).", [], [], "http://www.w3.org/ns/org#purpose", 1, [[7566, "org:Organization"]], []], "7600": ["org:remuneration", "org:remuneration", "prop-orgremuneration", "Indicates a salary or other reward associated with the role. Typically this will be denoted using an existing representation scheme such as `gr:PriceSpecification` but the range is left open to allow applications to specialize it (e.g. to remunerationInGBP).", [], [], "http://www.w3.org/ns/org#remuneration", 1, [[7570, "org:Role"]], []], "7601": ["org:reportsTo", "org:reportsTo", "prop-orgreportsto", "Indicates a reporting relationship as might be depicted on an organizational chart. The precise semantics of the reporting relationship will vary by organization but is intended to encompass both direct supervisory relationships (e.g. carrying objective and salary setting authority) and more general reporting or accountability relationships (e.g. so called _dotted line_ reporting).", [], [], "http://www.w3.org/ns/org#reportsTo", "reports to", [[7612, "nf970c7bf56ac413c8cb5a6e2237c1829b11"]], [[7613, "nf970c7bf56ac413c8cb5a6e2237c1829b14"]]], "7602": ["org:resultedFrom", "org:resultedFrom", "prop-orgresultedfrom", "Indicates an event which resulted in this organization. Inverse of `org:resultingOrganization`.", [], [], "http://www.w3.org/ns/org#resultedFrom", "resulted from", [[7566, "org:Organization"]], [[7563, "org:ChangeEvent"]]], "7603": ["org:resultingOrganization", "org:resultingOrganization", "prop-orgresultingorganization", "Indicates an organization which was created or changed as a result of the event. Inverse of `org:resultedFrom`.", [], [], "http://www.w3.org/ns/org#resultingOrganization", "resulted in", [[7563, "org:ChangeEvent"]], [[7566, "org:Organization"]]], "7604": ["org:role", "org:role", "prop-orgrole", "Indicates the Role that the Agent plays in a Membership relationship with an Organization.", [], [], "http://www.w3.org/ns/org#role", 1, [[7614, "nf970c7bf56ac413c8cb5a6e2237c1829b17"]], [[7570, "org:Role"]]], "7605": ["org:roleProperty", "org:roleProperty", "prop-orgroleproperty", "This is a metalevel property which is used to annotate an `org:Role` instance with a sub-property of `org:memberOf` that can be used to directly indicate the role for easy of query. The intended semantics is a Membership relation involving the Role implies the existence of a direct property relationship through an inference rule of the form: `{ [] org:member ?p; org:organization ?o; org:role [org:roleProperty ?r] } -> {?p ?r ?o}`.", [], [], "http://www.w3.org/ns/org#roleProperty", "role (property)", [[7570, "org:Role"]], [[7615, "rdf:Property"]]], "7606": ["org:siteAddress", "org:siteAddress", "prop-orgsiteaddress", "Indicates an address for the site in a suitable encoding. Use of vCard (using the http://www.w3.org/TR/vcard-rdf/ vocabulary) is encouraged but the range is left open to allow other encodings to be used. The address may include email, telephone, and geo-location information and is not restricted to a physical address.", [], [], "http://www.w3.org/ns/org#siteAddress", "site Address", [[7571, "org:Site"]], []], "7607": ["org:siteOf", "org:siteOf", "prop-orgsiteof", "Indicates an Organization which has some presence at the given site. This is the inverse of `org:hasSite`.", [], [], "http://www.w3.org/ns/org#siteOf", "site Of", [[7571, "org:Site"]], [[7566, "org:Organization"]]], "7608": ["org:subOrganizationOf", "org:subOrganizationOf", "prop-orgsuborganizationof", "Represents hierarchical containment of Organizations or OrganizationalUnits; indicates an Organization which contains this Organization. Inverse of `org:hasSubOrganization`.", [7609], [7610], "http://www.w3.org/ns/org#subOrganizationOf", "subOrganization of", [[7566, "org:Organization"]], [[7566, "org:Organization"]]], "7609": ["org:transitiveSubOrganizationOf", "org:transitiveSubOrganizationOf", "prop-orgtransitivesuborganizationof", "The transitive closure of subOrganizationOf, giving a representation of all organizations that contain this one. Note that technically this is a super property of the transitive closure so it could contain additional assertions but such usage is discouraged.", [], [7608], "http://www.w3.org/ns/org#transitiveSubOrganizationOf", "transitive sub-organization", [[7566, "org:Organization"]], [[7566, "org:Organization"]]], "7610": ["org:unitOf", "org:unitOf", "prop-orgunitof", "Indicates an Organization of which this Unit is a part, e.g. a Department within a larger FormalOrganization. This is the inverse of `org:hasUnit`.", [7608], [], "http://www.w3.org/ns/org#unitOf", "unit Of", [[7568, "org:OrganizationalUnit"]], [[7564, "org:FormalOrganization"]]]}, "concepts": {}, "deprecated": [], "namespaces": {"": "http://www.w3.org/ns/org#", "dct": "http://purl.org/dc/terms/", "foaf": "http://xmlns.com/foaf/0.1/", "gr": "http://purl.org/goodrelations/v1#", "owl": "http://www.w3.org/2002/07/owl#", "owlTime": "http://www.w3.org/2006/time#", "prov": "http://www.w3.org/ns/prov#", "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "skos": "http://www.w3.org/2004/02/skos/core#", "vcard": "http://www.w3.org/2006/vcard/ns#", "xsd": "http://www.w3.org/2001/XMLSchema#"}};
     var kinds = {
-      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
-      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
-      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+      classes: {name: "Class", parents: "Superclasses", children: "Subclasses"},
+      properties: {name: "Property", parents: "Superproperties", children: "Subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "Narrower"}
     };
 
     // THE DRAWER: the basics of an entity, with links to its page and to related entities
     var drawer = document.getElementById("entity-drawer");
     var contents = document.getElementById("entity-drawer-contents");
+    var pageBackground = getComputedStyle(document.body).backgroundColor;
+    if (pageBackground && pageBackground != "transparent" && pageBackground != "rgba(0, 0, 0, 0)") {
+      drawer.style.background = pageBackground;
+    }
+
+    // deprecated entities aren't in the charts, but the drawer can link to them, struck
+    // through as on the other pages
+    var deprecated = {};
+    info.deprecated.forEach(function(id) { deprecated[id] = true; });
 
     function entityLink(kind, id, name) {
       if (id != null && info[kind][id]) {
-        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'" +
+          (deprecated[id] ? " class='deprecated'" : "") + ">" + escapeHtml(name || info[kind][id][0]) + "</a>";
       }
       return escapeHtml(name);
+    }
+
+    // a list of links, one per line, the first 10 shown, the rest behind a "N more" link
+    var SHOWN = 10;
+    function linkList(links) {
+      var items = links.map(function(link, i) {
+        return "<li" + (i >= SHOWN ? " hidden" : "") + ">" + link + "</li>";
+      });
+      if (links.length > SHOWN) {
+        items.push("<li><a href='#' class='show-more text-muted'>and " + (links.length - SHOWN) + " more</a></li>");
+      }
+      return "<ul class='list-unstyled'>" + items.join("") + "</ul>";
+    }
+
+    // the entity's URI: written in full only when its qname doesn't expand to it
+    function entityUri(e) {
+      if (e[6]) return e[6];
+      var i = e[1].lastIndexOf(":");
+      return info.namespaces[e[1].slice(0, i)] + e[1].slice(i + 1);
     }
 
     function showEntity(kind, id) {
@@ -1011,30 +1045,61 @@ $('#search-input-sidebar').keyup(function() {
         return;
       }
       var k = kinds[kind];
+      var uri = entityUri(e);
+      var label = e[7] === 1 ? e[1].slice(e[1].lastIndexOf(":") + 1) : e[7];
       var html = "<small class='text-muted'>" + k.name + "</small>" +
+        (deprecated[id] ? " <span class='label label-default'>deprecated</span>" : "") +
         "<h4>" + escapeHtml(e[0]) + "</h4>" +
         (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
-        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
-        "<dl>";
+        "<dl>" +
+        "<dt>URI</dt><dd class='entity-uri'><a href='" + escapeHtml(uri) + "' class='code-link' target='_blank' rel='noopener'><code>" + escapeHtml(uri) + "</code></a></dd>" +
+        "<dt>Label</dt><dd>" + (label ? escapeHtml(label) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "<dt>Description</dt><dd>" +
+        (e[3] ? "<span class='description'>" + escapeHtml(e[3]) + "</span>" : "<span class='text-muted'>None</span>") + "</dd>";
+      // the parents; a top class's is owl:Thing, a link that zooms the hierarchy out
       if (e[4].length) {
-        html += "<dt>" + k.parents + "</dt><dd>" +
-          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+        html += "<dt>" + k.parents + " (" + e[4].length + ")</dt><dd>" +
+          linkList(e[4].map(function(p) { return entityLink(kind, p); })) + "</dd>";
+      } else if (kind == "classes") {
+        html += "<dt>" + k.parents + " (1)</dt><dd><a href='#' class='zoom-out'>owl:Thing</a></dd>";
+      } else {
+        html += "<dt>" + k.parents + " (0)</dt><dd><span class='text-muted'>None</span></dd>";
       }
       if (kind == "properties") {
-        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+        [["Domain", e[8]], ["Range", e[9]]].forEach(function(row) {
           if (row[1].length) {
             html += "<dt>" + row[0] + "</dt><dd>" +
-              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+              linkList(row[1].map(function(c) { return entityLink("classes", c[0], c[1]); })) + "</dd>";
           }
         });
       }
-      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
-        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      html += "<dt>" + k.children + " (" + e[5].length + ")</dt><dd>" +
+        (e[5].length ? linkList(e[5].map(function(c) { return entityLink(kind, c); })) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "</dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html' target='_blank' rel='noopener'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
       contents.innerHTML = html;
+      drawer.scrollTop = 0;
+      // a related entity: shown in the drawer, and in the charts
       contents.querySelectorAll("a[data-id]").forEach(function(a) {
         a.addEventListener("click", function(event) {
           event.preventDefault();
-          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+          var kind = this.getAttribute("data-kind"), id = this.getAttribute("data-id");
+          showEntity(kind, id);
+          focusCharts(kind, id);
+        });
+      });
+      contents.querySelectorAll(".show-more").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var item = this.parentNode;
+          item.parentNode.querySelectorAll("li[hidden]").forEach(function(li) { li.hidden = false; });
+          item.remove();
+        });
+      });
+      contents.querySelectorAll(".zoom-out").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          focusCharts(kind, null);
         });
       });
       drawer.classList.add("open");
@@ -1055,7 +1120,7 @@ $('#search-input-sidebar').keyup(function() {
 
     // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
     // first shown, since its labels are measured and so must be visible
-    var drawn = {};
+    var drawn = {};  // chart id: what drawBubbleChart / drawPackChart return, or null
 
     function show(chart, kind) {
       document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
@@ -1065,21 +1130,39 @@ $('#search-input-sidebar').keyup(function() {
         div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
       });
       var id = "chart-" + chart + "-" + kind;
-      if (!drawn[id]) {
-        drawn[id] = true;
-        var onSelect = function(objid) { showEntity(kind, objid); };
+      if (!(id in drawn)) {
+        drawn[id] = null;
+        // a click on a circle: the entity in the drawer, its circle marked
+        var onSelect = function(objid) {
+          showEntity(kind, objid);
+          if (drawn[id]) drawn[id].select(objid);
+        };
         if (chart == "bubble") {
-          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+          drawn[id] = drawBubbleChart("#" + id, data[kind].bubble, onSelect);
         } else if (data[kind].pack) {
-          drawPackChart("#" + id, data[kind].pack, onSelect);
+          drawn[id] = drawPackChart("#" + id, data[kind].pack, onSelect);
         } else {
           // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
           document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
             "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
             " circles, as an entity with several parents appears under each of them. " +
-            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart on the <a href='statistics.html'>Statistics</a> page.</i></p>";
         }
       }
+    }
+
+    // a link in the drawer moves the charts to that entity: a chart showing another kind
+    // switches to its kind, the pack zooms to it (or to its parent, for a leaf), the
+    // bubble chart marks it; scrolled into view if need be (backlog #68)
+    function focusCharts(kind, objid) {
+      document.querySelectorAll(".chart-switch").forEach(function(group) {
+        var chart = group.getAttribute("data-chart");
+        if (!group.querySelector("button[data-entities='" + kind + "']")) return;
+        show(chart, kind);
+        var handle = drawn["chart-" + chart + "-" + kind];
+        var el = handle && handle.select(objid, true);
+        if (el) el.scrollIntoView({block: "nearest", behavior: "smooth"});
+      });
     }
 
     document.querySelectorAll(".chart-switch").forEach(function(group) {
@@ -1092,8 +1175,6 @@ $('#search-input-sidebar').keyup(function() {
   })();
 
 </script>
-
-
 
 
 
@@ -1241,8 +1322,6 @@ $('#search-input-sidebar').keyup(function() {
 
 
 </script>
-
-
 
 
 

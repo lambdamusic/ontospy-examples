@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -284,6 +290,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/fabio</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -295,14 +303,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -344,6 +348,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -352,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -367,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -388,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -397,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -482,41 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       http://purl.org/spar/fabio/Manifestation
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-httppurlorgvocabfrbrcoremanifestation.html" title="'manifestation' - The physical embodiment of an expression of a work. The entity defined as manifestation encompasses a wide range of materials..">http://purl.org/vocab/frbr/core#Manifestation</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'manifestation' - A subclass of FRBR Manifestation, restricted to manifestations of `fabio:Expression`. `fabio:Manifestation` specifically applies to electronic (digital) as well as to..">http://purl.org/spar/fabio/Manifestation</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-httppurlorgsparfabioanalogmanifestation.html" title="'analog manifestation' - A manifestation in an analog form.">http://purl.org/spar/fabio/AnalogManifestation</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiodigitalmanifestation.html" title="'digital manifestation' - A manifestation that represents data in binary form, encoding the data as a series of 0s and 1s.">http://purl.org/spar/fabio/DigitalManifestation</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiomanifestationcollection.html" title="'manifestation collection' - A collection of manifestations.">http://purl.org/spar/fabio/ManifestationCollection</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiopage.html" title="'page' - A manifestation that represents pages either in physical (e.g., one side of a sheet of paper) or in digital form..">http://purl.org/spar/fabio/Page</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-httppurlorgvocabfrbrcoremanifestation.html" title="http://purl.org/vocab/frbr/core#Manifestation: 'manifestation' - The physical embodiment of an expression of a work. The entity defined as manifestation encompasses a wide range of materials..">http://purl.org/vocab/frbr/core#Manifestation</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="http://purl.org/spar/fabio/Manifestation: 'manifestation' - A subclass of FRBR Manifestation, restricted to manifestations of `fabio:Expression`. `fabio:Manifestation` specifically applies to electronic (digital) as well as to..">http://purl.org/spar/fabio/Manifestation</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-httppurlorgsparfabioanalogmanifestation.html" title="http://purl.org/spar/fabio/AnalogManifestation: 'analog manifestation' - A manifestation in an analog form.">http://purl.org/spar/fabio/AnalogManifestation</a></li><li><a href="class-httppurlorgsparfabiodigitalmanifestation.html" title="http://purl.org/spar/fabio/DigitalManifestation: 'digital manifestation' - A manifestation that represents data in binary form, encoding the data as a series of 0s and 1s.">http://purl.org/spar/fabio/DigitalManifestation</a></li><li><a href="class-httppurlorgsparfabiomanifestationcollection.html" title="http://purl.org/spar/fabio/ManifestationCollection: 'manifestation collection' - A collection of manifestations.">http://purl.org/spar/fabio/ManifestationCollection</a></li><li><a href="class-httppurlorgsparfabiopage.html" title="http://purl.org/spar/fabio/Page: 'page' - A manifestation that represents pages either in physical (e.g., one side of a sheet of paper) or in digital form..">http://purl.org/spar/fabio/Page</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -527,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>http://purl.org/spar/fabio/Manifestation</code>
+            <a href="http://purl.org/spar/fabio/Manifestation" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/spar/fabio/Manifestation</code></a>
           </div>
         </div>
       </div>
@@ -666,11 +671,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="s">                        owl:allValuesFrom &lt;http://purl.org/vocab/frbr/core#Manifestation&gt; ;</span>
 <span class="s">                        owl:onProperty &lt;http://purl.org/vocab/frbr/core#partOf&gt; ] ) ],</span>
 <span class="s">        [ a owl:Restriction ;</span>
-<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Expression&gt; ;</span>
-<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#embodimentOf&gt; ],</span>
-<span class="s">        [ a owl:Restriction ;</span>
 <span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Item&gt; ;</span>
 <span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#exemplar&gt; ],</span>
+<span class="s">        [ a owl:Restriction ;</span>
+<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Expression&gt; ;</span>
+<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#embodimentOf&gt; ],</span>
 <span class="s">        &lt;http://purl.org/vocab/frbr/core#Manifestation&gt; ;</span>
 <span class="s">    vs:term_status &lt;http://purl.org/linked-data/registry#statusStable&gt; ;</span>
 <span class="s">    skos:note """A `fabio:Manifestation` can only have part or be part of another `fabio:Manifestation`. Moreover, it can be an embodiment only of a `fabio:Expression` and it can be exemplified only by instances of `fabio:Item`.</span>
@@ -705,7 +710,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:39 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

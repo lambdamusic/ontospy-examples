@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -284,6 +290,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/fabio</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -295,14 +303,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -344,6 +348,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -352,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -367,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -388,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -397,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -482,147 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       http://purl.org/spar/fabio/Expression
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-httppurlorgvocabfrbrcoreexpression.html" title="'expression' - The intellectual or artistic realization of a work in the form of alpha-numeric, musical, or choreographic notation, sound, image, object,..">http://purl.org/vocab/frbr/core#Expression</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'expression' - A subclass of FRBR Expression, restricted to expressions of `fabio:Work`.">http://purl.org/spar/fabio/Expression</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-httppurlorgsparfabioabstract.html" title="'abstract' - A brief summary of a work on a particular subject, designed to act as the point-of-entry that will help the..">http://purl.org/spar/fabio/Abstract</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioaddendum.html" title="'addendum' - An item of material added at the end of a book or other publication, typically to include omitted or late-arriving..">http://purl.org/spar/fabio/Addendum</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioarchivaldocument.html" title="'archival document' - A realization of the content related to an archival record. It can be exemplified as a book, a document, a..">http://purl.org/spar/fabio/ArchivalDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioarticle.html" title="'article' - The realization of a piece of writing on a particular topic, usually published within a periodical publication (e.g. journal, magazine..">http://purl.org/spar/fabio/Article</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioaudiodocument.html" title="'audio document' - The realization of a sound recording.">http://purl.org/spar/fabio/AudioDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiobook.html" title="'book' - A non-serial document that is complete in one volume or a designated finite number of volumes. A book published by..">http://purl.org/spar/fabio/Book</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiobriefreport.html" title="'brief report' - A brief report document. This term may also be used synonymously with Rapid Communication to mean &#39;A short rapidly published..">http://purl.org/spar/fabio/BriefReport</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiocallforapplications.html" title="'call for applications' - A document published by a funding agency requesting submission of applications for financial grants to fund projects, for example to..">http://purl.org/spar/fabio/CallForApplications</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiocaseforsupportdocument.html" title="'case for support document' - A document containing the case for support for a particular project, usually contained within a grant application document but sometimes..">http://purl.org/spar/fabio/CaseForSupportDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiochapter.html" title="'chapter' - A defined document section, forming part of or intended for inclusion within a larger document, usually with its own title..">http://purl.org/spar/fabio/Chapter</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiocomment.html" title="'comment' - A verbal or written remark concerning some entity. In written form, a comment is often appended to that entity and..">http://purl.org/spar/fabio/Comment</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiocomputerprogram.html" title="'computer program' - A unit of computer code in source or compiled form, employing one or more algorithms to be executed by a..">http://purl.org/spar/fabio/ComputerProgram</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioconferenceposter.html" title="'conference poster' - A display poster, typically containing text with illustrative figures and/or tables, usually reporting research results or proposing hypotheses, submitted for..">http://purl.org/spar/fabio/ConferencePoster</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiocover.html" title="'cover' - A protective covering used to bind together the pages of a document or the first, informative, page of a digital..">http://purl.org/spar/fabio/Cover</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiodatafile.html" title="'data file' - A realisation of a fabio:Dataset (a frbr:Work) containing a defined collection of data with specific content and possibly with a..">http://purl.org/spar/fabio/DataFile</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiodatamanagementplan.html" title="'data management plan' - A structured document giving information about how data arising from a research project or other endeavour is to be manages,..">http://purl.org/spar/fabio/DataManagementPlan</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiodatabase.html" title="'database' - A structured collection of logically related records or data usually stored and retrieved using computer-based means.">http://purl.org/spar/fabio/Database</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiodemopaper.html" title="'demo paper' - A demonstration paper, typically describing a new product, service or system created as a result of research, usually presented during..">http://purl.org/spar/fabio/DemoPaper</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiodustjacket.html" title="'dust jacket' - A detachable outer cover, usually made of paper and printed with text and illustrations. This outer cover has folded flaps..">http://purl.org/spar/fabio/DustJacket</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioeditorial.html" title="'editorial' - The realization of an opinion written by an editor.">http://purl.org/spar/fabio/Editorial</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioemail.html" title="'e-mail' - A message transmitted over the internet as an item of electronic mail, typically based on the Simple Mail Transfer Protocol..">http://purl.org/spar/fabio/Email</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioentry.html" title="'entry' - An item written or printed in a diary, list, account book, reference book, or database.">http://purl.org/spar/fabio/Entry</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioexcerpt.html" title="'excerpt' - A segment or passage selected from a larger expression for use in another expression, usually with specific attribution to its..">http://purl.org/spar/fabio/Excerpt</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioexpressioncollection.html" title="'expression collection' - A collection of expressions, for example a periodical or a book series.">http://purl.org/spar/fabio/ExpressionCollection</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiofigure.html" title="'figure' - A visual communication object comprising one or more still images on a related theme. If included within a publication, a..">http://purl.org/spar/fabio/Figure</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioganttchart.html" title="'Gantt chart' - A horizontal bar chart used to guide project planning, execution and control, illustrating the project schedule, with a separate line..">http://purl.org/spar/fabio/GanttChart</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiograntapplicationdocument.html" title="'grant application document' - The realization of a grant application, usually containing a case for support document.">http://purl.org/spar/fabio/GrantApplicationDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioindex.html" title="'index' - An alphabetically-ordered list of words and phrases (&#39;headings&#39;) and associated pointers (&#39;locators&#39;) to where useful material relating to that heading..">http://purl.org/spar/fabio/Index</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioinstructionmanual.html" title="'instruction manual' - An instructional document typically supplied with a technologically advanced consumer product, such as a car or a computer application, or..">http://purl.org/spar/fabio/InstructionManual</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiolecturenotes.html" title="'lecture notes' - A document containing notes that summarize a lecture or course of lectures.">http://purl.org/spar/fabio/LectureNotes</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioletter.html" title="'letter' - A written or printed communication of a personal or professional nature between individuals and/or representatives of corporate bodies, usually transmitted..">http://purl.org/spar/fabio/Letter</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiomanuscript.html" title="'manuscript' - A textual work prepared &#39;by hand&#39;, such as a typescript or word-processed pre-publication draft of a research paper or a..">http://purl.org/spar/fabio/Manuscript</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiometadatadocument.html" title="'metadata document' - A document that contains metadata information describing one or more characteristics of a resource.">http://purl.org/spar/fabio/MetadataDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiomovie.html" title="'movie' - The realization of a moving image.">http://purl.org/spar/fabio/Movie</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabionanopublication.html" title="'nanopublication' - A single, attributable and machine-readable factual assertion - the smallest unit of publishable information that can be uniquely identified and..">http://purl.org/spar/fabio/Nanopublication</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabionewsitem.html" title="'news item' - A published news report.">http://purl.org/spar/fabio/NewsItem</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiooration.html" title="'oration' - A formal speech, for example one delivered at a ceremonial occasion, or the written transcript of such a speech.">http://purl.org/spar/fabio/Oration</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioperiodicalissue.html" title="'periodical issue' - A particular issue of a periodical, identified and distinguished from other issues of the same publication by date and/or issue..">http://purl.org/spar/fabio/PeriodicalIssue</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioperiodicalvolume.html" title="'periodical volume' - A particular published volume of a periodical.">http://purl.org/spar/fabio/PeriodicalVolume</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiopersonalcommunication.html" title="'personal communication' - Information communicated personally by verbal or written means from one individual to one or more another persons or organizations.">http://purl.org/spar/fabio/PersonalCommunication</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiophdsymposiumpaper.html" title="'Ph.D. symposium paper' - A paper, usually presented during a specific session of a conference dedicated to Ph.D. students, that describes ongoing Ph.D. student&#39;s..">http://purl.org/spar/fabio/PhDSymposiumPaper</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiopolicydocument.html" title="'policy document' - A document embodying a policy that describes and defines how something should be done.">http://purl.org/spar/fabio/PolicyDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioposterpaper.html" title="'poster paper' - A paper that typically accompanies a poster describing some preliminary results of research, usually presented during a conference or a..">http://purl.org/spar/fabio/PosterPaper</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiopresentation.html" title="'presentation' - A set of slides containing text, tables or figures, designed to communicate ideas or research results, for projection and viewing..">http://purl.org/spar/fabio/Presentation</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioproceedingspaper.html" title="'proceedings paper' - A paper, typically the realization of a research paper reporting original research findings, usually published within an academic proceedings volume.">http://purl.org/spar/fabio/ProceedingsPaper</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioprojectplan.html" title="'project plan' - A document used to guide project planning, execution and control, specifying the project&#39;s goal and objectives and the activities and..">http://purl.org/spar/fabio/ProjectPlan</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioquotation.html" title="'quotation' - A passage of speech selected from a larger verbal or written expression for use in another expression, with specific attribution..">http://purl.org/spar/fabio/Quotation</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiorapidcommunication.html" title="'rapid communication' - A short rapidly published research article or conference paper, typically reporting significant research results that have been recently discovered, or..">http://purl.org/spar/fabio/RapidCommunication</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioreportdocument.html" title="'report document' - The realization of a report, usually in printed form.">http://purl.org/spar/fabio/ReportDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiorepository.html" title="'repository' - A computer system in which information may be stored.">http://purl.org/spar/fabio/Repository</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiospecificationdocument.html" title="'specification document' - The realization of a specification (a standard, a workflow, etc.).">http://purl.org/spar/fabio/SpecificationDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiospreadsheet.html" title="'spreadsheet' - An electronic form of data storage that displays a grid of rows and columns, in which each editable cell can..">http://purl.org/spar/fabio/Spreadsheet</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiosupplement.html" title="'supplement' - A supplement to a publication such as a book, journal, magazine or newspaper, additional to the main publication.">http://purl.org/spar/fabio/Supplement</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiosupplementaryinformationfile.html" title="'supplementary information file' - A file accompanying a published journal article, containing additional information of relevance to the article, typically available from the publisher&#39;s..">http://purl.org/spar/fabio/SupplementaryInformationFile</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiotable.html" title="'table' - A graphical means of presenting data in a grid of rows and columns, within which the cells usually contain alphanumeric..">http://purl.org/spar/fabio/Table</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiovocabularydocument.html" title="'vocabulary document' - A document containing a vocabulary.">http://purl.org/spar/fabio/VocabularyDocument</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiowebcontent.html" title="'web content' - Information prepared specifically and primarily for manifestation in a web page, comprising text, images, datasets and/or other works.">http://purl.org/spar/fabio/WebContent</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-httppurlorgvocabfrbrcoreexpression.html" title="http://purl.org/vocab/frbr/core#Expression: 'expression' - The intellectual or artistic realization of a work in the form of alpha-numeric, musical, or choreographic notation, sound, image, object,..">http://purl.org/vocab/frbr/core#Expression</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="http://purl.org/spar/fabio/Expression: 'expression' - A subclass of FRBR Expression, restricted to expressions of `fabio:Work`.">http://purl.org/spar/fabio/Expression</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-httppurlorgsparfabioabstract.html" title="http://purl.org/spar/fabio/Abstract: 'abstract' - A brief summary of a work on a particular subject, designed to act as the point-of-entry that will help the..">http://purl.org/spar/fabio/Abstract</a></li><li><a href="class-httppurlorgsparfabioaddendum.html" title="http://purl.org/spar/fabio/Addendum: 'addendum' - An item of material added at the end of a book or other publication, typically to include omitted or late-arriving..">http://purl.org/spar/fabio/Addendum</a></li><li><a href="class-httppurlorgsparfabioarchivaldocument.html" title="http://purl.org/spar/fabio/ArchivalDocument: 'archival document' - A realization of the content related to an archival record. It can be exemplified as a book, a document, a..">http://purl.org/spar/fabio/ArchivalDocument</a></li><li><a href="class-httppurlorgsparfabioarticle.html" title="http://purl.org/spar/fabio/Article: 'article' - The realization of a piece of writing on a particular topic, usually published within a periodical publication (e.g. journal, magazine..">http://purl.org/spar/fabio/Article</a></li><li><a href="class-httppurlorgsparfabioaudiodocument.html" title="http://purl.org/spar/fabio/AudioDocument: 'audio document' - The realization of a sound recording.">http://purl.org/spar/fabio/AudioDocument</a></li><li><a href="class-httppurlorgsparfabiobook.html" title="http://purl.org/spar/fabio/Book: 'book' - A non-serial document that is complete in one volume or a designated finite number of volumes. A book published by..">http://purl.org/spar/fabio/Book</a></li><li><a href="class-httppurlorgsparfabiobriefreport.html" title="http://purl.org/spar/fabio/BriefReport: 'brief report' - A brief report document. This term may also be used synonymously with Rapid Communication to mean &#39;A short rapidly published..">http://purl.org/spar/fabio/BriefReport</a></li><li><a href="class-httppurlorgsparfabiocallforapplications.html" title="http://purl.org/spar/fabio/CallForApplications: 'call for applications' - A document published by a funding agency requesting submission of applications for financial grants to fund projects, for example to..">http://purl.org/spar/fabio/CallForApplications</a></li><li><a href="class-httppurlorgsparfabiocaseforsupportdocument.html" title="http://purl.org/spar/fabio/CaseForSupportDocument: 'case for support document' - A document containing the case for support for a particular project, usually contained within a grant application document but sometimes..">http://purl.org/spar/fabio/CaseForSupportDocument</a></li><li><a href="class-httppurlorgsparfabiochapter.html" title="http://purl.org/spar/fabio/Chapter: 'chapter' - A defined document section, forming part of or intended for inclusion within a larger document, usually with its own title..">http://purl.org/spar/fabio/Chapter</a></li><li><a href="class-httppurlorgsparfabiocomment.html" title="http://purl.org/spar/fabio/Comment: 'comment' - A verbal or written remark concerning some entity. In written form, a comment is often appended to that entity and..">http://purl.org/spar/fabio/Comment</a></li><li><a href="class-httppurlorgsparfabiocomputerprogram.html" title="http://purl.org/spar/fabio/ComputerProgram: 'computer program' - A unit of computer code in source or compiled form, employing one or more algorithms to be executed by a..">http://purl.org/spar/fabio/ComputerProgram</a></li><li><a href="class-httppurlorgsparfabioconferenceposter.html" title="http://purl.org/spar/fabio/ConferencePoster: 'conference poster' - A display poster, typically containing text with illustrative figures and/or tables, usually reporting research results or proposing hypotheses, submitted for..">http://purl.org/spar/fabio/ConferencePoster</a></li><li><a href="class-httppurlorgsparfabiocover.html" title="http://purl.org/spar/fabio/Cover: 'cover' - A protective covering used to bind together the pages of a document or the first, informative, page of a digital..">http://purl.org/spar/fabio/Cover</a></li><li><a href="class-httppurlorgsparfabiodatafile.html" title="http://purl.org/spar/fabio/DataFile: 'data file' - A realisation of a fabio:Dataset (a frbr:Work) containing a defined collection of data with specific content and possibly with a..">http://purl.org/spar/fabio/DataFile</a></li><li><a href="class-httppurlorgsparfabiodatamanagementplan.html" title="http://purl.org/spar/fabio/DataManagementPlan: 'data management plan' - A structured document giving information about how data arising from a research project or other endeavour is to be manages,..">http://purl.org/spar/fabio/DataManagementPlan</a></li><li><a href="class-httppurlorgsparfabiodatabase.html" title="http://purl.org/spar/fabio/Database: 'database' - A structured collection of logically related records or data usually stored and retrieved using computer-based means.">http://purl.org/spar/fabio/Database</a></li><li><a href="class-httppurlorgsparfabiodemopaper.html" title="http://purl.org/spar/fabio/DemoPaper: 'demo paper' - A demonstration paper, typically describing a new product, service or system created as a result of research, usually presented during..">http://purl.org/spar/fabio/DemoPaper</a></li><li><a href="class-httppurlorgsparfabiodustjacket.html" title="http://purl.org/spar/fabio/DustJacket: 'dust jacket' - A detachable outer cover, usually made of paper and printed with text and illustrations. This outer cover has folded flaps..">http://purl.org/spar/fabio/DustJacket</a></li><li><a href="class-httppurlorgsparfabioeditorial.html" title="http://purl.org/spar/fabio/Editorial: 'editorial' - The realization of an opinion written by an editor.">http://purl.org/spar/fabio/Editorial</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioemail.html" title="http://purl.org/spar/fabio/Email: 'e-mail' - A message transmitted over the internet as an item of electronic mail, typically based on the Simple Mail Transfer Protocol..">http://purl.org/spar/fabio/Email</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioentry.html" title="http://purl.org/spar/fabio/Entry: 'entry' - An item written or printed in a diary, list, account book, reference book, or database.">http://purl.org/spar/fabio/Entry</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioexcerpt.html" title="http://purl.org/spar/fabio/Excerpt: 'excerpt' - A segment or passage selected from a larger expression for use in another expression, usually with specific attribution to its..">http://purl.org/spar/fabio/Excerpt</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioexpressioncollection.html" title="http://purl.org/spar/fabio/ExpressionCollection: 'expression collection' - A collection of expressions, for example a periodical or a book series.">http://purl.org/spar/fabio/ExpressionCollection</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiofigure.html" title="http://purl.org/spar/fabio/Figure: 'figure' - A visual communication object comprising one or more still images on a related theme. If included within a publication, a..">http://purl.org/spar/fabio/Figure</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioganttchart.html" title="http://purl.org/spar/fabio/GanttChart: 'Gantt chart' - A horizontal bar chart used to guide project planning, execution and control, illustrating the project schedule, with a separate line..">http://purl.org/spar/fabio/GanttChart</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiograntapplicationdocument.html" title="http://purl.org/spar/fabio/GrantApplicationDocument: 'grant application document' - The realization of a grant application, usually containing a case for support document.">http://purl.org/spar/fabio/GrantApplicationDocument</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioindex.html" title="http://purl.org/spar/fabio/Index: 'index' - An alphabetically-ordered list of words and phrases (&#39;headings&#39;) and associated pointers (&#39;locators&#39;) to where useful material relating to that heading..">http://purl.org/spar/fabio/Index</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioinstructionmanual.html" title="http://purl.org/spar/fabio/InstructionManual: 'instruction manual' - An instructional document typically supplied with a technologically advanced consumer product, such as a car or a computer application, or..">http://purl.org/spar/fabio/InstructionManual</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiolecturenotes.html" title="http://purl.org/spar/fabio/LectureNotes: 'lecture notes' - A document containing notes that summarize a lecture or course of lectures.">http://purl.org/spar/fabio/LectureNotes</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioletter.html" title="http://purl.org/spar/fabio/Letter: 'letter' - A written or printed communication of a personal or professional nature between individuals and/or representatives of corporate bodies, usually transmitted..">http://purl.org/spar/fabio/Letter</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiomanuscript.html" title="http://purl.org/spar/fabio/Manuscript: 'manuscript' - A textual work prepared &#39;by hand&#39;, such as a typescript or word-processed pre-publication draft of a research paper or a..">http://purl.org/spar/fabio/Manuscript</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiometadatadocument.html" title="http://purl.org/spar/fabio/MetadataDocument: 'metadata document' - A document that contains metadata information describing one or more characteristics of a resource.">http://purl.org/spar/fabio/MetadataDocument</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiomovie.html" title="http://purl.org/spar/fabio/Movie: 'movie' - The realization of a moving image.">http://purl.org/spar/fabio/Movie</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabionanopublication.html" title="http://purl.org/spar/fabio/Nanopublication: 'nanopublication' - A single, attributable and machine-readable factual assertion - the smallest unit of publishable information that can be uniquely identified and..">http://purl.org/spar/fabio/Nanopublication</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabionewsitem.html" title="http://purl.org/spar/fabio/NewsItem: 'news item' - A published news report.">http://purl.org/spar/fabio/NewsItem</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiooration.html" title="http://purl.org/spar/fabio/Oration: 'oration' - A formal speech, for example one delivered at a ceremonial occasion, or the written transcript of such a speech.">http://purl.org/spar/fabio/Oration</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioperiodicalissue.html" title="http://purl.org/spar/fabio/PeriodicalIssue: 'periodical issue' - A particular issue of a periodical, identified and distinguished from other issues of the same publication by date and/or issue..">http://purl.org/spar/fabio/PeriodicalIssue</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioperiodicalvolume.html" title="http://purl.org/spar/fabio/PeriodicalVolume: 'periodical volume' - A particular published volume of a periodical.">http://purl.org/spar/fabio/PeriodicalVolume</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiopersonalcommunication.html" title="http://purl.org/spar/fabio/PersonalCommunication: 'personal communication' - Information communicated personally by verbal or written means from one individual to one or more another persons or organizations.">http://purl.org/spar/fabio/PersonalCommunication</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiophdsymposiumpaper.html" title="http://purl.org/spar/fabio/PhDSymposiumPaper: 'Ph.D. symposium paper' - A paper, usually presented during a specific session of a conference dedicated to Ph.D. students, that describes ongoing Ph.D. student&#39;s..">http://purl.org/spar/fabio/PhDSymposiumPaper</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiopolicydocument.html" title="http://purl.org/spar/fabio/PolicyDocument: 'policy document' - A document embodying a policy that describes and defines how something should be done.">http://purl.org/spar/fabio/PolicyDocument</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioposterpaper.html" title="http://purl.org/spar/fabio/PosterPaper: 'poster paper' - A paper that typically accompanies a poster describing some preliminary results of research, usually presented during a conference or a..">http://purl.org/spar/fabio/PosterPaper</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiopresentation.html" title="http://purl.org/spar/fabio/Presentation: 'presentation' - A set of slides containing text, tables or figures, designed to communicate ideas or research results, for projection and viewing..">http://purl.org/spar/fabio/Presentation</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioproceedingspaper.html" title="http://purl.org/spar/fabio/ProceedingsPaper: 'proceedings paper' - A paper, typically the realization of a research paper reporting original research findings, usually published within an academic proceedings volume.">http://purl.org/spar/fabio/ProceedingsPaper</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioprojectplan.html" title="http://purl.org/spar/fabio/ProjectPlan: 'project plan' - A document used to guide project planning, execution and control, specifying the project&#39;s goal and objectives and the activities and..">http://purl.org/spar/fabio/ProjectPlan</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioquotation.html" title="http://purl.org/spar/fabio/Quotation: 'quotation' - A passage of speech selected from a larger verbal or written expression for use in another expression, with specific attribution..">http://purl.org/spar/fabio/Quotation</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiorapidcommunication.html" title="http://purl.org/spar/fabio/RapidCommunication: 'rapid communication' - A short rapidly published research article or conference paper, typically reporting significant research results that have been recently discovered, or..">http://purl.org/spar/fabio/RapidCommunication</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioreportdocument.html" title="http://purl.org/spar/fabio/ReportDocument: 'report document' - The realization of a report, usually in printed form.">http://purl.org/spar/fabio/ReportDocument</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiorepository.html" title="http://purl.org/spar/fabio/Repository: 'repository' - A computer system in which information may be stored.">http://purl.org/spar/fabio/Repository</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiospecificationdocument.html" title="http://purl.org/spar/fabio/SpecificationDocument: 'specification document' - The realization of a specification (a standard, a workflow, etc.).">http://purl.org/spar/fabio/SpecificationDocument</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiospreadsheet.html" title="http://purl.org/spar/fabio/Spreadsheet: 'spreadsheet' - An electronic form of data storage that displays a grid of rows and columns, in which each editable cell can..">http://purl.org/spar/fabio/Spreadsheet</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiosupplement.html" title="http://purl.org/spar/fabio/Supplement: 'supplement' - A supplement to a publication such as a book, journal, magazine or newspaper, additional to the main publication.">http://purl.org/spar/fabio/Supplement</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiosupplementaryinformationfile.html" title="http://purl.org/spar/fabio/SupplementaryInformationFile: 'supplementary information file' - A file accompanying a published journal article, containing additional information of relevance to the article, typically available from the publisher&#39;s..">http://purl.org/spar/fabio/SupplementaryInformationFile</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiotable.html" title="http://purl.org/spar/fabio/Table: 'table' - A graphical means of presenting data in a grid of rows and columns, within which the cells usually contain alphanumeric..">http://purl.org/spar/fabio/Table</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiovocabularydocument.html" title="http://purl.org/spar/fabio/VocabularyDocument: 'vocabulary document' - A document containing a vocabulary.">http://purl.org/spar/fabio/VocabularyDocument</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiowebcontent.html" title="http://purl.org/spar/fabio/WebContent: 'web content' - Information prepared specifically and primarily for manifestation in a web page, comprising text, images, datasets and/or other works.">http://purl.org/spar/fabio/WebContent</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 57</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -633,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>http://purl.org/spar/fabio/Expression</code>
+            <a href="http://purl.org/spar/fabio/Expression" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/spar/fabio/Expression</code></a>
           </div>
         </div>
       </div>
@@ -766,8 +665,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="s">    rdfs:comment "A subclass of FRBR Expression, restricted to expressions of `fabio:Work`."@en ;</span>
 <span class="s">    rdfs:isDefinedBy &lt;http://purl.org/spar/fabio/&gt; ;</span>
 <span class="s">    rdfs:subClassOf [ a owl:Restriction ;</span>
-<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Work&gt; ;</span>
-<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#realizationOf&gt; ],</span>
+<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Manifestation&gt; ;</span>
+<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#embodiment&gt; ],</span>
 <span class="s">        [ a owl:Class ;</span>
 <span class="s">            owl:intersectionOf ( [ a owl:Restriction ;</span>
 <span class="s">                        owl:allValuesFrom &lt;http://purl.org/vocab/frbr/core#Expression&gt; ;</span>
@@ -775,8 +674,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="s">                        owl:allValuesFrom &lt;http://purl.org/vocab/frbr/core#Expression&gt; ;</span>
 <span class="s">                        owl:onProperty &lt;http://purl.org/vocab/frbr/core#partOf&gt; ] ) ],</span>
 <span class="s">        [ a owl:Restriction ;</span>
-<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Manifestation&gt; ;</span>
-<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#embodiment&gt; ],</span>
+<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Work&gt; ;</span>
+<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#realizationOf&gt; ],</span>
 <span class="s">        &lt;http://purl.org/vocab/frbr/core#Expression&gt; ;</span>
 <span class="s">    vs:term_status &lt;http://purl.org/linked-data/registry#statusStable&gt; ;</span>
 <span class="s">    skos:note """For your latest research paper, the preprint submitted to the publisher, and the final published version to which the publisher assigned a unique digital object identifier, are both expressions of the same work.</span>
@@ -811,7 +710,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:39 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

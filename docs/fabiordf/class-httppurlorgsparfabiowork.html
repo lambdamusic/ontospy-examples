@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -284,6 +290,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/fabio</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -295,14 +303,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -344,6 +348,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -352,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -367,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -388,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -397,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -482,95 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       http://purl.org/spar/fabio/Work
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-httppurlorgvocabfrbrcorework.html" title="'work' - A distinct intellectual or artistic creation. A work is an abstract entity; there is no single material object one can..">http://purl.org/vocab/frbr/core#Work</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'work' - A subclass of FRBR Work, restricted to works that are published or potentially publishable, and that contain or are referred..">http://purl.org/spar/fabio/Work</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-httppurlorgsparfabioannouncement.html" title="'announcement' - A formal statement about something.">http://purl.org/spar/fabio/Announcement</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioarchivalrecord.html" title="'archival record' - A material created or received by a person, family, or organization, public or private, in the conduct of their affairs..">http://purl.org/spar/fabio/ArchivalRecord</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioartisticwork.html" title="'artistic work' - A work regarded as art in its widest sense, including works from literature and music, visual art, etc.">http://purl.org/spar/fabio/ArtisticWork</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiobiography.html" title="'biography' - An account of the events, works and achievements, both personal and professional, of a person, either living or dead.">http://purl.org/spar/fabio/Biography</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiocaseforsupport.html" title="'case for support' - A part of a grant application that provides a description of a proposed project and gives reasons why it is..">http://purl.org/spar/fabio/CaseForSupport</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiocorrection.html" title="'correction' - A correction to an error in a previously published document.">http://purl.org/spar/fabio/Correction</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiocriticaledition.html" title="'critical edition' - A new edition of a historical publication, edited by a scholar other than the original author, containing within the body..">http://purl.org/spar/fabio/CriticalEdition</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiodataset.html" title="'dataset' - A collection of related facts, often expressed in numerical form and encoded in a defined structure.">http://purl.org/spar/fabio/Dataset</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioessay.html" title="'essay' - A piece of non-fiction writing on a particular subject, usually of moderate length and without chapters.">http://purl.org/spar/fabio/Essay</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioexaminationpaper.html" title="'examination paper' - A set of questions on a particular topic designed to test the academic, professional or technical ability of the person..">http://purl.org/spar/fabio/ExaminationPaper</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiograntapplication.html" title="'grant application' - A formal written request for financial support from a grant-giving body in support of a project, for example an academic..">http://purl.org/spar/fabio/GrantApplication</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioimage.html" title="'image' - A visual representation other than text, including all types of moving image and still image.">http://purl.org/spar/fabio/Image</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioinstructionalwork.html" title="'instructional work' - A work created for the purpose of education or instruction, that may be expressed as a text book, a lecture,..">http://purl.org/spar/fabio/InstructionalWork</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiometadata.html" title="'metadata' - A separate work that provides information describing one or more characteristics of a resource or entity.">http://purl.org/spar/fabio/Metadata</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiomodel.html" title="'model' - A mathematical, graphical or physical representation of some physical reality, conceptual idea or theoretical construct.">http://purl.org/spar/fabio/Model</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioopinion.html" title="'opinion' - An expression of a personal or professional opinion on an issue or topic.">http://purl.org/spar/fabio/Opinion</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiopolicy.html" title="'policy' - A description and definition of how something should be done. Ideally, a policy should be both effective in achieving its..">http://purl.org/spar/fabio/Policy</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioproposition.html" title="'proposition' - A proposal or proposition of a new conceptualisation, hypothesis, idea, theory, activity or organisation.">http://purl.org/spar/fabio/Proposition</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioquestionnaire.html" title="'questionnaire' - A set of questions on a particular topic, usually in the form of multiple choice questions requiring the respondent to..">http://purl.org/spar/fabio/Questionnaire</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioreferencework.html" title="'reference work' - A work to which people refer for authoritative factual information, such as a dictionary, encyclopaedia, entry, handbook or field guide,..">http://purl.org/spar/fabio/ReferenceWork</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioreply.html" title="'reply' - A work that is a reply, either to a letter or other direct communication, or to feedback or comments about..">http://purl.org/spar/fabio/Reply</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioreport.html" title="'report' - A formal factual, methodological, statistical, technical or research report issued by an individual, group, agency, government body or other institution.">http://purl.org/spar/fabio/Report</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioreview.html" title="'review' - A review of others&#39; work.">http://purl.org/spar/fabio/Review</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioscholarlywork.html" title="'scholarly work' - A work that reports scholarly activity on a particular topic, either published in written form, or delivered orally at a..">http://purl.org/spar/fabio/ScholarlyWork</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiosoftware.html" title="'software' - The distinct intellectual creation of a computer program or software application. It represents the abstract concept, logic, and intended functionality..">http://purl.org/spar/fabio/Software</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiosoundrecording.html" title="'sound recording' - The creative work of making an electrical or mechanical recording of sounds, such as the spoken voice, singing, instrumental music,..">http://purl.org/spar/fabio/SoundRecording</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiospecification.html" title="'specification' - An explicit description of, or set of requirements to be satisfied by, a material, product, resource, service or standard.">http://purl.org/spar/fabio/Specification</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabiovocabulary.html" title="'vocabulary' - A set of words, either constituting a language, or more specifically used to describe a particular domain of knowledge.">http://purl.org/spar/fabio/Vocabulary</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioworkcollection.html" title="'work collection' - A collection of works.">http://purl.org/spar/fabio/WorkCollection</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioworkpackage.html" title="'work package' - A component of the case for support of a grant application, describing a particular aspect of the work to be..">http://purl.org/spar/fabio/WorkPackage</a></li>
-                      
-                        <li><a href="class-httppurlorgsparfabioworkingpaper.html" title="'working paper' - An unpublished paper, usually circulated privately among a small group of peers, to provide information or with a request for..">http://purl.org/spar/fabio/WorkingPaper</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-httppurlorgvocabfrbrcorework.html" title="http://purl.org/vocab/frbr/core#Work: 'work' - A distinct intellectual or artistic creation. A work is an abstract entity; there is no single material object one can..">http://purl.org/vocab/frbr/core#Work</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="http://purl.org/spar/fabio/Work: 'work' - A subclass of FRBR Work, restricted to works that are published or potentially publishable, and that contain or are referred..">http://purl.org/spar/fabio/Work</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-httppurlorgsparfabioannouncement.html" title="http://purl.org/spar/fabio/Announcement: 'announcement' - A formal statement about something.">http://purl.org/spar/fabio/Announcement</a></li><li><a href="class-httppurlorgsparfabioarchivalrecord.html" title="http://purl.org/spar/fabio/ArchivalRecord: 'archival record' - A material created or received by a person, family, or organization, public or private, in the conduct of their affairs..">http://purl.org/spar/fabio/ArchivalRecord</a></li><li><a href="class-httppurlorgsparfabioartisticwork.html" title="http://purl.org/spar/fabio/ArtisticWork: 'artistic work' - A work regarded as art in its widest sense, including works from literature and music, visual art, etc.">http://purl.org/spar/fabio/ArtisticWork</a></li><li><a href="class-httppurlorgsparfabiobiography.html" title="http://purl.org/spar/fabio/Biography: 'biography' - An account of the events, works and achievements, both personal and professional, of a person, either living or dead.">http://purl.org/spar/fabio/Biography</a></li><li><a href="class-httppurlorgsparfabiocaseforsupport.html" title="http://purl.org/spar/fabio/CaseForSupport: 'case for support' - A part of a grant application that provides a description of a proposed project and gives reasons why it is..">http://purl.org/spar/fabio/CaseForSupport</a></li><li><a href="class-httppurlorgsparfabiocorrection.html" title="http://purl.org/spar/fabio/Correction: 'correction' - A correction to an error in a previously published document.">http://purl.org/spar/fabio/Correction</a></li><li><a href="class-httppurlorgsparfabiocriticaledition.html" title="http://purl.org/spar/fabio/CriticalEdition: 'critical edition' - A new edition of a historical publication, edited by a scholar other than the original author, containing within the body..">http://purl.org/spar/fabio/CriticalEdition</a></li><li><a href="class-httppurlorgsparfabiodataset.html" title="http://purl.org/spar/fabio/Dataset: 'dataset' - A collection of related facts, often expressed in numerical form and encoded in a defined structure.">http://purl.org/spar/fabio/Dataset</a></li><li><a href="class-httppurlorgsparfabioessay.html" title="http://purl.org/spar/fabio/Essay: 'essay' - A piece of non-fiction writing on a particular subject, usually of moderate length and without chapters.">http://purl.org/spar/fabio/Essay</a></li><li><a href="class-httppurlorgsparfabioexaminationpaper.html" title="http://purl.org/spar/fabio/ExaminationPaper: 'examination paper' - A set of questions on a particular topic designed to test the academic, professional or technical ability of the person..">http://purl.org/spar/fabio/ExaminationPaper</a></li><li><a href="class-httppurlorgsparfabiograntapplication.html" title="http://purl.org/spar/fabio/GrantApplication: 'grant application' - A formal written request for financial support from a grant-giving body in support of a project, for example an academic..">http://purl.org/spar/fabio/GrantApplication</a></li><li><a href="class-httppurlorgsparfabioimage.html" title="http://purl.org/spar/fabio/Image: 'image' - A visual representation other than text, including all types of moving image and still image.">http://purl.org/spar/fabio/Image</a></li><li><a href="class-httppurlorgsparfabioinstructionalwork.html" title="http://purl.org/spar/fabio/InstructionalWork: 'instructional work' - A work created for the purpose of education or instruction, that may be expressed as a text book, a lecture,..">http://purl.org/spar/fabio/InstructionalWork</a></li><li><a href="class-httppurlorgsparfabiometadata.html" title="http://purl.org/spar/fabio/Metadata: 'metadata' - A separate work that provides information describing one or more characteristics of a resource or entity.">http://purl.org/spar/fabio/Metadata</a></li><li><a href="class-httppurlorgsparfabiomodel.html" title="http://purl.org/spar/fabio/Model: 'model' - A mathematical, graphical or physical representation of some physical reality, conceptual idea or theoretical construct.">http://purl.org/spar/fabio/Model</a></li><li><a href="class-httppurlorgsparfabioopinion.html" title="http://purl.org/spar/fabio/Opinion: 'opinion' - An expression of a personal or professional opinion on an issue or topic.">http://purl.org/spar/fabio/Opinion</a></li><li><a href="class-httppurlorgsparfabiopolicy.html" title="http://purl.org/spar/fabio/Policy: 'policy' - A description and definition of how something should be done. Ideally, a policy should be both effective in achieving its..">http://purl.org/spar/fabio/Policy</a></li><li><a href="class-httppurlorgsparfabioproposition.html" title="http://purl.org/spar/fabio/Proposition: 'proposition' - A proposal or proposition of a new conceptualisation, hypothesis, idea, theory, activity or organisation.">http://purl.org/spar/fabio/Proposition</a></li><li><a href="class-httppurlorgsparfabioquestionnaire.html" title="http://purl.org/spar/fabio/Questionnaire: 'questionnaire' - A set of questions on a particular topic, usually in the form of multiple choice questions requiring the respondent to..">http://purl.org/spar/fabio/Questionnaire</a></li><li><a href="class-httppurlorgsparfabioreferencework.html" title="http://purl.org/spar/fabio/ReferenceWork: 'reference work' - A work to which people refer for authoritative factual information, such as a dictionary, encyclopaedia, entry, handbook or field guide,..">http://purl.org/spar/fabio/ReferenceWork</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioreply.html" title="http://purl.org/spar/fabio/Reply: 'reply' - A work that is a reply, either to a letter or other direct communication, or to feedback or comments about..">http://purl.org/spar/fabio/Reply</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioreport.html" title="http://purl.org/spar/fabio/Report: 'report' - A formal factual, methodological, statistical, technical or research report issued by an individual, group, agency, government body or other institution.">http://purl.org/spar/fabio/Report</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioreview.html" title="http://purl.org/spar/fabio/Review: 'review' - A review of others&#39; work.">http://purl.org/spar/fabio/Review</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioscholarlywork.html" title="http://purl.org/spar/fabio/ScholarlyWork: 'scholarly work' - A work that reports scholarly activity on a particular topic, either published in written form, or delivered orally at a..">http://purl.org/spar/fabio/ScholarlyWork</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiosoftware.html" title="http://purl.org/spar/fabio/Software: 'software' - The distinct intellectual creation of a computer program or software application. It represents the abstract concept, logic, and intended functionality..">http://purl.org/spar/fabio/Software</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiosoundrecording.html" title="http://purl.org/spar/fabio/SoundRecording: 'sound recording' - The creative work of making an electrical or mechanical recording of sounds, such as the spoken voice, singing, instrumental music,..">http://purl.org/spar/fabio/SoundRecording</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiospecification.html" title="http://purl.org/spar/fabio/Specification: 'specification' - An explicit description of, or set of requirements to be satisfied by, a material, product, resource, service or standard.">http://purl.org/spar/fabio/Specification</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabiovocabulary.html" title="http://purl.org/spar/fabio/Vocabulary: 'vocabulary' - A set of words, either constituting a language, or more specifically used to describe a particular domain of knowledge.">http://purl.org/spar/fabio/Vocabulary</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioworkcollection.html" title="http://purl.org/spar/fabio/WorkCollection: 'work collection' - A collection of works.">http://purl.org/spar/fabio/WorkCollection</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioworkpackage.html" title="http://purl.org/spar/fabio/WorkPackage: 'work package' - A component of the case for support of a grant application, describing a particular aspect of the work to be..">http://purl.org/spar/fabio/WorkPackage</a></li><li class="ft-extra"><a href="class-httppurlorgsparfabioworkingpaper.html" title="http://purl.org/spar/fabio/WorkingPaper: 'working paper' - An unpublished paper, usually circulated privately among a small group of peers, to provide information or with a request for..">http://purl.org/spar/fabio/WorkingPaper</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 31</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -581,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>http://purl.org/spar/fabio/Work</code>
+            <a href="http://purl.org/spar/fabio/Work" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/spar/fabio/Work</code></a>
           </div>
         </div>
       </div>
@@ -712,15 +663,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <span class="s">    """ ;</span>
 <span class="s">    rdfs:comment "A subclass of FRBR Work, restricted to works that are published or potentially publishable, and that contain or are referred to by bibliographic references, or entities used to define bibliographic references."@en ;</span>
 <span class="s">    rdfs:isDefinedBy &lt;http://purl.org/spar/fabio/&gt; ;</span>
-<span class="s">    rdfs:subClassOf [ a owl:Restriction ;</span>
-<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Expression&gt; ;</span>
-<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#realization&gt; ],</span>
-<span class="s">        [ a owl:Class ;</span>
+<span class="s">    rdfs:subClassOf [ a owl:Class ;</span>
 <span class="s">            owl:intersectionOf ( [ a owl:Restriction ;</span>
 <span class="s">                        owl:allValuesFrom &lt;http://purl.org/vocab/frbr/core#Work&gt; ;</span>
 <span class="s">                        owl:onProperty &lt;http://purl.org/vocab/frbr/core#part&gt; ] [ a owl:Restriction ;</span>
 <span class="s">                        owl:allValuesFrom &lt;http://purl.org/vocab/frbr/core#Work&gt; ;</span>
 <span class="s">                        owl:onProperty &lt;http://purl.org/vocab/frbr/core#partOf&gt; ] ) ],</span>
+<span class="s">        [ a owl:Restriction ;</span>
+<span class="s">            owl:allValuesFrom &lt;http://purl.org/spar/fabio/Expression&gt; ;</span>
+<span class="s">            owl:onProperty &lt;http://purl.org/vocab/frbr/core#realization&gt; ],</span>
 <span class="s">        &lt;http://purl.org/vocab/frbr/core#Work&gt; ;</span>
 <span class="s">    vs:term_status &lt;http://purl.org/linked-data/registry#statusStable&gt; ;</span>
 <span class="s">    skos:note """FaBiO works, and their expressions and manifestations, are primarily textual publications such as books, magazines, newspapers and journals, and items of their content. However, they also include datasets, computer algorithms, experimental protocols, formal specifications and vocabularies, legal records, governmental papers, technical and commercial reports and similar publications, and also bibliographies, reference lists, library catalogues and similar collections. For this reason, `fabio:Work` is not an equivalent class to `frbr:ScholarlyWork`. An example of a `fabio:Work` is your latest research paper. </span>
@@ -755,7 +706,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:49 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:40 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://www.cidoc-crm.org/cidoc-crm/</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,50 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       :E65_Creation
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-e63_beginning_of_existence.html" title="'Beginning of Existence' - Scope note: This class comprises events that bring into existence any instance of E77 Persistent Item. It may be used..">:E63_Beginning_of_Existence</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Creation' - Scope note: This class comprises events that result in the creation of conceptual items or immaterial products, such as legends,..">:E65_Creation</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-e83_type_creation.html" title="'Type Creation' - Scope note: This class comprises activities formally defining new types of items. It is typically a rigorous scholarly or scientific..">:E83_Type_Creation</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-              <li>
-                <a href="class-e7_activity.html" title="'Activity' - Scope note: This class comprises actions intentionally carried out by instances of E39 Actor that result in changes of state..">:E7_Activity</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Creation' - Scope note: This class comprises events that result in the creation of conceptual items or immaterial products, such as legends,..">:E65_Creation</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-e83_type_creation.html" title="'Type Creation' - Scope note: This class comprises activities formally defining new types of items. It is typically a rigorous scholarly or scientific..">:E83_Type_Creation</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents ft-several">
+  <li><a href="class-e63_beginning_of_existence.html" title=":E63_Beginning_of_Existence: 'Beginning of Existence' - Scope note: This class comprises events that bring into existence any instance of E77 Persistent Item. It may be used..">:E63_Beginning_of_Existence</a></li><li><a href="class-e7_activity.html" title=":E7_Activity: 'Activity' - Scope note: This class comprises actions intentionally carried out by instances of E39 Actor that result in changes of state..">:E7_Activity</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title=":E65_Creation: 'Creation' - Scope note: This class comprises events that result in the creation of conceptual items or immaterial products, such as legends,..">:E65_Creation</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children">
+  <li><a href="class-e83_type_creation.html" title=":E83_Type_Creation: 'Type Creation' - Scope note: This class comprises activities formally defining new types of items. It is typically a rigorous scholarly or scientific..">:E83_Type_Creation</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -531,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>http://www.cidoc-crm.org/cidoc-crm/E65_Creation</code>
+            <a href="http://www.cidoc-crm.org/cidoc-crm/E65_Creation" class="code-link" target="_blank" rel="noopener"><code>http://www.cidoc-crm.org/cidoc-crm/E65_Creation</code></a>
           </div>
         </div>
       </div>
@@ -720,7 +716,7 @@ This class comprises events that result in the creation of conceptual items or i
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:45 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:36 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

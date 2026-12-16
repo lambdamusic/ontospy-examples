@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
       
+
+
+
+
 
 
 
@@ -478,204 +494,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     <h1>
         brick:Equipment
+      
         
     </h1>
     
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-              <a href="shape-brickclass.html" title="'Class'">brick:Class</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Equipment' - devices that serve all or part of the building and may include electric power, lighting, transportation, or service water heating,..">brick:Equipment</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-brickcamera.html" title="'Camera'">brick:Camera</a></li>
-                      
-                        <li><a href="shape-brickelectrical_equipment.html" title="'Electrical Equipment'">brick:Electrical_Equipment</a></li>
-                      
-                        <li><a href="shape-brickelevator.html" title="'Elevator' - A device that provides vertical transportation between floors, levels or decks of a building, vessel or other structure">brick:Elevator</a></li>
-                      
-                        <li><a href="shape-brickfire_safety_equipment.html" title="'Fire Safety Equipment'">brick:Fire_Safety_Equipment</a></li>
-                      
-                        <li><a href="shape-brickfurniture.html" title="'Furniture' - Movable objects intended to support various human activities such as seating, eating and sleeping">brick:Furniture</a></li>
-                      
-                        <li><a href="shape-brickgas_distribution.html" title="'Gas Distribution' - Utilize a gas distribution source to represent how gas is distributed across multiple destinations">brick:Gas_Distribution</a></li>
-                      
-                        <li><a href="shape-brickhvac_equipment.html" title="'HVAC Equipment' - See Heating_Ventilation_Air_Conditioning_System">brick:HVAC_Equipment</a></li>
-                      
-                        <li><a href="shape-brickict_equipment.html" title="'ICT Equipment' - Information and Communications Technology (ICT) equipment operates with a processor to process data or logic and create digital signals.">brick:ICT_Equipment</a></li>
-                      
-                        <li><a href="shape-bricklighting_equipment.html" title="'Lighting Equipment'">brick:Lighting_Equipment</a></li>
-                      
-                        <li><a href="shape-brickmeter.html" title="'Meter' - A device that measure usage or consumption of some media --- typically a form energy or power.">brick:Meter</a></li>
-                      
-                        <li><a href="shape-brickmotor.html" title="'Motor' - A machine in which power is applied to do work by the conversion of various forms of energy into mechanical..">brick:Motor</a></li>
-                      
-                        <li><a href="shape-brickpv_panel.html" title="'PV Panel' - An integrated assembly of interconnected photovoltaic cells designed to deliver a selected level of working voltage and current at its..">brick:PV_Panel</a></li>
-                      
-                        <li><a href="shape-brickrelay.html" title="'Relay' - an electrically operated switch">brick:Relay</a></li>
-                      
-                        <li><a href="shape-bricksafety_equipment.html" title="'Safety Equipment'">brick:Safety_Equipment</a></li>
-                      
-                        <li><a href="shape-bricksecurity_equipment.html" title="'Security Equipment'">brick:Security_Equipment</a></li>
-                      
-                        <li><a href="shape-brickshading_equipment.html" title="'Shading Equipment'">brick:Shading_Equipment</a></li>
-                      
-                        <li><a href="shape-bricksolar_thermal_collector.html" title="'Solar Thermal Collector' - A type of solar panels that converts solar radiation into thermal energy.">brick:Solar_Thermal_Collector</a></li>
-                      
-                        <li><a href="shape-bricksteam_distribution.html" title="'Steam Distribution' - Utilize a steam distribution source to represent how steam is distributed across multiple destinations">brick:Steam_Distribution</a></li>
-                      
-                        <li><a href="shape-bricktank.html" title="'Tank' - A container designed to hold or store fluids for various applications within a system.">brick:Tank</a></li>
-                      
-                        <li><a href="shape-brickvalve.html" title="'Valve' - A device that regulates, directs or controls the flow of a fluid by opening, closing or partially obstructing various passageways">brick:Valve</a></li>
-                      
-                        <li><a href="shape-brickwater_distribution.html" title="'Water Distribution' - Utilize a water distribution source to represent how water is distributed across multiple destinations (pipes)">brick:Water_Distribution</a></li>
-                      
-                        <li><a href="shape-brickwater_heater.html" title="'Water Heater' - An apparatus for heating and usually storing hot water">brick:Water_Heater</a></li>
-                      
-                        <li><a href="shape-brickweather_station.html" title="'Weather Station' - A dedicated weather measurement station">brick:Weather_Station</a></li>
-                      
-                        <li><a href="shape-recictequipment.html" title="'ICT Equipment' - Equipment and devices that are part of a building&#39;s ICT infrastructure.">rec:ICTEquipment</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-              <li>
-              <a href="shape-brickentity.html" title="'Entity'">brick:Entity</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Equipment' - devices that serve all or part of the building and may include electric power, lighting, transportation, or service water heating,..">brick:Equipment</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-brickcamera.html" title="'Camera'">brick:Camera</a></li>
-                      
-                        <li><a href="shape-brickelectrical_equipment.html" title="'Electrical Equipment'">brick:Electrical_Equipment</a></li>
-                      
-                        <li><a href="shape-brickelevator.html" title="'Elevator' - A device that provides vertical transportation between floors, levels or decks of a building, vessel or other structure">brick:Elevator</a></li>
-                      
-                        <li><a href="shape-brickfire_safety_equipment.html" title="'Fire Safety Equipment'">brick:Fire_Safety_Equipment</a></li>
-                      
-                        <li><a href="shape-brickfurniture.html" title="'Furniture' - Movable objects intended to support various human activities such as seating, eating and sleeping">brick:Furniture</a></li>
-                      
-                        <li><a href="shape-brickgas_distribution.html" title="'Gas Distribution' - Utilize a gas distribution source to represent how gas is distributed across multiple destinations">brick:Gas_Distribution</a></li>
-                      
-                        <li><a href="shape-brickhvac_equipment.html" title="'HVAC Equipment' - See Heating_Ventilation_Air_Conditioning_System">brick:HVAC_Equipment</a></li>
-                      
-                        <li><a href="shape-brickict_equipment.html" title="'ICT Equipment' - Information and Communications Technology (ICT) equipment operates with a processor to process data or logic and create digital signals.">brick:ICT_Equipment</a></li>
-                      
-                        <li><a href="shape-bricklighting_equipment.html" title="'Lighting Equipment'">brick:Lighting_Equipment</a></li>
-                      
-                        <li><a href="shape-brickmeter.html" title="'Meter' - A device that measure usage or consumption of some media --- typically a form energy or power.">brick:Meter</a></li>
-                      
-                        <li><a href="shape-brickmotor.html" title="'Motor' - A machine in which power is applied to do work by the conversion of various forms of energy into mechanical..">brick:Motor</a></li>
-                      
-                        <li><a href="shape-brickpv_panel.html" title="'PV Panel' - An integrated assembly of interconnected photovoltaic cells designed to deliver a selected level of working voltage and current at its..">brick:PV_Panel</a></li>
-                      
-                        <li><a href="shape-brickrelay.html" title="'Relay' - an electrically operated switch">brick:Relay</a></li>
-                      
-                        <li><a href="shape-bricksafety_equipment.html" title="'Safety Equipment'">brick:Safety_Equipment</a></li>
-                      
-                        <li><a href="shape-bricksecurity_equipment.html" title="'Security Equipment'">brick:Security_Equipment</a></li>
-                      
-                        <li><a href="shape-brickshading_equipment.html" title="'Shading Equipment'">brick:Shading_Equipment</a></li>
-                      
-                        <li><a href="shape-bricksolar_thermal_collector.html" title="'Solar Thermal Collector' - A type of solar panels that converts solar radiation into thermal energy.">brick:Solar_Thermal_Collector</a></li>
-                      
-                        <li><a href="shape-bricksteam_distribution.html" title="'Steam Distribution' - Utilize a steam distribution source to represent how steam is distributed across multiple destinations">brick:Steam_Distribution</a></li>
-                      
-                        <li><a href="shape-bricktank.html" title="'Tank' - A container designed to hold or store fluids for various applications within a system.">brick:Tank</a></li>
-                      
-                        <li><a href="shape-brickvalve.html" title="'Valve' - A device that regulates, directs or controls the flow of a fluid by opening, closing or partially obstructing various passageways">brick:Valve</a></li>
-                      
-                        <li><a href="shape-brickwater_distribution.html" title="'Water Distribution' - Utilize a water distribution source to represent how water is distributed across multiple destinations (pipes)">brick:Water_Distribution</a></li>
-                      
-                        <li><a href="shape-brickwater_heater.html" title="'Water Heater' - An apparatus for heating and usually storing hot water">brick:Water_Heater</a></li>
-                      
-                        <li><a href="shape-brickweather_station.html" title="'Weather Station' - A dedicated weather measurement station">brick:Weather_Station</a></li>
-                      
-                        <li><a href="shape-recictequipment.html" title="'ICT Equipment' - Equipment and devices that are part of a building&#39;s ICT infrastructure.">rec:ICTEquipment</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-              <li>
-              <a href="shape-recasset.html" title="'Asset' - Something which is placed inside of a building, but is not an integral part of that building&#39;s structure; e.g., furniture,..">rec:Asset</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Equipment' - devices that serve all or part of the building and may include electric power, lighting, transportation, or service water heating,..">brick:Equipment</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-brickcamera.html" title="'Camera'">brick:Camera</a></li>
-                      
-                        <li><a href="shape-brickelectrical_equipment.html" title="'Electrical Equipment'">brick:Electrical_Equipment</a></li>
-                      
-                        <li><a href="shape-brickelevator.html" title="'Elevator' - A device that provides vertical transportation between floors, levels or decks of a building, vessel or other structure">brick:Elevator</a></li>
-                      
-                        <li><a href="shape-brickfire_safety_equipment.html" title="'Fire Safety Equipment'">brick:Fire_Safety_Equipment</a></li>
-                      
-                        <li><a href="shape-brickfurniture.html" title="'Furniture' - Movable objects intended to support various human activities such as seating, eating and sleeping">brick:Furniture</a></li>
-                      
-                        <li><a href="shape-brickgas_distribution.html" title="'Gas Distribution' - Utilize a gas distribution source to represent how gas is distributed across multiple destinations">brick:Gas_Distribution</a></li>
-                      
-                        <li><a href="shape-brickhvac_equipment.html" title="'HVAC Equipment' - See Heating_Ventilation_Air_Conditioning_System">brick:HVAC_Equipment</a></li>
-                      
-                        <li><a href="shape-brickict_equipment.html" title="'ICT Equipment' - Information and Communications Technology (ICT) equipment operates with a processor to process data or logic and create digital signals.">brick:ICT_Equipment</a></li>
-                      
-                        <li><a href="shape-bricklighting_equipment.html" title="'Lighting Equipment'">brick:Lighting_Equipment</a></li>
-                      
-                        <li><a href="shape-brickmeter.html" title="'Meter' - A device that measure usage or consumption of some media --- typically a form energy or power.">brick:Meter</a></li>
-                      
-                        <li><a href="shape-brickmotor.html" title="'Motor' - A machine in which power is applied to do work by the conversion of various forms of energy into mechanical..">brick:Motor</a></li>
-                      
-                        <li><a href="shape-brickpv_panel.html" title="'PV Panel' - An integrated assembly of interconnected photovoltaic cells designed to deliver a selected level of working voltage and current at its..">brick:PV_Panel</a></li>
-                      
-                        <li><a href="shape-brickrelay.html" title="'Relay' - an electrically operated switch">brick:Relay</a></li>
-                      
-                        <li><a href="shape-bricksafety_equipment.html" title="'Safety Equipment'">brick:Safety_Equipment</a></li>
-                      
-                        <li><a href="shape-bricksecurity_equipment.html" title="'Security Equipment'">brick:Security_Equipment</a></li>
-                      
-                        <li><a href="shape-brickshading_equipment.html" title="'Shading Equipment'">brick:Shading_Equipment</a></li>
-                      
-                        <li><a href="shape-bricksolar_thermal_collector.html" title="'Solar Thermal Collector' - A type of solar panels that converts solar radiation into thermal energy.">brick:Solar_Thermal_Collector</a></li>
-                      
-                        <li><a href="shape-bricksteam_distribution.html" title="'Steam Distribution' - Utilize a steam distribution source to represent how steam is distributed across multiple destinations">brick:Steam_Distribution</a></li>
-                      
-                        <li><a href="shape-bricktank.html" title="'Tank' - A container designed to hold or store fluids for various applications within a system.">brick:Tank</a></li>
-                      
-                        <li><a href="shape-brickvalve.html" title="'Valve' - A device that regulates, directs or controls the flow of a fluid by opening, closing or partially obstructing various passageways">brick:Valve</a></li>
-                      
-                        <li><a href="shape-brickwater_distribution.html" title="'Water Distribution' - Utilize a water distribution source to represent how water is distributed across multiple destinations (pipes)">brick:Water_Distribution</a></li>
-                      
-                        <li><a href="shape-brickwater_heater.html" title="'Water Heater' - An apparatus for heating and usually storing hot water">brick:Water_Heater</a></li>
-                      
-                        <li><a href="shape-brickweather_station.html" title="'Weather Station' - A dedicated weather measurement station">brick:Weather_Station</a></li>
-                      
-                        <li><a href="shape-recictequipment.html" title="'ICT Equipment' - Equipment and devices that are part of a building&#39;s ICT infrastructure.">rec:ICTEquipment</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents ft-several">
+  <li><a href="class-brickclass.html" title="brick:Class: 'Class'">brick:Class</a></li><li><a href="class-brickentity.html" title="brick:Entity: 'Entity'">brick:Entity</a></li><li><a href="class-recasset.html" title="rec:Asset: 'Asset' - Something which is placed inside of a building, but is not an integral part of that building&#39;s structure; e.g., furniture,..">rec:Asset</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:Equipment: 'Equipment' - devices that serve all or part of the building and may include electric power, lighting, transportation, or service water heating,..">brick:Equipment</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickcamera.html" title="brick:Camera: 'Camera'">brick:Camera</a></li><li><a href="class-brickelectrical_equipment.html" title="brick:Electrical_Equipment: 'Electrical Equipment'">brick:Electrical_Equipment</a></li><li><a href="class-brickelevator.html" title="brick:Elevator: 'Elevator' - A device that provides vertical transportation between floors, levels or decks of a building, vessel or other structure">brick:Elevator</a></li><li><a href="class-brickfire_safety_equipment.html" title="brick:Fire_Safety_Equipment: 'Fire Safety Equipment'">brick:Fire_Safety_Equipment</a></li><li><a href="class-brickfurniture.html" class="deprecated" title="brick:Furniture: 'Furniture' - Movable objects intended to support various human activities such as seating, eating and sleeping">brick:Furniture</a></li><li><a href="class-brickgas_distribution.html" title="brick:Gas_Distribution: 'Gas Distribution' - Utilize a gas distribution source to represent how gas is distributed across multiple destinations">brick:Gas_Distribution</a></li><li><a href="class-brickhvac_equipment.html" title="brick:HVAC_Equipment: 'HVAC Equipment' - See Heating_Ventilation_Air_Conditioning_System">brick:HVAC_Equipment</a></li><li><a href="class-brickict_equipment.html" title="brick:ICT_Equipment: 'ICT Equipment' - Information and Communications Technology (ICT) equipment operates with a processor to process data or logic and create digital signals.">brick:ICT_Equipment</a></li><li><a href="class-bricklighting_equipment.html" title="brick:Lighting_Equipment: 'Lighting Equipment'">brick:Lighting_Equipment</a></li><li><a href="class-brickmeter.html" title="brick:Meter: 'Meter' - A device that measure usage or consumption of some media --- typically a form energy or power.">brick:Meter</a></li><li><a href="class-brickmotor.html" title="brick:Motor: 'Motor' - A machine in which power is applied to do work by the conversion of various forms of energy into mechanical..">brick:Motor</a></li><li><a href="class-brickpv_panel.html" title="brick:PV_Panel: 'PV Panel' - An integrated assembly of interconnected photovoltaic cells designed to deliver a selected level of working voltage and current at its..">brick:PV_Panel</a></li><li><a href="class-brickrelay.html" title="brick:Relay: 'Relay' - an electrically operated switch">brick:Relay</a></li><li><a href="class-bricksafety_equipment.html" title="brick:Safety_Equipment: 'Safety Equipment'">brick:Safety_Equipment</a></li><li><a href="class-bricksecurity_equipment.html" title="brick:Security_Equipment: 'Security Equipment'">brick:Security_Equipment</a></li><li><a href="class-brickshading_equipment.html" title="brick:Shading_Equipment: 'Shading Equipment'">brick:Shading_Equipment</a></li><li><a href="class-bricksolar_thermal_collector.html" title="brick:Solar_Thermal_Collector: 'Solar Thermal Collector' - A type of solar panels that converts solar radiation into thermal energy.">brick:Solar_Thermal_Collector</a></li><li><a href="class-bricksteam_distribution.html" title="brick:Steam_Distribution: 'Steam Distribution' - Utilize a steam distribution source to represent how steam is distributed across multiple destinations">brick:Steam_Distribution</a></li><li><a href="class-bricktank.html" title="brick:Tank: 'Tank' - A container designed to hold or store fluids for various applications within a system.">brick:Tank</a></li><li><a href="class-brickvalve.html" title="brick:Valve: 'Valve' - A device that regulates, directs or controls the flow of a fluid by opening, closing or partially obstructing various passageways">brick:Valve</a></li><li><a href="class-brickwater_distribution.html" title="brick:Water_Distribution: 'Water Distribution' - Utilize a water distribution source to represent how water is distributed across multiple destinations (pipes)">brick:Water_Distribution</a></li><li><a href="class-brickwater_heater.html" title="brick:Water_Heater: 'Water Heater' - An apparatus for heating and usually storing hot water">brick:Water_Heater</a></li><li><a href="class-brickweather_station.html" title="brick:Weather_Station: 'Weather Station' - A dedicated weather measurement station">brick:Weather_Station</a></li><li><a href="class-recictequipment.html" title="rec:ICTEquipment: 'ICT Equipment' - Equipment and devices that are part of a building&#39;s ICT infrastructure.">rec:ICTEquipment</a></li>
+  
+</ul>
+  
+</div>
+
 
 
 
@@ -687,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Equipment</code>
+            <a href="https://brickschema.org/schema/Brick#Equipment" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Equipment</code></a>
           </div>
         </div>
       </div>
@@ -791,6 +637,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <div class="panel-body">
               
     <div class="shacl-constraint"><small><b>sh:not</b></small>
+    <code>brick:Collection</code>
+    </div>
+    <div class="shacl-constraint"><small><b>sh:not</b></small>
     <code>brick:EntityProperty</code>
     </div>
     <div class="shacl-constraint"><small><b>sh:not</b></small>
@@ -800,13 +649,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <code>brick:Point</code>
     </div>
     <div class="shacl-constraint"><small><b>sh:not</b></small>
-    <code>brick:Substance</code>
-    </div>
-    <div class="shacl-constraint"><small><b>sh:not</b></small>
     <code>brick:Quantity</code>
     </div>
     <div class="shacl-constraint"><small><b>sh:not</b></small>
-    <code>brick:Collection</code>
+    <code>brick:Substance</code>
     </div>
             </div>
           </div>
@@ -1508,7 +1354,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:42 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

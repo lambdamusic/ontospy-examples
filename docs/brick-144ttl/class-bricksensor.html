@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -479,125 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       brick:Sensor
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-brickpoint.html" title="'Point'">brick:Point</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Sensor' - A Sensor is an input point that represents the value of a device or instrument designed to detect and measure..">brick:Sensor</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-brickadjust_sensor.html" title="'Adjust Sensor' - Measures user-provided adjustment of some value">brick:Adjust_Sensor</a></li>
-                      
-                        <li><a href="class-brickair_grains_sensor.html" title="'Air Grains Sensor' - Measures the mass of water vapor in air">brick:Air_Grains_Sensor</a></li>
-                      
-                        <li><a href="class-brickair_quality_sensor.html" title="'Air Quality Sensor' - A sensor which provides a measure of air quality">brick:Air_Quality_Sensor</a></li>
-                      
-                        <li><a href="class-brickangle_sensor.html" title="'Angle Sensor' - Measues the planar angle of some phenomenon">brick:Angle_Sensor</a></li>
-                      
-                        <li><a href="class-brickcapacity_sensor.html" title="'Capacity Sensor'">brick:Capacity_Sensor</a></li>
-                      
-                        <li><a href="class-brickconductivity_sensor.html" title="'Conductivity Sensor' - Measures electrical conductance">brick:Conductivity_Sensor</a></li>
-                      
-                        <li><a href="class-brickcontact_sensor.html" title="'Contact Sensor' - Senses or detects contact, such as for determining if a door is closed.">brick:Contact_Sensor</a></li>
-                      
-                        <li><a href="class-brickcurrent_sensor.html" title="'Current Sensor' - Senses the amperes of electrical current passing through the sensor">brick:Current_Sensor</a></li>
-                      
-                        <li><a href="class-brickdemand_sensor.html" title="'Demand Sensor' - Measures the amount of power consumed by the use of some process; typically found by multiplying the tonnage of a..">brick:Demand_Sensor</a></li>
-                      
-                        <li><a href="class-brickdewpoint_sensor.html" title="'Dewpoint Sensor' - Senses the dewpoint temperature . Dew point is the temperature to which air must be cooled to become saturated with..">brick:Dewpoint_Sensor</a></li>
-                      
-                        <li><a href="class-brickdirection_sensor.html" title="'Direction Sensor' - Measures the direction in degrees in which a phenomenon is occuring">brick:Direction_Sensor</a></li>
-                      
-                        <li><a href="class-brickduration_sensor.html" title="'Duration Sensor' - Measures the duration of a phenomenon or event">brick:Duration_Sensor</a></li>
-                      
-                        <li><a href="class-brickenergy_sensor.html" title="'Energy Sensor' - Measures energy consumption">brick:Energy_Sensor</a></li>
-                      
-                        <li><a href="class-brickenthalpy_sensor.html" title="'Enthalpy Sensor' - Measures the total heat content of some substance">brick:Enthalpy_Sensor</a></li>
-                      
-                        <li><a href="class-brickfire_sensor.html" title="'Fire Sensor' - Measures the presence of fire">brick:Fire_Sensor</a></li>
-                      
-                        <li><a href="class-brickflow_sensor.html" title="'Flow Sensor' - Measures the rate of flow of some substance">brick:Flow_Sensor</a></li>
-                      
-                        <li><a href="class-brickfrequency_sensor.html" title="'Frequency Sensor' - Measures the frequency of a phenomenon or aspect of a phenomenon, e.g. the frequency of a fan turning">brick:Frequency_Sensor</a></li>
-                      
-                        <li><a href="class-brickfrost_sensor.html" title="'Frost Sensor' - Senses the presence of frost or conditions that may cause frost">brick:Frost_Sensor</a></li>
-                      
-                        <li><a href="class-brickgas_sensor.html" title="'Gas Sensor' - Measures gas concentration (other than CO2)">brick:Gas_Sensor</a></li>
-                      
-                        <li><a href="class-brickgeneration_sensor.html" title="'Generation Sensor' - A sensor measuring how much something has been generated.">brick:Generation_Sensor</a></li>
-                      
-                        <li><a href="class-brickhail_sensor.html" title="'Hail Sensor' - Measures hail in terms of its size and damage potential">brick:Hail_Sensor</a></li>
-                      
-                        <li><a href="class-brickheat_sensor.html" title="'Heat Sensor'">brick:Heat_Sensor</a></li>
-                      
-                        <li><a href="class-brickhumidity_sensor.html" title="'Humidity Sensor' - Measures the concentration of water vapor in air">brick:Humidity_Sensor</a></li>
-                      
-                        <li><a href="class-brickilluminance_sensor.html" title="'Illuminance Sensor' - Measures the total luminous flux incident on a surface, per unit area">brick:Illuminance_Sensor</a></li>
-                      
-                        <li><a href="class-brickimbalance_sensor.html" title="'Imbalance Sensor' - A sensor which measures difference (imbalance) between phases of an electrical system">brick:Imbalance_Sensor</a></li>
-                      
-                        <li><a href="class-bricklighting_correlated_color_temperature_sensor.html" title="'Lighting Correlated Color Temperature Sensor' - A sensor to measure correlated color temperature (CCT) which is the temperature of the Planckian radiator whose perceived color most..">brick:Lighting_Correlated_Color_Temperature_Sensor</a></li>
-                      
-                        <li><a href="class-brickluminance_sensor.html" title="'Luminance Sensor' - Measures the luminous intensity per unit area of light travelling in a given direction">brick:Luminance_Sensor</a></li>
-                      
-                        <li><a href="class-brickmotion_sensor.html" title="'Motion Sensor' - Detects the presence of motion in some area">brick:Motion_Sensor</a></li>
-                      
-                        <li><a href="class-brickoccupancy_count_sensor.html" title="'Occupancy Count Sensor' - Sensors measuring the number of people in an area">brick:Occupancy_Count_Sensor</a></li>
-                      
-                        <li><a href="class-brickoccupancy_sensor.html" title="'Occupancy Sensor' - Detects occupancy of some space or area">brick:Occupancy_Sensor</a></li>
-                      
-                        <li><a href="class-brickpiezoelectric_sensor.html" title="'Piezoelectric Sensor' - Senses changes pressure, acceleration, temperature, force or strain via the piezoelectric effect">brick:Piezoelectric_Sensor</a></li>
-                      
-                        <li><a href="class-brickposition_sensor.html" title="'Position Sensor' - Measures the current position of a component in terms of a fraction of its full range of motion">brick:Position_Sensor</a></li>
-                      
-                        <li><a href="class-brickpower_factor_sensor.html" title="'Power Factor Sensor' - Sensors measuring power Factor, under periodic conditions, is the ratio of the absolute value of the active power (P) to..">brick:Power_Factor_Sensor</a></li>
-                      
-                        <li><a href="class-brickpower_sensor.html" title="'Power Sensor' - Measures the amount of instantaneous power consumed">brick:Power_Sensor</a></li>
-                      
-                        <li><a href="class-brickpressure_sensor.html" title="'Pressure Sensor' - Measure the amount of force acting on a unit area">brick:Pressure_Sensor</a></li>
-                      
-                        <li><a href="class-brickrain_level_sensor.html" title="'Rain Level Sensor' - Measures the amount of precipitation fallen">brick:Rain_Level_Sensor</a></li>
-                      
-                        <li><a href="class-brickrefrigerant_level_sensor.html" title="'Refrigerant Level Sensor'">brick:Refrigerant_Level_Sensor</a></li>
-                      
-                        <li><a href="class-bricksolar_irradiance_sensor.html" title="'Solar Irradiance Sensor' - Measures solar irradiance levels for photovoltaic systems">brick:Solar_Irradiance_Sensor</a></li>
-                      
-                        <li><a href="class-bricksolar_radiance_sensor.html" title="'Solar Radiance Sensor'">brick:Solar_Radiance_Sensor</a></li>
-                      
-                        <li><a href="class-brickspeed_sensor.html" title="'Speed Sensor' - Measures the magnitude of velocity of some form of movement">brick:Speed_Sensor</a></li>
-                      
-                        <li><a href="class-bricktemperature_sensor.html" title="'Temperature Sensor' - Measures temperature: the physical property of matter that quantitatively expresses the common notions of hot and cold">brick:Temperature_Sensor</a></li>
-                      
-                        <li><a href="class-bricktorque_sensor.html" title="'Torque Sensor' - Measures torque, the tendency of a force to rotate an object about some axis">brick:Torque_Sensor</a></li>
-                      
-                        <li><a href="class-brickusage_sensor.html" title="'Usage Sensor' - Measures the amount of some substance that is consumed or used, over some period of time">brick:Usage_Sensor</a></li>
-                      
-                        <li><a href="class-brickvoltage_sensor.html" title="'Voltage Sensor' - Measures the voltage of an electrical device or object">brick:Voltage_Sensor</a></li>
-                      
-                        <li><a href="class-brickwaste_amount_sensor.html" title="'Waste Amount Sensor' - A metric used for measuring the quantity of waste generated in a building.">brick:Waste_Amount_Sensor</a></li>
-                      
-                        <li><a href="class-brickwater_level_sensor.html" title="'Water Level Sensor' - Measures the height/level of water in some container">brick:Water_Level_Sensor</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-brickpoint.html" title="brick:Point: 'Point'">brick:Point</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:Sensor: 'Sensor' - A Sensor is an input point that represents the value of a device or instrument designed to detect and measure..">brick:Sensor</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickadjust_sensor.html" title="brick:Adjust_Sensor: 'Adjust Sensor' - Measures user-provided adjustment of some value">brick:Adjust_Sensor</a></li><li><a href="class-brickair_grains_sensor.html" title="brick:Air_Grains_Sensor: 'Air Grains Sensor' - Measures the mass of water vapor in air">brick:Air_Grains_Sensor</a></li><li><a href="class-brickair_quality_sensor.html" title="brick:Air_Quality_Sensor: 'Air Quality Sensor' - A sensor which provides a measure of air quality">brick:Air_Quality_Sensor</a></li><li><a href="class-brickangle_sensor.html" title="brick:Angle_Sensor: 'Angle Sensor' - Measues the planar angle of some phenomenon">brick:Angle_Sensor</a></li><li><a href="class-brickcapacity_sensor.html" title="brick:Capacity_Sensor: 'Capacity Sensor'">brick:Capacity_Sensor</a></li><li><a href="class-brickconductivity_sensor.html" title="brick:Conductivity_Sensor: 'Conductivity Sensor' - Measures electrical conductance">brick:Conductivity_Sensor</a></li><li><a href="class-brickcontact_sensor.html" title="brick:Contact_Sensor: 'Contact Sensor' - Senses or detects contact, such as for determining if a door is closed.">brick:Contact_Sensor</a></li><li><a href="class-brickcurrent_sensor.html" title="brick:Current_Sensor: 'Current Sensor' - Senses the amperes of electrical current passing through the sensor">brick:Current_Sensor</a></li><li><a href="class-brickdemand_sensor.html" title="brick:Demand_Sensor: 'Demand Sensor' - Measures the amount of power consumed by the use of some process; typically found by multiplying the tonnage of a..">brick:Demand_Sensor</a></li><li><a href="class-brickdewpoint_sensor.html" title="brick:Dewpoint_Sensor: 'Dewpoint Sensor' - Senses the dewpoint temperature . Dew point is the temperature to which air must be cooled to become saturated with..">brick:Dewpoint_Sensor</a></li><li><a href="class-brickdirection_sensor.html" title="brick:Direction_Sensor: 'Direction Sensor' - Measures the direction in degrees in which a phenomenon is occuring">brick:Direction_Sensor</a></li><li><a href="class-brickduration_sensor.html" title="brick:Duration_Sensor: 'Duration Sensor' - Measures the duration of a phenomenon or event">brick:Duration_Sensor</a></li><li><a href="class-brickenergy_sensor.html" title="brick:Energy_Sensor: 'Energy Sensor' - Measures energy consumption">brick:Energy_Sensor</a></li><li><a href="class-brickenthalpy_sensor.html" title="brick:Enthalpy_Sensor: 'Enthalpy Sensor' - Measures the total heat content of some substance">brick:Enthalpy_Sensor</a></li><li><a href="class-brickfire_sensor.html" title="brick:Fire_Sensor: 'Fire Sensor' - Measures the presence of fire">brick:Fire_Sensor</a></li><li><a href="class-brickflow_sensor.html" title="brick:Flow_Sensor: 'Flow Sensor' - Measures the rate of flow of some substance">brick:Flow_Sensor</a></li><li><a href="class-brickfrequency_sensor.html" title="brick:Frequency_Sensor: 'Frequency Sensor' - Measures the frequency of a phenomenon or aspect of a phenomenon, e.g. the frequency of a fan turning">brick:Frequency_Sensor</a></li><li><a href="class-brickfrost_sensor.html" title="brick:Frost_Sensor: 'Frost Sensor' - Senses the presence of frost or conditions that may cause frost">brick:Frost_Sensor</a></li><li><a href="class-brickgas_sensor.html" title="brick:Gas_Sensor: 'Gas Sensor' - Measures gas concentration (other than CO2)">brick:Gas_Sensor</a></li><li><a href="class-brickgeneration_sensor.html" title="brick:Generation_Sensor: 'Generation Sensor' - A sensor measuring how much something has been generated.">brick:Generation_Sensor</a></li><li class="ft-extra"><a href="class-brickhail_sensor.html" title="brick:Hail_Sensor: 'Hail Sensor' - Measures hail in terms of its size and damage potential">brick:Hail_Sensor</a></li><li class="ft-extra"><a href="class-brickheat_sensor.html" class="deprecated" title="brick:Heat_Sensor: 'Heat Sensor'">brick:Heat_Sensor</a></li><li class="ft-extra"><a href="class-brickhumidity_sensor.html" title="brick:Humidity_Sensor: 'Humidity Sensor' - Measures the concentration of water vapor in air">brick:Humidity_Sensor</a></li><li class="ft-extra"><a href="class-brickilluminance_sensor.html" title="brick:Illuminance_Sensor: 'Illuminance Sensor' - Measures the total luminous flux incident on a surface, per unit area">brick:Illuminance_Sensor</a></li><li class="ft-extra"><a href="class-brickimbalance_sensor.html" title="brick:Imbalance_Sensor: 'Imbalance Sensor' - A sensor which measures difference (imbalance) between phases of an electrical system">brick:Imbalance_Sensor</a></li><li class="ft-extra"><a href="class-bricklighting_correlated_color_temperature_sensor.html" title="brick:Lighting_Correlated_Color_Temperature_Sensor: 'Lighting Correlated Color Temperature Sensor' - A sensor to measure correlated color temperature (CCT) which is the temperature of the Planckian radiator whose perceived color most..">brick:Lighting_Correlated_Color_Temperature_Sensor</a></li><li class="ft-extra"><a href="class-brickluminance_sensor.html" title="brick:Luminance_Sensor: 'Luminance Sensor' - Measures the luminous intensity per unit area of light travelling in a given direction">brick:Luminance_Sensor</a></li><li class="ft-extra"><a href="class-brickmotion_sensor.html" title="brick:Motion_Sensor: 'Motion Sensor' - Detects the presence of motion in some area">brick:Motion_Sensor</a></li><li class="ft-extra"><a href="class-brickoccupancy_count_sensor.html" title="brick:Occupancy_Count_Sensor: 'Occupancy Count Sensor' - Sensors measuring the number of people in an area">brick:Occupancy_Count_Sensor</a></li><li class="ft-extra"><a href="class-brickoccupancy_sensor.html" title="brick:Occupancy_Sensor: 'Occupancy Sensor' - Detects occupancy of some space or area">brick:Occupancy_Sensor</a></li><li class="ft-extra"><a href="class-brickpiezoelectric_sensor.html" title="brick:Piezoelectric_Sensor: 'Piezoelectric Sensor' - Senses changes pressure, acceleration, temperature, force or strain via the piezoelectric effect">brick:Piezoelectric_Sensor</a></li><li class="ft-extra"><a href="class-brickposition_sensor.html" title="brick:Position_Sensor: 'Position Sensor' - Measures the current position of a component in terms of a fraction of its full range of motion">brick:Position_Sensor</a></li><li class="ft-extra"><a href="class-brickpower_factor_sensor.html" title="brick:Power_Factor_Sensor: 'Power Factor Sensor' - Sensors measuring power Factor, under periodic conditions, is the ratio of the absolute value of the active power (P) to..">brick:Power_Factor_Sensor</a></li><li class="ft-extra"><a href="class-brickpower_sensor.html" title="brick:Power_Sensor: 'Power Sensor' - Measures the amount of instantaneous power consumed">brick:Power_Sensor</a></li><li class="ft-extra"><a href="class-brickpressure_sensor.html" title="brick:Pressure_Sensor: 'Pressure Sensor' - Measure the amount of force acting on a unit area">brick:Pressure_Sensor</a></li><li class="ft-extra"><a href="class-brickrain_level_sensor.html" title="brick:Rain_Level_Sensor: 'Rain Level Sensor' - Measures the amount of precipitation fallen">brick:Rain_Level_Sensor</a></li><li class="ft-extra"><a href="class-brickrefrigerant_level_sensor.html" title="brick:Refrigerant_Level_Sensor: 'Refrigerant Level Sensor'">brick:Refrigerant_Level_Sensor</a></li><li class="ft-extra"><a href="class-bricksolar_irradiance_sensor.html" title="brick:Solar_Irradiance_Sensor: 'Solar Irradiance Sensor' - Measures solar irradiance levels for photovoltaic systems">brick:Solar_Irradiance_Sensor</a></li><li class="ft-extra"><a href="class-bricksolar_radiance_sensor.html" class="deprecated" title="brick:Solar_Radiance_Sensor: 'Solar Radiance Sensor'">brick:Solar_Radiance_Sensor</a></li><li class="ft-extra"><a href="class-brickspeed_sensor.html" title="brick:Speed_Sensor: 'Speed Sensor' - Measures the magnitude of velocity of some form of movement">brick:Speed_Sensor</a></li><li class="ft-extra"><a href="class-bricktemperature_sensor.html" title="brick:Temperature_Sensor: 'Temperature Sensor' - Measures temperature: the physical property of matter that quantitatively expresses the common notions of hot and cold">brick:Temperature_Sensor</a></li><li class="ft-extra"><a href="class-bricktorque_sensor.html" title="brick:Torque_Sensor: 'Torque Sensor' - Measures torque, the tendency of a force to rotate an object about some axis">brick:Torque_Sensor</a></li><li class="ft-extra"><a href="class-brickusage_sensor.html" title="brick:Usage_Sensor: 'Usage Sensor' - Measures the amount of some substance that is consumed or used, over some period of time">brick:Usage_Sensor</a></li><li class="ft-extra"><a href="class-brickvoltage_sensor.html" title="brick:Voltage_Sensor: 'Voltage Sensor' - Measures the voltage of an electrical device or object">brick:Voltage_Sensor</a></li><li class="ft-extra"><a href="class-brickwaste_amount_sensor.html" title="brick:Waste_Amount_Sensor: 'Waste Amount Sensor' - A metric used for measuring the quantity of waste generated in a building.">brick:Waste_Amount_Sensor</a></li><li class="ft-extra"><a href="class-brickwater_level_sensor.html" title="brick:Water_Level_Sensor: 'Water Level Sensor' - Measures the height/level of water in some container">brick:Water_Level_Sensor</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 46</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -608,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Sensor</code>
+            <a href="https://brickschema.org/schema/Brick#Sensor" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Sensor</code></a>
           </div>
         </div>
       </div>
@@ -913,10 +837,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <td></td>
           <td>
     <div class="shacl-constraint"><small><b>sh:or</b></small>
-    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> )
     </div>
     <div class="shacl-constraint"><small><b>sh:or</b></small>
-    ( <code>brick:Equipment</code> | <code>brick:Location</code> )
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
     </div></td>
           
             <td><i>--</i></td>
@@ -1026,7 +950,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <td>Subject is physically located in the location given by the object</td>
           <td>0</td>
           <td>*</td>
-          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass">brick:Location</a></td>
+          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass deprecated">brick:Location</a></td>
           <td></td>
           
             <td><i>--</i></td>
@@ -1182,7 +1106,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:39 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:31 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

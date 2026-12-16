@@ -13,7 +13,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/coar-resource-types.nt</title>
+		<title>Ontospy > coar-resource-types.nt</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -273,24 +279,22 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/coar-resource-types.nt</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">coar-resource-types.nt</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
         
         
-        <li ><a href="entities-tree-concepts.html">SKOS</a></li>
+        <li ><a href="entities-tree-concepts.html">Concepts</a></li>
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -331,6 +335,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -339,12 +345,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -354,8 +363,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -376,7 +386,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -390,6 +399,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -478,6 +491,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
          <h1>
 
              http://purl.org/coar/resource_type/c_18cf
+      
              
 
          </h1>
@@ -487,32 +501,24 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-concepts.html">skos:Concept</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="http://purl.org/coar/resource_type/c_18cf: 'text' - A resource consisting primarily of words for reading. Examples include books, letters, dissertations, poems, newspapers, articles, archives of mailing lists...">http://purl.org/coar/resource_type/c_18cf</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="concept-httppurlorgcoarresource_type6nc7-gk9s.html" title="http://purl.org/coar/resource_type/6NC7-GK9S: 'transcription' - A written record of words spoken in court proceedings or in a speech, interview, broadcast, or sound recording. [Source: Adapted..">http://purl.org/coar/resource_type/6NC7-GK9S</a></li><li><a href="concept-httppurlorgcoarresource_typeqx5c-ar31.html" title="http://purl.org/coar/resource_type/QX5C-AR31: 'other periodical' - A resource type that is not included in existing terms under the top concept &#34;Text&#34;. [COAR definition]">http://purl.org/coar/resource_type/QX5C-AR31</a></li><li><a href="concept-httppurlorgcoarresource_typec_0040.html" title="http://purl.org/coar/resource_type/c_0040: 'manuscript' - A manuscript is a work of any kind (text, inscription, music score, map, etc.) written entirely by hand. [Source: https://products.abc-clio.com/ODLIS/odlis_m.aspx]">http://purl.org/coar/resource_type/c_0040</a></li><li><a href="concept-httppurlorgcoarresource_typec_0640.html" title="http://purl.org/coar/resource_type/c_0640: 'journal' - A journal is a serial publication devoted to disseminating original research and current developments on a subject. (Adapted from ODLIS)..">http://purl.org/coar/resource_type/c_0640</a></li><li><a href="concept-httppurlorgcoarresource_typec_0857.html" title="http://purl.org/coar/resource_type/c_0857: 'letter' - A brief description of important new research, also known as “communication”. [Source: https://cerif.eurocris.org/vocab/html/OutputTypes.html#Letter]">http://purl.org/coar/resource_type/c_0857</a></li><li><a href="concept-httppurlorgcoarresource_typec_1162.html" title="http://purl.org/coar/resource_type/c_1162: 'annotation' - An annotation in the sense of a legal note is a legally explanatory comment on a decision handed down by..">http://purl.org/coar/resource_type/c_1162</a></li><li><a href="concept-httppurlorgcoarresource_typec_18cw.html" title="http://purl.org/coar/resource_type/c_18cw: 'musical notation' - Symbols used to write music, as in a music score, and to express mathematical concepts.
+[Source: Adapted from https://products.abc-clio.com/ODLIS/odlis_n.aspx]">http://purl.org/coar/resource_type/c_18cw</a></li><li><a href="concept-httppurlorgcoarresource_typec_2cd9.html" title="http://purl.org/coar/resource_type/c_2cd9: 'magazine' - A popular interest periodical usually containing articles on a variety of topics, written by various authors in a nonscholarly style..">http://purl.org/coar/resource_type/c_2cd9</a></li><li><a href="concept-httppurlorgcoarresource_typec_2f33.html" title="http://purl.org/coar/resource_type/c_2f33: 'book' - A non-serial publication that is complete in one volume or a designated finite number of volumes. [Source: Adapted from http://purl.org/eprint/type/Book]">http://purl.org/coar/resource_type/c_2f33</a></li><li><a href="concept-httppurlorgcoarresource_typec_2fe3.html" title="http://purl.org/coar/resource_type/c_2fe3: 'newspaper' - A non-peer reviewed periodical, usually published daily or weekly, consisting primarily of editorials and news items concerning current or recent..">http://purl.org/coar/resource_type/c_2fe3</a></li><li><a href="concept-httppurlorgcoarresource_typec_46ec.html" title="http://purl.org/coar/resource_type/c_46ec: 'thesis' - A book authored by a student containing a formal presentations of research outputs submitted for examination in completion of a..">http://purl.org/coar/resource_type/c_46ec</a></li><li><a href="concept-httppurlorgcoarresource_typec_6947.html" title="http://purl.org/coar/resource_type/c_6947: 'blog post' - A piece of writing or other item of content published on a blog. [Source: https://www.lexico.com/definition/blog_post]">http://purl.org/coar/resource_type/c_6947</a></li><li><a href="concept-httppurlorgcoarresource_typec_71bd.html" title="http://purl.org/coar/resource_type/c_71bd: 'technical documentation' - Technical documentation refers to any type of documentation that describes handling, functionality and architecture of a technical product or a..">http://purl.org/coar/resource_type/c_71bd</a></li><li><a href="concept-httppurlorgcoarresource_typec_8042.html" title="http://purl.org/coar/resource_type/c_8042: 'working paper' - A working or discussion paper circulated publicly or among a group of peers. Certain disciplines, for example economics, issue working..">http://purl.org/coar/resource_type/c_8042</a></li><li><a href="concept-httppurlorgcoarresource_typec_816b.html" title="http://purl.org/coar/resource_type/c_816b: 'preprint' - A preprint is a scientific manuscript without peer-review and has not yet been accepted by a journal, typicaly submitted to..">http://purl.org/coar/resource_type/c_816b</a></li><li><a href="concept-httppurlorgcoarresource_typec_8544.html" title="http://purl.org/coar/resource_type/c_8544: 'lecture' - Transcription of an oral presentation/talk intended to present information or teach people about a particular subject, for example by a..">http://purl.org/coar/resource_type/c_8544</a></li><li><a href="concept-httppurlorgcoarresource_typec_86bc.html" title="http://purl.org/coar/resource_type/c_86bc: 'bibliography' - A list of the books and articles that have been used by someone when writing a particular book or article..">http://purl.org/coar/resource_type/c_86bc</a></li><li><a href="concept-httppurlorgcoarresource_typec_93fc.html" title="http://purl.org/coar/resource_type/c_93fc: 'report' - A report is a separately published record of research findings, research still in progress, policy developments and events, or other..">http://purl.org/coar/resource_type/c_93fc</a></li><li><a href="concept-httppurlorgcoarresource_typec_baaf.html" title="http://purl.org/coar/resource_type/c_baaf: 'research proposal' - A research proposal is a document proposing a research project, generally in the sciences or academia, and generally constitutes a..">http://purl.org/coar/resource_type/c_baaf</a></li><li><a href="concept-httppurlorgcoarresource_typec_c94f.html" title="http://purl.org/coar/resource_type/c_c94f: 'conference output' - All kind of digital resources contributed to a conference, like conference presentation (slides), conference report, conference lecture, abstracts, demonstrations. For..">http://purl.org/coar/resource_type/c_c94f</a></li><li><a href="concept-httppurlorgcoarresource_typec_efa0.html" title="http://purl.org/coar/resource_type/c_efa0: 'review' - A review of others&#39; published work. [Source: Adapted from https://sparontologies.github.io/fabio/current/fabio.html#d4e5273]">http://purl.org/coar/resource_type/c_efa0</a></li>
+  
+</ul>
+  
+</div>
 
-                        <li><a href="entities-tree-properties.html">skos:Concept</a>
-
-                          <ul>
-                            <li><a style="font-weight: bold;" title="'text' - A resource consisting primarily of words for reading. Examples include books, letters, dissertations, poems, newspapers, articles, archives of mailing lists...">http://purl.org/coar/resource_type/c_18cf</a>
-
-                            
-                                <ul>
-                                  <li><a href="concept-httppurlorgcoarresource_type6nc7-gk9s.html" title="'transcription' - A written record of words spoken in court proceedings or in a speech, interview, broadcast, or sound recording. [Source: Adapted..">http://purl.org/coar/resource_type/6NC7-GK9S</a></li><li><a href="concept-httppurlorgcoarresource_typeqx5c-ar31.html" title="'other periodical' - A resource type that is not included in existing terms under the top concept &#34;Text&#34;. [COAR definition]">http://purl.org/coar/resource_type/QX5C-AR31</a></li><li><a href="concept-httppurlorgcoarresource_typec_0040.html" title="'manuscript' - A manuscript is a work of any kind (text, inscription, music score, map, etc.) written entirely by hand. [Source: https://products.abc-clio.com/ODLIS/odlis_m.aspx]">http://purl.org/coar/resource_type/c_0040</a></li><li><a href="concept-httppurlorgcoarresource_typec_0640.html" title="'journal' - A journal is a serial publication devoted to disseminating original research and current developments on a subject. (Adapted from ODLIS)..">http://purl.org/coar/resource_type/c_0640</a></li><li><a href="concept-httppurlorgcoarresource_typec_0857.html" title="'letter' - A brief description of important new research, also known as “communication”. [Source: https://cerif.eurocris.org/vocab/html/OutputTypes.html#Letter]">http://purl.org/coar/resource_type/c_0857</a></li><li><a href="concept-httppurlorgcoarresource_typec_1162.html" title="'annotation' - An annotation in the sense of a legal note is a legally explanatory comment on a decision handed down by..">http://purl.org/coar/resource_type/c_1162</a></li><li><a href="concept-httppurlorgcoarresource_typec_18cw.html" title="'musical notation' - Symbols used to write music, as in a music score, and to express mathematical concepts.
-[Source: Adapted from https://products.abc-clio.com/ODLIS/odlis_n.aspx]">http://purl.org/coar/resource_type/c_18cw</a></li><li><a href="concept-httppurlorgcoarresource_typec_2cd9.html" title="'magazine' - A popular interest periodical usually containing articles on a variety of topics, written by various authors in a nonscholarly style..">http://purl.org/coar/resource_type/c_2cd9</a></li><li><a href="concept-httppurlorgcoarresource_typec_2f33.html" title="'book' - A non-serial publication that is complete in one volume or a designated finite number of volumes. [Source: Adapted from http://purl.org/eprint/type/Book]">http://purl.org/coar/resource_type/c_2f33</a></li><li><a href="concept-httppurlorgcoarresource_typec_2fe3.html" title="'newspaper' - A non-peer reviewed periodical, usually published daily or weekly, consisting primarily of editorials and news items concerning current or recent..">http://purl.org/coar/resource_type/c_2fe3</a></li><li><a href="concept-httppurlorgcoarresource_typec_46ec.html" title="'thesis' - A book authored by a student containing a formal presentations of research outputs submitted for examination in completion of a..">http://purl.org/coar/resource_type/c_46ec</a></li><li><a href="concept-httppurlorgcoarresource_typec_6947.html" title="'blog post' - A piece of writing or other item of content published on a blog. [Source: https://www.lexico.com/definition/blog_post]">http://purl.org/coar/resource_type/c_6947</a></li><li><a href="concept-httppurlorgcoarresource_typec_71bd.html" title="'technical documentation' - Technical documentation refers to any type of documentation that describes handling, functionality and architecture of a technical product or a..">http://purl.org/coar/resource_type/c_71bd</a></li><li><a href="concept-httppurlorgcoarresource_typec_8042.html" title="'working paper' - A working or discussion paper circulated publicly or among a group of peers. Certain disciplines, for example economics, issue working..">http://purl.org/coar/resource_type/c_8042</a></li><li><a href="concept-httppurlorgcoarresource_typec_816b.html" title="'preprint' - A preprint is a scientific manuscript without peer-review and has not yet been accepted by a journal, typicaly submitted to..">http://purl.org/coar/resource_type/c_816b</a></li><li><a href="concept-httppurlorgcoarresource_typec_8544.html" title="'lecture' - Transcription of an oral presentation/talk intended to present information or teach people about a particular subject, for example by a..">http://purl.org/coar/resource_type/c_8544</a></li><li><a href="concept-httppurlorgcoarresource_typec_86bc.html" title="'bibliography' - A list of the books and articles that have been used by someone when writing a particular book or article..">http://purl.org/coar/resource_type/c_86bc</a></li><li><a href="concept-httppurlorgcoarresource_typec_93fc.html" title="'report' - A report is a separately published record of research findings, research still in progress, policy developments and events, or other..">http://purl.org/coar/resource_type/c_93fc</a></li><li><a href="concept-httppurlorgcoarresource_typec_baaf.html" title="'research proposal' - A research proposal is a document proposing a research project, generally in the sciences or academia, and generally constitutes a..">http://purl.org/coar/resource_type/c_baaf</a></li><li><a href="concept-httppurlorgcoarresource_typec_c94f.html" title="'conference output' - All kind of digital resources contributed to a conference, like conference presentation (slides), conference report, conference lecture, abstracts, demonstrations. For..">http://purl.org/coar/resource_type/c_c94f</a></li><li><a href="concept-httppurlorgcoarresource_typec_efa0.html" title="'review' - A review of others&#39; published work. [Source: Adapted from https://sparontologies.github.io/fabio/current/fabio.html#d4e5273]">http://purl.org/coar/resource_type/c_efa0</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                        </li>
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -524,7 +530,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://purl.org/coar/resource_type/c_18cf</code>
+                 <a href="http://purl.org/coar/resource_type/c_18cf" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/coar/resource_type/c_18cf</code></a>
              </div>
            </div>
             </div></div>
@@ -700,7 +706,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:46 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:37 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

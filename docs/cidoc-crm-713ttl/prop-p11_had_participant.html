@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -274,6 +280,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://www.cidoc-crm.org/cidoc-crm/</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -285,14 +293,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -336,6 +340,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -344,12 +350,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -359,8 +368,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -381,7 +391,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -393,6 +402,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -479,6 +492,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h1>
 
                 :P11_had_participant
+      
                 
 
             </h1>
@@ -487,37 +501,27 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="prop-p12_occurred_in_the_presence_of.html" title=":P12_occurred_in_the_presence_of: 'occurred in the presence of' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property describes the active or passive presence of an E77 Persistent..">:P12_occurred_in_the_presence_of</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title=":P11_had_participant: 'had participant' - Quantification: many to many (0,n:0,n) Scope note: This property describes the active or passive participation of instances of E39 Actors..">:P11_had_participant</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="prop-p143_joined.html" title=":P143_joined: 'joined' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property identifies the instance of E39 Actor that becomes member of..">:P143_joined</a></li><li><a href="prop-p144_joined_with.html" title=":P144_joined_with: 'joined with' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property identifies the instance of E74 Group of which an instance..">:P144_joined_with</a></li><li><a href="prop-p145_separated.html" title=":P145_separated: 'separated' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property identifies the instance of E39 Actor that leaves an instance..">:P145_separated</a></li><li><a href="prop-p146_separated_from.html" title=":P146_separated_from: 'separated from' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property identifies the instance of E74 Group an instance of E39..">:P146_separated_from</a></li><li><a href="prop-p14_carried_out_by.html" title=":P14_carried_out_by: 'carried out by' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property describes the active participation of an instance of E39 Actor..">:P14_carried_out_by</a></li><li><a href="prop-p151_was_formed_from.html" title=":P151_was_formed_from: 'was formed from' - Quantification: many to many (0,n:0,n) Scope note: This property associates an instance of E66 Formation with an instance of E74..">:P151_was_formed_from</a></li><li><a href="prop-p96_by_mother.html" title=":P96_by_mother: 'by mother' - Quantification: many to one, necessary (1,1:0,n) Scope note: This property links an instance of E67 Birth to an instance of..">:P96_by_mother</a></li><li><a href="prop-p99_dissolved.html" title=":P99_dissolved: 'dissolved' - Quantification: one to many, necessary (1,n:0,n) Scope note: This property associates the instance of E68 Dissolution with the instance of..">:P99_dissolved</a></li>
+  
+</ul>
+  
+</div>
 
-                        
-
-                        <li>
-
-                          <a href="prop-p12_occurred_in_the_presence_of.html" title="'occurred in the presence of' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property describes the active or passive presence of an E77 Persistent..">:P12_occurred_in_the_presence_of</a>
-
-                          <ul>
-
-                            <li><a style="font-weight: bold;" title="'had participant' - Quantification: many to many (0,n:0,n) Scope note: This property describes the active or passive participation of instances of E39 Actors..">:P11_had_participant</a>
-                            
-                                <ul>
-                                  <li><a href="prop-p143_joined.html" title="'joined' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property identifies the instance of E39 Actor that becomes member of..">:P143_joined</a></li><li><a href="prop-p144_joined_with.html" title="'joined with' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property identifies the instance of E74 Group of which an instance..">:P144_joined_with</a></li><li><a href="prop-p145_separated.html" title="'separated' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property identifies the instance of E39 Actor that leaves an instance..">:P145_separated</a></li><li><a href="prop-p146_separated_from.html" title="'separated from' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property identifies the instance of E74 Group an instance of E39..">:P146_separated_from</a></li><li><a href="prop-p14_carried_out_by.html" title="'carried out by' - Quantification: many to many, necessary (1,n:0,n) Scope note: This property describes the active participation of an instance of E39 Actor..">:P14_carried_out_by</a></li><li><a href="prop-p151_was_formed_from.html" title="'was formed from' - Quantification: many to many (0,n:0,n) Scope note: This property associates an instance of E66 Formation with an instance of E74..">:P151_was_formed_from</a></li><li><a href="prop-p96_by_mother.html" title="'by mother' - Quantification: many to one, necessary (1,1:0,n) Scope note: This property links an instance of E67 Birth to an instance of..">:P96_by_mother</a></li><li><a href="prop-p99_dissolved.html" title="'dissolved' - Quantification: one to many, necessary (1,n:0,n) Scope note: This property associates the instance of E68 Dissolution with the instance of..">:P99_dissolved</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                          </li>
-                        
-
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -529,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://www.cidoc-crm.org/cidoc-crm/P11_had_participant</code>
+                 <a href="http://www.cidoc-crm.org/cidoc-crm/P11_had_participant" class="code-link" target="_blank" rel="noopener"><code>http://www.cidoc-crm.org/cidoc-crm/P11_had_participant</code></a>
              </div>
            </div>
             </div></div>
@@ -771,7 +775,7 @@ The property implies that the actor was involved in the event but does not imply
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:45 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:36 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

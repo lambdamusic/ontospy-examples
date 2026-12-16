@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
       
+
+
+
+
 
 
 
@@ -478,106 +494,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     <h1>
         brick:Status
+      
         
     </h1>
     
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-              <a href="shape-brickpoint.html" title="'Point'">brick:Point</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Status' - A Status is input point that reports the current operating mode, state, position, or condition of an item. Statuses are..">brick:Status</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-brickavailability_status.html" title="'Availability Status' - Indicates if a piece of equipment, system, or functionality is available for operation">brick:Availability_Status</a></li>
-                      
-                        <li><a href="shape-brickdamper_position_status.html" title="'Damper Position Status'">brick:Damper_Position_Status</a></li>
-                      
-                        <li><a href="shape-brickdirection_status.html" title="'Direction Status' - Indicates which direction a device is operating in">brick:Direction_Status</a></li>
-                      
-                        <li><a href="shape-brickdisable_status.html" title="'Disable Status' - Indicates if functionality has been disabled">brick:Disable_Status</a></li>
-                      
-                        <li><a href="shape-brickdrive_ready_status.html" title="'Drive Ready Status' - Indicates if a hard drive or other storage device is ready to be used, e.g. in the context of RAID">brick:Drive_Ready_Status</a></li>
-                      
-                        <li><a href="shape-brickemergency_generator_status.html" title="'Emergency Generator Status' - Indicates if an emergency generator is active">brick:Emergency_Generator_Status</a></li>
-                      
-                        <li><a href="shape-brickemergency_push_button_status.html" title="'Emergency Push Button Status' - Indicates if an emergency button has been pushed">brick:Emergency_Push_Button_Status</a></li>
-                      
-                        <li><a href="shape-brickenable_status.html" title="'Enable Status' - Indicates if a system or piece of functionality has been enabled">brick:Enable_Status</a></li>
-                      
-                        <li><a href="shape-brickeven_month_status.html" title="'Even Month Status'">brick:Even_Month_Status</a></li>
-                      
-                        <li><a href="shape-brickfan_status.html" title="'Fan Status' - Indicates properties of fans">brick:Fan_Status</a></li>
-                      
-                        <li><a href="shape-brickfault_status.html" title="'Fault Status' - Indicates the presence of a fault in a device, system or control loop">brick:Fault_Status</a></li>
-                      
-                        <li><a href="shape-brickfilter_status.html" title="'Filter Status' - Indicates if a filter needs to be replaced">brick:Filter_Status</a></li>
-                      
-                        <li><a href="shape-brickfreeze_status.html" title="'Freeze Status' - Indicates if a substance contained within a vessel has frozen">brick:Freeze_Status</a></li>
-                      
-                        <li><a href="shape-brickhold_status.html" title="'Hold Status'">brick:Hold_Status</a></li>
-                      
-                        <li><a href="shape-bricklead_lag_status.html" title="'Lead Lag Status' - Indicates if lead/lag operation is enabled">brick:Lead_Lag_Status</a></li>
-                      
-                        <li><a href="shape-bricklevel_status.html" title="'Level Status' - The current operational state of a specific level within a predefined range.">brick:Level_Status</a></li>
-                      
-                        <li><a href="shape-brickload_shed_status.html" title="'Load Shed Status' - Indicates if a load shedding policy is in effect">brick:Load_Shed_Status</a></li>
-                      
-                        <li><a href="shape-bricklockout_status.html" title="'Lockout Status' - Indicates if a piece of equipment, system, or functionality has been locked out from operation">brick:Lockout_Status</a></li>
-                      
-                        <li><a href="shape-brickmanual_auto_status.html" title="'Manual Auto Status' - Indicates if a system is under manual or automatic operation">brick:Manual_Auto_Status</a></li>
-                      
-                        <li><a href="shape-brickmode_status.html" title="'Mode Status' - Indicates which mode a system, device or control loop is currently in">brick:Mode_Status</a></li>
-                      
-                        <li><a href="shape-brickoccupancy_status.html" title="'Occupancy Status' - Indicates if a room or space is occupied">brick:Occupancy_Status</a></li>
-                      
-                        <li><a href="shape-brickoff_status.html" title="'Off Status' - Indicates if a control loop, relay or equipment is off">brick:Off_Status</a></li>
-                      
-                        <li><a href="shape-brickon_off_status.html" title="'On Off Status' - Indicates the on/off status of a control loop, relay or equipment">brick:On_Off_Status</a></li>
-                      
-                        <li><a href="shape-brickon_status.html" title="'On Status' - Indicates if a control loop, relay or equipment is on">brick:On_Status</a></li>
-                      
-                        <li><a href="shape-brickopen_close_status.html" title="'Open Close Status' - Indicates the open/close status of a device such as a damper or valve">brick:Open_Close_Status</a></li>
-                      
-                        <li><a href="shape-brickoverridden_status.html" title="'Overridden Status' - Indicates if the expected operating status of an equipment or control loop has been overridden">brick:Overridden_Status</a></li>
-                      
-                        <li><a href="shape-brickpressure_status.html" title="'Pressure Status' - Indicates if pressure is within expected bounds">brick:Pressure_Status</a></li>
-                      
-                        <li><a href="shape-brickpump_status.html" title="'Pump Status' - Status of a pump">brick:Pump_Status</a></li>
-                      
-                        <li><a href="shape-brickspeed_status.html" title="'Speed Status'">brick:Speed_Status</a></li>
-                      
-                        <li><a href="shape-brickstages_status.html" title="'Stages Status' - Indicates which stage a control loop or equipment is in">brick:Stages_Status</a></li>
-                      
-                        <li><a href="shape-brickswitch_status.html" title="'Switch Status' - Status of a switch">brick:Switch_Status</a></li>
-                      
-                        <li><a href="shape-bricksystem_shutdown_status.html" title="'System Shutdown Status' - Indicates if a system has been shutdown">brick:System_Shutdown_Status</a></li>
-                      
-                        <li><a href="shape-bricksystem_status.html" title="'System Status' - Indicates properties of the activity of a system">brick:System_Status</a></li>
-                      
-                        <li><a href="shape-brickthermostat_status.html" title="'Thermostat Status' - Status of a thermostat">brick:Thermostat_Status</a></li>
-                      
-                        <li><a href="shape-bricktint_status.html" title="'Tint Status' - The current level of window tint, errors, or transient states.">brick:Tint_Status</a></li>
-                      
-                        <li><a href="shape-brickvalve_status.html" title="'Valve Status' - The current status of the valve.">brick:Valve_Status</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-brickpoint.html" title="brick:Point: 'Point'">brick:Point</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:Status: 'Status' - A Status is input point that reports the current operating mode, state, position, or condition of an item. Statuses are..">brick:Status</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickavailability_status.html" title="brick:Availability_Status: 'Availability Status' - Indicates if a piece of equipment, system, or functionality is available for operation">brick:Availability_Status</a></li><li><a href="class-brickdamper_position_status.html" title="brick:Damper_Position_Status: 'Damper Position Status'">brick:Damper_Position_Status</a></li><li><a href="class-brickdirection_status.html" title="brick:Direction_Status: 'Direction Status' - Indicates which direction a device is operating in">brick:Direction_Status</a></li><li><a href="class-brickdisable_status.html" title="brick:Disable_Status: 'Disable Status' - Indicates if functionality has been disabled">brick:Disable_Status</a></li><li><a href="class-brickdrive_ready_status.html" title="brick:Drive_Ready_Status: 'Drive Ready Status' - Indicates if a hard drive or other storage device is ready to be used, e.g. in the context of RAID">brick:Drive_Ready_Status</a></li><li><a href="class-brickemergency_generator_status.html" title="brick:Emergency_Generator_Status: 'Emergency Generator Status' - Indicates if an emergency generator is active">brick:Emergency_Generator_Status</a></li><li><a href="class-brickemergency_push_button_status.html" title="brick:Emergency_Push_Button_Status: 'Emergency Push Button Status' - Indicates if an emergency button has been pushed">brick:Emergency_Push_Button_Status</a></li><li><a href="class-brickenable_status.html" title="brick:Enable_Status: 'Enable Status' - Indicates if a system or piece of functionality has been enabled">brick:Enable_Status</a></li><li><a href="class-brickeven_month_status.html" title="brick:Even_Month_Status: 'Even Month Status'">brick:Even_Month_Status</a></li><li><a href="class-brickfan_status.html" title="brick:Fan_Status: 'Fan Status' - Indicates properties of fans">brick:Fan_Status</a></li><li><a href="class-brickfault_status.html" title="brick:Fault_Status: 'Fault Status' - Indicates the presence of a fault in a device, system or control loop">brick:Fault_Status</a></li><li><a href="class-brickfilter_status.html" title="brick:Filter_Status: 'Filter Status' - Indicates if a filter needs to be replaced">brick:Filter_Status</a></li><li><a href="class-brickfreeze_status.html" title="brick:Freeze_Status: 'Freeze Status' - Indicates if a substance contained within a vessel has frozen">brick:Freeze_Status</a></li><li><a href="class-brickhold_status.html" title="brick:Hold_Status: 'Hold Status'">brick:Hold_Status</a></li><li><a href="class-bricklead_lag_status.html" title="brick:Lead_Lag_Status: 'Lead Lag Status' - Indicates if lead/lag operation is enabled">brick:Lead_Lag_Status</a></li><li><a href="class-bricklevel_status.html" title="brick:Level_Status: 'Level Status' - The current operational state of a specific level within a predefined range.">brick:Level_Status</a></li><li><a href="class-brickload_shed_status.html" title="brick:Load_Shed_Status: 'Load Shed Status' - Indicates if a load shedding policy is in effect">brick:Load_Shed_Status</a></li><li><a href="class-bricklockout_status.html" title="brick:Lockout_Status: 'Lockout Status' - Indicates if a piece of equipment, system, or functionality has been locked out from operation">brick:Lockout_Status</a></li><li><a href="class-brickmanual_auto_status.html" title="brick:Manual_Auto_Status: 'Manual Auto Status' - Indicates if a system is under manual or automatic operation">brick:Manual_Auto_Status</a></li><li><a href="class-brickmode_status.html" title="brick:Mode_Status: 'Mode Status' - Indicates which mode a system, device or control loop is currently in">brick:Mode_Status</a></li><li class="ft-extra"><a href="class-brickoccupancy_status.html" title="brick:Occupancy_Status: 'Occupancy Status' - Indicates if a room or space is occupied">brick:Occupancy_Status</a></li><li class="ft-extra"><a href="class-brickoff_status.html" title="brick:Off_Status: 'Off Status' - Indicates if a control loop, relay or equipment is off">brick:Off_Status</a></li><li class="ft-extra"><a href="class-brickon_off_status.html" title="brick:On_Off_Status: 'On Off Status' - Indicates the on/off status of a control loop, relay or equipment">brick:On_Off_Status</a></li><li class="ft-extra"><a href="class-brickon_status.html" title="brick:On_Status: 'On Status' - Indicates if a control loop, relay or equipment is on">brick:On_Status</a></li><li class="ft-extra"><a href="class-brickopen_close_status.html" title="brick:Open_Close_Status: 'Open Close Status' - Indicates the open/close status of a device such as a damper or valve">brick:Open_Close_Status</a></li><li class="ft-extra"><a href="class-brickoverridden_status.html" title="brick:Overridden_Status: 'Overridden Status' - Indicates if the expected operating status of an equipment or control loop has been overridden">brick:Overridden_Status</a></li><li class="ft-extra"><a href="class-brickpressure_status.html" title="brick:Pressure_Status: 'Pressure Status' - Indicates if pressure is within expected bounds">brick:Pressure_Status</a></li><li class="ft-extra"><a href="class-brickpump_status.html" title="brick:Pump_Status: 'Pump Status' - Status of a pump">brick:Pump_Status</a></li><li class="ft-extra"><a href="class-brickspeed_status.html" class="deprecated" title="brick:Speed_Status: 'Speed Status'">brick:Speed_Status</a></li><li class="ft-extra"><a href="class-brickstages_status.html" title="brick:Stages_Status: 'Stages Status' - Indicates which stage a control loop or equipment is in">brick:Stages_Status</a></li><li class="ft-extra"><a href="class-brickswitch_status.html" title="brick:Switch_Status: 'Switch Status' - Status of a switch">brick:Switch_Status</a></li><li class="ft-extra"><a href="class-bricksystem_shutdown_status.html" title="brick:System_Shutdown_Status: 'System Shutdown Status' - Indicates if a system has been shutdown">brick:System_Shutdown_Status</a></li><li class="ft-extra"><a href="class-bricksystem_status.html" title="brick:System_Status: 'System Status' - Indicates properties of the activity of a system">brick:System_Status</a></li><li class="ft-extra"><a href="class-brickthermostat_status.html" title="brick:Thermostat_Status: 'Thermostat Status' - Status of a thermostat">brick:Thermostat_Status</a></li><li class="ft-extra"><a href="class-bricktint_status.html" title="brick:Tint_Status: 'Tint Status' - The current level of window tint, errors, or transient states.">brick:Tint_Status</a></li><li class="ft-extra"><a href="class-brickvalve_status.html" title="brick:Valve_Status: 'Valve Status' - The current status of the valve.">brick:Valve_Status</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 36</a></li>
+</ul>
+  
+</div>
+
 
 
 
@@ -589,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Status</code>
+            <a href="https://brickschema.org/schema/Brick#Status" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Status</code></a>
           </div>
         </div>
       </div>
@@ -806,7 +750,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:43 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:34 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

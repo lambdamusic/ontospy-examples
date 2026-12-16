@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -274,6 +280,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/frbr</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -285,14 +293,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -336,6 +340,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -344,12 +350,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -359,8 +368,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -381,7 +391,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -393,6 +402,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -479,6 +492,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h1>
 
                 http://purl.org/vocab/frbr/core#relatedEndeavour
+      
                 
 
             </h1>
@@ -487,45 +501,37 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-properties.html">owl:ObjectProperty</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="http://purl.org/vocab/frbr/core#relatedEndeavour: 'has related endeavour' - A generic relation between two endeavours.">http://purl.org/vocab/frbr/core#relatedEndeavour</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="prop-httppurlorgvocabfrbrcoreexemplarof.html" title="http://purl.org/vocab/frbr/core#exemplarOf: 'is exemplar of' - A relation that identifies an item that exemplifies a manifestation.">http://purl.org/vocab/frbr/core#exemplarOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorerealizationof.html" title="http://purl.org/vocab/frbr/core#realizationOf: 'is realization of' - A relation that identifies an expression that realizes a work.">http://purl.org/vocab/frbr/core#realizationOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoreabridgement.html" title="http://purl.org/vocab/frbr/core#abridgement: 'has abridgement' - A relation in which an expression is abridged in another one.
+">http://purl.org/vocab/frbr/core#abridgement</a></li><li><a href="prop-httppurlorgvocabfrbrcoreabridgementof.html" title="http://purl.org/vocab/frbr/core#abridgementOf: 'is abridgement of' - A relation that identifies the entire expression of an abridged one.">http://purl.org/vocab/frbr/core#abridgementOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoreadaption.html" title="http://purl.org/vocab/frbr/core#adaption: 'has adaption' - A relation in which a work or expression is adapted in another one.
+">http://purl.org/vocab/frbr/core#adaption</a></li><li><a href="prop-httppurlorgvocabfrbrcoreadaptionof.html" title="http://purl.org/vocab/frbr/core#adaptionOf: 'is adaption of' - A relation that identifies the work/expression of an adapted one.">http://purl.org/vocab/frbr/core#adaptionOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorealternate.html" title="http://purl.org/vocab/frbr/core#alternate: 'has alternate' - The relation in which a manifestation has another one as alternate.
+">http://purl.org/vocab/frbr/core#alternate</a></li><li><a href="prop-httppurlorgvocabfrbrcorealternateof.html" title="http://purl.org/vocab/frbr/core#alternateOf: 'is alternate of' - A relation that identifies the manifestation of an alternative one.">http://purl.org/vocab/frbr/core#alternateOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorearrangement.html" title="http://purl.org/vocab/frbr/core#arrangement: 'has arrangement' - A relation in which an expression is arranged in another one.
+">http://purl.org/vocab/frbr/core#arrangement</a></li><li><a href="prop-httppurlorgvocabfrbrcorearrangementof.html" title="http://purl.org/vocab/frbr/core#arrangementOf: 'is arrangement of' - A relation that identifies the original expression of an arranged one.">http://purl.org/vocab/frbr/core#arrangementOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorecomplement.html" title="http://purl.org/vocab/frbr/core#complement: 'has complement' - A relation in which a work or expression has another one as complement.
+">http://purl.org/vocab/frbr/core#complement</a></li><li><a href="prop-httppurlorgvocabfrbrcorecomplementof.html" title="http://purl.org/vocab/frbr/core#complementOf: 'is complement of' - A relation that identifies the work or expression that is a complement of another one.">http://purl.org/vocab/frbr/core#complementOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoreembodiment.html" title="http://purl.org/vocab/frbr/core#embodiment: 'has embodiment' - A relation in which an expression is embodied in a manifestation.">http://purl.org/vocab/frbr/core#embodiment</a></li><li><a href="prop-httppurlorgvocabfrbrcoreembodimentof.html" title="http://purl.org/vocab/frbr/core#embodimentOf: 'is embodiment of' - A relation that identifies a manifestation that embodies an expression.">http://purl.org/vocab/frbr/core#embodimentOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoreexemplar.html" title="http://purl.org/vocab/frbr/core#exemplar: 'has exemplar' - A relation in which a manifestation is exemplified in an item.">http://purl.org/vocab/frbr/core#exemplar</a></li><li><a href="prop-httppurlorgvocabfrbrcoreimitation.html" title="http://purl.org/vocab/frbr/core#imitation: 'has imitation' - A relation in which a work or expression is imitated in another one.
+">http://purl.org/vocab/frbr/core#imitation</a></li><li><a href="prop-httppurlorgvocabfrbrcoreimitationof.html" title="http://purl.org/vocab/frbr/core#imitationOf: 'is imitation of' - A relation that identifies the work or expression of an imitated one.">http://purl.org/vocab/frbr/core#imitationOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorepart.html" title="http://purl.org/vocab/frbr/core#part: 'has part' - A relation that identifies a part of an endeavour.">http://purl.org/vocab/frbr/core#part</a></li><li><a href="prop-httppurlorgvocabfrbrcorepartof.html" title="http://purl.org/vocab/frbr/core#partOf: 'is part of' - A relation that identifies an endeavour incorporating another endeavour.">http://purl.org/vocab/frbr/core#partOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorerealization.html" title="http://purl.org/vocab/frbr/core#realization: 'has realization' - A relation in which a work is realized through an expression.">http://purl.org/vocab/frbr/core#realization</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcorereconfiguration.html" title="http://purl.org/vocab/frbr/core#reconfiguration: 'has reconfiguration' - A relation in which an item is reconfigured in another one.
+">http://purl.org/vocab/frbr/core#reconfiguration</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcorereconfigurationof.html" title="http://purl.org/vocab/frbr/core#reconfigurationOf: 'is reconfiguration of' - A relation that identifies the item of a reconfigured one.">http://purl.org/vocab/frbr/core#reconfigurationOf</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcorereproduction.html" title="http://purl.org/vocab/frbr/core#reproduction: 'has reproduction' - A relation in which a manifestation or item is reproduced in another one.
+">http://purl.org/vocab/frbr/core#reproduction</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcorereproductionof.html" title="http://purl.org/vocab/frbr/core#reproductionOf: 'is reproduction of' - A relation that identifies the manifestation or item of a reproduced one.">http://purl.org/vocab/frbr/core#reproductionOf</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcorerevision.html" title="http://purl.org/vocab/frbr/core#revision: 'has revision' - A relation in which an expression is revised in another one.
+">http://purl.org/vocab/frbr/core#revision</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcorerevisionof.html" title="http://purl.org/vocab/frbr/core#revisionOf: 'is revision of' - A relation that identifies the previous expression of a revised one.">http://purl.org/vocab/frbr/core#revisionOf</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoresuccessor.html" title="http://purl.org/vocab/frbr/core#successor: 'has successor' - A relation in which a work or expression has another one as successor.
+">http://purl.org/vocab/frbr/core#successor</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoresuccessorof.html" title="http://purl.org/vocab/frbr/core#successorOf: 'is successor of' - A relation that identifies the previous work/expression of a succeeded one.">http://purl.org/vocab/frbr/core#successorOf</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoresummarization.html" title="http://purl.org/vocab/frbr/core#summarization: 'has summarization' - A relation in which a work or expression is summarized in another one.
+">http://purl.org/vocab/frbr/core#summarization</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoresummarizationof.html" title="http://purl.org/vocab/frbr/core#summarizationOf: 'is summarization of' - A relation that identifies the original work/expression of a summarized one.">http://purl.org/vocab/frbr/core#summarizationOf</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoresupplement.html" title="http://purl.org/vocab/frbr/core#supplement: 'has supplement' - A relation in which a work or expression has another one as supplement.
+">http://purl.org/vocab/frbr/core#supplement</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoresupplementof.html" title="http://purl.org/vocab/frbr/core#supplementOf: 'is supplement of' - A relation that identifies the work/expression of a particular supplement of it.">http://purl.org/vocab/frbr/core#supplementOf</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoretransformation.html" title="http://purl.org/vocab/frbr/core#transformation: 'has transformation' - A relation in which a work or expression is transformed in another one.
+">http://purl.org/vocab/frbr/core#transformation</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoretransformationof.html" title="http://purl.org/vocab/frbr/core#transformationOf: 'is transformation of' - A relation that identifies the original work or expression of a trasformed one.">http://purl.org/vocab/frbr/core#transformationOf</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoretranslation.html" title="http://purl.org/vocab/frbr/core#translation: 'has translation' - A relation in which an expression is translated in another one.
+">http://purl.org/vocab/frbr/core#translation</a></li><li class="ft-extra"><a href="prop-httppurlorgvocabfrbrcoretranslationof.html" title="http://purl.org/vocab/frbr/core#translationOf: 'is translation of' - A relation that identifies the original expression of a translated one.">http://purl.org/vocab/frbr/core#translationOf</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 36</a></li>
+</ul>
+  
+</div>
 
-                        <li><a href="entities-tree-properties.html">owl:ObjectProperty</a>
-
-                          <ul>
-                            <li><a style="font-weight: bold;" title="'has related endeavour' - A generic relation between two endeavours.">http://purl.org/vocab/frbr/core#relatedEndeavour</a>
-
-                            
-                                <ul>
-                                  <li><a href="prop-httppurlorgvocabfrbrcoreexemplarof.html" title="'is exemplar of' - A relation that identifies an item that exemplifies a manifestation.">http://purl.org/vocab/frbr/core#exemplarOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorerealizationof.html" title="'is realization of' - A relation that identifies an expression that realizes a work.">http://purl.org/vocab/frbr/core#realizationOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoreabridgement.html" title="'has abridgement' - A relation in which an expression is abridged in another one.
-">http://purl.org/vocab/frbr/core#abridgement</a></li><li><a href="prop-httppurlorgvocabfrbrcoreabridgementof.html" title="'is abridgement of' - A relation that identifies the entire expression of an abridged one.">http://purl.org/vocab/frbr/core#abridgementOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoreadaption.html" title="'has adaption' - A relation in which a work or expression is adapted in another one.
-">http://purl.org/vocab/frbr/core#adaption</a></li><li><a href="prop-httppurlorgvocabfrbrcoreadaptionof.html" title="'is adaption of' - A relation that identifies the work/expression of an adapted one.">http://purl.org/vocab/frbr/core#adaptionOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorealternate.html" title="'has alternate' - The relation in which a manifestation has another one as alternate.
-">http://purl.org/vocab/frbr/core#alternate</a></li><li><a href="prop-httppurlorgvocabfrbrcorealternateof.html" title="'is alternate of' - A relation that identifies the manifestation of an alternative one.">http://purl.org/vocab/frbr/core#alternateOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorearrangement.html" title="'has arrangement' - A relation in which an expression is arranged in another one.
-">http://purl.org/vocab/frbr/core#arrangement</a></li><li><a href="prop-httppurlorgvocabfrbrcorearrangementof.html" title="'is arrangement of' - A relation that identifies the original expression of an arranged one.">http://purl.org/vocab/frbr/core#arrangementOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorecomplement.html" title="'has complement' - A relation in which a work or expression has another one as complement.
-">http://purl.org/vocab/frbr/core#complement</a></li><li><a href="prop-httppurlorgvocabfrbrcorecomplementof.html" title="'is complement of' - A relation that identifies the work or expression that is a complement of another one.">http://purl.org/vocab/frbr/core#complementOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoreembodiment.html" title="'has embodiment' - A relation in which an expression is embodied in a manifestation.">http://purl.org/vocab/frbr/core#embodiment</a></li><li><a href="prop-httppurlorgvocabfrbrcoreembodimentof.html" title="'is embodiment of' - A relation that identifies a manifestation that embodies an expression.">http://purl.org/vocab/frbr/core#embodimentOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoreexemplar.html" title="'has exemplar' - A relation in which a manifestation is exemplified in an item.">http://purl.org/vocab/frbr/core#exemplar</a></li><li><a href="prop-httppurlorgvocabfrbrcoreimitation.html" title="'has imitation' - A relation in which a work or expression is imitated in another one.
-">http://purl.org/vocab/frbr/core#imitation</a></li><li><a href="prop-httppurlorgvocabfrbrcoreimitationof.html" title="'is imitation of' - A relation that identifies the work or expression of an imitated one.">http://purl.org/vocab/frbr/core#imitationOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorepart.html" title="'has part' - A relation that identifies a part of an endeavour.">http://purl.org/vocab/frbr/core#part</a></li><li><a href="prop-httppurlorgvocabfrbrcorepartof.html" title="'is part of' - A relation that identifies an endeavour incorporating another endeavour.">http://purl.org/vocab/frbr/core#partOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorerealization.html" title="'has realization' - A relation in which a work is realized through an expression.">http://purl.org/vocab/frbr/core#realization</a></li><li><a href="prop-httppurlorgvocabfrbrcorereconfiguration.html" title="'has reconfiguration' - A relation in which an item is reconfigured in another one.
-">http://purl.org/vocab/frbr/core#reconfiguration</a></li><li><a href="prop-httppurlorgvocabfrbrcorereconfigurationof.html" title="'is reconfiguration of' - A relation that identifies the item of a reconfigured one.">http://purl.org/vocab/frbr/core#reconfigurationOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorereproduction.html" title="'has reproduction' - A relation in which a manifestation or item is reproduced in another one.
-">http://purl.org/vocab/frbr/core#reproduction</a></li><li><a href="prop-httppurlorgvocabfrbrcorereproductionof.html" title="'is reproduction of' - A relation that identifies the manifestation or item of a reproduced one.">http://purl.org/vocab/frbr/core#reproductionOf</a></li><li><a href="prop-httppurlorgvocabfrbrcorerevision.html" title="'has revision' - A relation in which an expression is revised in another one.
-">http://purl.org/vocab/frbr/core#revision</a></li><li><a href="prop-httppurlorgvocabfrbrcorerevisionof.html" title="'is revision of' - A relation that identifies the previous expression of a revised one.">http://purl.org/vocab/frbr/core#revisionOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoresuccessor.html" title="'has successor' - A relation in which a work or expression has another one as successor.
-">http://purl.org/vocab/frbr/core#successor</a></li><li><a href="prop-httppurlorgvocabfrbrcoresuccessorof.html" title="'is successor of' - A relation that identifies the previous work/expression of a succeeded one.">http://purl.org/vocab/frbr/core#successorOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoresummarization.html" title="'has summarization' - A relation in which a work or expression is summarized in another one.
-">http://purl.org/vocab/frbr/core#summarization</a></li><li><a href="prop-httppurlorgvocabfrbrcoresummarizationof.html" title="'is summarization of' - A relation that identifies the original work/expression of a summarized one.">http://purl.org/vocab/frbr/core#summarizationOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoresupplement.html" title="'has supplement' - A relation in which a work or expression has another one as supplement.
-">http://purl.org/vocab/frbr/core#supplement</a></li><li><a href="prop-httppurlorgvocabfrbrcoresupplementof.html" title="'is supplement of' - A relation that identifies the work/expression of a particular supplement of it.">http://purl.org/vocab/frbr/core#supplementOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoretransformation.html" title="'has transformation' - A relation in which a work or expression is transformed in another one.
-">http://purl.org/vocab/frbr/core#transformation</a></li><li><a href="prop-httppurlorgvocabfrbrcoretransformationof.html" title="'is transformation of' - A relation that identifies the original work or expression of a trasformed one.">http://purl.org/vocab/frbr/core#transformationOf</a></li><li><a href="prop-httppurlorgvocabfrbrcoretranslation.html" title="'has translation' - A relation in which an expression is translated in another one.
-">http://purl.org/vocab/frbr/core#translation</a></li><li><a href="prop-httppurlorgvocabfrbrcoretranslationof.html" title="'is translation of' - A relation that identifies the original expression of a translated one.">http://purl.org/vocab/frbr/core#translationOf</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                        </li>
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -537,7 +543,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://purl.org/vocab/frbr/core#relatedEndeavour</code>
+                 <a href="http://purl.org/vocab/frbr/core#relatedEndeavour" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/vocab/frbr/core#relatedEndeavour</code></a>
              </div>
            </div>
             </div></div>
@@ -730,7 +736,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:50 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

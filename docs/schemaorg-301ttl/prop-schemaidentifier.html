@@ -13,7 +13,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -273,7 +279,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -285,14 +293,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -336,6 +340,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -344,12 +350,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -359,8 +368,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -381,7 +391,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -393,6 +402,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -479,6 +492,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h1>
 
                 schema:identifier
+      
                 
 
             </h1>
@@ -487,31 +501,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-properties.html">rdf:Property</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:identifier: 'identifier' - The identifier property represents any kind of identifier for any kind of [[Thing]], such as ISBNs, GTIN codes, UUIDs etc...">schema:identifier</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="prop-schemaaccountid.html" title="schema:accountId: 'accountId' - The identifier for the account the payment will be applied to.">schema:accountId</a></li><li><a href="prop-schemaasin.html" title="schema:asin: 'asin' - An Amazon Standard Identification Number (ASIN) is a 10-character alphanumeric unique identifier assigned by Amazon.com and its partners for product..">schema:asin</a></li><li><a href="prop-schemacallsign.html" title="schema:callSign: 'callSign' - A [callsign](https://en.wikipedia.org/wiki/Call_sign), as used in broadcasting and radio communications to identify people, radio and TV stations, or vehicles.">schema:callSign</a></li><li><a href="prop-schemaconfirmationnumber.html" title="schema:confirmationNumber: 'confirmationNumber' - A number that confirms the given order or payment has been received.">schema:confirmationNumber</a></li><li><a href="prop-schemaduns.html" title="schema:duns: 'duns' - The Dun &amp; Bradstreet DUNS number for identifying an organization or business person.">schema:duns</a></li><li><a href="prop-schemaediteidr.html" title="schema:editEIDR: 'editEIDR' - An [EIDR](https://eidr.org/) (Entertainment Identifier Registry) [[identifier]] representing a specific edit / edition for a work of film or television. For..">schema:editEIDR</a></li><li><a href="prop-schemaflightnumber.html" title="schema:flightNumber: 'flightNumber' - The unique identifier for a flight including the airline IATA code. For example, if describing United flight 110, where the..">schema:flightNumber</a></li><li><a href="prop-schemagloballocationnumber.html" title="schema:globalLocationNumber: 'globalLocationNumber' - The [Global Location Number](http://www.gs1.org/gln) (GLN, sometimes also referred to as International Location Number or ILN) of the respective organization, person,..">schema:globalLocationNumber</a></li><li><a href="prop-schemagtin.html" title="schema:gtin: 'gtin' - A Global Trade Item Number ([GTIN](https://www.gs1.org/standards/id-keys/gtin)). GTINs identify trade items, including products and services, using numeric identification codes. A correct..">schema:gtin</a></li><li><a href="prop-schemagtin12.html" title="schema:gtin12: 'gtin12' - The GTIN-12 code of the product, or the product to which the offer refers. The GTIN-12 is the 12-digit GS1..">schema:gtin12</a></li><li><a href="prop-schemagtin13.html" title="schema:gtin13: 'gtin13' - The GTIN-13 code of the product, or the product to which the offer refers. This is equivalent to 13-digit ISBN..">schema:gtin13</a></li><li><a href="prop-schemagtin14.html" title="schema:gtin14: 'gtin14' - The GTIN-14 code of the product, or the product to which the offer refers. See [GS1 GTIN Summary](http://www.gs1.org/barcodes/technical/idkeys/gtin) for more..">schema:gtin14</a></li><li><a href="prop-schemagtin8.html" title="schema:gtin8: 'gtin8' - The GTIN-8 code of the product, or the product to which the offer refers. This code is also known as..">schema:gtin8</a></li><li><a href="prop-schemahasgs1digitallink.html" title="schema:hasGS1DigitalLink: 'hasGS1DigitalLink' - The &lt;a href=&#34;https://www.gs1.org/standards/gs1-digital-link&#34;&gt;GS1 digital link&lt;/a&gt; associated with the object. This URL should conform to the particular requirements of digital links...">schema:hasGS1DigitalLink</a></li><li><a href="prop-schemaisbn.html" title="schema:isbn: 'isbn' - The ISBN of the book.">schema:isbn</a></li><li><a href="prop-schemaissn.html" title="schema:issn: 'issn' - The International Standard Serial Number (ISSN) that identifies this serial publication. You can repeat this property to identify different formats..">schema:issn</a></li><li><a href="prop-schemalegislationidentifier.html" title="schema:legislationIdentifier: 'legislationIdentifier' - An identifier for the legislation. This can be either a string-based identifier, like the CELEX at EU level or the..">schema:legislationIdentifier</a></li><li><a href="prop-schemaleicode.html" title="schema:leiCode: 'leiCode' - An organization identifier that uniquely identifies a legal entity as defined in ISO 17442.">schema:leiCode</a></li><li><a href="prop-schemansn.html" title="schema:nsn: 'nsn' - Indicates the [NATO stock number](https://en.wikipedia.org/wiki/NATO_Stock_Number) (nsn) of a [[Product]]. ">schema:nsn</a></li><li><a href="prop-schemaordernumber.html" title="schema:orderNumber: 'orderNumber' - The identifier of the transaction.">schema:orderNumber</a></li><li class="ft-extra"><a href="prop-schemaproductid.html" title="schema:productID: 'productID' - The product identifier, such as ISBN. For example: ``` meta itemprop=&#34;productID&#34; content=&#34;isbn:123-456-789&#34; ```.">schema:productID</a></li><li class="ft-extra"><a href="prop-schemaserialnumber.html" title="schema:serialNumber: 'serialNumber' - The serial number or any alphanumeric identifier of a particular product. When attached to an offer, it is a shortcut..">schema:serialNumber</a></li><li class="ft-extra"><a href="prop-schemasku.html" title="schema:sku: 'sku' - The Stock Keeping Unit (SKU), i.e. a merchant-specific identifier for a product or service, or the product to which the..">schema:sku</a></li><li class="ft-extra"><a href="prop-schemataxid.html" title="schema:taxID: 'taxID' - The Tax / Fiscal ID of the organization or person, e.g. the TIN in the US or the CIF/NIF in..">schema:taxID</a></li><li class="ft-extra"><a href="prop-schematitleeidr.html" title="schema:titleEIDR: 'titleEIDR' - An [EIDR](https://eidr.org/) (Entertainment Identifier Registry) [[identifier]] representing at the most general/abstract level, a work of film or television. For example,..">schema:titleEIDR</a></li><li class="ft-extra"><a href="prop-schemausnpi.html" title="schema:usNPI: 'usNPI' - A &lt;a href=&#34;https://en.wikipedia.org/wiki/National_Provider_Identifier&#34;&gt;National Provider Identifier&lt;/a&gt; (NPI) is a unique 10-digit identification number issued to health care providers in the United..">schema:usNPI</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 26</a></li>
+</ul>
+  
+</div>
 
-                        <li><a href="entities-tree-properties.html">rdf:Property</a>
-
-                          <ul>
-                            <li><a style="font-weight: bold;" title="'identifier' - The identifier property represents any kind of identifier for any kind of [[Thing]], such as ISBNs, GTIN codes, UUIDs etc...">schema:identifier</a>
-
-                            
-                                <ul>
-                                  <li><a href="prop-schemaaccountid.html" title="'accountId' - The identifier for the account the payment will be applied to.">schema:accountId</a></li><li><a href="prop-schemaasin.html" title="'asin' - An Amazon Standard Identification Number (ASIN) is a 10-character alphanumeric unique identifier assigned by Amazon.com and its partners for product..">schema:asin</a></li><li><a href="prop-schemacallsign.html" title="'callSign' - A [callsign](https://en.wikipedia.org/wiki/Call_sign), as used in broadcasting and radio communications to identify people, radio and TV stations, or vehicles.">schema:callSign</a></li><li><a href="prop-schemaconfirmationnumber.html" title="'confirmationNumber' - A number that confirms the given order or payment has been received.">schema:confirmationNumber</a></li><li><a href="prop-schemaduns.html" title="'duns' - The Dun &amp; Bradstreet DUNS number for identifying an organization or business person.">schema:duns</a></li><li><a href="prop-schemaediteidr.html" title="'editEIDR' - An [EIDR](https://eidr.org/) (Entertainment Identifier Registry) [[identifier]] representing a specific edit / edition for a work of film or television. For..">schema:editEIDR</a></li><li><a href="prop-schemaflightnumber.html" title="'flightNumber' - The unique identifier for a flight including the airline IATA code. For example, if describing United flight 110, where the..">schema:flightNumber</a></li><li><a href="prop-schemagloballocationnumber.html" title="'globalLocationNumber' - The [Global Location Number](http://www.gs1.org/gln) (GLN, sometimes also referred to as International Location Number or ILN) of the respective organization, person,..">schema:globalLocationNumber</a></li><li><a href="prop-schemagtin.html" title="'gtin' - A Global Trade Item Number ([GTIN](https://www.gs1.org/standards/id-keys/gtin)). GTINs identify trade items, including products and services, using numeric identification codes. A correct..">schema:gtin</a></li><li><a href="prop-schemagtin12.html" title="'gtin12' - The GTIN-12 code of the product, or the product to which the offer refers. The GTIN-12 is the 12-digit GS1..">schema:gtin12</a></li><li><a href="prop-schemagtin13.html" title="'gtin13' - The GTIN-13 code of the product, or the product to which the offer refers. This is equivalent to 13-digit ISBN..">schema:gtin13</a></li><li><a href="prop-schemagtin14.html" title="'gtin14' - The GTIN-14 code of the product, or the product to which the offer refers. See [GS1 GTIN Summary](http://www.gs1.org/barcodes/technical/idkeys/gtin) for more..">schema:gtin14</a></li><li><a href="prop-schemagtin8.html" title="'gtin8' - The GTIN-8 code of the product, or the product to which the offer refers. This code is also known as..">schema:gtin8</a></li><li><a href="prop-schemahasgs1digitallink.html" title="'hasGS1DigitalLink' - The &lt;a href=&#34;https://www.gs1.org/standards/gs1-digital-link&#34;&gt;GS1 digital link&lt;/a&gt; associated with the object. This URL should conform to the particular requirements of digital links...">schema:hasGS1DigitalLink</a></li><li><a href="prop-schemaisbn.html" title="'isbn' - The ISBN of the book.">schema:isbn</a></li><li><a href="prop-schemaissn.html" title="'issn' - The International Standard Serial Number (ISSN) that identifies this serial publication. You can repeat this property to identify different formats..">schema:issn</a></li><li><a href="prop-schemalegislationidentifier.html" title="'legislationIdentifier' - An identifier for the legislation. This can be either a string-based identifier, like the CELEX at EU level or the..">schema:legislationIdentifier</a></li><li><a href="prop-schemaleicode.html" title="'leiCode' - An organization identifier that uniquely identifies a legal entity as defined in ISO 17442.">schema:leiCode</a></li><li><a href="prop-schemansn.html" title="'nsn' - Indicates the [NATO stock number](https://en.wikipedia.org/wiki/NATO_Stock_Number) (nsn) of a [[Product]]. ">schema:nsn</a></li><li><a href="prop-schemaordernumber.html" title="'orderNumber' - The identifier of the transaction.">schema:orderNumber</a></li><li><a href="prop-schemaproductid.html" title="'productID' - The product identifier, such as ISBN. For example: ``` meta itemprop=&#34;productID&#34; content=&#34;isbn:123-456-789&#34; ```.">schema:productID</a></li><li><a href="prop-schemaserialnumber.html" title="'serialNumber' - The serial number or any alphanumeric identifier of a particular product. When attached to an offer, it is a shortcut..">schema:serialNumber</a></li><li><a href="prop-schemasku.html" title="'sku' - The Stock Keeping Unit (SKU), i.e. a merchant-specific identifier for a product or service, or the product to which the..">schema:sku</a></li><li><a href="prop-schemataxid.html" title="'taxID' - The Tax / Fiscal ID of the organization or person, e.g. the TIN in the US or the CIF/NIF in..">schema:taxID</a></li><li><a href="prop-schematitleeidr.html" title="'titleEIDR' - An [EIDR](https://eidr.org/) (Entertainment Identifier Registry) [[identifier]] representing at the most general/abstract level, a work of film or television. For example,..">schema:titleEIDR</a></li><li><a href="prop-schemausnpi.html" title="'usNPI' - A &lt;a href=&#34;https://en.wikipedia.org/wiki/National_Provider_Identifier&#34;&gt;National Provider Identifier&lt;/a&gt; (NPI) is a unique 10-digit identification number issued to health care providers in the United..">schema:usNPI</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                        </li>
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -523,7 +529,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>https://schema.org/identifier</code>
+                 <a href="https://schema.org/identifier" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/identifier</code></a>
              </div>
            </div>
             </div></div>
@@ -726,7 +732,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:58 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:49 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

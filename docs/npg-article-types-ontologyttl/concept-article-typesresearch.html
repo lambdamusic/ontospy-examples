@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -274,23 +280,21 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://ns.nature.com/article-types/</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
         
         
-        <li ><a href="entities-tree-concepts.html">SKOS</a></li>
+        <li ><a href="entities-tree-concepts.html">Concepts</a></li>
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -331,6 +335,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -339,12 +345,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -354,8 +363,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -376,7 +386,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -390,6 +399,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -478,6 +491,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
          <h1>
 
              article-types:research
+      
              
 
          </h1>
@@ -487,37 +501,27 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="concept-article-typesresearch-and-reviews.html" title="article-types:research-and-reviews: 'Research and Reviews' - The :research-and-reviews article-type is a high-level grouping of article-types that includes all research and reviews content.">article-types:research-and-reviews</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="article-types:research: 'Research' - The :research article-type groups together primary research article-types including the :article, :brief-communication and :case-report article-types.">article-types:research</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="concept-article-typesanalysis.html" title="article-types:analysis: 'Analysis' - The :analysis article-type denotes an article describing analysis of existing data (typically large data sets from high-throughput platforms) or new..">article-types:analysis</a></li><li><a href="concept-article-typesarticle.html" title="article-types:article: 'Article' - The :article article-type denotes a relatively complete, comprehensive report of original research. An article usually has a fairly complex narrative..">article-types:article</a></li><li><a href="concept-article-typesbrief-communication.html" title="article-types:brief-communication: 'Brief Communication' - The :brief-communication article-type denotes a concise report of research of high quality and broad interest to a journal’s target audience...">article-types:brief-communication</a></li><li><a href="concept-article-typesbrief-communications-arising.html" title="article-types:brief-communications-arising: 'Brief Communications Arising' - The :brief-communications-arising article-type denotes a peer-reviewed communication published in response to a previously published research article.">article-types:brief-communications-arising</a></li><li><a href="concept-article-typescase-report.html" title="article-types:case-report: 'Case Report' - The :case-report article-type denotes a detailed report of the symptoms, signs, diagnosis, treatment, and follow-up of an individual patient. A..">article-types:case-report</a></li><li><a href="concept-article-typesconference-proceeding.html" title="article-types:conference-proceeding: 'Conference Proceeding' - The :conference-proceeding article-type denotes an article of original research published in the context of an academic conference.">article-types:conference-proceeding</a></li><li><a href="concept-article-typesdata-descriptor.html" title="article-types:data-descriptor: 'Data Descriptor' - The :data-descriptor article-type denotes an article describing one or more unprocessed experimental or observational data sets, with a strong emphasis..">article-types:data-descriptor</a></li><li><a href="concept-article-typeshypothesis.html" title="article-types:hypothesis: 'Hypothesis' - The :hypothesis article-type denotes a proposal that is consistent with published literature, but for which empirical evidence has not yet..">article-types:hypothesis</a></li><li><a href="concept-article-typesimage.html" title="article-types:image: 'Image' - The :image article-type denotes a striking photograph or composite figure, accompanied by a limited amount of explanatory text, which highlights..">article-types:image</a></li><li><a href="concept-article-typesresource.html" title="article-types:resource: 'Resource' - The :resource article-type denotes a large data set or collection of physical entities (e.g., cell lines, mutants, or antibodies) likely..">article-types:resource</a></li><li><a href="concept-article-typestechnical-report.html" title="article-types:technical-report: 'Technical Report' - The :technical-report article-type denotes a first report of a technique that is likely to be influential to a substantial sector..">article-types:technical-report</a></li>
+  
+</ul>
+  
+</div>
 
-                        
-
-                        <li>
-
-                          <a href="concept-article-typesresearch-and-reviews.html" title="'Research and Reviews' - The :research-and-reviews article-type is a high-level grouping of article-types that includes all research and reviews content.">article-types:research-and-reviews</a>
-
-                          <ul>
-
-                            <li><a style="font-weight: bold;" title="'Research' - The :research article-type groups together primary research article-types including the :article, :brief-communication and :case-report article-types.">article-types:research</a>
-                            
-                                <ul>
-                                  <li><a href="concept-article-typesanalysis.html" title="'Analysis' - The :analysis article-type denotes an article describing analysis of existing data (typically large data sets from high-throughput platforms) or new..">article-types:analysis</a></li><li><a href="concept-article-typesarticle.html" title="'Article' - The :article article-type denotes a relatively complete, comprehensive report of original research. An article usually has a fairly complex narrative..">article-types:article</a></li><li><a href="concept-article-typesbrief-communication.html" title="'Brief Communication' - The :brief-communication article-type denotes a concise report of research of high quality and broad interest to a journal’s target audience...">article-types:brief-communication</a></li><li><a href="concept-article-typesbrief-communications-arising.html" title="'Brief Communications Arising' - The :brief-communications-arising article-type denotes a peer-reviewed communication published in response to a previously published research article.">article-types:brief-communications-arising</a></li><li><a href="concept-article-typescase-report.html" title="'Case Report' - The :case-report article-type denotes a detailed report of the symptoms, signs, diagnosis, treatment, and follow-up of an individual patient. A..">article-types:case-report</a></li><li><a href="concept-article-typesconference-proceeding.html" title="'Conference Proceeding' - The :conference-proceeding article-type denotes an article of original research published in the context of an academic conference.">article-types:conference-proceeding</a></li><li><a href="concept-article-typesdata-descriptor.html" title="'Data Descriptor' - The :data-descriptor article-type denotes an article describing one or more unprocessed experimental or observational data sets, with a strong emphasis..">article-types:data-descriptor</a></li><li><a href="concept-article-typeshypothesis.html" title="'Hypothesis' - The :hypothesis article-type denotes a proposal that is consistent with published literature, but for which empirical evidence has not yet..">article-types:hypothesis</a></li><li><a href="concept-article-typesimage.html" title="'Image' - The :image article-type denotes a striking photograph or composite figure, accompanied by a limited amount of explanatory text, which highlights..">article-types:image</a></li><li><a href="concept-article-typesresource.html" title="'Resource' - The :resource article-type denotes a large data set or collection of physical entities (e.g., cell lines, mutants, or antibodies) likely..">article-types:resource</a></li><li><a href="concept-article-typestechnical-report.html" title="'Technical Report' - The :technical-report article-type denotes a first report of a technique that is likely to be influential to a substantial sector..">article-types:technical-report</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                          </li>
-                        
-
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -529,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://ns.nature.com/article-types/research</code>
+                 <a href="http://ns.nature.com/article-types/research" class="code-link" target="_blank" rel="noopener"><code>http://ns.nature.com/article-types/research</code></a>
              </div>
            </div>
             </div></div>
@@ -675,7 +679,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:52 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:43 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

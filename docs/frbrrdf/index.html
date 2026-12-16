@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -154,7 +160,81 @@
 
 
 /*pygments css*/
-
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */
 
 /*overloading this class from pygments*/
 .highlight {
@@ -179,9 +259,7 @@
   <body>
 
 
-
     
-
     
 <!-- Fixed navbar -->
 <nav class="navbar navbar-default navbar-fixed-top">
@@ -202,6 +280,8 @@
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li class="active"><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/frbr</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -213,21 +293,14 @@
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
 </nav>
-
-    
-
 
 
 
@@ -240,9 +313,8 @@
 
 
     
-
     
-        
+    
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
@@ -266,6 +338,8 @@
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -274,12 +348,15 @@
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -289,8 +366,9 @@
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -303,21 +381,17 @@
   })();
 </script>
 <!-- /#sidebar-wrapper -->
-    
-
 
 
 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
-
     
-        
+    
 
 
 <ol class="breadcrumb">
@@ -385,54 +459,384 @@
 
 
 
+
+
+
+
+
+    <div class="page-header">
+      <h3>Home</h3>
+    </div>
+
+    <style>
+      .ontology-panel details { margin-top: 8px; }
+      .ontology-panel .highlight pre { max-height: 500px; overflow: auto; margin-bottom: 15px; }
+      .ontology-panel .source-toggle { margin-top: -2px; }
+      /* the metadata as rows, label left and value right (not the nested lists, eg a
+         creator's details, which stay under their value) */
+      @media (min-width: 768px) {
+        .ontology-panel .panel-body > dl > dt { float: left; clear: left; width: 230px; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl > dd { margin-left: 245px; margin-bottom: 6px; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl::after { content: ""; display: table; clear: both; }
+        /* nested lists too, with a narrower label column */
+        .ontology-panel .panel-body > dl > dd dl > dt { float: left; clear: left; width: 140px; font-weight: normal; opacity: 0.75; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl > dd dl > dd { margin-left: 150px; overflow-wrap: anywhere; }
+        /* its own block context, so that its labels' clear doesn't clear the outer label */
+        .ontology-panel .panel-body > dl > dd dl { display: flow-root; }
+        /* label and value rows of the same height, so they stay level */
+        .ontology-panel .panel-body > dl > dd dl > dt,
+        .ontology-panel .panel-body > dl > dd dl > dd { line-height: 22px; margin-top: 0; margin-bottom: 4px; }
+        .ontology-panel .panel-body > dl > dd dl > dd p { margin: 0; }
+      }
+      .info-tip { cursor: help; }
+      .ontology-panel .meta-group { text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; opacity: 0.6;
+        margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(128, 128, 128, 0.25); }
+      /* display: list-item brings back the disclosure triangle, which Bootstrap 3 hides */
+      .ontology-panel summary, .ontologies-group > summary { display: list-item; cursor: pointer; }
+      .ontologies-group > summary { margin: 30px 0 15px; font-size: 18px; }
+      /* a long panel cut short, fading out, with a "Show all" link (cap_script) */
+      .capped > .panel-body { max-height: var(--cap, 420px); overflow: hidden; position: relative; }
+      .capped > .panel-body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px;
+        background: linear-gradient(to bottom, transparent, var(--panel-bg, #fff)); pointer-events: none; }
+      .cap-toggle { display: none; padding: 4px 15px 12px; }
+      .capped > .cap-toggle, .uncapped > .cap-toggle { display: block; }
+    </style>
+
+    
+    <style>
+      @media (min-width: 992px) {
+        .home-grid { display: flex; flex-wrap: wrap; }
+        .home-grid > [class*="col-"] { display: flex; flex-direction: column; }
+        .home-grid > [class*="col-"] > .panel { flex: 1 1 auto; }
+        .home-grid > [class*="col-"] > .panel + .panel { flex: 0 0 auto; }
+        /* a panel shown in full: the others in its row keep their own height */
+        .home-grid.uneven, .home-grid.measuring { align-items: flex-start; }
+        .home-grid.uneven > [class*="col-"] > .panel, .home-grid.measuring > [class*="col-"] > .panel { flex: 0 0 auto; }
+      }
+      /* the metadata rows in a narrower column */
+      @media (min-width: 768px) {
+        .home-grid .ontology-panel .panel-body > dl > dt { width: 150px; }
+        .home-grid .ontology-panel .panel-body > dl > dd { margin-left: 165px; }
+      }
+      /* the metrics: labels left aligned, like the other panels */
+      .metrics-panel .dl-horizontal dt { width: 200px; text-align: left; font-weight: normal; }
+      .metrics-panel .dl-horizontal dd { margin-left: 210px; }
+      .metrics-panel .dl-horizontal dt, .metrics-panel .dl-horizontal dd { line-height: 26px; margin-top: 0; margin-bottom: 0; }
+    </style>
+
+    
+    
+    
+    <div class="row home-grid">
+      <div class="col-md-7">
+      
+        
+    
     
 
+    
 
+    
 
-        <div class="page-header">
+    
+      
+        <div class="panel panel-default ontology-panel" id="ontology-httppurlorgsparfrbr">
+  <div class="panel-heading">
+    <button type="button" class="btn btn-default btn-xs pull-right source-toggle" aria-expanded="false">Turtle source</button>
+    <h3 class="panel-title">Ontology Metadata</h3>
+  </div>
+  <div class="panel-body">
+    <div class="ontology-source" hidden><div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">bibo:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/ontology/bibo/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">dc:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/elements/1.1/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">dcterms:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/terms/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">foaf:</span><span class="w"> </span><span class="nv">&lt;http://xmlns.com/foaf/0.1/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">schema:</span><span class="w"> </span><span class="nv">&lt;https://schema.org/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">vann:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/vocab/vann/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-            <h3>Home
+<span class="nv">&lt;http://purl.org/spar/frbr&gt;</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Ontology</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Essential FRBR in OWL2 DL Ontology (FRBR DL)"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">contributor</span> <span class="s">"David Shotton (http://orcid.org/0000-0001-5506-523X)"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span><span class="p">,</span>
+        <span class="s">"Sebastian Barzaghi (https://orcid.org/0000-0002-0799-1527)"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">creator</span> <span class="s">"Paolo Ciccarese (http://orcid.org/0000-0002-5156-2703)"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span><span class="p">,</span>
+        <span class="s">"Silvio Peroni (http://orcid.org/0000-0003-0530-4305)"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">date</span> <span class="s">"2026-08-14"</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">description</span> <span class="s">"""</span>
+<span class="s">The **_Essential FRBR in OWL2 DL Ontology (FRBR DL)_** is an expression in OWL 2 DL of the basic concepts and relations described in the _IFLA report on the Functional Requirements for Bibliographic Records (FRBR)_, also described in [Ian Davis's RDF vocabulary](http://vocab.org/frbr/core).</span>
 
-            </h3>
+<span class="s">FRBR is a general model, proposed by the _International Federation of Library Association (IFLA)_, for describing documents and their evolution. </span>
+<span class="s">It works for both physical and digital resources and it has proved to be very flexible and powerful. </span>
+<span class="s">One of the most important aspects of FRBR is the fact that it is not associated with a particular metadata schema or implementation.</span>
 
-        </div>
+<span class="s">![The main classes of FRBR.](frbr.png)</span>
 
+<span class="s">FRBR describes all documents from four different and correlated points of view: _Work_, _Expression_, _Manifestation_ and _Item_; each of which is a FRBR _Endeavour_. </span>
+<span class="s">These can be illustrated by considering of the book _Alice's Adventures in Wonderland_ by Lewis Carroll as an example:</span>
+<span class="s">* _Work._ A FRBR Work is a high-level abstract Platonic concept of the essence of a distinct intellectual or artistic creation, for example the ideas in Lewis Carroll's head concerning _Alice's Adventures in Wonderland_, independent of any representation of these ideas in a particular form. </span>
+<span class="s">A Work is realised through one or more Expressions;</span>
+<span class="s">* _Expression._ A FRBR Expression is the realisation of the intellectual or artistic content of a Work. </span>
+<span class="s">Thus, the original text of _Alice's Adventures in Wonderland_ and its Italian translation _Le Avventure di Alice nel Paese delle Meraviglie_ refer to different Expressions of the same Work. </span>
+<span class="s">An Expression is embodied in one or more Manifestations;</span>
+<span class="s">* _Manifestation._ A FRBR Manifestation of a work defines its particular physical or electronic embodiment, for example, the particular format in which _Alice's Adventures in Wonderland_ is stored: as a printed object or in HTML, represent two quite different Manifestations. </span>
+<span class="s">In publishing, different manifestations of a journal article will all bear the same Digital Object Identifier (DOI), which identifies the Expression of the work, not its various Manifestations. </span>
+<span class="s">However, a paperback and a hardback version of a book will bear different International Standard Book Numbers (ISBNs), since these identifiers are assigned at the Manifestation level. </span>
+<span class="s">A Manifestation is exemplified by one or more Items;</span>
+<span class="s">* _Item._ A FRBR Item is a particular physical or electronic copy of _Alice's Adventures in Wonderland_ that a person can own, for example the printed version of the book you have in your bookcase, or the Mobipocket format copy you have downloaded to read on your e-book device. </span>
+<span class="s">All Items that are identical to one another – for example books from the same printing, are exemplars of the same Manifestation.</span>
 
+<span class="s">Starting from [Ian Davis's RDF vocabulary](http://vocab.org/frbr/core) that expresses the basic concepts and relations described in the IFLA report on FRBR, we have created an expression in OWL 2 DL of FRBR in order to be used in other SPAR Ontologies that require this kind of descriptions, e.g., [FaBiO](https://www.sparontologies.net/ontologies/fabio) and [BiRO](https://www.sparontologies.net/ontologies/biro).</span>
 
+<span class="s">## Examples of use</span>
 
-      <div class="row">
+<span class="s">In the following subsections, we introduce some examples to showcase how to use FRBR DL. </span>
 
-        
-        <div class="col-md-6">
+<span class="s">The prefixes that are used in all the examples provided below are defined as follows:</span>
 
-           
+<span class="s">    @prefix application: &lt;http://purl.org/NET/mediatypes/application/&gt; .</span>
+<span class="s">    @prefix dcterms: &lt;http://purl.org/dc/terms/&gt; .</span>
+<span class="s">    @prefix frbr: &lt;http://purl.org/vocab/frbr/core#&gt; .</span>
+<span class="s">    @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .</span>
 
-           
+<span class="s">### Using FRBR for describing a bibliographic entity</span>
 
-           <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title">Ontology Metadata</h3>
-            </div>
-            <div class="panel-body">
-              
-              <dl>
-                <dt>URI</dt>
-                <dd><code>http://purl.org/spar/frbr</code></dd>
-              </dl>
-                
-                    
-                    <dl>
-  <dt>bibo:doi</dt>
-  <dd><a href="https://doi.org/10.25504/FAIRsharing.b34b43" target="_blank">https://doi.org/10.25504/FAIRsharing.b34b43</a></dd>
-  <dt>bibo:status</dt>
-  <dd><a href="http://purl.org/ontology/bibo/status/published" target="_blank">http://purl.org/ontology/bibo/status/published</a></dd>
+<span class="s">FRBR DL allows one to describe information related to a bibliographic entity such as the following one:</span>
+
+<span class="s">    Pompeu Casanovas, Núria Casellas, Christoph Tempich, Denny Vrandečić, Richard Benjamins (2007). OPJK and DILIGENT: ontology modeling in a distributed environment. </span>
+<span class="s">    Artificial Intelligence and Law, 15 (2): 171-186. June 2007. Springer. DOI: 10.1007/s10506-007-9036-2. Print ISSN 0924-8463. Online ISSN 1572-8382. Published </span>
+<span class="s">    online (PDF) May 31, 2007.</span>
+
+<span class="s">From the previous reference we can extract the following information:</span>
+<span class="s">1. the document is an academic research article – deducible from the journal in which it is published;</span>
+<span class="s">2. Pompeu Casanovas, Núria Casellas, Christoph Tempich, Denny Vrandečić, and Richard Benjamins are the authors of the article;</span>
+<span class="s">3. the article was published in 2007;</span>
+<span class="s">4. the article is entitled "OPJK and DILIGENT: ontology modeling in a distributed environment";</span>
+<span class="s">5. it was published in the 2nd issue of the 15th volume of Artificial Intelligence and Law;</span>
+<span class="s">6. the DOI of the article is "10.1007/s10506-007-9036-2";</span>
+<span class="s">7. the Print ISSN of the journal is "0924-8463";</span>
+<span class="s">8. the Online ISSN of the journal is "1572-8382";</span>
+<span class="s">9. the PDF version of the article was published online on May 31, 2007;</span>
+<span class="s">10. the journal issue within which the printed version of the article was published bears the publication date June 2007;</span>
+<span class="s">11. the page range of the article within the printed version is "171-186";</span>
+<span class="s">12. the publisher of the journal is Springer.</span>
+
+<span class="s">Although it is possible to use FRBR (in combination with DC Terms) to give a structured and unambiguous description of all the bibliographic entities, the example makes it clear the severe limitations of FRBR. </span>
+<span class="s">These are caused by the lack of terms in the FRBR Core ontology which allow publications to be described in normal everyday language. </span>
+<span class="s">This issue is addressed by using FaBiO entities.</span>
+
+<span class="s">    :opjk-and-diligent a frbr:Work ;</span>
+<span class="s">        frbr:creator</span>
+<span class="s">            :casanovas ,</span>
+<span class="s">            :casellas,</span>
+<span class="s">            :tempich,</span>
+<span class="s">            :vrandecic,</span>
+<span class="s">            :benjamins ;</span>
+<span class="s">        dcterms:title</span>
+<span class="s">            'OPJK and DILIGENT: ontology modeling in a distributed environment' ;</span>
+<span class="s">        frbr:realization :version-of-record .</span>
+
+<span class="s">    :version-of-record a frbr:Expression ;</span>
+<span class="s">        dcterms:issued '2007'^^xsd:gYear ;</span>
+<span class="s">        dcterms:identifier 'doi:10.1007/s10506-007-9036-2' ;</span>
+<span class="s">        frbr:embodiment :printed , :pdf ;</span>
+<span class="s">        frbr:partOf :issue-2-volume-15-ail .</span>
+
+<span class="s">    :issue-2-volume-15-ail a frbr:Expression ;</span>
+<span class="s">        dcterms:identifier '2' ;</span>
+<span class="s">        dcterms:description 'Issue' ;</span>
+<span class="s">        frbr:embodiment :printed-issue ;</span>
+<span class="s">        frbr:partOf :volume-15-ail .</span>
+
+<span class="s">    :volume-15-ail a frbr:Expression ;</span>
+<span class="s">        dcterms:identifier '15' ;</span>
+<span class="s">        dcterms:description 'Volume' ;</span>
+<span class="s">        frbr:partOf :ail .</span>
+
+<span class="s">    :ail a frbr:Expression ;</span>
+<span class="s">        dcterms:title 'Artificial Intelligence and Law' .</span>
+
+<span class="s">    :printed-issue a frbr:Manifestation ;</span>
+<span class="s">        frbr:producer :springer ;</span>
+<span class="s">        dcterms:issued '06-2007'^^xsd:gYearMonth ;</span>
+<span class="s">        frbr:part :printed .</span>
+
+<span class="s">    :printed a frbr:Manifestation ;</span>
+<span class="s">        frbr:producer :springer ;</span>
+<span class="s">        dcterms:issued '06-2007'^^xsd:gYearMonth ;</span>
+<span class="s">        dcterms:extent [ a dcterms:SizeOrDuration ;</span>
+<span class="s">            dcterms:description '171-186'  ] .</span>
+
+<span class="s">    :pdf a frbr:Manifestation ;</span>
+<span class="s">        frbr:producer :springer ;</span>
+<span class="s">        dcterms:format application:pdf ;</span>
+<span class="s">        dcterms:issued '31-05-2007'^^xsd:date .</span>
+
+<span class="s">    :casanovas a frbr:Person ;</span>
+<span class="s">        dcterms:description 'Pompeu Casanovas' .</span>
+
+<span class="s">    :casellas a frbr:Person ;</span>
+<span class="s">        dcterms:description 'Nuria Casellas' .</span>
+
+<span class="s">    :tempich a frbr:Person ;</span>
+<span class="s">        dcterms:description 'Christoph Tempich' .</span>
+
+<span class="s">    :vrandecic a frbr:Person ;</span>
+<span class="s">        dcterms:description 'Denny Vrandečić' .</span>
+
+<span class="s">    :benjamins a frbr:Person ;</span>
+<span class="s">        dcterms:description 'Richard Benjamins' .</span>
+
+<span class="s">    :springer a frbr:CorporateBody ;</span>
+<span class="s">        dcterms:description 'Springer' .</span>
+
+<span class="s">## Competency Questions</span>
+
+<span class="s">FRBR DL can be used for answering several questions related to documents and their different description levels.</span>
+<span class="s">In the following subsections, some of them are introduced together with their respective SPARQL queries. </span>
+
+<span class="s">The prefixes that are used in all the SPARQL queries provided below are defined as follows:</span>
+
+<span class="s">    PREFIX frbr: &lt;http://purl.org/vocab/frbr/core#&gt;</span>
+<span class="s">    PREFIX dcterms: &lt;http://purl.org/dc/terms/&gt;</span>
+
+<span class="s">### CQ1</span>
+
+<span class="s">Which expressions realize a given work, along with the creators of that work?</span>
+
+<span class="s">    SELECT ?work ?title ?creator ?expression</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?work a frbr:Work ;</span>
+<span class="s">            frbr:realization ?expression .</span>
+<span class="s">        OPTIONAL { ?work dcterms:title ?title . }</span>
+<span class="s">        OPTIONAL { ?work frbr:creator ?creator . }</span>
+<span class="s">    }</span>
+
+<span class="s">### CQ2</span>
+
+<span class="s">What are the manifestations embodying an expression, along with their format and producer?</span>
+
+<span class="s">    SELECT ?expression ?manifestation ?producer ?format</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?expression a frbr:Expression ;</span>
+<span class="s">            frbr:embodiment ?manifestation .</span>
+<span class="s">        ?manifestation a frbr:Manifestation .</span>
+<span class="s">        OPTIONAL { ?manifestation frbr:producer ?producer . }</span>
+<span class="s">        OPTIONAL { ?manifestation dcterms:format ?format . }</span>
+<span class="s">    }</span>
+
+<span class="s">### CQ3</span>
+
+<span class="s">What is the hierarchical containment chain of an expression (e.g., article to issue, volume, and journal)?</span>
+
+<span class="s">    SELECT ?childExpression ?parentExpression ?identifier ?description ?title</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?childExpression a frbr:Expression ;</span>
+<span class="s">            frbr:partOf ?parentExpression .</span>
+<span class="s">        OPTIONAL { ?parentExpression dcterms:identifier ?identifier . }</span>
+<span class="s">        OPTIONAL { ?parentExpression dcterms:description ?description . }</span>
+<span class="s">        OPTIONAL { ?parentExpression dcterms:title ?title . }</span>
+<span class="s">    }</span>
+
+<span class="s">### CQ4</span>
+
+<span class="s">What are the full WEMI relationships (Work, Expression, Manifestation) for a publication and its responsible corporate body or persons?</span>
+
+<span class="s">    SELECT ?work ?expression ?manifestation ?producer ?issueDate</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?work a frbr:Work ;</span>
+<span class="s">            frbr:realization ?expression .</span>
+<span class="s">        ?expression a frbr:Expression ;</span>
+<span class="s">            frbr:embodiment ?manifestation .</span>
+<span class="s">        ?manifestation a frbr:Manifestation .</span>
+<span class="s">        OPTIONAL { ?manifestation frbr:producer ?producer . }</span>
+<span class="s">        OPTIONAL { ?manifestation dcterms:issued ?issueDate . }</span>
+<span class="s">    }</span>
+
+<span class="s">"""@en ;</span>
+<span class="s">    dc:title "Essential FRBR in OWL2 DL Ontology (FRBR)"@en ;</span>
+<span class="s">    dcterms:bibliographicCitation "Paolo Ciccarese, Silvio Peroni. The Essential FRBR in OWL2 DL Ontology. Revision: 1.1.0. http://purl.org/spar/frbr." ;</span>
+<span class="s">    dcterms:created "2011-06-29" ;</span>
+<span class="s">    dcterms:issued "2011-06-29" ;</span>
+<span class="s">    dcterms:license &lt;http://creativecommons.org/licenses/by/4.0/&gt; ;</span>
+<span class="s">    dcterms:modified "2026-08-14" ;</span>
+<span class="s">    dcterms:publisher &lt;https://ror.org/00wb4mk85&gt; ;</span>
+<span class="s">    dcterms:source &lt;https://github.com/SPAROntologies/frbr/blob/master/docs/cq.md&gt; ;</span>
+<span class="s">    bibo:doi "https://doi.org/10.25504/FAIRsharing.b34b43" ;</span>
+<span class="s">    bibo:status &lt;http://purl.org/ontology/bibo/status/published&gt; ;</span>
+<span class="s">    vann:changes """</span>
+<span class="s">* **v1.1.0**: </span>
+<span class="s">Added new documentation, including annotation properties (e.g., `bibo:doi`, `schema:codeRepository`, etc.), term properties (e.g., `vann:example`, `vs:term_status`, etc.), exemplary competency questions with their respective SPARQL queries, and a Grafoo diagram.</span>
+<span class="s">Added alignment with `openwemi` classes.</span>
+<span class="s">    """</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">vann</span><span class="p">:</span><span class="nt">preferredNamespacePrefix</span> <span class="s">"frbr"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">vann</span><span class="p">:</span><span class="nt">preferredNamespaceUri</span> <span class="s">"http://purl.org/spar/frbr"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">seeAlso</span> <span class="nv">&lt;http://www.sparontologies.net/ontologies/frbr&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">backwardCompatibleWith</span> <span class="nv">&lt;http://purl.org/spar/frbr/2018-03-29&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">priorVersion</span> <span class="nv">&lt;http://purl.org/spar/frbr/2018-03-29&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">versionIRI</span> <span class="nv">&lt;http://purl.org/spar/frbr/2026-08-14&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">versionInfo</span> <span class="s">"1.1.0"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">foaf</span><span class="p">:</span><span class="nt">logo</span> <span class="nv">&lt;https://github.com/SPAROntologies/frbr/blob/master/spar.png&gt;</span> <span class="p">;</span>
+    <span class="nn">schema</span><span class="p">:</span><span class="nt">codeRepository</span> <span class="nv">&lt;https://github.com/SPAROntologies/frbr&gt;</span> <span class="p">;</span>
+    <span class="nn">schema</span><span class="p">:</span><span class="nt">image</span> <span class="nv">&lt;https://github.com/SPAROntologies/frbr/blob/master/docs/current/frbr.png&gt;</span> <span class="p">;</span>
+    <span class="nn">schema</span><span class="p">:</span><span class="nt">includedInDataCatalog</span> <span class="nv">&lt;https://fairsharing.org/&gt;</span> <span class="p">;</span>
+    <span class="nn">schema</span><span class="p">:</span><span class="nt">keywords</span> <span class="s">"FRBR"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"Functional Requirements for Bibliographic Records"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"bibliometrics"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"scholarly publishing"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"scientometrics"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"semantic publishing"</span><span class="o">@</span><span class="ge">en</span> <span class="p">.</span>
+</pre></div>
+</div>
+    <dl>
+      <dt>URI</dt>
+      <dd><a href="http://purl.org/spar/frbr" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/spar/frbr</code></a></dd>
+    </dl>
+
+    
+    <h5 class="meta-group">Versions</h5>
+    <dl>
+    
+      <dt>owl:versionInfo</dt>
+      <dd>1.1.0</dd>
+    
+      <dt>owl:versionIRI</dt>
+      <dd><a href="http://purl.org/spar/frbr/2026-08-14" target="_blank">http://purl.org/spar/frbr/2026-08-14</a></dd>
+    
+      <dt>owl:priorVersion</dt>
+      <dd><a href="http://purl.org/spar/frbr/2018-03-29" target="_blank">http://purl.org/spar/frbr/2018-03-29</a></dd>
+    
+      <dt>owl:backwardCompatibleWith</dt>
+      <dd><a href="http://purl.org/spar/frbr/2018-03-29" target="_blank">http://purl.org/spar/frbr/2018-03-29</a></dd>
+    
+    </dl>
+    
+
+    
+    
+    <h5 class="meta-group">Credits</h5>
+    <dl>
   <dt>dc:contributor</dt>
   <dd><p>David Shotton (http://orcid.org/0000-0001-5506-523X)</p></dd>
   <dd><p>Sebastian Barzaghi (https://orcid.org/0000-0002-0799-1527)</p></dd>
   <dt>dc:creator</dt>
   <dd><p>Paolo Ciccarese (http://orcid.org/0000-0002-5156-2703)</p></dd>
   <dd><p>Silvio Peroni (http://orcid.org/0000-0003-0530-4305)</p></dd>
+  <dt>dcterms:publisher</dt>
+  <dd><a href="https://ror.org/00wb4mk85" target="_blank">https://ror.org/00wb4mk85</a></dd>
+</dl>
+    
+
+    
+
+    
+    <h5 class="meta-group">Other</h5>
+    
+      <dl>
+  <dt>bibo:doi</dt>
+  <dd><a href="https://doi.org/10.25504/FAIRsharing.b34b43" target="_blank">https://doi.org/10.25504/FAIRsharing.b34b43</a></dd>
+  <dt>bibo:status</dt>
+  <dd><a href="http://purl.org/ontology/bibo/status/published" target="_blank">http://purl.org/ontology/bibo/status/published</a></dd>
   <dt>dc:date</dt>
   <dd><p>2026-08-14</p></dd>
   <dt>dc:description</dt>
@@ -639,20 +1043,10 @@ In the following subsections, some of them are introduced together with their re
   <dd><a href="http://creativecommons.org/licenses/by/4.0/" target="_blank">http://creativecommons.org/licenses/by/4.0/</a></dd>
   <dt>dcterms:modified</dt>
   <dd><p>2026-08-14</p></dd>
-  <dt>dcterms:publisher</dt>
-  <dd><a href="https://ror.org/00wb4mk85" target="_blank">https://ror.org/00wb4mk85</a></dd>
   <dt>dcterms:source</dt>
   <dd><a href="https://github.com/SPAROntologies/frbr/blob/master/docs/cq.md" target="_blank">https://github.com/SPAROntologies/frbr/blob/master/docs/cq.md</a></dd>
   <dt>foaf:logo</dt>
   <dd><a href="https://github.com/SPAROntologies/frbr/blob/master/spar.png" target="_blank">https://github.com/SPAROntologies/frbr/blob/master/spar.png</a></dd>
-  <dt>owl:backwardCompatibleWith</dt>
-  <dd><a href="http://purl.org/spar/frbr/2018-03-29" target="_blank">http://purl.org/spar/frbr/2018-03-29</a></dd>
-  <dt>owl:priorVersion</dt>
-  <dd><a href="http://purl.org/spar/frbr/2018-03-29" target="_blank">http://purl.org/spar/frbr/2018-03-29</a></dd>
-  <dt>owl:versionIRI</dt>
-  <dd><a href="http://purl.org/spar/frbr/2026-08-14" target="_blank">http://purl.org/spar/frbr/2026-08-14</a></dd>
-  <dt>owl:versionInfo</dt>
-  <dd><p>1.1.0</p></dd>
   <dt>rdf:type</dt>
   <dd><a href="http://www.w3.org/2002/07/owl#Ontology" target="_blank">http://www.w3.org/2002/07/owl#Ontology</a></dd>
   <dt>rdfs:label</dt>
@@ -683,212 +1077,174 @@ Added alignment with `openwemi` classes.<br>
   <dt>vann:preferredNamespaceUri</dt>
   <dd><a href="http://purl.org/spar/frbr" target="_blank">http://purl.org/spar/frbr</a></dd>
 </dl>
-                
+    
 
+    <h5 class="meta-group">Defines</h5>
+    <p>no entities</p>
+    
+  </div>
+</div>
+      
+    
 
-            </div>
+    
+      
+      </div>
+
+      <div class="col-md-5">
+      
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Namespaces (13)</h3>
           </div>
-           </div></div>
-           
-        
-
-
-           <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title">Metrics</h3>
-            </div>
-            <div class="panel-body">
-                <dl>
-
-                 
-
-                  
-
-                      <dt>Ontologies</dt>
-                      <dd>1</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Triples</dt>
-                      <dd>1169</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Classes</dt>
-                      <dd>18</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Properties</dt>
-                      <dd>58</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Annotation Properties</dt>
-                      <dd>9</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Object Properties</dt>
-                      <dd>49</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Datatype Properties</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Skos Concepts</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Data Shapes</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                    
-
-                </dl>
-            </div>
+          <div class="panel-body">
+            <table class="table table-condensed namespaces-table">
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">bibo</span></td><td style="word-break: break-all;"><a href="http://purl.org/ontology/bibo/" target="_blank">http://purl.org/ontology/bibo/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">dc</span></td><td style="word-break: break-all;"><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">dcterms</span></td><td style="word-break: break-all;"><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">foaf</span></td><td style="word-break: break-all;"><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">owl</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">rdf</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">rdfs</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">schema</span></td><td style="word-break: break-all;"><a href="https://schema.org/" target="_blank">https://schema.org/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">skos1</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2008/05/skos#" target="_blank">http://www.w3.org/2008/05/skos#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">swrl</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2003/11/swrl#" target="_blank">http://www.w3.org/2003/11/swrl#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">vann</span></td><td style="word-break: break-all;"><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">vs</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2003/06/sw-vocab-status/ns#" target="_blank">http://www.w3.org/2003/06/sw-vocab-status/ns#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">xsd</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></td></tr>
+              
+            </table>
           </div>
-           </div></div>
-
-
-
-
         </div>
-         
+      
+      
+      </div>
+    </div>
 
-
+    
+    <div class="row home-grid">
+      <div class="col-md-7">
+    <div class="panel panel-default ontology-panel" id="defined-elsewhere">
+      <div class="panel-heading">
+        <h3 class="panel-title">Defined elsewhere</h3>
+      </div>
+      <div class="panel-body">
         
-        <div class="col-md-6">
-
-
+        <p class="text-muted">Entities this graph refers to but doesn't define, eg a superclass from another ontology.
+          <span class="info-tip" title="An entity belongs to the ontology its rdfs:isDefinedBy names, else to the one whose URI its own starts with.">&#9432;</span></p>
+        <p>18 classes, 58 properties</p>
+        <details><summary>Entities (76)</summary><dl>
+  <dt>Classes (18)</dt>
+  <dd><a href="class-httppurlorgvocabfrbrcoreconcept.html">http://purl.org/vocab/frbr/core#Concept</a>, <a href="class-httppurlorgvocabfrbrcorecorporatebody.html">http://purl.org/vocab/frbr/core#CorporateBody</a>, <a href="class-httppurlorgvocabfrbrcoreendeavour.html">http://purl.org/vocab/frbr/core#Endeavour</a>, <a href="class-httppurlorgvocabfrbrcoreevent.html">http://purl.org/vocab/frbr/core#Event</a>, <a href="class-httppurlorgvocabfrbrcoreexpression.html">http://purl.org/vocab/frbr/core#Expression</a>, <a href="class-httppurlorgvocabfrbrcoreitem.html">http://purl.org/vocab/frbr/core#Item</a>, <a href="class-httppurlorgvocabfrbrcoremanifestation.html">http://purl.org/vocab/frbr/core#Manifestation</a>, <a href="class-httppurlorgvocabfrbrcoreobject.html">http://purl.org/vocab/frbr/core#Object</a>, <a href="class-httppurlorgvocabfrbrcoreperson.html">http://purl.org/vocab/frbr/core#Person</a>, <a href="class-httppurlorgvocabfrbrcoreplace.html">http://purl.org/vocab/frbr/core#Place</a>, <a href="class-httppurlorgvocabfrbrcoreresponsibleentity.html">http://purl.org/vocab/frbr/core#ResponsibleEntity</a>, <a href="class-httppurlorgvocabfrbrcoresubject.html">http://purl.org/vocab/frbr/core#Subject</a>, <a href="class-httppurlorgvocabfrbrcorework.html">http://purl.org/vocab/frbr/core#Work</a>, <a href="class-httpsnsdublincoreorgopenwemiendeavor.html">https://ns.dublincore.org/openwemi/Endeavor</a>, <a href="class-httpsnsdublincoreorgopenwemiexpression.html">https://ns.dublincore.org/openwemi/Expression</a>, <a href="class-httpsnsdublincoreorgopenwemiitem.html">https://ns.dublincore.org/openwemi/Item</a>, <a href="class-httpsnsdublincoreorgopenwemimanifestation.html">https://ns.dublincore.org/openwemi/Manifestation</a>, <a href="class-httpsnsdublincoreorgopenwemiwork.html">https://ns.dublincore.org/openwemi/Work</a></dd>
+  <dt>Properties (58)</dt>
+  <dd><a href="prop-dccontributor.html">dc:contributor</a>, <a href="prop-dccreator.html">dc:creator</a>, <a href="prop-dcdate.html">dc:date</a>, <a href="prop-dcdescription.html">dc:description</a>, <a href="prop-dcrights.html">dc:rights</a>, <a href="prop-dctitle.html">dc:title</a>, <a href="prop-httppurlorgvocabfrbrcoreabridgement.html">http://purl.org/vocab/frbr/core#abridgement</a>, <a href="prop-httppurlorgvocabfrbrcoreabridgementof.html">http://purl.org/vocab/frbr/core#abridgementOf</a>, <a href="prop-httppurlorgvocabfrbrcoreadaption.html">http://purl.org/vocab/frbr/core#adaption</a>, <a href="prop-httppurlorgvocabfrbrcoreadaptionof.html">http://purl.org/vocab/frbr/core#adaptionOf</a>, <a href="prop-httppurlorgvocabfrbrcorealternate.html">http://purl.org/vocab/frbr/core#alternate</a>, <a href="prop-httppurlorgvocabfrbrcorealternateof.html">http://purl.org/vocab/frbr/core#alternateOf</a>, <a href="prop-httppurlorgvocabfrbrcorearrangement.html">http://purl.org/vocab/frbr/core#arrangement</a>, <a href="prop-httppurlorgvocabfrbrcorearrangementof.html">http://purl.org/vocab/frbr/core#arrangementOf</a>, <a href="prop-httppurlorgvocabfrbrcorecomplement.html">http://purl.org/vocab/frbr/core#complement</a>, <a href="prop-httppurlorgvocabfrbrcorecomplementof.html">http://purl.org/vocab/frbr/core#complementOf</a>, <a href="prop-httppurlorgvocabfrbrcorecreator.html">http://purl.org/vocab/frbr/core#creator</a>, <a href="prop-httppurlorgvocabfrbrcorecreatorof.html">http://purl.org/vocab/frbr/core#creatorOf</a>, <a href="prop-httppurlorgvocabfrbrcoreembodiment.html">http://purl.org/vocab/frbr/core#embodiment</a>, <a href="prop-httppurlorgvocabfrbrcoreembodimentof.html">http://purl.org/vocab/frbr/core#embodimentOf</a>, <a href="prop-httppurlorgvocabfrbrcoreexemplar.html">http://purl.org/vocab/frbr/core#exemplar</a>, <a href="prop-httppurlorgvocabfrbrcoreexemplarof.html">http://purl.org/vocab/frbr/core#exemplarOf</a>, <a href="prop-httppurlorgvocabfrbrcoreimitation.html">http://purl.org/vocab/frbr/core#imitation</a>, <a href="prop-httppurlorgvocabfrbrcoreimitationof.html">http://purl.org/vocab/frbr/core#imitationOf</a>, <a href="prop-httppurlorgvocabfrbrcoreowner.html">http://purl.org/vocab/frbr/core#owner</a>, <a href="prop-httppurlorgvocabfrbrcoreownerof.html">http://purl.org/vocab/frbr/core#ownerOf</a>, <a href="prop-httppurlorgvocabfrbrcorepart.html">http://purl.org/vocab/frbr/core#part</a>, <a href="prop-httppurlorgvocabfrbrcorepartof.html">http://purl.org/vocab/frbr/core#partOf</a>, <a href="prop-httppurlorgvocabfrbrcoreproducer.html">http://purl.org/vocab/frbr/core#producer</a>, <a href="prop-httppurlorgvocabfrbrcoreproducerof.html">http://purl.org/vocab/frbr/core#producerOf</a>, <a href="prop-httppurlorgvocabfrbrcorerealization.html">http://purl.org/vocab/frbr/core#realization</a>, <a href="prop-httppurlorgvocabfrbrcorerealizationof.html">http://purl.org/vocab/frbr/core#realizationOf</a>, <a href="prop-httppurlorgvocabfrbrcorerealizer.html">http://purl.org/vocab/frbr/core#realizer</a>, <a href="prop-httppurlorgvocabfrbrcorerealizerof.html">http://purl.org/vocab/frbr/core#realizerOf</a>, <a href="prop-httppurlorgvocabfrbrcorereconfiguration.html">http://purl.org/vocab/frbr/core#reconfiguration</a>, <a href="prop-httppurlorgvocabfrbrcorereconfigurationof.html">http://purl.org/vocab/frbr/core#reconfigurationOf</a>, <a href="prop-httppurlorgvocabfrbrcorerelatedendeavour.html">http://purl.org/vocab/frbr/core#relatedEndeavour</a>, <a href="prop-httppurlorgvocabfrbrcorereproduction.html">http://purl.org/vocab/frbr/core#reproduction</a>, <a href="prop-httppurlorgvocabfrbrcorereproductionof.html">http://purl.org/vocab/frbr/core#reproductionOf</a>, <a href="prop-httppurlorgvocabfrbrcoreresponsibleentity.html">http://purl.org/vocab/frbr/core#responsibleEntity</a>, <a href="prop-httppurlorgvocabfrbrcoreresponsibleentityof.html">http://purl.org/vocab/frbr/core#responsibleEntityOf</a>, <a href="prop-httppurlorgvocabfrbrcorerevision.html">http://purl.org/vocab/frbr/core#revision</a>, <a href="prop-httppurlorgvocabfrbrcorerevisionof.html">http://purl.org/vocab/frbr/core#revisionOf</a>, <a href="prop-httppurlorgvocabfrbrcoresubject.html">http://purl.org/vocab/frbr/core#subject</a>, <a href="prop-httppurlorgvocabfrbrcoresubjectof.html">http://purl.org/vocab/frbr/core#subjectOf</a>, <a href="prop-httppurlorgvocabfrbrcoresuccessor.html">http://purl.org/vocab/frbr/core#successor</a>, <a href="prop-httppurlorgvocabfrbrcoresuccessorof.html">http://purl.org/vocab/frbr/core#successorOf</a>, <a href="prop-httppurlorgvocabfrbrcoresummarization.html">http://purl.org/vocab/frbr/core#summarization</a>, <a href="prop-httppurlorgvocabfrbrcoresummarizationof.html">http://purl.org/vocab/frbr/core#summarizationOf</a>, <a href="prop-httppurlorgvocabfrbrcoresupplement.html">http://purl.org/vocab/frbr/core#supplement</a>, <a href="prop-httppurlorgvocabfrbrcoresupplementof.html">http://purl.org/vocab/frbr/core#supplementOf</a>, <a href="prop-httppurlorgvocabfrbrcoretransformation.html">http://purl.org/vocab/frbr/core#transformation</a>, <a href="prop-httppurlorgvocabfrbrcoretransformationof.html">http://purl.org/vocab/frbr/core#transformationOf</a>, <a href="prop-httppurlorgvocabfrbrcoretranslation.html">http://purl.org/vocab/frbr/core#translation</a>, <a href="prop-httppurlorgvocabfrbrcoretranslationof.html">http://purl.org/vocab/frbr/core#translationOf</a>, <a href="prop-rdfscomment.html">rdfs:comment</a>, <a href="prop-rdfsisdefinedby.html">rdfs:isDefinedBy</a>, <a href="prop-rdfslabel.html">rdfs:label</a></dd>
+</dl></details>
+      </div>
+    </div>
+    </div>
+      <div class="col-md-5">
+      <div class="panel panel-default metrics-panel">
+        <div class="panel-heading">
+          <h3 class="panel-title">Metrics</h3>
+        </div>
+        <div class="panel-body">
+          <dl class="dl-horizontal">
           
-            <div class="row">
-              <div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Namespaces</h3>
-              </div>
-              <div class="panel-body" style="overflow: auto;">
-                 <dl class="-dl-horizontal" style="--margin-left: -100px;">
-
-                 
-                     <dt><span class="label label-info">bibo</span></dt>
-                     <dd><a href="http://purl.org/ontology/bibo/" target="_blank">http://purl.org/ontology/bibo/</a></dd>
-
-                 
-                     <dt><span class="label label-info">dc</span></dt>
-                     <dd><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></dd>
-
-                 
-                     <dt><span class="label label-info">dcterms</span></dt>
-                     <dd><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></dd>
-
-                 
-                     <dt><span class="label label-info">foaf</span></dt>
-                     <dd><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></dd>
-
-                 
-                     <dt><span class="label label-info">owl</span></dt>
-                     <dd><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></dd>
-
-                 
-                     <dt><span class="label label-info">rdf</span></dt>
-                     <dd><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></dd>
-
-                 
-                     <dt><span class="label label-info">rdfs</span></dt>
-                     <dd><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></dd>
-
-                 
-                     <dt><span class="label label-info">schema</span></dt>
-                     <dd><a href="https://schema.org/" target="_blank">https://schema.org/</a></dd>
-
-                 
-                     <dt><span class="label label-info">skos1</span></dt>
-                     <dd><a href="http://www.w3.org/2008/05/skos#" target="_blank">http://www.w3.org/2008/05/skos#</a></dd>
-
-                 
-                     <dt><span class="label label-info">swrl</span></dt>
-                     <dd><a href="http://www.w3.org/2003/11/swrl#" target="_blank">http://www.w3.org/2003/11/swrl#</a></dd>
-
-                 
-                     <dt><span class="label label-info">vann</span></dt>
-                     <dd><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></dd>
-
-                 
-                     <dt><span class="label label-info">vs</span></dt>
-                     <dd><a href="http://www.w3.org/2003/06/sw-vocab-status/ns#" target="_blank">http://www.w3.org/2003/06/sw-vocab-status/ns#</a></dd>
-
-                 
-                     <dt><span class="label label-info">xsd</span></dt>
-                     <dd><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></dd>
-
-                 
-
-                </dl>
-              </div>
-            </div>
-              </div>
-            </div>
-            
+            <dt>Ontologies</dt>
+            <dd>1</dd>
+          
+            <dt>Triples</dt>
+            <dd>1,169</dd>
+          
+            <dt>Classes</dt>
+            <dd>18</dd>
+          
+            <dt>Properties</dt>
+            <dd>58</dd>
+          
+            <dt>Annotation Properties</dt>
+            <dd>9</dd>
+          
+            <dt>Object Properties</dt>
+            <dd>49</dd>
+          
+            <dt>Datatype Properties</dt>
+            <dd>0</dd>
+          
+            <dt>Skos Concepts</dt>
+            <dd>0</dd>
+          
+            <dt>Data Shapes</dt>
+            <dd>0</dd>
+          
+          </dl>
         </div>
-         
+      </div>
+    </div>
+    </div>
+    
 
+    
+    
+    
+
+
+
+
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="btn btn-default btn-xs pull-right" id="entity-drawer-close" title="Close (Escape key)">Esc &times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
 
 
-    <div class="container margin50">
+
+    <div class="container margin50"></div>
 
 
-    </div> <!-- /container -->
-
-
-  
 
 
 	</div><!-- /#page-content-wrapper -->
@@ -906,7 +1262,7 @@ Added alignment with `openwemi` classes.<br>
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:50 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>
@@ -962,6 +1318,726 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+<script type="text/javascript">
+  // the button in an ontology's heading shows or hides its RDF source
+  document.querySelectorAll(".source-toggle").forEach(function(button) {
+    button.addEventListener("click", function() {
+      var source = this.closest(".ontology-panel").querySelector(".ontology-source");
+      source.hidden = !source.hidden;
+      this.classList.toggle("active", !source.hidden);
+      this.setAttribute("aria-expanded", String(!source.hidden));
+    });
+  });
+
+  // a link to an ontology in the folded group of headers opens the group first
+  (function() {
+    function reveal() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      for (var el = target.parentNode; el; el = el.parentNode) {
+        if (el.tagName == "DETAILS") el.open = true;
+      }
+      target.scrollIntoView();
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
+<script type="text/javascript">
+  (function() {
+    var panels = document.querySelectorAll(".home-grid \u003e [class*=\u0027col-\u0027] \u003e .panel");
+    panels.forEach(function(panel) {
+      // the fade ends in the panel's own background, whatever the theme
+      var bg = getComputedStyle(panel).backgroundColor;
+      if (bg && bg != "rgba(0, 0, 0, 0)") panel.style.setProperty("--panel-bg", bg);
+      var link = document.createElement("div");
+      link.className = "cap-toggle";
+      link.innerHTML = '<a href="#">Show all</a>';
+      panel.appendChild(link);
+      link.firstChild.addEventListener("click", function(e) {
+        e.preventDefault();
+        setCapped(panel, !panel.classList.contains("capped"));
+      });
+      panel.classList.add("capped");
+      // opening something inside (the Turtle source, a folded list) shows it in full
+      panel.addEventListener("toggle", function() { expand(panel); uneven(panel); }, true);
+      panel.querySelectorAll(".source-toggle").forEach(function(b) {
+        b.addEventListener("click", function() { expand(panel); });
+      });
+    });
+    // home page: a capped panel alone in its column takes the height of the column beside it
+    document.querySelectorAll(".home-grid").forEach(function(row) {
+      row.classList.add("measuring");
+      var cols = [].slice.call(row.children);
+      var heights = cols.map(function(c) { return c.getBoundingClientRect().height; });
+      cols.forEach(function(col, i) {
+        var own = col.querySelectorAll(":scope > .panel");
+        var extra = Math.max.apply(null, heights) - heights[i];
+        if (own.length == 1 && extra > 0) {
+          var body = own[0].querySelector(":scope > .panel-body");
+          own[0].style.setProperty("--cap", (body.clientHeight + extra) + "px");
+        }
+      });
+      row.classList.remove("measuring");
+    });
+    // no link for the panels short enough; those in a closed group are measured when it opens
+    function fit(panel) {
+      if (panel.classList.contains("uncapped") || !panel.offsetParent) return;
+      var body = panel.querySelector(":scope > .panel-body");
+      panel.classList.toggle("capped", body.scrollHeight > body.clientHeight + 1);
+    }
+    panels.forEach(fit);
+    document.querySelectorAll("details.ontologies-group").forEach(function(group) {
+      group.addEventListener("toggle", function() {
+        group.querySelectorAll(".capped, .ontology-panel:not(.uncapped)").forEach(function(p) {
+          if ([].indexOf.call(panels, p) >= 0) { p.classList.add("capped"); fit(p); }
+        });
+      });
+    });
+    function setCapped(panel, capped) {
+      panel.classList.toggle("capped", capped);
+      panel.classList.toggle("uncapped", !capped);
+      panel.querySelector(":scope > .cap-toggle a").textContent = capped ? "Show all" : "Show less";
+      uneven(panel);
+      if (capped) panel.scrollIntoView({block: "nearest"});
+    }
+    // home page: with a panel shown in full or a list opened, the others in its row keep their height
+    function uneven(panel) {
+      var row = panel.closest(".home-grid");
+      if (row) row.classList.toggle("uneven", !!row.querySelector(".uncapped, details[open]"));
+    }
+    function expand(panel) {
+      if (panel.classList.contains("capped")) setCapped(panel, false);
+    }
+    // a link to something inside a capped panel shows the panel in full
+    function reveal() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      var panel = target && target.closest(".capped");
+      if (panel && panel != target) { expand(panel); target.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;  /* the page's own, set below: dark themes have light text */
+    border-left: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+  #entity-drawer dd ul {
+    margin-bottom: 0;
+  }
+  #entity-drawer .entity-uri code {
+    word-break: break-all;
+  }
+  #entity-drawer .description {
+    white-space: pre-line;  /* the description's own line breaks */
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.bubble circle.selected, .pack circle.selected {
+		stroke: #ff7f0e;
+		stroke-width: 3px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+
+		return {
+			select: function(objid) {
+				var found = null;
+				node.select("circle").classed("selected", function(d) {
+					var hit = String(d.data.objid) === String(objid);
+					if (hit) found = this;
+					return hit;
+				});
+				return found;
+			}
+		};
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		// mark an entity's circle (its first, as one with several parents appears under
+		// each) and, with zoom, zoom to it, or to its parent's for a leaf
+		function select(objid, withZoom) {
+			var found = root.descendants().find(function(d) { return String(d.data.objid) === String(objid); });
+			circle.classed("selected", function(d) { return d === found; });
+			if (objid == null) {
+				if (withZoom) zoom(null, root);
+				return svg.node();
+			}
+			if (!found) return null;
+			if (withZoom) zoom(null, found.children ? found : (found.parent || root));
+			return svg.node();
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+
+		return {select: select};
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"pack": {"children": [{"qname": "http://purl.org/vocab/frbr/core#Endeavour", "name": "http://purl.org/vocab/frbr/core#Endeavour", "objid": 6204, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#Expression", "name": "http://purl.org/vocab/frbr/core#Expression", "objid": 6206, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#Item", "name": "http://purl.org/vocab/frbr/core#Item", "objid": 6207, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#Manifestation", "name": "http://purl.org/vocab/frbr/core#Manifestation", "objid": 6208, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#ResponsibleEntity", "name": "http://purl.org/vocab/frbr/core#ResponsibleEntity", "objid": 6212, "size": 7, "realsize": 2, "children": [{"qname": "http://purl.org/vocab/frbr/core#CorporateBody", "name": "http://purl.org/vocab/frbr/core#CorporateBody", "objid": 6203, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#Person", "name": "http://purl.org/vocab/frbr/core#Person", "objid": 6210, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/vocab/frbr/core#Subject", "name": "http://purl.org/vocab/frbr/core#Subject", "objid": 6213, "size": 9, "realsize": 4, "children": [{"qname": "http://purl.org/vocab/frbr/core#Concept", "name": "http://purl.org/vocab/frbr/core#Concept", "objid": 6202, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#Event", "name": "http://purl.org/vocab/frbr/core#Event", "objid": 6205, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#Object", "name": "http://purl.org/vocab/frbr/core#Object", "objid": 6209, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#Place", "name": "http://purl.org/vocab/frbr/core#Place", "objid": 6211, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/vocab/frbr/core#Work", "name": "http://purl.org/vocab/frbr/core#Work", "objid": 6214, "size": 1, "realsize": 0}, {"qname": "https://ns.dublincore.org/openwemi/Endeavor", "name": "https://ns.dublincore.org/openwemi/Endeavor", "objid": 6215, "size": 9, "realsize": 4, "children": [{"qname": "https://ns.dublincore.org/openwemi/Expression", "name": "https://ns.dublincore.org/openwemi/Expression", "objid": 6216, "size": 1, "realsize": 0}, {"qname": "https://ns.dublincore.org/openwemi/Item", "name": "https://ns.dublincore.org/openwemi/Item", "objid": 6217, "size": 1, "realsize": 0}, {"qname": "https://ns.dublincore.org/openwemi/Manifestation", "name": "https://ns.dublincore.org/openwemi/Manifestation", "objid": 6218, "size": 1, "realsize": 0}, {"qname": "https://ns.dublincore.org/openwemi/Work", "name": "https://ns.dublincore.org/openwemi/Work", "objid": 6219, "size": 1, "realsize": 0}]}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 19}, "properties": {"pack": {"children": [{"qname": "dc:contributor", "name": "dc:contributor", "objid": 6220, "size": 1, "realsize": 0}, {"qname": "dc:creator", "name": "dc:creator", "objid": 6221, "size": 1, "realsize": 0}, {"qname": "dc:date", "name": "dc:date", "objid": 6222, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 6223, "size": 1, "realsize": 0}, {"qname": "dc:rights", "name": "dc:rights", "objid": 6224, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 6225, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#relatedEndeavour", "name": "http://purl.org/vocab/frbr/core#relatedEndeavour", "objid": 6259, "size": 41, "realsize": 36, "children": [{"qname": "http://purl.org/vocab/frbr/core#exemplarOf", "name": "http://purl.org/vocab/frbr/core#exemplarOf", "objid": 6229, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#realizationOf", "name": "http://purl.org/vocab/frbr/core#realizationOf", "objid": 6230, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#abridgement", "name": "http://purl.org/vocab/frbr/core#abridgement", "objid": 6231, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#abridgementOf", "name": "http://purl.org/vocab/frbr/core#abridgementOf", "objid": 6232, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#adaption", "name": "http://purl.org/vocab/frbr/core#adaption", "objid": 6233, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#adaptionOf", "name": "http://purl.org/vocab/frbr/core#adaptionOf", "objid": 6234, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#alternate", "name": "http://purl.org/vocab/frbr/core#alternate", "objid": 6235, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#alternateOf", "name": "http://purl.org/vocab/frbr/core#alternateOf", "objid": 6236, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#arrangement", "name": "http://purl.org/vocab/frbr/core#arrangement", "objid": 6237, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#arrangementOf", "name": "http://purl.org/vocab/frbr/core#arrangementOf", "objid": 6238, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#complement", "name": "http://purl.org/vocab/frbr/core#complement", "objid": 6239, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#complementOf", "name": "http://purl.org/vocab/frbr/core#complementOf", "objid": 6240, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#embodiment", "name": "http://purl.org/vocab/frbr/core#embodiment", "objid": 6243, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#embodimentOf", "name": "http://purl.org/vocab/frbr/core#embodimentOf", "objid": 6244, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#exemplar", "name": "http://purl.org/vocab/frbr/core#exemplar", "objid": 6245, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#imitation", "name": "http://purl.org/vocab/frbr/core#imitation", "objid": 6246, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#imitationOf", "name": "http://purl.org/vocab/frbr/core#imitationOf", "objid": 6247, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#part", "name": "http://purl.org/vocab/frbr/core#part", "objid": 6250, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#partOf", "name": "http://purl.org/vocab/frbr/core#partOf", "objid": 6251, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#realization", "name": "http://purl.org/vocab/frbr/core#realization", "objid": 6254, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#reconfiguration", "name": "http://purl.org/vocab/frbr/core#reconfiguration", "objid": 6257, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#reconfigurationOf", "name": "http://purl.org/vocab/frbr/core#reconfigurationOf", "objid": 6258, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#reproduction", "name": "http://purl.org/vocab/frbr/core#reproduction", "objid": 6260, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#reproductionOf", "name": "http://purl.org/vocab/frbr/core#reproductionOf", "objid": 6261, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#revision", "name": "http://purl.org/vocab/frbr/core#revision", "objid": 6264, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#revisionOf", "name": "http://purl.org/vocab/frbr/core#revisionOf", "objid": 6265, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#successor", "name": "http://purl.org/vocab/frbr/core#successor", "objid": 6268, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#successorOf", "name": "http://purl.org/vocab/frbr/core#successorOf", "objid": 6269, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#summarization", "name": "http://purl.org/vocab/frbr/core#summarization", "objid": 6270, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#summarizationOf", "name": "http://purl.org/vocab/frbr/core#summarizationOf", "objid": 6271, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#supplement", "name": "http://purl.org/vocab/frbr/core#supplement", "objid": 6272, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#supplementOf", "name": "http://purl.org/vocab/frbr/core#supplementOf", "objid": 6273, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#transformation", "name": "http://purl.org/vocab/frbr/core#transformation", "objid": 6274, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#transformationOf", "name": "http://purl.org/vocab/frbr/core#transformationOf", "objid": 6275, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#translation", "name": "http://purl.org/vocab/frbr/core#translation", "objid": 6276, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#translationOf", "name": "http://purl.org/vocab/frbr/core#translationOf", "objid": 6277, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/vocab/frbr/core#responsibleEntity", "name": "http://purl.org/vocab/frbr/core#responsibleEntity", "objid": 6262, "size": 9, "realsize": 4, "children": [{"qname": "http://purl.org/vocab/frbr/core#creator", "name": "http://purl.org/vocab/frbr/core#creator", "objid": 6241, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#owner", "name": "http://purl.org/vocab/frbr/core#owner", "objid": 6248, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#producer", "name": "http://purl.org/vocab/frbr/core#producer", "objid": 6252, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#realizer", "name": "http://purl.org/vocab/frbr/core#realizer", "objid": 6255, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/vocab/frbr/core#responsibleEntityOf", "name": "http://purl.org/vocab/frbr/core#responsibleEntityOf", "objid": 6263, "size": 9, "realsize": 4, "children": [{"qname": "http://purl.org/vocab/frbr/core#creatorOf", "name": "http://purl.org/vocab/frbr/core#creatorOf", "objid": 6242, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#ownerOf", "name": "http://purl.org/vocab/frbr/core#ownerOf", "objid": 6249, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#producerOf", "name": "http://purl.org/vocab/frbr/core#producerOf", "objid": 6253, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#realizerOf", "name": "http://purl.org/vocab/frbr/core#realizerOf", "objid": 6256, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/vocab/frbr/core#subject", "name": "http://purl.org/vocab/frbr/core#subject", "objid": 6266, "size": 1, "realsize": 0}, {"qname": "http://purl.org/vocab/frbr/core#subjectOf", "name": "http://purl.org/vocab/frbr/core#subjectOf", "objid": 6267, "size": 1, "realsize": 0}, {"qname": "rdfs:comment", "name": "rdfs:comment", "objid": 6226, "size": 1, "realsize": 0}, {"qname": "rdfs:isDefinedBy", "name": "rdfs:isDefinedBy", "objid": 6227, "size": 1, "realsize": 0}, {"qname": "rdfs:label", "name": "rdfs:label", "objid": 6228, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 59}};
+    var info = {"classes": {"6202": ["http://purl.org/vocab/frbr/core#Concept", "http://purl.org/vocab/frbr/core#Concept", "class-httppurlorgvocabfrbrcoreconcept", "An abstract notion or idea.", [6213], [], "http://purl.org/vocab/frbr/core#Concept", "concept"], "6203": ["http://purl.org/vocab/frbr/core#CorporateBody", "http://purl.org/vocab/frbr/core#CorporateBody", "class-httppurlorgvocabfrbrcorecorporatebody", "An organization or group of individuals and/or organizations acting as a unit.", [6212], [], "http://purl.org/vocab/frbr/core#CorporateBody", "corporate body"], "6204": ["http://purl.org/vocab/frbr/core#Endeavour", "http://purl.org/vocab/frbr/core#Endeavour", "class-httppurlorgvocabfrbrcoreendeavour", "The set of different aspects of user interests in a product of intellectual or artistic artifact.", [], [], "http://purl.org/vocab/frbr/core#Endeavour", "endeavour"], "6205": ["http://purl.org/vocab/frbr/core#Event", "http://purl.org/vocab/frbr/core#Event", "class-httppurlorgvocabfrbrcoreevent", "An action or occurrence.", [6213], [], "http://purl.org/vocab/frbr/core#Event", "event"], "6206": ["http://purl.org/vocab/frbr/core#Expression", "http://purl.org/vocab/frbr/core#Expression", "class-httppurlorgvocabfrbrcoreexpression", "The intellectual or artistic realization of a work in the form of alpha-numeric, musical, or choreographic notation, sound, image, object, movement, etc., or any combination of such forms.", [], [], "http://purl.org/vocab/frbr/core#Expression", "expression"], "6207": ["http://purl.org/vocab/frbr/core#Item", "http://purl.org/vocab/frbr/core#Item", "class-httppurlorgvocabfrbrcoreitem", "A single exemplar of a manifestation.", [], [], "http://purl.org/vocab/frbr/core#Item", "item"], "6208": ["http://purl.org/vocab/frbr/core#Manifestation", "http://purl.org/vocab/frbr/core#Manifestation", "class-httppurlorgvocabfrbrcoremanifestation", "The physical embodiment of an expression of a work.", [], [], "http://purl.org/vocab/frbr/core#Manifestation", "manifestation"], "6209": ["http://purl.org/vocab/frbr/core#Object", "http://purl.org/vocab/frbr/core#Object", "class-httppurlorgvocabfrbrcoreobject", "A material thing.", [6213], [], "http://purl.org/vocab/frbr/core#Object", "object"], "6210": ["http://purl.org/vocab/frbr/core#Person", "http://purl.org/vocab/frbr/core#Person", "class-httppurlorgvocabfrbrcoreperson", "An individual.", [6212], [], "http://purl.org/vocab/frbr/core#Person", "person"], "6211": ["http://purl.org/vocab/frbr/core#Place", "http://purl.org/vocab/frbr/core#Place", "class-httppurlorgvocabfrbrcoreplace", "A location.", [6213], [], "http://purl.org/vocab/frbr/core#Place", "place"], "6212": ["http://purl.org/vocab/frbr/core#ResponsibleEntity", "http://purl.org/vocab/frbr/core#ResponsibleEntity", "class-httppurlorgvocabfrbrcoreresponsibleentity", "An agent responsible for the intellectual or artistic content, the physical production and dissemination, or the custodianship of any endeavour.", [], [6203, 6210], "http://purl.org/vocab/frbr/core#ResponsibleEntity", "responsible entity"], "6213": ["http://purl.org/vocab/frbr/core#Subject", "http://purl.org/vocab/frbr/core#Subject", "class-httppurlorgvocabfrbrcoresubject", "An additional set of entities that serve as the subjects of works.", [], [6202, 6205, 6209, 6211], "http://purl.org/vocab/frbr/core#Subject", "subject"], "6214": ["http://purl.org/vocab/frbr/core#Work", "http://purl.org/vocab/frbr/core#Work", "class-httppurlorgvocabfrbrcorework", "A distinct intellectual or artistic creation.", [], [], "http://purl.org/vocab/frbr/core#Work", "work"], "6215": ["https://ns.dublincore.org/openwemi/Endeavor", "https://ns.dublincore.org/openwemi/Endeavor", "class-httpsnsdublincoreorgopenwemiendeavor", "A creation.", [], [6216, 6217, 6218, 6219], "https://ns.dublincore.org/openwemi/Endeavor", "endeavor"], "6216": ["https://ns.dublincore.org/openwemi/Expression", "https://ns.dublincore.org/openwemi/Expression", "class-httpsnsdublincoreorgopenwemiexpression", "A perceivable form of the creation.", [6215], [], "https://ns.dublincore.org/openwemi/Expression", "expression"], "6217": ["https://ns.dublincore.org/openwemi/Item", "https://ns.dublincore.org/openwemi/Item", "class-httpsnsdublincoreorgopenwemiitem", "An exemplar of a creation.", [6215], [], "https://ns.dublincore.org/openwemi/Item", "item"], "6218": ["https://ns.dublincore.org/openwemi/Manifestation", "https://ns.dublincore.org/openwemi/Manifestation", "class-httpsnsdublincoreorgopenwemimanifestation", "The physical embodiment of a creation.", [6215], [], "https://ns.dublincore.org/openwemi/Manifestation", "manifestation"], "6219": ["https://ns.dublincore.org/openwemi/Work", "https://ns.dublincore.org/openwemi/Work", "class-httpsnsdublincoreorgopenwemiwork", "An abstract notion of an artistic or intellectual creation.", [6215], [], "https://ns.dublincore.org/openwemi/Work", "work"]}, "properties": {"6220": ["dc:contributor", "dc:contributor", "prop-dccontributor", "", [], [], 0, 0, [], []], "6221": ["dc:creator", "dc:creator", "prop-dccreator", "", [], [], 0, 0, [], []], "6222": ["dc:date", "dc:date", "prop-dcdate", "", [], [], 0, 0, [], []], "6223": ["dc:description", "dc:description", "prop-dcdescription", "", [], [], 0, 0, [], []], "6224": ["dc:rights", "dc:rights", "prop-dcrights", "", [], [], 0, 0, [], []], "6225": ["dc:title", "dc:title", "prop-dctitle", "", [], [], 0, 0, [], []], "6231": ["http://purl.org/vocab/frbr/core#abridgement", "http://purl.org/vocab/frbr/core#abridgement", "prop-httppurlorgvocabfrbrcoreabridgement", "A relation in which an expression is abridged in another one.", [6259], [], "http://purl.org/vocab/frbr/core#abridgement", "has abridgement", [[6206, "http://purl.org/vocab/frbr/core#Expression"]], [[6206, "http://purl.org/vocab/frbr/core#Expression"]]], "6232": ["http://purl.org/vocab/frbr/core#abridgementOf", "http://purl.org/vocab/frbr/core#abridgementOf", "prop-httppurlorgvocabfrbrcoreabridgementof", "A relation that identifies the entire expression of an abridged one.", [6259], [], "http://purl.org/vocab/frbr/core#abridgementOf", "is abridgement of", [], []], "6233": ["http://purl.org/vocab/frbr/core#adaption", "http://purl.org/vocab/frbr/core#adaption", "prop-httppurlorgvocabfrbrcoreadaption", "A relation in which a work or expression is adapted in another one.", [6259], [], "http://purl.org/vocab/frbr/core#adaption", "has adaption", [[6278, "Nd3899983819147348e19d14618bef9be"]], [[6279, "N198982d32ed048d4b35afadc591388d3"]]], "6234": ["http://purl.org/vocab/frbr/core#adaptionOf", "http://purl.org/vocab/frbr/core#adaptionOf", "prop-httppurlorgvocabfrbrcoreadaptionof", "A relation that identifies the work/expression of an adapted one.", [6259], [], "http://purl.org/vocab/frbr/core#adaptionOf", "is adaption of", [], []], "6235": ["http://purl.org/vocab/frbr/core#alternate", "http://purl.org/vocab/frbr/core#alternate", "prop-httppurlorgvocabfrbrcorealternate", "The relation in which a manifestation has another one as alternate.", [6259], [], "http://purl.org/vocab/frbr/core#alternate", "has alternate", [[6208, "http://purl.org/vocab/frbr/core#Manifestation"]], [[6208, "http://purl.org/vocab/frbr/core#Manifestation"]]], "6236": ["http://purl.org/vocab/frbr/core#alternateOf", "http://purl.org/vocab/frbr/core#alternateOf", "prop-httppurlorgvocabfrbrcorealternateof", "A relation that identifies the manifestation of an alternative one.", [6259], [], "http://purl.org/vocab/frbr/core#alternateOf", "is alternate of", [], []], "6237": ["http://purl.org/vocab/frbr/core#arrangement", "http://purl.org/vocab/frbr/core#arrangement", "prop-httppurlorgvocabfrbrcorearrangement", "A relation in which an expression is arranged in another one.", [6259], [], "http://purl.org/vocab/frbr/core#arrangement", "has arrangement", [[6206, "http://purl.org/vocab/frbr/core#Expression"]], [[6206, "http://purl.org/vocab/frbr/core#Expression"]]], "6238": ["http://purl.org/vocab/frbr/core#arrangementOf", "http://purl.org/vocab/frbr/core#arrangementOf", "prop-httppurlorgvocabfrbrcorearrangementof", "A relation that identifies the original expression of an arranged one.", [6259], [], "http://purl.org/vocab/frbr/core#arrangementOf", "is arrangement of", [], []], "6239": ["http://purl.org/vocab/frbr/core#complement", "http://purl.org/vocab/frbr/core#complement", "prop-httppurlorgvocabfrbrcorecomplement", "A relation in which a work or expression has another one as complement.", [6259], [], "http://purl.org/vocab/frbr/core#complement", "has complement", [[6280, "Ncceb0d1c0140411482dfdee461f6cc50"]], [[6281, "N476237942cc3452b818f76963e579504"]]], "6240": ["http://purl.org/vocab/frbr/core#complementOf", "http://purl.org/vocab/frbr/core#complementOf", "prop-httppurlorgvocabfrbrcorecomplementof", "A relation that identifies the work or expression that is a complement of another one.", [6259], [], "http://purl.org/vocab/frbr/core#complementOf", "is complement of", [], []], "6241": ["http://purl.org/vocab/frbr/core#creator", "http://purl.org/vocab/frbr/core#creator", "prop-httppurlorgvocabfrbrcorecreator", "The relation between a work and its creator.", [6262], [], "http://purl.org/vocab/frbr/core#creator", "has creator", [[6214, "http://purl.org/vocab/frbr/core#Work"]], []], "6242": ["http://purl.org/vocab/frbr/core#creatorOf", "http://purl.org/vocab/frbr/core#creatorOf", "prop-httppurlorgvocabfrbrcorecreatorof", "The relation between the creator of a particular work and that work.", [6263], [], "http://purl.org/vocab/frbr/core#creatorOf", "is creator of", [], []], "6243": ["http://purl.org/vocab/frbr/core#embodiment", "http://purl.org/vocab/frbr/core#embodiment", "prop-httppurlorgvocabfrbrcoreembodiment", "A relation in which an expression is embodied in a manifestation.", [6259], [], "http://purl.org/vocab/frbr/core#embodiment", "has embodiment", [[6206, "http://purl.org/vocab/frbr/core#Expression"]], [[6208, "http://purl.org/vocab/frbr/core#Manifestation"]]], "6244": ["http://purl.org/vocab/frbr/core#embodimentOf", "http://purl.org/vocab/frbr/core#embodimentOf", "prop-httppurlorgvocabfrbrcoreembodimentof", "A relation that identifies a manifestation that embodies an expression.", [6259], [], "http://purl.org/vocab/frbr/core#embodimentOf", "is embodiment of", [], []], "6245": ["http://purl.org/vocab/frbr/core#exemplar", "http://purl.org/vocab/frbr/core#exemplar", "prop-httppurlorgvocabfrbrcoreexemplar", "A relation in which a manifestation is exemplified in an item.", [6259], [], "http://purl.org/vocab/frbr/core#exemplar", "has exemplar", [[6208, "http://purl.org/vocab/frbr/core#Manifestation"]], [[6207, "http://purl.org/vocab/frbr/core#Item"]]], "6229": ["http://purl.org/vocab/frbr/core#exemplarOf", "http://purl.org/vocab/frbr/core#exemplarOf", "prop-httppurlorgvocabfrbrcoreexemplarof", "A relation that identifies an item that exemplifies a manifestation.", [6259], [], "http://purl.org/vocab/frbr/core#exemplarOf", "is exemplar of", [], []], "6246": ["http://purl.org/vocab/frbr/core#imitation", "http://purl.org/vocab/frbr/core#imitation", "prop-httppurlorgvocabfrbrcoreimitation", "A relation in which a work or expression is imitated in another one.", [6259], [], "http://purl.org/vocab/frbr/core#imitation", "has imitation", [[6282, "N65f38b2f436e4a72adda077db9ff9ff2"]], [[6283, "N6a0ba56107034966a30e986944e2bf79"]]], "6247": ["http://purl.org/vocab/frbr/core#imitationOf", "http://purl.org/vocab/frbr/core#imitationOf", "prop-httppurlorgvocabfrbrcoreimitationof", "A relation that identifies the work or expression of an imitated one.", [6259], [], "http://purl.org/vocab/frbr/core#imitationOf", "is imitation of", [], []], "6248": ["http://purl.org/vocab/frbr/core#owner", "http://purl.org/vocab/frbr/core#owner", "prop-httppurlorgvocabfrbrcoreowner", "The relation between an item and its owner.", [6262], [], "http://purl.org/vocab/frbr/core#owner", "has owner", [[6207, "http://purl.org/vocab/frbr/core#Item"]], []], "6249": ["http://purl.org/vocab/frbr/core#ownerOf", "http://purl.org/vocab/frbr/core#ownerOf", "prop-httppurlorgvocabfrbrcoreownerof", "The relation between the owner of a particular item and that item.", [6263], [], "http://purl.org/vocab/frbr/core#ownerOf", "is owner of", [], []], "6250": ["http://purl.org/vocab/frbr/core#part", "http://purl.org/vocab/frbr/core#part", "prop-httppurlorgvocabfrbrcorepart", "A relation that identifies a part of an endeavour.", [6259], [], "http://purl.org/vocab/frbr/core#part", "has part", [], []], "6251": ["http://purl.org/vocab/frbr/core#partOf", "http://purl.org/vocab/frbr/core#partOf", "prop-httppurlorgvocabfrbrcorepartof", "A relation that identifies an endeavour incorporating another endeavour.", [6259], [], "http://purl.org/vocab/frbr/core#partOf", "is part of", [], []], "6252": ["http://purl.org/vocab/frbr/core#producer", "http://purl.org/vocab/frbr/core#producer", "prop-httppurlorgvocabfrbrcoreproducer", "The relation between a manifestation and its producer.", [6262], [], "http://purl.org/vocab/frbr/core#producer", "has producer", [[6208, "http://purl.org/vocab/frbr/core#Manifestation"]], []], "6253": ["http://purl.org/vocab/frbr/core#producerOf", "http://purl.org/vocab/frbr/core#producerOf", "prop-httppurlorgvocabfrbrcoreproducerof", "The relation between the producer of a particular manifestation and that manifestation.", [6263], [], "http://purl.org/vocab/frbr/core#producerOf", "is producer of", [], []], "6254": ["http://purl.org/vocab/frbr/core#realization", "http://purl.org/vocab/frbr/core#realization", "prop-httppurlorgvocabfrbrcorerealization", "A relation in which a work is realized through an expression.", [6259], [], "http://purl.org/vocab/frbr/core#realization", "has realization", [[6214, "http://purl.org/vocab/frbr/core#Work"]], [[6206, "http://purl.org/vocab/frbr/core#Expression"]]], "6230": ["http://purl.org/vocab/frbr/core#realizationOf", "http://purl.org/vocab/frbr/core#realizationOf", "prop-httppurlorgvocabfrbrcorerealizationof", "A relation that identifies an expression that realizes a work.", [6259], [], "http://purl.org/vocab/frbr/core#realizationOf", "is realization of", [], []], "6255": ["http://purl.org/vocab/frbr/core#realizer", "http://purl.org/vocab/frbr/core#realizer", "prop-httppurlorgvocabfrbrcorerealizer", "The relation between an expression and its realizer.", [6262], [], "http://purl.org/vocab/frbr/core#realizer", "has realizer", [[6206, "http://purl.org/vocab/frbr/core#Expression"]], []], "6256": ["http://purl.org/vocab/frbr/core#realizerOf", "http://purl.org/vocab/frbr/core#realizerOf", "prop-httppurlorgvocabfrbrcorerealizerof", "The relation between the realizer of a particular expression and that expression.", [6263], [], "http://purl.org/vocab/frbr/core#realizerOf", "is realizer of", [], []], "6257": ["http://purl.org/vocab/frbr/core#reconfiguration", "http://purl.org/vocab/frbr/core#reconfiguration", "prop-httppurlorgvocabfrbrcorereconfiguration", "A relation in which an item is reconfigured in another one.", [6259], [], "http://purl.org/vocab/frbr/core#reconfiguration", "has reconfiguration", [[6207, "http://purl.org/vocab/frbr/core#Item"]], [[6207, "http://purl.org/vocab/frbr/core#Item"]]], "6258": ["http://purl.org/vocab/frbr/core#reconfigurationOf", "http://purl.org/vocab/frbr/core#reconfigurationOf", "prop-httppurlorgvocabfrbrcorereconfigurationof", "A relation that identifies the item of a reconfigured one.", [6259], [], "http://purl.org/vocab/frbr/core#reconfigurationOf", "is reconfiguration of", [], []], "6259": ["http://purl.org/vocab/frbr/core#relatedEndeavour", "http://purl.org/vocab/frbr/core#relatedEndeavour", "prop-httppurlorgvocabfrbrcorerelatedendeavour", "A generic relation between two endeavours.", [], [6229, 6230, 6231, 6232, 6233, 6234, 6235, 6236, 6237, 6238, 6239, 6240, 6243, 6244, 6245, 6246, 6247, 6250, 6251, 6254, 6257, 6258, 6260, 6261, 6264, 6265, 6268, 6269, 6270, 6271, 6272, 6273, 6274, 6275, 6276, 6277], "http://purl.org/vocab/frbr/core#relatedEndeavour", "has related endeavour", [[6204, "http://purl.org/vocab/frbr/core#Endeavour"]], [[6204, "http://purl.org/vocab/frbr/core#Endeavour"]]], "6260": ["http://purl.org/vocab/frbr/core#reproduction", "http://purl.org/vocab/frbr/core#reproduction", "prop-httppurlorgvocabfrbrcorereproduction", "A relation in which a manifestation or item is reproduced in another one.", [6259], [], "http://purl.org/vocab/frbr/core#reproduction", "has reproduction", [[6284, "N47d2595f255140b3a17458a1492fbdcf"]], [[6285, "Naa1804ea4d0640c480fc7dc9436d8fec"]]], "6261": ["http://purl.org/vocab/frbr/core#reproductionOf", "http://purl.org/vocab/frbr/core#reproductionOf", "prop-httppurlorgvocabfrbrcorereproductionof", "A relation that identifies the manifestation or item of a reproduced one.", [6259], [], "http://purl.org/vocab/frbr/core#reproductionOf", "is reproduction of", [], []], "6262": ["http://purl.org/vocab/frbr/core#responsibleEntity", "http://purl.org/vocab/frbr/core#responsibleEntity", "prop-httppurlorgvocabfrbrcoreresponsibleentity", "A relation between any endeavour and a particular entity that is responsible of it.", [], [6241, 6248, 6252, 6255], "http://purl.org/vocab/frbr/core#responsibleEntity", "has responsible entity", [[6204, "http://purl.org/vocab/frbr/core#Endeavour"]], [[6212, "http://purl.org/vocab/frbr/core#ResponsibleEntity"]]], "6263": ["http://purl.org/vocab/frbr/core#responsibleEntityOf", "http://purl.org/vocab/frbr/core#responsibleEntityOf", "prop-httppurlorgvocabfrbrcoreresponsibleentityof", "A relation that identifies an entity that is resposible for a particular endeavour.", [], [6242, 6249, 6253, 6256], "http://purl.org/vocab/frbr/core#responsibleEntityOf", "is responsible entity of", [], []], "6264": ["http://purl.org/vocab/frbr/core#revision", "http://purl.org/vocab/frbr/core#revision", "prop-httppurlorgvocabfrbrcorerevision", "A relation in which an expression is revised in another one.", [6259], [], "http://purl.org/vocab/frbr/core#revision", "has revision", [[6206, "http://purl.org/vocab/frbr/core#Expression"]], [[6206, "http://purl.org/vocab/frbr/core#Expression"]]], "6265": ["http://purl.org/vocab/frbr/core#revisionOf", "http://purl.org/vocab/frbr/core#revisionOf", "prop-httppurlorgvocabfrbrcorerevisionof", "A relation that identifies the previous expression of a revised one.", [6259], [], "http://purl.org/vocab/frbr/core#revisionOf", "is revision of", [], []], "6266": ["http://purl.org/vocab/frbr/core#subject", "http://purl.org/vocab/frbr/core#subject", "prop-httppurlorgvocabfrbrcoresubject", "The relation between a work and a particular subject it is talking about.", [], [], "http://purl.org/vocab/frbr/core#subject", "has subject", [[6214, "http://purl.org/vocab/frbr/core#Work"]], [[6286, "N9354ba5050734698871fe293c4c4bb3d"]]], "6267": ["http://purl.org/vocab/frbr/core#subjectOf", "http://purl.org/vocab/frbr/core#subjectOf", "prop-httppurlorgvocabfrbrcoresubjectof", "The relation between a subject a work talks about and that work.", [], [], "http://purl.org/vocab/frbr/core#subjectOf", "is subject of", [], []], "6268": ["http://purl.org/vocab/frbr/core#successor", "http://purl.org/vocab/frbr/core#successor", "prop-httppurlorgvocabfrbrcoresuccessor", "A relation in which a work or expression has another one as successor.", [6259], [], "http://purl.org/vocab/frbr/core#successor", "has successor", [[6287, "N5e0c82bcda524ff4be29c03bd58000f2"]], [[6288, "N56cdd977ddfa4cf88209369654f422ff"]]], "6269": ["http://purl.org/vocab/frbr/core#successorOf", "http://purl.org/vocab/frbr/core#successorOf", "prop-httppurlorgvocabfrbrcoresuccessorof", "A relation that identifies the previous work/expression of a succeeded one.", [6259], [], "http://purl.org/vocab/frbr/core#successorOf", "is successor of", [], []], "6270": ["http://purl.org/vocab/frbr/core#summarization", "http://purl.org/vocab/frbr/core#summarization", "prop-httppurlorgvocabfrbrcoresummarization", "A relation in which a work or expression is summarized in another one.", [6259], [], "http://purl.org/vocab/frbr/core#summarization", "has summarization", [[6289, "Ne56a82e6cff341a28f5327014a68793d"]], [[6290, "N54f13036c3124e7cad427ea070139fa2"]]], "6271": ["http://purl.org/vocab/frbr/core#summarizationOf", "http://purl.org/vocab/frbr/core#summarizationOf", "prop-httppurlorgvocabfrbrcoresummarizationof", "A relation that identifies the original work/expression of a summarized one.", [6259], [], "http://purl.org/vocab/frbr/core#summarizationOf", "is summarization of", [], []], "6272": ["http://purl.org/vocab/frbr/core#supplement", "http://purl.org/vocab/frbr/core#supplement", "prop-httppurlorgvocabfrbrcoresupplement", "A relation in which a work or expression has another one as supplement.", [6259], [], "http://purl.org/vocab/frbr/core#supplement", "has supplement", [[6291, "N4a78c1f925fb4cd9839f7b96c0cf2b0f"]], [[6292, "Nccbd4479605748ea9ec5af54b753e129"]]], "6273": ["http://purl.org/vocab/frbr/core#supplementOf", "http://purl.org/vocab/frbr/core#supplementOf", "prop-httppurlorgvocabfrbrcoresupplementof", "A relation that identifies the work/expression of a particular supplement of it.", [6259], [], "http://purl.org/vocab/frbr/core#supplementOf", "is supplement of", [], []], "6274": ["http://purl.org/vocab/frbr/core#transformation", "http://purl.org/vocab/frbr/core#transformation", "prop-httppurlorgvocabfrbrcoretransformation", "A relation in which a work or expression is transformed in another one.", [6259], [], "http://purl.org/vocab/frbr/core#transformation", "has transformation", [[6293, "N335e7150355a4ee48e7de73a209e0056"]], [[6294, "N3709137cd0674cf8bce16b8dba4b06b6"]]], "6275": ["http://purl.org/vocab/frbr/core#transformationOf", "http://purl.org/vocab/frbr/core#transformationOf", "prop-httppurlorgvocabfrbrcoretransformationof", "A relation that identifies the original work or expression of a trasformed one.", [6259], [], "http://purl.org/vocab/frbr/core#transformationOf", "is transformation of", [], []], "6276": ["http://purl.org/vocab/frbr/core#translation", "http://purl.org/vocab/frbr/core#translation", "prop-httppurlorgvocabfrbrcoretranslation", "A relation in which an expression is translated in another one.", [6259], [], "http://purl.org/vocab/frbr/core#translation", "has translation", [[6206, "http://purl.org/vocab/frbr/core#Expression"]], [[6206, "http://purl.org/vocab/frbr/core#Expression"]]], "6277": ["http://purl.org/vocab/frbr/core#translationOf", "http://purl.org/vocab/frbr/core#translationOf", "prop-httppurlorgvocabfrbrcoretranslationof", "A relation that identifies the original expression of a translated one.", [6259], [], "http://purl.org/vocab/frbr/core#translationOf", "is translation of", [], []], "6226": ["rdfs:comment", "rdfs:comment", "prop-rdfscomment", "", [], [], 0, 0, [], []], "6227": ["rdfs:isDefinedBy", "rdfs:isDefinedBy", "prop-rdfsisdefinedby", "", [], [], 0, 0, [], []], "6228": ["rdfs:label", "rdfs:label", "prop-rdfslabel", "", [], [], 0, 0, [], []]}, "concepts": {}, "deprecated": [], "namespaces": {"bibo": "http://purl.org/ontology/bibo/", "dc": "http://purl.org/dc/elements/1.1/", "dcterms": "http://purl.org/dc/terms/", "foaf": "http://xmlns.com/foaf/0.1/", "owl": "http://www.w3.org/2002/07/owl#", "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "schema": "https://schema.org/", "skos1": "http://www.w3.org/2008/05/skos#", "swrl": "http://www.w3.org/2003/11/swrl#", "vann": "http://purl.org/vocab/vann/", "vs": "http://www.w3.org/2003/06/sw-vocab-status/ns#", "xsd": "http://www.w3.org/2001/XMLSchema#"}};
+    var kinds = {
+      classes: {name: "Class", parents: "Superclasses", children: "Subclasses"},
+      properties: {name: "Property", parents: "Superproperties", children: "Subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "Narrower"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+    var pageBackground = getComputedStyle(document.body).backgroundColor;
+    if (pageBackground && pageBackground != "transparent" && pageBackground != "rgba(0, 0, 0, 0)") {
+      drawer.style.background = pageBackground;
+    }
+
+    // deprecated entities aren't in the charts, but the drawer can link to them, struck
+    // through as on the other pages
+    var deprecated = {};
+    info.deprecated.forEach(function(id) { deprecated[id] = true; });
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'" +
+          (deprecated[id] ? " class='deprecated'" : "") + ">" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    // a list of links, one per line, the first 10 shown, the rest behind a "N more" link
+    var SHOWN = 10;
+    function linkList(links) {
+      var items = links.map(function(link, i) {
+        return "<li" + (i >= SHOWN ? " hidden" : "") + ">" + link + "</li>";
+      });
+      if (links.length > SHOWN) {
+        items.push("<li><a href='#' class='show-more text-muted'>and " + (links.length - SHOWN) + " more</a></li>");
+      }
+      return "<ul class='list-unstyled'>" + items.join("") + "</ul>";
+    }
+
+    // the entity's URI: written in full only when its qname doesn't expand to it
+    function entityUri(e) {
+      if (e[6]) return e[6];
+      var i = e[1].lastIndexOf(":");
+      return info.namespaces[e[1].slice(0, i)] + e[1].slice(i + 1);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var uri = entityUri(e);
+      var label = e[7] === 1 ? e[1].slice(e[1].lastIndexOf(":") + 1) : e[7];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        (deprecated[id] ? " <span class='label label-default'>deprecated</span>" : "") +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        "<dl>" +
+        "<dt>URI</dt><dd class='entity-uri'><a href='" + escapeHtml(uri) + "' class='code-link' target='_blank' rel='noopener'><code>" + escapeHtml(uri) + "</code></a></dd>" +
+        "<dt>Label</dt><dd>" + (label ? escapeHtml(label) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "<dt>Description</dt><dd>" +
+        (e[3] ? "<span class='description'>" + escapeHtml(e[3]) + "</span>" : "<span class='text-muted'>None</span>") + "</dd>";
+      // the parents; a top class's is owl:Thing, a link that zooms the hierarchy out
+      if (e[4].length) {
+        html += "<dt>" + k.parents + " (" + e[4].length + ")</dt><dd>" +
+          linkList(e[4].map(function(p) { return entityLink(kind, p); })) + "</dd>";
+      } else if (kind == "classes") {
+        html += "<dt>" + k.parents + " (1)</dt><dd><a href='#' class='zoom-out'>owl:Thing</a></dd>";
+      } else {
+        html += "<dt>" + k.parents + " (0)</dt><dd><span class='text-muted'>None</span></dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[8]], ["Range", e[9]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              linkList(row[1].map(function(c) { return entityLink("classes", c[0], c[1]); })) + "</dd>";
+          }
+        });
+      }
+      html += "<dt>" + k.children + " (" + e[5].length + ")</dt><dd>" +
+        (e[5].length ? linkList(e[5].map(function(c) { return entityLink(kind, c); })) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "</dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html' target='_blank' rel='noopener'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      drawer.scrollTop = 0;
+      // a related entity: shown in the drawer, and in the charts
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var kind = this.getAttribute("data-kind"), id = this.getAttribute("data-id");
+          showEntity(kind, id);
+          focusCharts(kind, id);
+        });
+      });
+      contents.querySelectorAll(".show-more").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var item = this.parentNode;
+          item.parentNode.querySelectorAll("li[hidden]").forEach(function(li) { li.hidden = false; });
+          item.remove();
+        });
+      });
+      contents.querySelectorAll(".zoom-out").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          focusCharts(kind, null);
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};  // chart id: what drawBubbleChart / drawPackChart return, or null
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!(id in drawn)) {
+        drawn[id] = null;
+        // a click on a circle: the entity in the drawer, its circle marked
+        var onSelect = function(objid) {
+          showEntity(kind, objid);
+          if (drawn[id]) drawn[id].select(objid);
+        };
+        if (chart == "bubble") {
+          drawn[id] = drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawn[id] = drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart on the <a href='statistics.html'>Statistics</a> page.</i></p>";
+        }
+      }
+    }
+
+    // a link in the drawer moves the charts to that entity: a chart showing another kind
+    // switches to its kind, the pack zooms to it (or to its parent, for a leaf), the
+    // bubble chart marks it; scrolled into view if need be (backlog #68)
+    function focusCharts(kind, objid) {
+      document.querySelectorAll(".chart-switch").forEach(function(group) {
+        var chart = group.getAttribute("data-chart");
+        if (!group.querySelector("button[data-entities='" + kind + "']")) return;
+        show(chart, kind);
+        var handle = drawn["chart-" + chart + "-" + kind];
+        var el = handle && handle.select(objid, true);
+        if (el) el.scrollIntoView({block: "nearest", behavior: "smooth"});
+      });
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 

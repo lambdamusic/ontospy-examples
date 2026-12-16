@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -479,115 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       rec:ObservationEvent
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-recpointevent.html" title="'Point event' - An event emanating from or targeting a Point; e.g., an individual Observation from a Sensor point, or an Actuation sent..">rec:PointEvent</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Observation event'">rec:ObservationEvent</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-recabsolutehumidityobservation.html" title="'Absolute humidity observation'">rec:AbsoluteHumidityObservation</a></li>
-                      
-                        <li><a href="class-recaccelerationobservation.html" title="'Acceleration observation'">rec:AccelerationObservation</a></li>
-                      
-                        <li><a href="class-recangleobservation.html" title="'Angle observation'">rec:AngleObservation</a></li>
-                      
-                        <li><a href="class-recangularaccelerationobservation.html" title="'Angular acceleration observation'">rec:AngularAccelerationObservation</a></li>
-                      
-                        <li><a href="class-recangularvelocityobservation.html" title="'Angular velocity observation'">rec:AngularVelocityObservation</a></li>
-                      
-                        <li><a href="class-recareaobservation.html" title="'Area observation'">rec:AreaObservation</a></li>
-                      
-                        <li><a href="class-recbooleanvalueobservation.html" title="'Boolean value observation' - Generic xsd:boolean value observation that is not specific to any particular QUDT quantitykind or unit.">rec:BooleanValueObservation</a></li>
-                      
-                        <li><a href="class-reccapacitanceobservation.html" title="'Capacitance observation'">rec:CapacitanceObservation</a></li>
-                      
-                        <li><a href="class-recdatarateobservation.html" title="'Data rate observation'">rec:DataRateObservation</a></li>
-                      
-                        <li><a href="class-recdatasizeobservation.html" title="'Data size observation'">rec:DataSizeObservation</a></li>
-                      
-                        <li><a href="class-recdensityobservation.html" title="'Density observation'">rec:DensityObservation</a></li>
-                      
-                        <li><a href="class-recdistanceobservation.html" title="'Distance observation'">rec:DistanceObservation</a></li>
-                      
-                        <li><a href="class-recdoublevalueobservation.html" title="'Double value observation' - Generic xsd:double value observation that is not specific to any particular QUDT quantitykind or unit.">rec:DoubleValueObservation</a></li>
-                      
-                        <li><a href="class-recelectricchargeobservation.html" title="'Electric charge observation'">rec:ElectricChargeObservation</a></li>
-                      
-                        <li><a href="class-recelectriccurrentobservation.html" title="'Elecric current observation'">rec:ElectricCurrentObservation</a></li>
-                      
-                        <li><a href="class-recenergyobservation.html" title="'Energy observation'">rec:EnergyObservation</a></li>
-                      
-                        <li><a href="class-recforceobservation.html" title="'Force observation'">rec:ForceObservation</a></li>
-                      
-                        <li><a href="class-recfrequencyobservation.html" title="'Frequency observation'">rec:FrequencyObservation</a></li>
-                      
-                        <li><a href="class-recilluminanceobservation.html" title="'Illuminance observation'">rec:IlluminanceObservation</a></li>
-                      
-                        <li><a href="class-recinductanceobservation.html" title="'Inductance observation'">rec:InductanceObservation</a></li>
-                      
-                        <li><a href="class-recintegervalueobservation.html" title="'Integer value observation' - Generic xsd:int value observation that is not specific to any particular QUDT quantitykind or unit.">rec:IntegerValueObservation</a></li>
-                      
-                        <li><a href="class-reclengthobservation.html" title="'Length observation'">rec:LengthObservation</a></li>
-                      
-                        <li><a href="class-recluminanceobservation.html" title="'Luminance observation'">rec:LuminanceObservation</a></li>
-                      
-                        <li><a href="class-recluminousfluxobservation.html" title="'Luminous flux observation'">rec:LuminousFluxObservation</a></li>
-                      
-                        <li><a href="class-recluminousintensityobservation.html" title="'Luminous intensity observation'">rec:LuminousIntensityObservation</a></li>
-                      
-                        <li><a href="class-recmagneticfluxobservation.html" title="'Magnetic flux observation'">rec:MagneticFluxObservation</a></li>
-                      
-                        <li><a href="class-recmassflowrateobservation.html" title="'Mass flow rate observation'">rec:MassFlowRateObservation</a></li>
-                      
-                        <li><a href="class-recmassobservation.html" title="'Mass observation'">rec:MassObservation</a></li>
-                      
-                        <li><a href="class-recpowerobservation.html" title="'Power observation'">rec:PowerObservation</a></li>
-                      
-                        <li><a href="class-recpressureobservation.html" title="'Pressure observation'">rec:PressureObservation</a></li>
-                      
-                        <li><a href="class-recrelativehumidityobservation.html" title="'Relative humidity observation'">rec:RelativeHumidityObservation</a></li>
-                      
-                        <li><a href="class-recresistanceobservation.html" title="'Resistance observation'">rec:ResistanceObservation</a></li>
-                      
-                        <li><a href="class-recsoundpressureobservation.html" title="'Sound pressure observation'">rec:SoundPressureObservation</a></li>
-                      
-                        <li><a href="class-rectemperatureobservation.html" title="'Temperature observation'">rec:TemperatureObservation</a></li>
-                      
-                        <li><a href="class-recthrustobservation.html" title="'Thrust observation'">rec:ThrustObservation</a></li>
-                      
-                        <li><a href="class-rectimespanobservation.html" title="'Timespan observation'">rec:TimeSpanObservation</a></li>
-                      
-                        <li><a href="class-rectorqueobservation.html" title="'Torque observation'">rec:TorqueObservation</a></li>
-                      
-                        <li><a href="class-recvelocityobservation.html" title="'Velocity observation'">rec:VelocityObservation</a></li>
-                      
-                        <li><a href="class-recvoltageobservation.html" title="'Voltage observation'">rec:VoltageObservation</a></li>
-                      
-                        <li><a href="class-recvolumeflowrateobservation.html" title="'Volume flow rate observation'">rec:VolumeFlowRateObservation</a></li>
-                      
-                        <li><a href="class-recvolumeobservation.html" title="'Volume observation'">rec:VolumeObservation</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-recpointevent.html" title="rec:PointEvent: 'Point event' - An event emanating from or targeting a Point; e.g., an individual Observation from a Sensor point, or an Actuation sent..">rec:PointEvent</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="rec:ObservationEvent: 'Observation event'">rec:ObservationEvent</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-recabsolutehumidityobservation.html" title="rec:AbsoluteHumidityObservation: 'Absolute humidity observation'">rec:AbsoluteHumidityObservation</a></li><li><a href="class-recaccelerationobservation.html" title="rec:AccelerationObservation: 'Acceleration observation'">rec:AccelerationObservation</a></li><li><a href="class-recangleobservation.html" title="rec:AngleObservation: 'Angle observation'">rec:AngleObservation</a></li><li><a href="class-recangularaccelerationobservation.html" title="rec:AngularAccelerationObservation: 'Angular acceleration observation'">rec:AngularAccelerationObservation</a></li><li><a href="class-recangularvelocityobservation.html" title="rec:AngularVelocityObservation: 'Angular velocity observation'">rec:AngularVelocityObservation</a></li><li><a href="class-recareaobservation.html" title="rec:AreaObservation: 'Area observation'">rec:AreaObservation</a></li><li><a href="class-recbooleanvalueobservation.html" title="rec:BooleanValueObservation: 'Boolean value observation' - Generic xsd:boolean value observation that is not specific to any particular QUDT quantitykind or unit.">rec:BooleanValueObservation</a></li><li><a href="class-reccapacitanceobservation.html" title="rec:CapacitanceObservation: 'Capacitance observation'">rec:CapacitanceObservation</a></li><li><a href="class-recdatarateobservation.html" title="rec:DataRateObservation: 'Data rate observation'">rec:DataRateObservation</a></li><li><a href="class-recdatasizeobservation.html" title="rec:DataSizeObservation: 'Data size observation'">rec:DataSizeObservation</a></li><li><a href="class-recdensityobservation.html" title="rec:DensityObservation: 'Density observation'">rec:DensityObservation</a></li><li><a href="class-recdistanceobservation.html" title="rec:DistanceObservation: 'Distance observation'">rec:DistanceObservation</a></li><li><a href="class-recdoublevalueobservation.html" title="rec:DoubleValueObservation: 'Double value observation' - Generic xsd:double value observation that is not specific to any particular QUDT quantitykind or unit.">rec:DoubleValueObservation</a></li><li><a href="class-recelectricchargeobservation.html" title="rec:ElectricChargeObservation: 'Electric charge observation'">rec:ElectricChargeObservation</a></li><li><a href="class-recelectriccurrentobservation.html" title="rec:ElectricCurrentObservation: 'Elecric current observation'">rec:ElectricCurrentObservation</a></li><li><a href="class-recenergyobservation.html" title="rec:EnergyObservation: 'Energy observation'">rec:EnergyObservation</a></li><li><a href="class-recforceobservation.html" title="rec:ForceObservation: 'Force observation'">rec:ForceObservation</a></li><li><a href="class-recfrequencyobservation.html" title="rec:FrequencyObservation: 'Frequency observation'">rec:FrequencyObservation</a></li><li><a href="class-recilluminanceobservation.html" title="rec:IlluminanceObservation: 'Illuminance observation'">rec:IlluminanceObservation</a></li><li><a href="class-recinductanceobservation.html" title="rec:InductanceObservation: 'Inductance observation'">rec:InductanceObservation</a></li><li class="ft-extra"><a href="class-recintegervalueobservation.html" title="rec:IntegerValueObservation: 'Integer value observation' - Generic xsd:int value observation that is not specific to any particular QUDT quantitykind or unit.">rec:IntegerValueObservation</a></li><li class="ft-extra"><a href="class-reclengthobservation.html" title="rec:LengthObservation: 'Length observation'">rec:LengthObservation</a></li><li class="ft-extra"><a href="class-recluminanceobservation.html" title="rec:LuminanceObservation: 'Luminance observation'">rec:LuminanceObservation</a></li><li class="ft-extra"><a href="class-recluminousfluxobservation.html" title="rec:LuminousFluxObservation: 'Luminous flux observation'">rec:LuminousFluxObservation</a></li><li class="ft-extra"><a href="class-recluminousintensityobservation.html" title="rec:LuminousIntensityObservation: 'Luminous intensity observation'">rec:LuminousIntensityObservation</a></li><li class="ft-extra"><a href="class-recmagneticfluxobservation.html" title="rec:MagneticFluxObservation: 'Magnetic flux observation'">rec:MagneticFluxObservation</a></li><li class="ft-extra"><a href="class-recmassflowrateobservation.html" title="rec:MassFlowRateObservation: 'Mass flow rate observation'">rec:MassFlowRateObservation</a></li><li class="ft-extra"><a href="class-recmassobservation.html" title="rec:MassObservation: 'Mass observation'">rec:MassObservation</a></li><li class="ft-extra"><a href="class-recpowerobservation.html" title="rec:PowerObservation: 'Power observation'">rec:PowerObservation</a></li><li class="ft-extra"><a href="class-recpressureobservation.html" title="rec:PressureObservation: 'Pressure observation'">rec:PressureObservation</a></li><li class="ft-extra"><a href="class-recrelativehumidityobservation.html" title="rec:RelativeHumidityObservation: 'Relative humidity observation'">rec:RelativeHumidityObservation</a></li><li class="ft-extra"><a href="class-recresistanceobservation.html" title="rec:ResistanceObservation: 'Resistance observation'">rec:ResistanceObservation</a></li><li class="ft-extra"><a href="class-recsoundpressureobservation.html" title="rec:SoundPressureObservation: 'Sound pressure observation'">rec:SoundPressureObservation</a></li><li class="ft-extra"><a href="class-rectemperatureobservation.html" title="rec:TemperatureObservation: 'Temperature observation'">rec:TemperatureObservation</a></li><li class="ft-extra"><a href="class-recthrustobservation.html" title="rec:ThrustObservation: 'Thrust observation'">rec:ThrustObservation</a></li><li class="ft-extra"><a href="class-rectimespanobservation.html" title="rec:TimeSpanObservation: 'Timespan observation'">rec:TimeSpanObservation</a></li><li class="ft-extra"><a href="class-rectorqueobservation.html" title="rec:TorqueObservation: 'Torque observation'">rec:TorqueObservation</a></li><li class="ft-extra"><a href="class-recvelocityobservation.html" title="rec:VelocityObservation: 'Velocity observation'">rec:VelocityObservation</a></li><li class="ft-extra"><a href="class-recvoltageobservation.html" title="rec:VoltageObservation: 'Voltage observation'">rec:VoltageObservation</a></li><li class="ft-extra"><a href="class-recvolumeflowrateobservation.html" title="rec:VolumeFlowRateObservation: 'Volume flow rate observation'">rec:VolumeFlowRateObservation</a></li><li class="ft-extra"><a href="class-recvolumeobservation.html" title="rec:VolumeObservation: 'Volume observation'">rec:VolumeObservation</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 41</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -598,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://w3id.org/rec#ObservationEvent</code>
+            <a href="https://w3id.org/rec#ObservationEvent" class="code-link" target="_blank" rel="noopener"><code>https://w3id.org/rec#ObservationEvent</code></a>
           </div>
         </div>
       </div>
@@ -877,7 +811,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:40 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

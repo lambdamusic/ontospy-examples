@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://spdx.org/rdf/3.0.1/terms/</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (52)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -479,54 +495,31 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       core:Element
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            <li><a href="entities-tree-classes.html">owl:Thing</a>
-              <ul>
-                <li><a style="font-weight: bold;" title="'Element' - Base domain class from which all other SPDX-3.0 domain classes derive.">core:Element</a>
-                  
-                    <ul>
-                      
-                        <li><a href="class-buildbuild.html" title="'Build' - Class that describes a build instance of software/artifacts.">build:Build</a></li>
-                      
-                        <li><a href="class-coreagent.html" title="'Agent' - Agent represents anything with the potential to act on a system.">core:Agent</a></li>
-                      
-                        <li><a href="class-coreannotation.html" title="'Annotation' - An assertion made in relation to one or more elements.">core:Annotation</a></li>
-                      
-                        <li><a href="class-coreartifact.html" title="'Artifact' - A distinct article or unit within the digital domain.">core:Artifact</a></li>
-                      
-                        <li><a href="class-coreelementcollection.html" title="'ElementCollection' - A collection of Elements, not necessarily with unifying context.">core:ElementCollection</a></li>
-                      
-                        <li><a href="class-coreindividualelement.html" title="'IndividualElement' - A concrete subclass of Element used by Individuals in the
-Core profile.">core:IndividualElement</a></li>
-                      
-                        <li><a href="class-corerelationship.html" title="'Relationship' - Describes a relationship between one or more elements.">core:Relationship</a></li>
-                      
-                        <li><a href="class-coretool.html" title="'Tool' - An element of hardware and/or software utilized to carry out a particular function.">core:Tool</a></li>
-                      
-                        <li><a href="class-expandedlicensinglicenseaddition.html" title="'LicenseAddition' - Abstract class for additional text intended to be added to a License, but
-which is not itself a standalone License.">expandedlicensing:LicenseAddition</a></li>
-                      
-                        <li><a href="class-simplelicensinganylicenseinfo.html" title="'AnyLicenseInfo' - Abstract class representing a license combination consisting of one or more licenses.">simplelicensing:AnyLicenseInfo</a></li>
-                      
-                        <li><a href="class-simplelicensingsimplelicensingtext.html" title="'SimpleLicensingText' - A license or addition that is not listed on the SPDX License List.">simplelicensing:SimpleLicensingText</a></li>
-                      
-                    </ul>
-                  
-                </li>
-              </ul>
-            </li>
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-classes.html">owl:Thing</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="core:Element: 'Element' - Base domain class from which all other SPDX-3.0 domain classes derive.">core:Element</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-buildbuild.html" title="build:Build: 'Build' - Class that describes a build instance of software/artifacts.">build:Build</a></li><li><a href="class-coreagent.html" title="core:Agent: 'Agent' - Agent represents anything with the potential to act on a system.">core:Agent</a></li><li><a href="class-coreannotation.html" title="core:Annotation: 'Annotation' - An assertion made in relation to one or more elements.">core:Annotation</a></li><li><a href="class-coreartifact.html" title="core:Artifact: 'Artifact' - A distinct article or unit within the digital domain.">core:Artifact</a></li><li><a href="class-coreelementcollection.html" title="core:ElementCollection: 'ElementCollection' - A collection of Elements, not necessarily with unifying context.">core:ElementCollection</a></li><li><a href="class-coreindividualelement.html" title="core:IndividualElement: 'IndividualElement' - A concrete subclass of Element used by Individuals in the
+Core profile.">core:IndividualElement</a></li><li><a href="class-corerelationship.html" title="core:Relationship: 'Relationship' - Describes a relationship between one or more elements.">core:Relationship</a></li><li><a href="class-coretool.html" title="core:Tool: 'Tool' - An element of hardware and/or software utilized to carry out a particular function.">core:Tool</a></li><li><a href="class-expandedlicensinglicenseaddition.html" title="expandedlicensing:LicenseAddition: 'LicenseAddition' - Abstract class for additional text intended to be added to a License, but
+which is not itself a standalone License.">expandedlicensing:LicenseAddition</a></li><li><a href="class-simplelicensinganylicenseinfo.html" title="simplelicensing:AnyLicenseInfo: 'AnyLicenseInfo' - Abstract class representing a license combination consisting of one or more licenses.">simplelicensing:AnyLicenseInfo</a></li><li><a href="class-simplelicensingsimplelicensingtext.html" title="simplelicensing:SimpleLicensingText: 'SimpleLicensingText' - A license or addition that is not listed on the SPDX License List.">simplelicensing:SimpleLicensingText</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -537,7 +530,7 @@ which is not itself a standalone License.">expandedlicensing:LicenseAddition</a>
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://spdx.org/rdf/3.0.1/terms/Core/Element</code>
+            <a href="https://spdx.org/rdf/3.0.1/terms/Core/Element" class="code-link" target="_blank" rel="noopener"><code>https://spdx.org/rdf/3.0.1/terms/Core/Element</code></a>
           </div>
         </div>
       </div>
@@ -930,7 +923,7 @@ asserted.</td>
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:46:01 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:52 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

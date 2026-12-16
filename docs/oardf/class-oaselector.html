@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://www.w3.org/ns/oa#</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,46 +490,29 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       oa:Selector
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            <li><a href="entities-tree-classes.html">owl:Thing</a>
-              <ul>
-                <li><a style="font-weight: bold;" title="'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:Selector</a>
-                  
-                    <ul>
-                      
-                        <li><a href="class-oacssselector.html" title="'CssSelector' - A CssSelector describes a Segment of interest in a representation that conforms to the Document Object Model through the use..">oa:CssSelector</a></li>
-                      
-                        <li><a href="class-oadatapositionselector.html" title="'DataPositionSelector' - DataPositionSelector describes a range of data by recording the start and end positions of the selection in the stream. Position..">oa:DataPositionSelector</a></li>
-                      
-                        <li><a href="class-oafragmentselector.html" title="'FragmentSelector' - The FragmentSelector class is used to record the segment of a representation using the IRI fragment specification defined by the..">oa:FragmentSelector</a></li>
-                      
-                        <li><a href="class-oarangeselector.html" title="'RangeSelector' - A Range Selector can be used to identify the beginning and the end of the selection by using other Selectors...">oa:RangeSelector</a></li>
-                      
-                        <li><a href="class-oasvgselector.html" title="'SvgSelector' - An SvgSelector defines an area through the use of the Scalable Vector Graphics [SVG] standard. This allows the user to..">oa:SvgSelector</a></li>
-                      
-                        <li><a href="class-oatextpositionselector.html" title="'TextPositionSelector' - The TextPositionSelector describes a range of text by recording the start and end positions of the selection in the stream...">oa:TextPositionSelector</a></li>
-                      
-                        <li><a href="class-oatextquoteselector.html" title="'TextQuoteSelector' - The TextQuoteSelector describes a range of text by copying it, and including some of the text immediately before (a prefix)..">oa:TextQuoteSelector</a></li>
-                      
-                        <li><a href="class-oaxpathselector.html" title="'XPathSelector' - An XPathSelector is used to select elements and content within a resource that supports the Document Object Model via a..">oa:XPathSelector</a></li>
-                      
-                    </ul>
-                  
-                </li>
-              </ul>
-            </li>
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-classes.html">owl:Thing</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="oa:Selector: 'Selector' - A resource which describes the segment of interest in a representation of a Source resource, indicated with oa:hasSelector from the..">oa:Selector</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-oacssselector.html" title="oa:CssSelector: 'CssSelector' - A CssSelector describes a Segment of interest in a representation that conforms to the Document Object Model through the use..">oa:CssSelector</a></li><li><a href="class-oadatapositionselector.html" title="oa:DataPositionSelector: 'DataPositionSelector' - DataPositionSelector describes a range of data by recording the start and end positions of the selection in the stream. Position..">oa:DataPositionSelector</a></li><li><a href="class-oafragmentselector.html" title="oa:FragmentSelector: 'FragmentSelector' - The FragmentSelector class is used to record the segment of a representation using the IRI fragment specification defined by the..">oa:FragmentSelector</a></li><li><a href="class-oarangeselector.html" title="oa:RangeSelector: 'RangeSelector' - A Range Selector can be used to identify the beginning and the end of the selection by using other Selectors...">oa:RangeSelector</a></li><li><a href="class-oasvgselector.html" title="oa:SvgSelector: 'SvgSelector' - An SvgSelector defines an area through the use of the Scalable Vector Graphics [SVG] standard. This allows the user to..">oa:SvgSelector</a></li><li><a href="class-oatextpositionselector.html" title="oa:TextPositionSelector: 'TextPositionSelector' - The TextPositionSelector describes a range of text by recording the start and end positions of the selection in the stream...">oa:TextPositionSelector</a></li><li><a href="class-oatextquoteselector.html" title="oa:TextQuoteSelector: 'TextQuoteSelector' - The TextQuoteSelector describes a range of text by copying it, and including some of the text immediately before (a prefix)..">oa:TextQuoteSelector</a></li><li><a href="class-oaxpathselector.html" title="oa:XPathSelector: 'XPathSelector' - An XPathSelector is used to select elements and content within a resource that supports the Document Object Model via a..">oa:XPathSelector</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -527,7 +523,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>http://www.w3.org/ns/oa#Selector</code>
+            <a href="http://www.w3.org/ns/oa#Selector" class="code-link" target="_blank" rel="noopener"><code>http://www.w3.org/ns/oa#Selector</code></a>
           </div>
         </div>
       </div>
@@ -658,7 +654,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:52 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:43 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

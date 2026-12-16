@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -154,7 +160,81 @@
 
 
 /*pygments css*/
-
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */
 
 /*overloading this class from pygments*/
 .highlight {
@@ -179,9 +259,7 @@
   <body>
 
 
-
     
-
     
 <!-- Fixed navbar -->
 <nav class="navbar navbar-default navbar-fixed-top">
@@ -202,6 +280,8 @@
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li class="active"><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/cito</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -213,21 +293,14 @@
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
 </nav>
-
-    
-
 
 
 
@@ -240,9 +313,8 @@
 
 
     
-
     
-        
+    
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
@@ -266,6 +338,8 @@
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -274,12 +348,15 @@
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -289,8 +366,9 @@
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -303,21 +381,17 @@
   })();
 </script>
 <!-- /#sidebar-wrapper -->
-    
-
 
 
 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
-
     
-        
+    
 
 
 <ol class="breadcrumb">
@@ -385,48 +459,342 @@
 
 
 
+
+
+
+
+
+    <div class="page-header">
+      <h3>Home</h3>
+    </div>
+
+    <style>
+      .ontology-panel details { margin-top: 8px; }
+      .ontology-panel .highlight pre { max-height: 500px; overflow: auto; margin-bottom: 15px; }
+      .ontology-panel .source-toggle { margin-top: -2px; }
+      /* the metadata as rows, label left and value right (not the nested lists, eg a
+         creator's details, which stay under their value) */
+      @media (min-width: 768px) {
+        .ontology-panel .panel-body > dl > dt { float: left; clear: left; width: 230px; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl > dd { margin-left: 245px; margin-bottom: 6px; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl::after { content: ""; display: table; clear: both; }
+        /* nested lists too, with a narrower label column */
+        .ontology-panel .panel-body > dl > dd dl > dt { float: left; clear: left; width: 140px; font-weight: normal; opacity: 0.75; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl > dd dl > dd { margin-left: 150px; overflow-wrap: anywhere; }
+        /* its own block context, so that its labels' clear doesn't clear the outer label */
+        .ontology-panel .panel-body > dl > dd dl { display: flow-root; }
+        /* label and value rows of the same height, so they stay level */
+        .ontology-panel .panel-body > dl > dd dl > dt,
+        .ontology-panel .panel-body > dl > dd dl > dd { line-height: 22px; margin-top: 0; margin-bottom: 4px; }
+        .ontology-panel .panel-body > dl > dd dl > dd p { margin: 0; }
+      }
+      .info-tip { cursor: help; }
+      .ontology-panel .meta-group { text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; opacity: 0.6;
+        margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(128, 128, 128, 0.25); }
+      /* display: list-item brings back the disclosure triangle, which Bootstrap 3 hides */
+      .ontology-panel summary, .ontologies-group > summary { display: list-item; cursor: pointer; }
+      .ontologies-group > summary { margin: 30px 0 15px; font-size: 18px; }
+      /* a long panel cut short, fading out, with a "Show all" link (cap_script) */
+      .capped > .panel-body { max-height: var(--cap, 420px); overflow: hidden; position: relative; }
+      .capped > .panel-body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px;
+        background: linear-gradient(to bottom, transparent, var(--panel-bg, #fff)); pointer-events: none; }
+      .cap-toggle { display: none; padding: 4px 15px 12px; }
+      .capped > .cap-toggle, .uncapped > .cap-toggle { display: block; }
+    </style>
+
+    
+    <style>
+      @media (min-width: 992px) {
+        .home-grid { display: flex; flex-wrap: wrap; }
+        .home-grid > [class*="col-"] { display: flex; flex-direction: column; }
+        .home-grid > [class*="col-"] > .panel { flex: 1 1 auto; }
+        .home-grid > [class*="col-"] > .panel + .panel { flex: 0 0 auto; }
+        /* a panel shown in full: the others in its row keep their own height */
+        .home-grid.uneven, .home-grid.measuring { align-items: flex-start; }
+        .home-grid.uneven > [class*="col-"] > .panel, .home-grid.measuring > [class*="col-"] > .panel { flex: 0 0 auto; }
+      }
+      /* the metadata rows in a narrower column */
+      @media (min-width: 768px) {
+        .home-grid .ontology-panel .panel-body > dl > dt { width: 150px; }
+        .home-grid .ontology-panel .panel-body > dl > dd { margin-left: 165px; }
+      }
+      /* the metrics: labels left aligned, like the other panels */
+      .metrics-panel .dl-horizontal dt { width: 200px; text-align: left; font-weight: normal; }
+      .metrics-panel .dl-horizontal dd { margin-left: 210px; }
+      .metrics-panel .dl-horizontal dt, .metrics-panel .dl-horizontal dd { line-height: 26px; margin-top: 0; margin-bottom: 0; }
+    </style>
+
+    
+    
+    
+    <div class="row home-grid">
+      <div class="col-md-7">
+      
+        
+    
     
 
+    
 
+    
+      <div class="panel panel-default ontology-panel" id="ontology-httppurlorgsparcito">
+  <div class="panel-heading">
+    <button type="button" class="btn btn-default btn-xs pull-right source-toggle" aria-expanded="false">Turtle source</button>
+    <h3 class="panel-title">Ontology Metadata</h3>
+  </div>
+  <div class="panel-body">
+    <div class="ontology-source" hidden><div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">bibo:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/ontology/bibo/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">dc:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/elements/1.1/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">dcterms:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/terms/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">foaf:</span><span class="w"> </span><span class="nv">&lt;http://xmlns.com/foaf/0.1/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">schema1:</span><span class="w"> </span><span class="nv">&lt;http://schema.org/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">vann:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/vocab/vann/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-        <div class="page-header">
+<span class="nv">&lt;http://purl.org/spar/cito&gt;</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Ontology</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"Citation Typing Ontology (CiTO)"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">contributor</span> <span class="s">"Paolo Ciccarese (https://orcid.org/0000-0002-5156-2703)"</span><span class="p">,</span>
+        <span class="s">"Sebastian Barzaghi (https://orcid.org/0000-0002-0799-1527)"</span><span class="p">,</span>
+        <span class="s">"Tim Clark (https://orcid.org/0000-0003-4060-7360)"</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">creator</span> <span class="s">"David Shotton (http://orcid.org/0000-0001-5506-523X)"</span><span class="p">,</span>
+        <span class="s">"Silvio Peroni (http://orcid.org/0000-0003-0530-4305)"</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">date</span> <span class="s">"2026-09-03"</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">title</span> <span class="s">"The Citation Typing Ontology (CiTO)"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">bibliographicCitation</span> <span class="s">"Peroni, S., Shotton, D. (2012). FaBiO and CiTO: ontologies for describing bibliographic resources and citations. In Journal of Web Semantics, 17: 33-43. https://doi.org/10.1016/j.websem.2012.08.001. Open Access at: https://doi.org/10.2139/ssrn.3198992"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">created</span> <span class="s">"2017-10-30"</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">description</span> <span class="s">"""</span>
+<span class="s">The **_Citation Typing Ontology (CiTO)_** is an ontology written in OWL 2 DL to enable characterization of the nature or type of citations, both factually and rhetorically, and to permit these descriptions to be published on the Web.</span>
+<span class="s">It makes it possible for authors (or others) to mark citation links and to capture their citation intent (e.g., `cito:extends`, `cito:usesMethodIn`, `cito:supports`) when someone cites a particular publication. </span>
+<span class="s">In particular, CiTO allows one to create metadata describing citations that are distinct from metadata describing the cited works themselves, and permits the motives of an author when referring to another document to be captured.</span>
 
-            <h3>Home
+<span class="s">CiTO contains just two main object properties, `cito:cites` and its inverse `cito:isCitedBy`, each of which has forty-one sub-properties, plus four additional generic object properties – i.e. `cito:shareAuthorWith`, `cito:sharesAuthorInstitutionWith`, `cito:sharesFundingAgencyWith` and `cito:likes` – that may be used even outside a citation. </span>
+<span class="s">Note that all the domain and range constraints from these properties are not defined, so that this ontology could be easily integrated with other models, e.g., [FaBiO](http://purl.org/spar/fabio).</span>
 
-            </h3>
+<span class="s">CiTO makes available a mechanism that permits the citation itself to be reified, so that it can become the subject or object of other RDF statements. </span>
+<span class="s">In particular, the reifying class is `cito:Citation`, and its accompanying object properties, i.e., `cito:hasCitingEntity`, `cito:hasCitationCharacterization` and `cito:hasCitedEntity`, can be employed to reify direct citation statements made using the CiTO citation object property `cito:cites` or one of its sub-properties.</span>
 
-        </div>
+<span class="s">![The architecture of the citation reification mechanism in CiTO.](cito.png)</span>
 
+<span class="s">## Examples of use</span>
 
+<span class="s">In the following subsections, we introduce some examples to showcase how to use CiTO. </span>
 
+<span class="s">The prefixes that are used in all the examples provided below are defined as follows:</span>
 
-      <div class="row">
+<span class="s">    @prefix : &lt;http://www.sparontologies.net/example/&gt; .</span>
+<span class="s">    @prefix c4o: &lt;http://purl.org/spar/c4o/&gt; .</span>
+<span class="s">    @prefix cito: &lt;http://purl.org/spar/cito&gt; .</span>
+<span class="s">    @prefix cnt: &lt;http://www.w3.org/2011/content#&gt; .</span>
+<span class="s">    @prefix oa: &lt;http://www.w3.org/ns/oa#&gt; .</span>
+<span class="s">    @prefix per: &lt;http://data.semanticweb.org/person/&gt; .</span>
 
-        
-        <div class="col-md-6">
+<span class="s">### Defining citation links and their functions</span>
 
-           
+<span class="s">CiTO allows one to link two papers – or, more generally, two generic resources – where one (i.e., the citing paper) cites another one (i.e., the cited paper) according to a particular citation function (e.g., `cito:extends`, `cito:usesMethodIn`, `cito:supports`).</span>
 
-           
+<span class="s">CiTO makes available two different approaches for creating such links. </span>
+<span class="s">In the direct approach, we can use any of the CiTO properties as predicate of statements for defining citations. </span>
+<span class="s">In the reified approach, we can define the citation as a proper individual of the class `cito:Citation`, in order to use it as subject/object of other statements.</span>
 
-           <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title">Ontology Metadata</h3>
-            </div>
-            <div class="panel-body">
-              
-              <dl>
-                <dt>URI</dt>
-                <dd><code>http://purl.org/spar/cito</code></dd>
-              </dl>
-                
-                    
-                    <dl>
-  <dt>bibo:doi</dt>
-  <dd><a href="https://doi.org/10.25504/FAIRsharing.b220d4" target="_blank">https://doi.org/10.25504/FAIRsharing.b220d4</a></dd>
-  <dt>bibo:status</dt>
-  <dd><a href="http://purl.org/ontology/bibo/status/published" target="_blank">http://purl.org/ontology/bibo/status/published</a></dd>
+<span class="s">    # Direct form for a citation</span>
+<span class="s">    :paper-a cito:extends :paper-b .</span>
+
+<span class="s">    # Reified form for a citation sharing the same</span>
+<span class="s">    # citation function of the above one</span>
+<span class="s">    :citation a cito:Citation ;</span>
+<span class="s">        cito:hasCitingEntity :paper-a ;</span>
+<span class="s">        cito:hasCitationCharacterization cito:extends ;</span>
+<span class="s">        cito:hasCitedEntity :paper-b .</span>
+
+<span class="s">### Annotating a citation with an additional text-defined citation function</span>
+
+<span class="s">Despite the extensive list of CiTO properties, there could be situations in which the purpose of making a citation cannot be adequately expressed using these CiTO properties. </span>
+<span class="s">It is now possible to use the [Open Annotation Data Model](http://www.openannotation.org/spec/core/) to define the reason for, or the nature of, the citation.</span>
+
+<span class="s">In the [Open Annotation Data Model Ontology](http://www.w3.org/ns/oa), an annotation is described as a member of the class `oa:Annotation`, which has a body containing the annotation itself defined by `oa:hasBody`, and an annotation target (the thing to which the annotation relates) defined by `oa:hasTarget`.</span>
+
+<span class="s">In order to express a more precise justification of a citation, the target of the annotation should be an individual of the class `cito:Citation`, while the body, i.e. the textual content of the annotation itself, is described using the [W3C Content Vocabulary](http://www.w3.org/TR/Content-in-RDF10/) as an individual of the class `cnt:ContentAsText`, which the property `cnt:chars` relates to the text string actually providing the annotation. </span>
+<span class="s">In addition, an OA annotation can be further characterized by the motivation for making such annotation, defined by `oa:motivatedBy`. </span>
+<span class="s">In this case, the appropriate motivation is `oa:commenting`, an instance of the class `oa:Motivation`.</span>
+
+<span class="s">The whole example has been extracted from the blog post 'Extending CiTO to enable use of the Open Annotation Data Model to describe citations'.</span>
+
+<span class="s">    :annotation a oa:Annotation;</span>
+<span class="s">        oa:motivatedBy oa:commenting ;</span>
+<span class="s">        oa:hasBody :comment ;</span>
+<span class="s">        oa:hasTarget :citation .</span>
+
+<span class="s">    :comment a cnt:ContentAsText ;</span>
+<span class="s">        cnt:chars 'I'm citing that paper because it</span>
+<span class="s">            initiated this whole new field of research.' .</span>
+
+<span class="s">    :citation a cito:Citation;</span>
+<span class="s">        cito:hasCitingEntity :paper-a ;</span>
+<span class="s">        cito:hasCitationCharacterization cito:cites ;</span>
+<span class="s">        cito:hasCitedEntity :paper-b .</span>
+
+<span class="s">### Annotating an in-text reference pointer with a citation function</span>
+
+<span class="s">Several citations to the same article could exist in the same text, and such citations could express different functions depending on the author's view. </span>
+<span class="s">Usually, in a scientific paper, each of these citations is actually described by means of an in-text reference pointers, i.e., a textual device (e.g., '[6]') denoting a single bibliographic reference (referring to the cited paper) that is embedded in the text of a document within the context of a particular sentence. </span>
+<span class="s">One of the SPAR Ontologies, i.e., [C4O](https://www.sparontologies.net/ontologies/c4o), defines the entities for describing in-text reference pointers (individuals of the class `c4o:InTextReferencePointer`) and to link them to the related bibliographic references included in the paper.</span>
+
+<span class="s">The [Open Annotation Data Model Ontology](http://www.w3.org/ns/oa) can be used to annotate each in-text reference pointer of a paper with the particular citation it conveys. </span>
+<span class="s">In particular, we can create an annotation (i.e., an individual of the class `oa:Annotation`) with a body (object property `oa:hasBody`) containing a specific citation among the citing paper and the cited paper, and with the in-text reference pointer as target (object property `oa:hasTarget`) of the annotation. </span>
+<span class="s">In addition, it is also possible to specify (through the object property `oa:annotatedBy`) the agent who created such annotation – who can be the author of the paper containing the in-text reference pointer, a reader or a software agent.</span>
+
+<span class="s">    :annotation a oa:Annotation ;</span>
+<span class="s">        oa:hasBody :citation ;</span>
+<span class="s">        oa:hasTarget :in-text-ref-pointer ;</span>
+<span class="s">        oa:annotatedBy per:silvio-peroni .</span>
+
+<span class="s">    :citation a cito:Citation;</span>
+<span class="s">        cito:hasCitingEntity :paper-a ;</span>
+<span class="s">        cito:hasCitationEvent cito:extends ;</span>
+<span class="s">        cito:hasCitedEntity :paper-b .</span>
+
+<span class="s">    :in-text-ref-pointer a c4o:InTextReferencePointer ;</span>
+<span class="s">        c4o:hasContent '[6]' .</span>
+
+<span class="s">## Competency Questions</span>
+
+<span class="s">CiTO can be used for answering several questions related to citations, their intent and their overall context.</span>
+
+<span class="s">In the following subsections, some of them are introduced together with their respective SPARQL queries. </span>
+
+<span class="s">The prefixes that are used in all the SPARQL queries provided below are defined as follows:</span>
+
+<span class="s">    PREFIX : &lt;http://www.sparontologies.net/example/&gt;</span>
+<span class="s">    PREFIX c4o: &lt;http://purl.org/spar/c4o/&gt;</span>
+<span class="s">    PREFIX cito: &lt;http://purl.org/spar/cito&gt;</span>
+<span class="s">    PREFIX cnt: &lt;http://www.w3.org/2011/content#&gt;</span>
+<span class="s">    PREFIX oa: &lt;http://www.w3.org/ns/oa#&gt;</span>
+<span class="s">    PREFIX per: &lt;http://data.semanticweb.org/person/&gt;</span>
+
+<span class="s">### CQ1</span>
+
+<span class="s">Which papers directly extend other papers?</span>
+
+<span class="s">    SELECT ?citingPaper ?citedPaper</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?citingPaper cito:extends ?citedPaper .</span>
+<span class="s">    }</span>
+
+<span class="s">### CQ2</span>
+
+<span class="s">What are the reified citations originated by a specific paper, and what are their citation functions?</span>
+
+<span class="s">    SELECT ?citation ?citedPaper ?characterization</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?citation a cito:Citation ;</span>
+<span class="s">            cito:hasCitingEntity :paper-a ;</span>
+<span class="s">            cito:hasCitedEntity ?citedPaper ;</span>
+<span class="s">            cito:hasCitationCharacterization ?characterization .</span>
+<span class="s">    }</span>
+
+<span class="s">### CQ3</span>
+
+<span class="s">What is the text of the motivational comment associated with a citation?</span>
+
+<span class="s">    SELECT ?citation ?commentText</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?annotation a oa:Annotation ;</span>
+<span class="s">            oa:motivatedBy oa:commenting ;</span>
+<span class="s">            oa:hasTarget ?citation ;</span>
+<span class="s">            oa:hasBody ?comment .</span>
+<span class="s">        </span>
+<span class="s">        ?comment a cnt:ContentAsText ;</span>
+<span class="s">            cnt:chars ?commentText .</span>
+<span class="s">    }</span>
+
+<span class="s">### CQ4</span>
+
+<span class="s">Which in-text reference pointers have been annotated by a specific agent?</span>
+
+<span class="s">    SELECT ?pointer ?textValue</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?annotation a oa:Annotation ;</span>
+<span class="s">            oa:annotatedBy per:silvio-peroni ;</span>
+<span class="s">            oa:hasTarget ?pointer .</span>
+<span class="s">        </span>
+<span class="s">        ?pointer a c4o:InTextReferencePointer ;</span>
+<span class="s">            c4o:hasContent ?textValue .</span>
+<span class="s">    }</span>
+
+<span class="s">### CQ5</span>
+
+<span class="s">Which citations are linked to an in-text reference pointer, and what are the papers involved?</span>
+
+<span class="s">    SELECT ?pointer ?citation ?citingPaper ?citedPaper</span>
+<span class="s">    WHERE {</span>
+<span class="s">        ?annotation a oa:Annotation ;</span>
+<span class="s">            oa:hasTarget ?pointer ;</span>
+<span class="s">            oa:hasBody ?citation .</span>
+<span class="s">        </span>
+<span class="s">        ?pointer a c4o:InTextReferencePointer .</span>
+<span class="s">        </span>
+<span class="s">        ?citation a cito:Citation ;</span>
+<span class="s">            cito:hasCitingEntity ?citingPaper ;</span>
+<span class="s">            cito:hasCitedEntity ?citedPaper .</span>
+<span class="s">    }</span>
+
+<span class="s">    """</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">issued</span> <span class="s">"2017-10-30"</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">license</span> <span class="nv">&lt;https://creativecommons.org/licenses/by/4.0/legalcode&gt;</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">modified</span> <span class="s">"2026-09-03"</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">publisher</span> <span class="nv">&lt;https://ror.org/00wb4mk85&gt;</span> <span class="p">;</span>
+    <span class="nn">dcterms</span><span class="p">:</span><span class="nt">source</span> <span class="nv">&lt;https://github.com/SPAROntologies/cito/blob/master/docs/cq.md&gt;</span> <span class="p">;</span>
+    <span class="nn">bibo</span><span class="p">:</span><span class="nt">doi</span> <span class="s">"https://doi.org/10.25504/FAIRsharing.b220d4"</span> <span class="p">;</span>
+    <span class="nn">bibo</span><span class="p">:</span><span class="nt">status</span> <span class="nv">&lt;http://purl.org/ontology/bibo/status/published&gt;</span> <span class="p">;</span>
+    <span class="nn">vann</span><span class="p">:</span><span class="nt">preferredNamespacePrefix</span> <span class="s">"cito"</span> <span class="p">;</span>
+    <span class="nn">vann</span><span class="p">:</span><span class="nt">preferredNamespaceUri</span> <span class="s">"http://purl.org/spar/cito/"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">anyURI</span> <span class="p">;</span>
+    <span class="nn">schema1</span><span class="p">:</span><span class="nt">codeRepository</span> <span class="nv">&lt;https://github.com/SPAROntologies/cito&gt;</span> <span class="p">;</span>
+    <span class="nn">schema1</span><span class="p">:</span><span class="nt">image</span> <span class="nv">&lt;https://github.com/SPAROntologies/cito/blob/master/docs/current/cito.png&gt;</span> <span class="p">;</span>
+    <span class="nn">schema1</span><span class="p">:</span><span class="nt">includedInDataCatalog</span> <span class="nv">&lt;https://fairsharing.org/&gt;</span> <span class="p">;</span>
+    <span class="nn">schema1</span><span class="p">:</span><span class="nt">keywords</span> <span class="s">"bibliometrics"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"citation networks"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"scholarly publishing"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"scientometrics"</span><span class="o">@</span><span class="ge">en</span><span class="p">,</span>
+        <span class="s">"semantic publishing"</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">seeAlso</span> <span class="nv">&lt;http://www.sparontologies.net/ontologies/cito&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">backwardCompatibleWith</span> <span class="nv">&lt;http://purl.org/spar/cito/2026-06-22&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">imports</span> <span class="nv">&lt;http://www.ontologydesignpatterns.org/cp/owl/situation.owl&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">priorVersion</span> <span class="nv">&lt;http://purl.org/spar/cito/2026-06-22&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">versionIRI</span> <span class="nv">&lt;http://purl.org/spar/cito/2026-09-03&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">versionInfo</span> <span class="s">"2.9.0"</span> <span class="p">;</span>
+    <span class="nn">foaf</span><span class="p">:</span><span class="nt">logo</span> <span class="nv">&lt;https://github.com/SPAROntologies/cito/blob/master/spar.png&gt;</span> <span class="p">.</span>
+</pre></div>
+</div>
+    <dl>
+      <dt>URI</dt>
+      <dd><a href="http://purl.org/spar/cito" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/spar/cito</code></a></dd>
+    </dl>
+
+    
+    <h5 class="meta-group">Versions</h5>
+    <dl>
+    
+      <dt>owl:versionInfo</dt>
+      <dd>2.9.0</dd>
+    
+      <dt>owl:versionIRI</dt>
+      <dd><a href="http://purl.org/spar/cito/2026-09-03" target="_blank">http://purl.org/spar/cito/2026-09-03</a></dd>
+    
+      <dt>owl:priorVersion</dt>
+      <dd><a href="http://purl.org/spar/cito/2026-06-22" target="_blank">http://purl.org/spar/cito/2026-06-22</a></dd>
+    
+      <dt>owl:backwardCompatibleWith</dt>
+      <dd><a href="http://purl.org/spar/cito/2026-06-22" target="_blank">http://purl.org/spar/cito/2026-06-22</a></dd>
+    
+    </dl>
+    
+
+    
+    
+    <h5 class="meta-group">Credits</h5>
+    <dl>
   <dt>dc:contributor</dt>
   <dd><p>Paolo Ciccarese (https://orcid.org/0000-0002-5156-2703)</p></dd>
   <dd><p>Sebastian Barzaghi (https://orcid.org/0000-0002-0799-1527)</p></dd>
@@ -434,6 +802,33 @@
   <dt>dc:creator</dt>
   <dd><p>David Shotton (http://orcid.org/0000-0001-5506-523X)</p></dd>
   <dd><p>Silvio Peroni (http://orcid.org/0000-0003-0530-4305)</p></dd>
+  <dt>dcterms:publisher</dt>
+  <dd><a href="https://ror.org/00wb4mk85" target="_blank">https://ror.org/00wb4mk85</a></dd>
+</dl>
+    
+
+    
+    <h5 class="meta-group">Imports</h5>
+    
+    <dl>
+      <dt>owl:imports</dt>
+      <dd>
+        <ul class="list-unstyled" style="margin-bottom: 0;">
+          <li><a href="http://www.ontologydesignpatterns.org/cp/owl/situation.owl" target="_blank">http://www.ontologydesignpatterns.org/cp/owl/situation.owl</a></li>
+        </ul>
+        
+      </dd>
+    </dl>
+    
+
+    
+    <h5 class="meta-group">Other</h5>
+    
+      <dl>
+  <dt>bibo:doi</dt>
+  <dd><a href="https://doi.org/10.25504/FAIRsharing.b220d4" target="_blank">https://doi.org/10.25504/FAIRsharing.b220d4</a></dd>
+  <dt>bibo:status</dt>
+  <dd><a href="http://purl.org/ontology/bibo/status/published" target="_blank">http://purl.org/ontology/bibo/status/published</a></dd>
   <dt>dc:date</dt>
   <dd><p>2026-09-03</p></dd>
   <dt>dc:title</dt>
@@ -626,22 +1021,10 @@ In addition, it is also possible to specify (through the object property `oa:ann
   <dd><a href="https://creativecommons.org/licenses/by/4.0/legalcode" target="_blank">https://creativecommons.org/licenses/by/4.0/legalcode</a></dd>
   <dt>dcterms:modified</dt>
   <dd><p>2026-09-03</p></dd>
-  <dt>dcterms:publisher</dt>
-  <dd><a href="https://ror.org/00wb4mk85" target="_blank">https://ror.org/00wb4mk85</a></dd>
   <dt>dcterms:source</dt>
   <dd><a href="https://github.com/SPAROntologies/cito/blob/master/docs/cq.md" target="_blank">https://github.com/SPAROntologies/cito/blob/master/docs/cq.md</a></dd>
   <dt>foaf:logo</dt>
   <dd><a href="https://github.com/SPAROntologies/cito/blob/master/spar.png" target="_blank">https://github.com/SPAROntologies/cito/blob/master/spar.png</a></dd>
-  <dt>owl:backwardCompatibleWith</dt>
-  <dd><a href="http://purl.org/spar/cito/2026-06-22" target="_blank">http://purl.org/spar/cito/2026-06-22</a></dd>
-  <dt>owl:imports</dt>
-  <dd><a href="http://www.ontologydesignpatterns.org/cp/owl/situation.owl" target="_blank">http://www.ontologydesignpatterns.org/cp/owl/situation.owl</a></dd>
-  <dt>owl:priorVersion</dt>
-  <dd><a href="http://purl.org/spar/cito/2026-06-22" target="_blank">http://purl.org/spar/cito/2026-06-22</a></dd>
-  <dt>owl:versionIRI</dt>
-  <dd><a href="http://purl.org/spar/cito/2026-09-03" target="_blank">http://purl.org/spar/cito/2026-09-03</a></dd>
-  <dt>owl:versionInfo</dt>
-  <dd><p>2.9.0</p></dd>
   <dt>rdf:type</dt>
   <dd><a href="http://www.w3.org/2002/07/owl#Ontology" target="_blank">http://www.w3.org/2002/07/owl#Ontology</a></dd>
   <dt>rdfs:label</dt>
@@ -665,208 +1048,178 @@ In addition, it is also possible to specify (through the object property `oa:ann
   <dt>vann:preferredNamespaceUri</dt>
   <dd><a href="http://purl.org/spar/cito/" target="_blank">http://purl.org/spar/cito/</a></dd>
 </dl>
-                
+    
 
+    <h5 class="meta-group">Defines</h5>
+    <p>9 classes, 101 properties</p>
+    <details><summary>The entities</summary><dl>
+  <dt>Classes (9)</dt>
+  <dd><a href="class-httppurlorgsparcitoaffilationselfcitation.html">http://purl.org/spar/cito/AffilationSelfCitation</a>, <a href="class-httppurlorgsparcitoauthornetworkselfcitation.html">http://purl.org/spar/cito/AuthorNetworkSelfCitation</a>, <a href="class-httppurlorgsparcitoauthorselfcitation.html">http://purl.org/spar/cito/AuthorSelfCitation</a>, <a href="class-httppurlorgsparcitocitation.html">http://purl.org/spar/cito/Citation</a>, <a href="class-httppurlorgsparcitodistantcitation.html">http://purl.org/spar/cito/DistantCitation</a>, <a href="class-httppurlorgsparcitofunderselfcitation.html">http://purl.org/spar/cito/FunderSelfCitation</a>, <a href="class-httppurlorgsparcitojournalcartelcitation.html">http://purl.org/spar/cito/JournalCartelCitation</a>, <a href="class-httppurlorgsparcitojournalselfcitation.html">http://purl.org/spar/cito/JournalSelfCitation</a>, <a href="class-httppurlorgsparcitoselfcitation.html">http://purl.org/spar/cito/SelfCitation</a></dd>
+  <dt>Properties (101)</dt>
+  <dd><a href="prop-httppurlorgsparcitoagreeswith.html">http://purl.org/spar/cito/agreesWith</a>, <a href="prop-httppurlorgsparcitocites.html">http://purl.org/spar/cito/cites</a>, <a href="prop-httppurlorgsparcitocitesasauthority.html">http://purl.org/spar/cito/citesAsAuthority</a>, <a href="prop-httppurlorgsparcitocitesasdatasource.html">http://purl.org/spar/cito/citesAsDataSource</a>, <a href="prop-httppurlorgsparcitocitesasevidence.html">http://purl.org/spar/cito/citesAsEvidence</a>, <a href="prop-httppurlorgsparcitocitesasmetadatadocument.html">http://purl.org/spar/cito/citesAsMetadataDocument</a>, <a href="prop-httppurlorgsparcitocitesaspotentialsolution.html">http://purl.org/spar/cito/citesAsPotentialSolution</a>, <a href="prop-httppurlorgsparcitocitesasrecommendedreading.html">http://purl.org/spar/cito/citesAsRecommendedReading</a>, <a href="prop-httppurlorgsparcitocitesasrelated.html">http://purl.org/spar/cito/citesAsRelated</a>, <a href="prop-httppurlorgsparcitocitesassourcedocument.html">http://purl.org/spar/cito/citesAsSourceDocument</a>, <a href="prop-httppurlorgsparcitocitesforinformation.html">http://purl.org/spar/cito/citesForInformation</a>, <a href="prop-httppurlorgsparcitocompiles.html">http://purl.org/spar/cito/compiles</a>, <a href="prop-httppurlorgsparcitoconfirms.html">http://purl.org/spar/cito/confirms</a>, <a href="prop-httppurlorgsparcitocontainsassertionfrom.html">http://purl.org/spar/cito/containsAssertionFrom</a>, <a href="prop-httppurlorgsparcitocorrects.html">http://purl.org/spar/cito/corrects</a>, <a href="prop-httppurlorgsparcitocredits.html">http://purl.org/spar/cito/credits</a>, <a href="prop-httppurlorgsparcitocritiques.html">http://purl.org/spar/cito/critiques</a>, <a href="prop-httppurlorgsparcitoderides.html">http://purl.org/spar/cito/derides</a>, <a href="prop-httppurlorgsparcitodescribes.html">http://purl.org/spar/cito/describes</a>, <a href="prop-httppurlorgsparcitodisagreeswith.html">http://purl.org/spar/cito/disagreesWith</a>, <a href="prop-httppurlorgsparcitodiscusses.html">http://purl.org/spar/cito/discusses</a>, <a href="prop-httppurlorgsparcitodisputes.html">http://purl.org/spar/cito/disputes</a>, <a href="prop-httppurlorgsparcitodocuments.html">http://purl.org/spar/cito/documents</a>, <a href="prop-httppurlorgsparcitoextends.html">http://purl.org/spar/cito/extends</a>, <a href="prop-httppurlorgsparcitogivesbackgroundto.html">http://purl.org/spar/cito/givesBackgroundTo</a>, <a href="prop-httppurlorgsparcitogivessupportto.html">http://purl.org/spar/cito/givesSupportTo</a>, <a href="prop-httppurlorgsparcitohascitationcharacterization.html">http://purl.org/spar/cito/hasCitationCharacterization</a>, <a href="prop-httppurlorgsparcitohascitationcreationdate.html">http://purl.org/spar/cito/hasCitationCreationDate</a>, <a href="prop-httppurlorgsparcitohascitationtimespan.html">http://purl.org/spar/cito/hasCitationTimeSpan</a>, <a href="prop-httppurlorgsparcitohascitedentity.html">http://purl.org/spar/cito/hasCitedEntity</a>, <a href="prop-httppurlorgsparcitohascitingentity.html">http://purl.org/spar/cito/hasCitingEntity</a>, <a href="prop-httppurlorgsparcitohascoauthorshipcitationlevel.html">http://purl.org/spar/cito/hasCoAuthorshipCitationLevel</a>, <a href="prop-httppurlorgsparcitohasreplyfrom.html">http://purl.org/spar/cito/hasReplyFrom</a>, <a href="prop-httppurlorgsparcitoincludesexcerptfrom.html">http://purl.org/spar/cito/includesExcerptFrom</a>, <a href="prop-httppurlorgsparcitoincludesquotationfrom.html">http://purl.org/spar/cito/includesQuotationFrom</a>, <a href="prop-httppurlorgsparcitoisagreedwithby.html">http://purl.org/spar/cito/isAgreedWithBy</a>, <a href="prop-httppurlorgsparcitoiscitationcharacterizationof.html">http://purl.org/spar/cito/isCitationCharacterizationOf</a>, <a href="prop-httppurlorgsparcitoiscitedasauthorityby.html">http://purl.org/spar/cito/isCitedAsAuthorityBy</a>, <a href="prop-httppurlorgsparcitoiscitedasdatasourceby.html">http://purl.org/spar/cito/isCitedAsDataSourceBy</a>, <a href="prop-httppurlorgsparcitoiscitedasevidenceby.html">http://purl.org/spar/cito/isCitedAsEvidenceBy</a>, <a href="prop-httppurlorgsparcitoiscitedasmetadatadocumentby.html">http://purl.org/spar/cito/isCitedAsMetadataDocumentBy</a>, <a href="prop-httppurlorgsparcitoiscitedaspotentialsolutionby.html">http://purl.org/spar/cito/isCitedAsPotentialSolutionBy</a>, <a href="prop-httppurlorgsparcitoiscitedasrecommendedreadingby.html">http://purl.org/spar/cito/isCitedAsRecommendedReadingBy</a>, <a href="prop-httppurlorgsparcitoiscitedasrelatedby.html">http://purl.org/spar/cito/isCitedAsRelatedBy</a>, <a href="prop-httppurlorgsparcitoiscitedassourcedocumentby.html">http://purl.org/spar/cito/isCitedAsSourceDocumentBy</a>, <a href="prop-httppurlorgsparcitoiscitedby.html">http://purl.org/spar/cito/isCitedBy</a>, <a href="prop-httppurlorgsparcitoiscitedentityof.html">http://purl.org/spar/cito/isCitedEntityOf</a>, <a href="prop-httppurlorgsparcitoiscitedforinformationby.html">http://purl.org/spar/cito/isCitedForInformationBy</a>, <a href="prop-httppurlorgsparcitoiscitingentityof.html">http://purl.org/spar/cito/isCitingEntityOf</a>, <a href="prop-httppurlorgsparcitoiscompiledby.html">http://purl.org/spar/cito/isCompiledBy</a>, <a href="prop-httppurlorgsparcitoisconfirmedby.html">http://purl.org/spar/cito/isConfirmedBy</a>, <a href="prop-httppurlorgsparcitoiscorrectedby.html">http://purl.org/spar/cito/isCorrectedBy</a>, <a href="prop-httppurlorgsparcitoiscreditedby.html">http://purl.org/spar/cito/isCreditedBy</a>, <a href="prop-httppurlorgsparcitoiscritiquedby.html">http://purl.org/spar/cito/isCritiquedBy</a>, <a href="prop-httppurlorgsparcitoisderidedby.html">http://purl.org/spar/cito/isDeridedBy</a>, <a href="prop-httppurlorgsparcitoisdescribedby.html">http://purl.org/spar/cito/isDescribedBy</a>, <a href="prop-httppurlorgsparcitoisdisagreedwithby.html">http://purl.org/spar/cito/isDisagreedWithBy</a>, <a href="prop-httppurlorgsparcitoisdiscussedby.html">http://purl.org/spar/cito/isDiscussedBy</a>, <a href="prop-httppurlorgsparcitoisdisputedby.html">http://purl.org/spar/cito/isDisputedBy</a>, <a href="prop-httppurlorgsparcitoisdocumentedby.html">http://purl.org/spar/cito/isDocumentedBy</a>, <a href="prop-httppurlorgsparcitoisextendedby.html">http://purl.org/spar/cito/isExtendedBy</a>, <a href="prop-httppurlorgsparcitoislinkedtoby.html">http://purl.org/spar/cito/isLinkedToBy</a>, <a href="prop-httppurlorgsparcitoisparodiedby.html">http://purl.org/spar/cito/isParodiedBy</a>, <a href="prop-httppurlorgsparcitoisplagiarizedby.html">http://purl.org/spar/cito/isPlagiarizedBy</a>, <a href="prop-httppurlorgsparcitoisqualifiedby.html">http://purl.org/spar/cito/isQualifiedBy</a>, <a href="prop-httppurlorgsparcitoisrefutedby.html">http://purl.org/spar/cito/isRefutedBy</a>, <a href="prop-httppurlorgsparcitoisretractedby.html">http://purl.org/spar/cito/isRetractedBy</a>, <a href="prop-httppurlorgsparcitoisreviewedby.html">http://purl.org/spar/cito/isReviewedBy</a>, <a href="prop-httppurlorgsparcitoisridiculedby.html">http://purl.org/spar/cito/isRidiculedBy</a>, <a href="prop-httppurlorgsparcitoisspeculatedonby.html">http://purl.org/spar/cito/isSpeculatedOnBy</a>, <a href="prop-httppurlorgsparcitoissupportedby.html">http://purl.org/spar/cito/isSupportedBy</a>, <a href="prop-httppurlorgsparcitoisupdatedby.html">http://purl.org/spar/cito/isUpdatedBy</a>, <a href="prop-httppurlorgsparcitolikes.html">http://purl.org/spar/cito/likes</a>, <a href="prop-httppurlorgsparcitolinksto.html">http://purl.org/spar/cito/linksTo</a>, <a href="prop-httppurlorgsparcitoobtainsbackgroundfrom.html">http://purl.org/spar/cito/obtainsBackgroundFrom</a>, <a href="prop-httppurlorgsparcitoobtainssupportfrom.html">http://purl.org/spar/cito/obtainsSupportFrom</a>, <a href="prop-httppurlorgsparcitoparodies.html">http://purl.org/spar/cito/parodies</a>, <a href="prop-httppurlorgsparcitoplagiarizes.html">http://purl.org/spar/cito/plagiarizes</a>, <a href="prop-httppurlorgsparcitoprovidesassertionfor.html">http://purl.org/spar/cito/providesAssertionFor</a>, <a href="prop-httppurlorgsparcitoprovidesconclusionsfor.html">http://purl.org/spar/cito/providesConclusionsFor</a>, <a href="prop-httppurlorgsparcitoprovidesdatafor.html">http://purl.org/spar/cito/providesDataFor</a>, <a href="prop-httppurlorgsparcitoprovidesexcerptfor.html">http://purl.org/spar/cito/providesExcerptFor</a>, <a href="prop-httppurlorgsparcitoprovidesmethodfor.html">http://purl.org/spar/cito/providesMethodFor</a>, <a href="prop-httppurlorgsparcitoprovidesquotationfor.html">http://purl.org/spar/cito/providesQuotationFor</a>, <a href="prop-httppurlorgsparcitoqualifies.html">http://purl.org/spar/cito/qualifies</a>, <a href="prop-httppurlorgsparcitorefutes.html">http://purl.org/spar/cito/refutes</a>, <a href="prop-httppurlorgsparcitorepliesto.html">http://purl.org/spar/cito/repliesTo</a>, <a href="prop-httppurlorgsparcitoretracts.html">http://purl.org/spar/cito/retracts</a>, <a href="prop-httppurlorgsparcitoreviews.html">http://purl.org/spar/cito/reviews</a>, <a href="prop-httppurlorgsparcitoridicules.html">http://purl.org/spar/cito/ridicules</a>, <a href="prop-httppurlorgsparcitosharesauthorinstitutionwith.html">http://purl.org/spar/cito/sharesAuthorInstitutionWith</a>, <a href="prop-httppurlorgsparcitosharesauthorwith.html">http://purl.org/spar/cito/sharesAuthorWith</a>, <a href="prop-httppurlorgsparcitosharesfundingagencywith.html">http://purl.org/spar/cito/sharesFundingAgencyWith</a>, <a href="prop-httppurlorgsparcitosharesjournalwith.html">http://purl.org/spar/cito/sharesJournalWith</a>, <a href="prop-httppurlorgsparcitosharespublicationvenuewith.html">http://purl.org/spar/cito/sharesPublicationVenueWith</a>, <a href="prop-httppurlorgsparcitospeculateson.html">http://purl.org/spar/cito/speculatesOn</a>, <a href="prop-httppurlorgsparcitosupports.html">http://purl.org/spar/cito/supports</a>, <a href="prop-httppurlorgsparcitoupdates.html">http://purl.org/spar/cito/updates</a>, <a href="prop-httppurlorgsparcitousesconclusionsfrom.html">http://purl.org/spar/cito/usesConclusionsFrom</a>, <a href="prop-httppurlorgsparcitousesdatafrom.html">http://purl.org/spar/cito/usesDataFrom</a>, <a href="prop-httppurlorgsparcitousesmethodin.html">http://purl.org/spar/cito/usesMethodIn</a></dd>
+</dl></details>
+  </div>
+</div>
+    
 
-            </div>
+    
+
+    
+      
+      </div>
+
+      <div class="col-md-5">
+      
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Namespaces (12)</h3>
           </div>
-           </div></div>
-           
-        
-
-
-           <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title">Metrics</h3>
-            </div>
-            <div class="panel-body">
-                <dl>
-
-                 
-
-                  
-
-                      <dt>Ontologies</dt>
-                      <dd>1</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Triples</dt>
-                      <dd>972</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Classes</dt>
-                      <dd>10</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Properties</dt>
-                      <dd>130</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Annotation Properties</dt>
-                      <dd>28</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Object Properties</dt>
-                      <dd>99</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Datatype Properties</dt>
-                      <dd>3</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Skos Concepts</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Data Shapes</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                    
-
-                </dl>
-            </div>
+          <div class="panel-body">
+            <table class="table table-condensed namespaces-table">
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">bibo</span></td><td style="word-break: break-all;"><a href="http://purl.org/ontology/bibo/" target="_blank">http://purl.org/ontology/bibo/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">dc</span></td><td style="word-break: break-all;"><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">dcterms</span></td><td style="word-break: break-all;"><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">foaf</span></td><td style="word-break: break-all;"><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">owl</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">rdf</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">rdfs</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">schema1</span></td><td style="word-break: break-all;"><a href="http://schema.org/" target="_blank">http://schema.org/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">skos</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2004/02/skos/core#" target="_blank">http://www.w3.org/2004/02/skos/core#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">vann</span></td><td style="word-break: break-all;"><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">vs</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2003/06/sw-vocab-status/ns#" target="_blank">http://www.w3.org/2003/06/sw-vocab-status/ns#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">xsd</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></td></tr>
+              
+            </table>
           </div>
-           </div></div>
-
-
-
-
         </div>
-         
+      
+      
+      </div>
+    </div>
 
-
+    
+    <div class="row home-grid">
+      <div class="col-md-7">
+    <div class="panel panel-default ontology-panel" id="defined-elsewhere">
+      <div class="panel-heading">
+        <h3 class="panel-title">Defined elsewhere</h3>
+      </div>
+      <div class="panel-body">
         
-        <div class="col-md-6">
-
-
+        <p class="text-muted">Entities this graph refers to but doesn't define, eg a superclass from another ontology.
+          <span class="info-tip" title="An entity belongs to the ontology its rdfs:isDefinedBy names, else to the one whose URI its own starts with.">&#9432;</span></p>
+        <p>1 class, 29 properties</p>
+        <details><summary>Entities (30)</summary><dl>
+  <dt>Classes (1)</dt>
+  <dd><a href="class-httpwwwontologydesignpatternsorgcpowlsituationowlsituation.html">http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation</a></dd>
+  <dt>Properties (29)</dt>
+  <dd><a href="prop-bibodoi.html">bibo:doi</a>, <a href="prop-dccontributor.html">dc:contributor</a>, <a href="prop-dccreator.html">dc:creator</a>, <a href="prop-dcdate.html">dc:date</a>, <a href="prop-dcdescription.html">dc:description</a>, <a href="prop-dcrights.html">dc:rights</a>, <a href="prop-dctitle.html">dc:title</a>, <a href="prop-dctermsabstract.html">dcterms:abstract</a>, <a href="prop-dctermsbibliographiccitation.html">dcterms:bibliographicCitation</a>, <a href="prop-dctermscreated.html">dcterms:created</a>, <a href="prop-dctermsdescription.html">dcterms:description</a>, <a href="prop-dctermsissued.html">dcterms:issued</a>, <a href="prop-dctermslicense.html">dcterms:license</a>, <a href="prop-dctermsmodified.html">dcterms:modified</a>, <a href="prop-dctermspublisher.html">dcterms:publisher</a>, <a href="prop-dctermssource.html">dcterms:source</a>, <a href="prop-foaflogo.html">foaf:logo</a>, <a href="prop-owlpriorversion.html">owl:priorVersion</a>, <a href="prop-owlversioninfo.html">owl:versionInfo</a>, <a href="prop-rdfscomment.html">rdfs:comment</a>, <a href="prop-rdfslabel.html">rdfs:label</a>, <a href="prop-schema1citation.html">schema1:citation</a>, <a href="prop-schema1coderepository.html">schema1:codeRepository</a>, <a href="prop-schema1includedindatacatalog.html">schema1:includedInDataCatalog</a>, <a href="prop-skosnote.html">skos:note</a>, <a href="prop-vannexample.html">vann:example</a>, <a href="prop-vannpreferrednamespaceprefix.html">vann:preferredNamespacePrefix</a>, <a href="prop-vannpreferrednamespaceuri.html">vann:preferredNamespaceUri</a>, <a href="prop-vsterm_status.html">vs:term_status</a></dd>
+</dl></details>
+      </div>
+    </div>
+    </div>
+      <div class="col-md-5">
+      <div class="panel panel-default metrics-panel">
+        <div class="panel-heading">
+          <h3 class="panel-title">Metrics</h3>
+        </div>
+        <div class="panel-body">
+          <dl class="dl-horizontal">
           
-            <div class="row">
-              <div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Namespaces</h3>
-              </div>
-              <div class="panel-body" style="overflow: auto;">
-                 <dl class="-dl-horizontal" style="--margin-left: -100px;">
-
-                 
-                     <dt><span class="label label-info">bibo</span></dt>
-                     <dd><a href="http://purl.org/ontology/bibo/" target="_blank">http://purl.org/ontology/bibo/</a></dd>
-
-                 
-                     <dt><span class="label label-info">dc</span></dt>
-                     <dd><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></dd>
-
-                 
-                     <dt><span class="label label-info">dcterms</span></dt>
-                     <dd><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></dd>
-
-                 
-                     <dt><span class="label label-info">foaf</span></dt>
-                     <dd><a href="http://xmlns.com/foaf/0.1/" target="_blank">http://xmlns.com/foaf/0.1/</a></dd>
-
-                 
-                     <dt><span class="label label-info">owl</span></dt>
-                     <dd><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></dd>
-
-                 
-                     <dt><span class="label label-info">rdf</span></dt>
-                     <dd><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></dd>
-
-                 
-                     <dt><span class="label label-info">rdfs</span></dt>
-                     <dd><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></dd>
-
-                 
-                     <dt><span class="label label-info">schema1</span></dt>
-                     <dd><a href="http://schema.org/" target="_blank">http://schema.org/</a></dd>
-
-                 
-                     <dt><span class="label label-info">skos</span></dt>
-                     <dd><a href="http://www.w3.org/2004/02/skos/core#" target="_blank">http://www.w3.org/2004/02/skos/core#</a></dd>
-
-                 
-                     <dt><span class="label label-info">vann</span></dt>
-                     <dd><a href="http://purl.org/vocab/vann/" target="_blank">http://purl.org/vocab/vann/</a></dd>
-
-                 
-                     <dt><span class="label label-info">vs</span></dt>
-                     <dd><a href="http://www.w3.org/2003/06/sw-vocab-status/ns#" target="_blank">http://www.w3.org/2003/06/sw-vocab-status/ns#</a></dd>
-
-                 
-                     <dt><span class="label label-info">xsd</span></dt>
-                     <dd><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></dd>
-
-                 
-
-                </dl>
-              </div>
-            </div>
-              </div>
-            </div>
-            
+            <dt>Ontologies</dt>
+            <dd>1</dd>
+          
+            <dt>Triples</dt>
+            <dd>972</dd>
+          
+            <dt>Classes</dt>
+            <dd>10</dd>
+          
+            <dt>Properties</dt>
+            <dd>130</dd>
+          
+            <dt>Annotation Properties</dt>
+            <dd>28</dd>
+          
+            <dt>Object Properties</dt>
+            <dd>99</dd>
+          
+            <dt>Datatype Properties</dt>
+            <dd>3</dd>
+          
+            <dt>Skos Concepts</dt>
+            <dd>0</dd>
+          
+            <dt>Data Shapes</dt>
+            <dd>0</dd>
+          
+          </dl>
         </div>
-         
+      </div>
+    </div>
+    </div>
+    
 
+    
+    
+    
+
+
+
+
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="btn btn-default btn-xs pull-right" id="entity-drawer-close" title="Close (Escape key)">Esc &times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
 
 
-    <div class="container margin50">
+
+    <div class="container margin50"></div>
 
 
-    </div> <!-- /container -->
-
-
-  
 
 
 	</div><!-- /#page-content-wrapper -->
@@ -884,7 +1237,7 @@ In addition, it is also possible to specify (through the object property `oa:ann
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:45 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:37 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>
@@ -940,6 +1293,726 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+<script type="text/javascript">
+  // the button in an ontology's heading shows or hides its RDF source
+  document.querySelectorAll(".source-toggle").forEach(function(button) {
+    button.addEventListener("click", function() {
+      var source = this.closest(".ontology-panel").querySelector(".ontology-source");
+      source.hidden = !source.hidden;
+      this.classList.toggle("active", !source.hidden);
+      this.setAttribute("aria-expanded", String(!source.hidden));
+    });
+  });
+
+  // a link to an ontology in the folded group of headers opens the group first
+  (function() {
+    function reveal() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      for (var el = target.parentNode; el; el = el.parentNode) {
+        if (el.tagName == "DETAILS") el.open = true;
+      }
+      target.scrollIntoView();
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
+<script type="text/javascript">
+  (function() {
+    var panels = document.querySelectorAll(".home-grid \u003e [class*=\u0027col-\u0027] \u003e .panel");
+    panels.forEach(function(panel) {
+      // the fade ends in the panel's own background, whatever the theme
+      var bg = getComputedStyle(panel).backgroundColor;
+      if (bg && bg != "rgba(0, 0, 0, 0)") panel.style.setProperty("--panel-bg", bg);
+      var link = document.createElement("div");
+      link.className = "cap-toggle";
+      link.innerHTML = '<a href="#">Show all</a>';
+      panel.appendChild(link);
+      link.firstChild.addEventListener("click", function(e) {
+        e.preventDefault();
+        setCapped(panel, !panel.classList.contains("capped"));
+      });
+      panel.classList.add("capped");
+      // opening something inside (the Turtle source, a folded list) shows it in full
+      panel.addEventListener("toggle", function() { expand(panel); uneven(panel); }, true);
+      panel.querySelectorAll(".source-toggle").forEach(function(b) {
+        b.addEventListener("click", function() { expand(panel); });
+      });
+    });
+    // home page: a capped panel alone in its column takes the height of the column beside it
+    document.querySelectorAll(".home-grid").forEach(function(row) {
+      row.classList.add("measuring");
+      var cols = [].slice.call(row.children);
+      var heights = cols.map(function(c) { return c.getBoundingClientRect().height; });
+      cols.forEach(function(col, i) {
+        var own = col.querySelectorAll(":scope > .panel");
+        var extra = Math.max.apply(null, heights) - heights[i];
+        if (own.length == 1 && extra > 0) {
+          var body = own[0].querySelector(":scope > .panel-body");
+          own[0].style.setProperty("--cap", (body.clientHeight + extra) + "px");
+        }
+      });
+      row.classList.remove("measuring");
+    });
+    // no link for the panels short enough; those in a closed group are measured when it opens
+    function fit(panel) {
+      if (panel.classList.contains("uncapped") || !panel.offsetParent) return;
+      var body = panel.querySelector(":scope > .panel-body");
+      panel.classList.toggle("capped", body.scrollHeight > body.clientHeight + 1);
+    }
+    panels.forEach(fit);
+    document.querySelectorAll("details.ontologies-group").forEach(function(group) {
+      group.addEventListener("toggle", function() {
+        group.querySelectorAll(".capped, .ontology-panel:not(.uncapped)").forEach(function(p) {
+          if ([].indexOf.call(panels, p) >= 0) { p.classList.add("capped"); fit(p); }
+        });
+      });
+    });
+    function setCapped(panel, capped) {
+      panel.classList.toggle("capped", capped);
+      panel.classList.toggle("uncapped", !capped);
+      panel.querySelector(":scope > .cap-toggle a").textContent = capped ? "Show all" : "Show less";
+      uneven(panel);
+      if (capped) panel.scrollIntoView({block: "nearest"});
+    }
+    // home page: with a panel shown in full or a list opened, the others in its row keep their height
+    function uneven(panel) {
+      var row = panel.closest(".home-grid");
+      if (row) row.classList.toggle("uneven", !!row.querySelector(".uncapped, details[open]"));
+    }
+    function expand(panel) {
+      if (panel.classList.contains("capped")) setCapped(panel, false);
+    }
+    // a link to something inside a capped panel shows the panel in full
+    function reveal() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      var panel = target && target.closest(".capped");
+      if (panel && panel != target) { expand(panel); target.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;  /* the page's own, set below: dark themes have light text */
+    border-left: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+  #entity-drawer dd ul {
+    margin-bottom: 0;
+  }
+  #entity-drawer .entity-uri code {
+    word-break: break-all;
+  }
+  #entity-drawer .description {
+    white-space: pre-line;  /* the description's own line breaks */
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.bubble circle.selected, .pack circle.selected {
+		stroke: #ff7f0e;
+		stroke-width: 3px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+
+		return {
+			select: function(objid) {
+				var found = null;
+				node.select("circle").classed("selected", function(d) {
+					var hit = String(d.data.objid) === String(objid);
+					if (hit) found = this;
+					return hit;
+				});
+				return found;
+			}
+		};
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		// mark an entity's circle (its first, as one with several parents appears under
+		// each) and, with zoom, zoom to it, or to its parent's for a leaf
+		function select(objid, withZoom) {
+			var found = root.descendants().find(function(d) { return String(d.data.objid) === String(objid); });
+			circle.classed("selected", function(d) { return d === found; });
+			if (objid == null) {
+				if (withZoom) zoom(null, root);
+				return svg.node();
+			}
+			if (!found) return null;
+			if (withZoom) zoom(null, found.children ? found : (found.parent || root));
+			return svg.node();
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+
+		return {select: select};
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"pack": {"children": [{"qname": "http://purl.org/spar/cito/Citation", "name": "http://purl.org/spar/cito/Citation", "objid": 4745, "size": 8, "realsize": 3, "children": [{"qname": "http://purl.org/spar/cito/DistantCitation", "name": "http://purl.org/spar/cito/DistantCitation", "objid": 4746, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/JournalCartelCitation", "name": "http://purl.org/spar/cito/JournalCartelCitation", "objid": 4748, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/SelfCitation", "name": "http://purl.org/spar/cito/SelfCitation", "objid": 4750, "size": 10, "realsize": 5, "children": [{"qname": "http://purl.org/spar/cito/AffilationSelfCitation", "name": "http://purl.org/spar/cito/AffilationSelfCitation", "objid": 4742, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/AuthorNetworkSelfCitation", "name": "http://purl.org/spar/cito/AuthorNetworkSelfCitation", "objid": 4743, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/AuthorSelfCitation", "name": "http://purl.org/spar/cito/AuthorSelfCitation", "objid": 4744, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/FunderSelfCitation", "name": "http://purl.org/spar/cito/FunderSelfCitation", "objid": 4747, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/JournalSelfCitation", "name": "http://purl.org/spar/cito/JournalSelfCitation", "objid": 4749, "size": 1, "realsize": 0}]}]}, {"qname": "http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation", "name": "http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation", "objid": 4751, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 11}, "properties": {"pack": {"children": [{"qname": "bibo:doi", "name": "bibo:doi", "objid": 4767, "size": 1, "realsize": 0}, {"qname": "dc:contributor", "name": "dc:contributor", "objid": 4752, "size": 1, "realsize": 0}, {"qname": "dc:creator", "name": "dc:creator", "objid": 4753, "size": 1, "realsize": 0}, {"qname": "dc:date", "name": "dc:date", "objid": 4754, "size": 1, "realsize": 0}, {"qname": "dc:description", "name": "dc:description", "objid": 4755, "size": 1, "realsize": 0}, {"qname": "dc:rights", "name": "dc:rights", "objid": 4756, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 4757, "size": 1, "realsize": 0}, {"qname": "dcterms:abstract", "name": "dcterms:abstract", "objid": 4758, "size": 1, "realsize": 0}, {"qname": "dcterms:bibliographicCitation", "name": "dcterms:bibliographicCitation", "objid": 4759, "size": 1, "realsize": 0}, {"qname": "dcterms:created", "name": "dcterms:created", "objid": 4760, "size": 1, "realsize": 0}, {"qname": "dcterms:description", "name": "dcterms:description", "objid": 4761, "size": 1, "realsize": 0}, {"qname": "dcterms:issued", "name": "dcterms:issued", "objid": 4762, "size": 1, "realsize": 0}, {"qname": "dcterms:license", "name": "dcterms:license", "objid": 4763, "size": 1, "realsize": 0}, {"qname": "dcterms:modified", "name": "dcterms:modified", "objid": 4764, "size": 1, "realsize": 0}, {"qname": "dcterms:publisher", "name": "dcterms:publisher", "objid": 4765, "size": 1, "realsize": 0}, {"qname": "dcterms:source", "name": "dcterms:source", "objid": 4766, "size": 1, "realsize": 0}, {"qname": "foaf:logo", "name": "foaf:logo", "objid": 4779, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/cites", "name": "http://purl.org/spar/cito/cites", "objid": 4784, "size": 48, "realsize": 43, "children": [{"qname": "http://purl.org/spar/cito/agreesWith", "name": "http://purl.org/spar/cito/agreesWith", "objid": 4783, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesAsAuthority", "name": "http://purl.org/spar/cito/citesAsAuthority", "objid": 4785, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesAsDataSource", "name": "http://purl.org/spar/cito/citesAsDataSource", "objid": 4786, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesAsEvidence", "name": "http://purl.org/spar/cito/citesAsEvidence", "objid": 4787, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesAsMetadataDocument", "name": "http://purl.org/spar/cito/citesAsMetadataDocument", "objid": 4788, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesAsPotentialSolution", "name": "http://purl.org/spar/cito/citesAsPotentialSolution", "objid": 4789, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesAsRecommendedReading", "name": "http://purl.org/spar/cito/citesAsRecommendedReading", "objid": 4790, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesAsRelated", "name": "http://purl.org/spar/cito/citesAsRelated", "objid": 4791, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesAsSourceDocument", "name": "http://purl.org/spar/cito/citesAsSourceDocument", "objid": 4792, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/citesForInformation", "name": "http://purl.org/spar/cito/citesForInformation", "objid": 4793, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/compiles", "name": "http://purl.org/spar/cito/compiles", "objid": 4794, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/confirms", "name": "http://purl.org/spar/cito/confirms", "objid": 4795, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/containsAssertionFrom", "name": "http://purl.org/spar/cito/containsAssertionFrom", "objid": 4796, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/corrects", "name": "http://purl.org/spar/cito/corrects", "objid": 4797, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/credits", "name": "http://purl.org/spar/cito/credits", "objid": 4798, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/critiques", "name": "http://purl.org/spar/cito/critiques", "objid": 4799, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/derides", "name": "http://purl.org/spar/cito/derides", "objid": 4800, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/describes", "name": "http://purl.org/spar/cito/describes", "objid": 4801, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/disagreesWith", "name": "http://purl.org/spar/cito/disagreesWith", "objid": 4802, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/discusses", "name": "http://purl.org/spar/cito/discusses", "objid": 4803, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/disputes", "name": "http://purl.org/spar/cito/disputes", "objid": 4804, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/documents", "name": "http://purl.org/spar/cito/documents", "objid": 4805, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/extends", "name": "http://purl.org/spar/cito/extends", "objid": 4806, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/includesExcerptFrom", "name": "http://purl.org/spar/cito/includesExcerptFrom", "objid": 4813, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/includesQuotationFrom", "name": "http://purl.org/spar/cito/includesQuotationFrom", "objid": 4814, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/linksTo", "name": "http://purl.org/spar/cito/linksTo", "objid": 4853, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/obtainsBackgroundFrom", "name": "http://purl.org/spar/cito/obtainsBackgroundFrom", "objid": 4854, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/obtainsSupportFrom", "name": "http://purl.org/spar/cito/obtainsSupportFrom", "objid": 4855, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/parodies", "name": "http://purl.org/spar/cito/parodies", "objid": 4856, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/plagiarizes", "name": "http://purl.org/spar/cito/plagiarizes", "objid": 4857, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/qualifies", "name": "http://purl.org/spar/cito/qualifies", "objid": 4864, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/refutes", "name": "http://purl.org/spar/cito/refutes", "objid": 4865, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/repliesTo", "name": "http://purl.org/spar/cito/repliesTo", "objid": 4866, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/retracts", "name": "http://purl.org/spar/cito/retracts", "objid": 4867, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/reviews", "name": "http://purl.org/spar/cito/reviews", "objid": 4868, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/ridicules", "name": "http://purl.org/spar/cito/ridicules", "objid": 4869, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/speculatesOn", "name": "http://purl.org/spar/cito/speculatesOn", "objid": 4875, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/supports", "name": "http://purl.org/spar/cito/supports", "objid": 4876, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/updates", "name": "http://purl.org/spar/cito/updates", "objid": 4877, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/usesConclusionsFrom", "name": "http://purl.org/spar/cito/usesConclusionsFrom", "objid": 4878, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/usesDataFrom", "name": "http://purl.org/spar/cito/usesDataFrom", "objid": 4879, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/usesMethodIn", "name": "http://purl.org/spar/cito/usesMethodIn", "objid": 4880, "size": 1, "realsize": 0}, {"qname": "schema1:citation", "name": "schema1:citation", "objid": 4881, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/spar/cito/hasCitationCharacterization", "name": "http://purl.org/spar/cito/hasCitationCharacterization", "objid": 4809, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/hasCitationCreationDate", "name": "http://purl.org/spar/cito/hasCitationCreationDate", "objid": 4780, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/hasCitationTimeSpan", "name": "http://purl.org/spar/cito/hasCitationTimeSpan", "objid": 4781, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/hasCitedEntity", "name": "http://purl.org/spar/cito/hasCitedEntity", "objid": 4810, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/hasCitingEntity", "name": "http://purl.org/spar/cito/hasCitingEntity", "objid": 4811, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/hasCoAuthorshipCitationLevel", "name": "http://purl.org/spar/cito/hasCoAuthorshipCitationLevel", "objid": 4782, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitationCharacterizationOf", "name": "http://purl.org/spar/cito/isCitationCharacterizationOf", "objid": 4816, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedBy", "name": "http://purl.org/spar/cito/isCitedBy", "objid": 4825, "size": 47, "realsize": 42, "children": [{"qname": "http://purl.org/spar/cito/givesBackgroundTo", "name": "http://purl.org/spar/cito/givesBackgroundTo", "objid": 4807, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/givesSupportTo", "name": "http://purl.org/spar/cito/givesSupportTo", "objid": 4808, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/hasReplyFrom", "name": "http://purl.org/spar/cito/hasReplyFrom", "objid": 4812, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isAgreedWithBy", "name": "http://purl.org/spar/cito/isAgreedWithBy", "objid": 4815, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedAsAuthorityBy", "name": "http://purl.org/spar/cito/isCitedAsAuthorityBy", "objid": 4817, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedAsDataSourceBy", "name": "http://purl.org/spar/cito/isCitedAsDataSourceBy", "objid": 4818, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedAsEvidenceBy", "name": "http://purl.org/spar/cito/isCitedAsEvidenceBy", "objid": 4819, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedAsMetadataDocumentBy", "name": "http://purl.org/spar/cito/isCitedAsMetadataDocumentBy", "objid": 4820, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedAsPotentialSolutionBy", "name": "http://purl.org/spar/cito/isCitedAsPotentialSolutionBy", "objid": 4821, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedAsRecommendedReadingBy", "name": "http://purl.org/spar/cito/isCitedAsRecommendedReadingBy", "objid": 4822, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedAsRelatedBy", "name": "http://purl.org/spar/cito/isCitedAsRelatedBy", "objid": 4823, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedAsSourceDocumentBy", "name": "http://purl.org/spar/cito/isCitedAsSourceDocumentBy", "objid": 4824, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitedForInformationBy", "name": "http://purl.org/spar/cito/isCitedForInformationBy", "objid": 4827, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCompiledBy", "name": "http://purl.org/spar/cito/isCompiledBy", "objid": 4829, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isConfirmedBy", "name": "http://purl.org/spar/cito/isConfirmedBy", "objid": 4830, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCorrectedBy", "name": "http://purl.org/spar/cito/isCorrectedBy", "objid": 4831, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCreditedBy", "name": "http://purl.org/spar/cito/isCreditedBy", "objid": 4832, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCritiquedBy", "name": "http://purl.org/spar/cito/isCritiquedBy", "objid": 4833, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isDeridedBy", "name": "http://purl.org/spar/cito/isDeridedBy", "objid": 4834, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isDescribedBy", "name": "http://purl.org/spar/cito/isDescribedBy", "objid": 4835, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isDisagreedWithBy", "name": "http://purl.org/spar/cito/isDisagreedWithBy", "objid": 4836, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isDiscussedBy", "name": "http://purl.org/spar/cito/isDiscussedBy", "objid": 4837, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isDisputedBy", "name": "http://purl.org/spar/cito/isDisputedBy", "objid": 4838, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isDocumentedBy", "name": "http://purl.org/spar/cito/isDocumentedBy", "objid": 4839, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isExtendedBy", "name": "http://purl.org/spar/cito/isExtendedBy", "objid": 4840, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isLinkedToBy", "name": "http://purl.org/spar/cito/isLinkedToBy", "objid": 4841, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isParodiedBy", "name": "http://purl.org/spar/cito/isParodiedBy", "objid": 4842, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isPlagiarizedBy", "name": "http://purl.org/spar/cito/isPlagiarizedBy", "objid": 4843, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isQualifiedBy", "name": "http://purl.org/spar/cito/isQualifiedBy", "objid": 4844, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isRefutedBy", "name": "http://purl.org/spar/cito/isRefutedBy", "objid": 4845, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isRetractedBy", "name": "http://purl.org/spar/cito/isRetractedBy", "objid": 4846, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isReviewedBy", "name": "http://purl.org/spar/cito/isReviewedBy", "objid": 4847, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isRidiculedBy", "name": "http://purl.org/spar/cito/isRidiculedBy", "objid": 4848, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isSpeculatedOnBy", "name": "http://purl.org/spar/cito/isSpeculatedOnBy", "objid": 4849, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isSupportedBy", "name": "http://purl.org/spar/cito/isSupportedBy", "objid": 4850, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isUpdatedBy", "name": "http://purl.org/spar/cito/isUpdatedBy", "objid": 4851, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/providesAssertionFor", "name": "http://purl.org/spar/cito/providesAssertionFor", "objid": 4858, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/providesConclusionsFor", "name": "http://purl.org/spar/cito/providesConclusionsFor", "objid": 4859, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/providesDataFor", "name": "http://purl.org/spar/cito/providesDataFor", "objid": 4860, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/providesExcerptFor", "name": "http://purl.org/spar/cito/providesExcerptFor", "objid": 4861, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/providesMethodFor", "name": "http://purl.org/spar/cito/providesMethodFor", "objid": 4862, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/providesQuotationFor", "name": "http://purl.org/spar/cito/providesQuotationFor", "objid": 4863, "size": 1, "realsize": 0}]}, {"qname": "http://purl.org/spar/cito/isCitedEntityOf", "name": "http://purl.org/spar/cito/isCitedEntityOf", "objid": 4826, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/isCitingEntityOf", "name": "http://purl.org/spar/cito/isCitingEntityOf", "objid": 4828, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/likes", "name": "http://purl.org/spar/cito/likes", "objid": 4852, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/sharesAuthorInstitutionWith", "name": "http://purl.org/spar/cito/sharesAuthorInstitutionWith", "objid": 4870, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/sharesAuthorWith", "name": "http://purl.org/spar/cito/sharesAuthorWith", "objid": 4871, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/sharesFundingAgencyWith", "name": "http://purl.org/spar/cito/sharesFundingAgencyWith", "objid": 4872, "size": 1, "realsize": 0}, {"qname": "http://purl.org/spar/cito/sharesPublicationVenueWith", "name": "http://purl.org/spar/cito/sharesPublicationVenueWith", "objid": 4874, "size": 6, "realsize": 1, "children": [{"qname": "http://purl.org/spar/cito/sharesJournalWith", "name": "http://purl.org/spar/cito/sharesJournalWith", "objid": 4873, "size": 1, "realsize": 0}]}, {"qname": "owl:priorVersion", "name": "owl:priorVersion", "objid": 4775, "size": 1, "realsize": 0}, {"qname": "owl:versionInfo", "name": "owl:versionInfo", "objid": 4776, "size": 1, "realsize": 0}, {"qname": "rdfs:comment", "name": "rdfs:comment", "objid": 4773, "size": 1, "realsize": 0}, {"qname": "rdfs:label", "name": "rdfs:label", "objid": 4774, "size": 1, "realsize": 0}, {"qname": "schema1:codeRepository", "name": "schema1:codeRepository", "objid": 4771, "size": 1, "realsize": 0}, {"qname": "schema1:includedInDataCatalog", "name": "schema1:includedInDataCatalog", "objid": 4772, "size": 1, "realsize": 0}, {"qname": "skos:note", "name": "skos:note", "objid": 4778, "size": 1, "realsize": 0}, {"qname": "vann:example", "name": "vann:example", "objid": 4768, "size": 1, "realsize": 0}, {"qname": "vann:preferredNamespacePrefix", "name": "vann:preferredNamespacePrefix", "objid": 4769, "size": 1, "realsize": 0}, {"qname": "vann:preferredNamespaceUri", "name": "vann:preferredNamespaceUri", "objid": 4770, "size": 1, "realsize": 0}, {"qname": "vs:term_status", "name": "vs:term_status", "objid": 4777, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 131}};
+    var info = {"classes": {"4742": ["http://purl.org/spar/cito/AffilationSelfCitation", "http://purl.org/spar/cito/AffilationSelfCitation", "class-httppurlorgsparcitoaffilationselfcitation", "A citation in which at least one author from each of the citing and the cited entities is affiliated with the same academic institution.", [4750], [], "http://purl.org/spar/cito/AffilationSelfCitation", "affilation self citation"], "4743": ["http://purl.org/spar/cito/AuthorNetworkSelfCitation", "http://purl.org/spar/cito/AuthorNetworkSelfCitation", "class-httppurlorgsparcitoauthornetworkselfcitation", "A citation in which at least one author of the citing entity has direct or indirect co-authorship links with one of the authors of the cited entity.", [4750], [], "http://purl.org/spar/cito/AuthorNetworkSelfCitation", "author network self citation"], "4744": ["http://purl.org/spar/cito/AuthorSelfCitation", "http://purl.org/spar/cito/AuthorSelfCitation", "class-httppurlorgsparcitoauthorselfcitation", "A citation in which the citing and the cited entities have at least one author in common.", [4750], [], "http://purl.org/spar/cito/AuthorSelfCitation", "author self citation"], "4745": ["http://purl.org/spar/cito/Citation", "http://purl.org/spar/cito/Citation", "class-httppurlorgsparcitocitation", "A citation is a conceptual directional link from a citing entity to a cited entity, created by a human performative act of making a citation, typically instantiated by the inclusion of a bibliographic reference (`biro:BibliographicReference`) in the reference list of the citing entity, or by the inclusion within the citing entity of a link, in the form of an HTTP Uniform Resource Locator (URL), to a resource on the World Wide Web.", [], [4746, 4748, 4750], "http://purl.org/spar/cito/Citation", "citation"], "4746": ["http://purl.org/spar/cito/DistantCitation", "http://purl.org/spar/cito/DistantCitation", "class-httppurlorgsparcitodistantcitation", "A citation in which the citing and the cited entities have nothing significant in common with one another (for example authors, journal, institutional affiliation, or funding agency) over and beyond their subject matter.", [4745], [], "http://purl.org/spar/cito/DistantCitation", "distant citation"], "4747": ["http://purl.org/spar/cito/FunderSelfCitation", "http://purl.org/spar/cito/FunderSelfCitation", "class-httppurlorgsparcitofunderselfcitation", "A citation in which the works reported in the citing and the cited entities were funded by the same funding agency.", [4750], [], "http://purl.org/spar/cito/FunderSelfCitation", "funder self citation"], "4748": ["http://purl.org/spar/cito/JournalCartelCitation", "http://purl.org/spar/cito/JournalCartelCitation", "class-httppurlorgsparcitojournalcartelcitation", "A citation from one journal to another journal which forms one of a very large number of citations from the citing journal to recent articles in the cited journal, possibly undertaken as part of a citation cartel for the purpose of gaming the impact factor of the cited journal.", [4745], [], "http://purl.org/spar/cito/JournalCartelCitation", "journal cartel citation"], "4749": ["http://purl.org/spar/cito/JournalSelfCitation", "http://purl.org/spar/cito/JournalSelfCitation", "class-httppurlorgsparcitojournalselfcitation", "A citation in which the citing and the cited entities are published in the same journal.", [4750], [], "http://purl.org/spar/cito/JournalSelfCitation", "journal self citation"], "4750": ["http://purl.org/spar/cito/SelfCitation", "http://purl.org/spar/cito/SelfCitation", "class-httppurlorgsparcitoselfcitation", "A citation in which the citing and the cited entities have something significant in common with one another, over and beyond their subject matter, for example authors, journal, institutional affiliation, or funding agency.", [4745], [4742, 4743, 4744, 4747, 4749], "http://purl.org/spar/cito/SelfCitation", "self citation"], "4751": ["http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation", "http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation", "class-httpwwwontologydesignpatternsorgcpowlsituationowlsituation", "A view on a set of entities. It can be seen as a 'relational context', reifying a relation.", [], [], "http://www.ontologydesignpatterns.org/cp/owl/situation.owl#Situation", "situation"]}, "properties": {"4767": ["bibo:doi", "bibo:doi", "prop-bibodoi", "", [], [], 0, 0, [], []], "4752": ["dc:contributor", "dc:contributor", "prop-dccontributor", "", [], [], 0, 0, [], []], "4753": ["dc:creator", "dc:creator", "prop-dccreator", "", [], [], 0, 0, [], []], "4754": ["dc:date", "dc:date", "prop-dcdate", "", [], [], 0, 0, [], []], "4755": ["dc:description", "dc:description", "prop-dcdescription", "", [], [], 0, 0, [], []], "4756": ["dc:rights", "dc:rights", "prop-dcrights", "", [], [], 0, 0, [], []], "4757": ["dc:title", "dc:title", "prop-dctitle", "", [], [], 0, 0, [], []], "4758": ["dcterms:abstract", "dcterms:abstract", "prop-dctermsabstract", "", [], [], 0, 0, [], []], "4759": ["dcterms:bibliographicCitation", "dcterms:bibliographicCitation", "prop-dctermsbibliographiccitation", "", [], [], 0, 0, [], []], "4760": ["dcterms:created", "dcterms:created", "prop-dctermscreated", "", [], [], 0, 0, [], []], "4761": ["dcterms:description", "dcterms:description", "prop-dctermsdescription", "", [], [], 0, 0, [], []], "4762": ["dcterms:issued", "dcterms:issued", "prop-dctermsissued", "", [], [], 0, 0, [], []], "4763": ["dcterms:license", "dcterms:license", "prop-dctermslicense", "", [], [], 0, 0, [], []], "4764": ["dcterms:modified", "dcterms:modified", "prop-dctermsmodified", "", [], [], 0, 0, [], []], "4765": ["dcterms:publisher", "dcterms:publisher", "prop-dctermspublisher", "", [], [], 0, 0, [], []], "4766": ["dcterms:source", "dcterms:source", "prop-dctermssource", "", [], [], 0, 0, [], []], "4779": ["foaf:logo", "foaf:logo", "prop-foaflogo", "", [], [], 0, 0, [], []], "4783": ["http://purl.org/spar/cito/agreesWith", "http://purl.org/spar/cito/agreesWith", "prop-httppurlorgsparcitoagreeswith", "A relation according to which the citing entity agrees with statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/agreesWith", "agrees with", [], []], "4784": ["http://purl.org/spar/cito/cites", "http://purl.org/spar/cito/cites", "prop-httppurlorgsparcitocites", "A relation according to which a citing entity cites a cited entity, either directly and explicitly (as in the reference list of a journal article), indirectly (e.g. by citing a more recent paper by the same group on the same topic), or implicitly (e.g. as in artistic quotations or parodies, or in cases of plagiarism).", [], [4783, 4785, 4786, 4787, 4788, 4789, 4790, 4791, 4792, 4793, 4794, 4795, 4796, 4797, 4798, 4799, 4800, 4801, 4802, 4803, 4804, 4805, 4806, 4813, 4814, 4853, 4854, 4855, 4856, 4857, 4864, 4865, 4866, 4867, 4868, 4869, 4875, 4876, 4877, 4878, 4879, 4880, 4881], "http://purl.org/spar/cito/cites", "cites", [], []], "4785": ["http://purl.org/spar/cito/citesAsAuthority", "http://purl.org/spar/cito/citesAsAuthority", "prop-httppurlorgsparcitocitesasauthority", "A relation according to which the citing entity cites the cited entity as one that provides an authoritative description or definition of the subject under discussion.", [4784], [], "http://purl.org/spar/cito/citesAsAuthority", "cites as authority", [], []], "4786": ["http://purl.org/spar/cito/citesAsDataSource", "http://purl.org/spar/cito/citesAsDataSource", "prop-httppurlorgsparcitocitesasdatasource", "A relation according to which the citing entity cites the cited entity as source of data.", [4784], [], "http://purl.org/spar/cito/citesAsDataSource", "cites as data source", [], []], "4787": ["http://purl.org/spar/cito/citesAsEvidence", "http://purl.org/spar/cito/citesAsEvidence", "prop-httppurlorgsparcitocitesasevidence", "A relation according to which the citing entity cites the cited entity as source of factual evidence for statements it contains.", [4784], [], "http://purl.org/spar/cito/citesAsEvidence", "cites as evidence", [], []], "4788": ["http://purl.org/spar/cito/citesAsMetadataDocument", "http://purl.org/spar/cito/citesAsMetadataDocument", "prop-httppurlorgsparcitocitesasmetadatadocument", "A relation according to which the citing entity cites the cited entity as being the container of metadata describing the citing entity.", [4784], [], "http://purl.org/spar/cito/citesAsMetadataDocument", "cites as metadata document", [], []], "4789": ["http://purl.org/spar/cito/citesAsPotentialSolution", "http://purl.org/spar/cito/citesAsPotentialSolution", "prop-httppurlorgsparcitocitesaspotentialsolution", "A relation according to which the citing entity cites the cited entity as providing or containing a possible solution to the issues being discussed.", [4784], [], "http://purl.org/spar/cito/citesAsPotentialSolution", "cites as potential solution", [], []], "4790": ["http://purl.org/spar/cito/citesAsRecommendedReading", "http://purl.org/spar/cito/citesAsRecommendedReading", "prop-httppurlorgsparcitocitesasrecommendedreading", "A relation according to which the citing entity cites the cited entity as an item of recommended reading.", [4784], [], "http://purl.org/spar/cito/citesAsRecommendedReading", "cites as recommended reading", [], []], "4791": ["http://purl.org/spar/cito/citesAsRelated", "http://purl.org/spar/cito/citesAsRelated", "prop-httppurlorgsparcitocitesasrelated", "A relation according to which the citing entity cites the cited entity as one that is related.", [4784], [], "http://purl.org/spar/cito/citesAsRelated", "cites as related", [], []], "4792": ["http://purl.org/spar/cito/citesAsSourceDocument", "http://purl.org/spar/cito/citesAsSourceDocument", "prop-httppurlorgsparcitocitesassourcedocument", "A relation according to which the citing entity cites the cited entity as being the entity from which the citing entity is derived, or about which the citing entity contains metadata.", [4784], [], "http://purl.org/spar/cito/citesAsSourceDocument", "cites as source document", [], []], "4793": ["http://purl.org/spar/cito/citesForInformation", "http://purl.org/spar/cito/citesForInformation", "prop-httppurlorgsparcitocitesforinformation", "A relation according to which the citing entity cites the cited entity as a source of information on the subject under discussion.", [4784], [], "http://purl.org/spar/cito/citesForInformation", "cites for information", [], []], "4794": ["http://purl.org/spar/cito/compiles", "http://purl.org/spar/cito/compiles", "prop-httppurlorgsparcitocompiles", "A relation according to which the citing entity is used to create or compile the cited entity.", [4784], [], "http://purl.org/spar/cito/compiles", "compiles", [], []], "4795": ["http://purl.org/spar/cito/confirms", "http://purl.org/spar/cito/confirms", "prop-httppurlorgsparcitoconfirms", "A relation according to which the citing entity confirms facts, ideas or statements presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/confirms", "confirms", [], []], "4796": ["http://purl.org/spar/cito/containsAssertionFrom", "http://purl.org/spar/cito/containsAssertionFrom", "prop-httppurlorgsparcitocontainsassertionfrom", "A relation according to which the citing entity contains a statement of fact or a logical assertion (or a collection of such facts and/or assertions) originally present in the cited entity.", [4784], [], "http://purl.org/spar/cito/containsAssertionFrom", "contains assertion from", [], []], "4797": ["http://purl.org/spar/cito/corrects", "http://purl.org/spar/cito/corrects", "prop-httppurlorgsparcitocorrects", "A relation according to which the citing entity corrects statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/corrects", "corrects", [], []], "4798": ["http://purl.org/spar/cito/credits", "http://purl.org/spar/cito/credits", "prop-httppurlorgsparcitocredits", "A relation according to which the citing entity acknowledges contributions made by the cited entity.", [4784], [], "http://purl.org/spar/cito/credits", "credits", [], []], "4799": ["http://purl.org/spar/cito/critiques", "http://purl.org/spar/cito/critiques", "prop-httppurlorgsparcitocritiques", "A relation according to which the citing entity critiques statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/critiques", "critiques", [], []], "4800": ["http://purl.org/spar/cito/derides", "http://purl.org/spar/cito/derides", "prop-httppurlorgsparcitoderides", "A relation according to which the citing entity express derision for the cited entity, or for ideas or conclusions contained within it.", [4784], [], "http://purl.org/spar/cito/derides", "derides", [], []], "4801": ["http://purl.org/spar/cito/describes", "http://purl.org/spar/cito/describes", "prop-httppurlorgsparcitodescribes", "A relation according to which the citing entity describes the cited entity.", [4784], [], "http://purl.org/spar/cito/describes", "describes", [], []], "4802": ["http://purl.org/spar/cito/disagreesWith", "http://purl.org/spar/cito/disagreesWith", "prop-httppurlorgsparcitodisagreeswith", "A relation according to which the citing entity disagrees with statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/disagreesWith", "disagrees with", [], []], "4803": ["http://purl.org/spar/cito/discusses", "http://purl.org/spar/cito/discusses", "prop-httppurlorgsparcitodiscusses", "A relation according to which the citing entity discusses statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/discusses", "discusses", [], []], "4804": ["http://purl.org/spar/cito/disputes", "http://purl.org/spar/cito/disputes", "prop-httppurlorgsparcitodisputes", "A relation according to which the citing entity disputes statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/disputes", "disputes", [], []], "4805": ["http://purl.org/spar/cito/documents", "http://purl.org/spar/cito/documents", "prop-httppurlorgsparcitodocuments", "A relation according to which the citing entity documents information about the cited entity.", [4784], [], "http://purl.org/spar/cito/documents", "documents", [], []], "4806": ["http://purl.org/spar/cito/extends", "http://purl.org/spar/cito/extends", "prop-httppurlorgsparcitoextends", "A relation according to which the citing entity extends facts, ideas or understandings presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/extends", "extends", [], []], "4807": ["http://purl.org/spar/cito/givesBackgroundTo", "http://purl.org/spar/cito/givesBackgroundTo", "prop-httppurlorgsparcitogivesbackgroundto", "A relation according to which the cited entity provides background information for the citing entity.", [4825], [], "http://purl.org/spar/cito/givesBackgroundTo", "gives background to", [], []], "4808": ["http://purl.org/spar/cito/givesSupportTo", "http://purl.org/spar/cito/givesSupportTo", "prop-httppurlorgsparcitogivessupportto", "A relation according to which the cited entity provides intellectual or factual support for the citing entity.", [4825], [], "http://purl.org/spar/cito/givesSupportTo", "gives support to", [], []], "4809": ["http://purl.org/spar/cito/hasCitationCharacterization", "http://purl.org/spar/cito/hasCitationCharacterization", "prop-httppurlorgsparcitohascitationcharacterization", "A relation between a citation and its characterization, made by using a CiTO citation characterization property.", [], [], "http://purl.org/spar/cito/hasCitationCharacterization", "has citation characterization", [[4745, "http://purl.org/spar/cito/Citation"]], []], "4780": ["http://purl.org/spar/cito/hasCitationCreationDate", "http://purl.org/spar/cito/hasCitationCreationDate", "prop-httppurlorgsparcitohascitationcreationdate", "The date on which the citation was created. This has the same numerical value as the publication date of the citing bibliographic resource, but is a property of the citation itself. When combined with the citation time span, it permits that citation to be located in history.", [], [], "http://purl.org/spar/cito/hasCitationCreationDate", "has citation creation date", [], []], "4781": ["http://purl.org/spar/cito/hasCitationTimeSpan", "http://purl.org/spar/cito/hasCitationTimeSpan", "prop-httppurlorgsparcitohascitationtimespan", "The temporal characteristic of a citation, namely the interval between the publication date of the cited entity and the publication date of the citing entity. Note that when one or both of the publication dates is given as just 'year', then the citation time span is rounded to the nearest year, and when one or both of the publication dates is given as just 'year and month', then the citation time span is rounded to the nearest month, with the inherent inaccuracies that such rounding involves.", [], [], "http://purl.org/spar/cito/hasCitationTimeSpan", "has citation time span", [[4745, "http://purl.org/spar/cito/Citation"]], [[4882, "xsd:duration"]]], "4810": ["http://purl.org/spar/cito/hasCitedEntity", "http://purl.org/spar/cito/hasCitedEntity", "prop-httppurlorgsparcitohascitedentity", "A relation between a citation and the cited entity.", [], [], "http://purl.org/spar/cito/hasCitedEntity", "has cited entity", [[4745, "http://purl.org/spar/cito/Citation"]], []], "4811": ["http://purl.org/spar/cito/hasCitingEntity", "http://purl.org/spar/cito/hasCitingEntity", "prop-httppurlorgsparcitohascitingentity", "A relation between a citation and the citing entity.", [], [], "http://purl.org/spar/cito/hasCitingEntity", "has citing entity", [[4745, "http://purl.org/spar/cito/Citation"]], []], "4782": ["http://purl.org/spar/cito/hasCoAuthorshipCitationLevel", "http://purl.org/spar/cito/hasCoAuthorshipCitationLevel", "prop-httppurlorgsparcitohascoauthorshipcitationlevel", "The minimal distance that one of the authors of the citing entity has with regards to one of the authors of the cited entity, according to their co-authorship network.", [], [], "http://purl.org/spar/cito/hasCoAuthorshipCitationLevel", "has co-authorship citation level", [[4743, "http://purl.org/spar/cito/AuthorNetworkSelfCitation"]], [[4883, "xsd:positiveInteger"]]], "4812": ["http://purl.org/spar/cito/hasReplyFrom", "http://purl.org/spar/cito/hasReplyFrom", "prop-httppurlorgsparcitohasreplyfrom", "A relation according to which the cited entity evokes a reply from the citing entity.", [4825], [], "http://purl.org/spar/cito/hasReplyFrom", "has reply from", [], []], "4813": ["http://purl.org/spar/cito/includesExcerptFrom", "http://purl.org/spar/cito/includesExcerptFrom", "prop-httppurlorgsparcitoincludesexcerptfrom", "A relation according to which the citing entity includes one or more excerpts from the cited entity.", [4784], [], "http://purl.org/spar/cito/includesExcerptFrom", "includes excerpt from", [], []], "4814": ["http://purl.org/spar/cito/includesQuotationFrom", "http://purl.org/spar/cito/includesQuotationFrom", "prop-httppurlorgsparcitoincludesquotationfrom", "A relation according to which the citing entity includes one or more quotations from the cited entity.", [4784], [], "http://purl.org/spar/cito/includesQuotationFrom", "includes quotation from", [], []], "4815": ["http://purl.org/spar/cito/isAgreedWithBy", "http://purl.org/spar/cito/isAgreedWithBy", "prop-httppurlorgsparcitoisagreedwithby", "A relation according to which the cited entity contains statements, ideas or conclusions with which the citing entity agrees.", [4825], [], "http://purl.org/spar/cito/isAgreedWithBy", "is agreed with by", [], []], "4816": ["http://purl.org/spar/cito/isCitationCharacterizationOf", "http://purl.org/spar/cito/isCitationCharacterizationOf", "prop-httppurlorgsparcitoiscitationcharacterizationof", "A relation between the characterization of a citation, made by using a CiTO citation characterization property, and that citation.", [], [], "http://purl.org/spar/cito/isCitationCharacterizationOf", "is citation characterization of", [], []], "4817": ["http://purl.org/spar/cito/isCitedAsAuthorityBy", "http://purl.org/spar/cito/isCitedAsAuthorityBy", "prop-httppurlorgsparcitoiscitedasauthorityby", "A relation according to which the cited entity is cited as providing an authoritative description or definition of the subject under discussion in the citing entity.", [4825], [], "http://purl.org/spar/cito/isCitedAsAuthorityBy", "is cited as authority by", [], []], "4818": ["http://purl.org/spar/cito/isCitedAsDataSourceBy", "http://purl.org/spar/cito/isCitedAsDataSourceBy", "prop-httppurlorgsparcitoiscitedasdatasourceby", "A relation according to which the cited entity is cited as a data source by the citing entity.", [4825], [], "http://purl.org/spar/cito/isCitedAsDataSourceBy", "is cited as data source by", [], []], "4819": ["http://purl.org/spar/cito/isCitedAsEvidenceBy", "http://purl.org/spar/cito/isCitedAsEvidenceBy", "prop-httppurlorgsparcitoiscitedasevidenceby", "A relation according to which the cited entity is cited for providing factual evidence to the citing entity.", [4825], [], "http://purl.org/spar/cito/isCitedAsEvidenceBy", "is cited as evidence by", [], []], "4820": ["http://purl.org/spar/cito/isCitedAsMetadataDocumentBy", "http://purl.org/spar/cito/isCitedAsMetadataDocumentBy", "prop-httppurlorgsparcitoiscitedasmetadatadocumentby", "A relation according to which the cited entity is cited as being the container of metadata relating to the citing entity.", [4825], [], "http://purl.org/spar/cito/isCitedAsMetadataDocumentBy", "is cited as metadata document by", [], []], "4821": ["http://purl.org/spar/cito/isCitedAsPotentialSolutionBy", "http://purl.org/spar/cito/isCitedAsPotentialSolutionBy", "prop-httppurlorgsparcitoiscitedaspotentialsolutionby", "A relation according to which the cited entity is cited as providing or containing a possible solution to the issues being discussed in the citing entity.", [4825], [], "http://purl.org/spar/cito/isCitedAsPotentialSolutionBy", "is cited as potential solution by", [], []], "4822": ["http://purl.org/spar/cito/isCitedAsRecommendedReadingBy", "http://purl.org/spar/cito/isCitedAsRecommendedReadingBy", "prop-httppurlorgsparcitoiscitedasrecommendedreadingby", "A relation according to which the cited entity is cited by the citing entity as an item of recommended reading.", [4825], [], "http://purl.org/spar/cito/isCitedAsRecommendedReadingBy", "is cited as recommended reading by", [], []], "4823": ["http://purl.org/spar/cito/isCitedAsRelatedBy", "http://purl.org/spar/cito/isCitedAsRelatedBy", "prop-httppurlorgsparcitoiscitedasrelatedby", "A relation according to which the cited entity is cited as being related to the citing entity.", [4825], [], "http://purl.org/spar/cito/isCitedAsRelatedBy", "is cited as related by", [], []], "4824": ["http://purl.org/spar/cito/isCitedAsSourceDocumentBy", "http://purl.org/spar/cito/isCitedAsSourceDocumentBy", "prop-httppurlorgsparcitoiscitedassourcedocumentby", "A relation according to which the cited entity is cited as being the entity from which the citing entity is derived, or about which the citing entity contains metadata.", [4825], [], "http://purl.org/spar/cito/isCitedAsSourceDocumentBy", "is cited as source document by", [], []], "4825": ["http://purl.org/spar/cito/isCitedBy", "http://purl.org/spar/cito/isCitedBy", "prop-httppurlorgsparcitoiscitedby", "A relation according to which the cited entity is cited by the citing entity.", [], [4807, 4808, 4812, 4815, 4817, 4818, 4819, 4820, 4821, 4822, 4823, 4824, 4827, 4829, 4830, 4831, 4832, 4833, 4834, 4835, 4836, 4837, 4838, 4839, 4840, 4841, 4842, 4843, 4844, 4845, 4846, 4847, 4848, 4849, 4850, 4851, 4858, 4859, 4860, 4861, 4862, 4863], "http://purl.org/spar/cito/isCitedBy", "is cited by", [], []], "4826": ["http://purl.org/spar/cito/isCitedEntityOf", "http://purl.org/spar/cito/isCitedEntityOf", "prop-httppurlorgsparcitoiscitedentityof", "A relation between a cited entity and a citation.", [], [], "http://purl.org/spar/cito/isCitedEntityOf", "is cited entity of", [], []], "4827": ["http://purl.org/spar/cito/isCitedForInformationBy", "http://purl.org/spar/cito/isCitedForInformationBy", "prop-httppurlorgsparcitoiscitedforinformationby", "A relation according to which the cited entity is cited as a source of information on the subject under discussion in the citing entity.", [4825], [], "http://purl.org/spar/cito/isCitedForInformationBy", "is cited for information by", [], []], "4828": ["http://purl.org/spar/cito/isCitingEntityOf", "http://purl.org/spar/cito/isCitingEntityOf", "prop-httppurlorgsparcitoiscitingentityof", "A relation between a citing entity and a citation.", [], [], "http://purl.org/spar/cito/isCitingEntityOf", "is citing entity of", [], []], "4829": ["http://purl.org/spar/cito/isCompiledBy", "http://purl.org/spar/cito/isCompiledBy", "prop-httppurlorgsparcitoiscompiledby", "A relation according to which the cited entity is the result of a compile or creation event using the citing entity.", [4825], [], "http://purl.org/spar/cito/isCompiledBy", "is compiled by", [], []], "4830": ["http://purl.org/spar/cito/isConfirmedBy", "http://purl.org/spar/cito/isConfirmedBy", "prop-httppurlorgsparcitoisconfirmedby", "A relation according to which the cited entity presents facts, ideas or statements that are confirmed by the citing entity.", [4825], [], "http://purl.org/spar/cito/isConfirmedBy", "is confirmed by", [], []], "4831": ["http://purl.org/spar/cito/isCorrectedBy", "http://purl.org/spar/cito/isCorrectedBy", "prop-httppurlorgsparcitoiscorrectedby", "A relation according to which the cited entity presents statements, ideas or conclusions that are corrected by the citing entity.", [4825], [], "http://purl.org/spar/cito/isCorrectedBy", "is corrected by", [], []], "4832": ["http://purl.org/spar/cito/isCreditedBy", "http://purl.org/spar/cito/isCreditedBy", "prop-httppurlorgsparcitoiscreditedby", "A relation according to which the cited entity makes contributions that are acknowledged by the citing entity.", [4825], [], "http://purl.org/spar/cito/isCreditedBy", "is credited by", [], []], "4833": ["http://purl.org/spar/cito/isCritiquedBy", "http://purl.org/spar/cito/isCritiquedBy", "prop-httppurlorgsparcitoiscritiquedby", "A relation according to which the cited entity presents statements, ideas or conclusions that are critiqued by the citing entity.", [4825], [], "http://purl.org/spar/cito/isCritiquedBy", "is critiqued by", [], []], "4834": ["http://purl.org/spar/cito/isDeridedBy", "http://purl.org/spar/cito/isDeridedBy", "prop-httppurlorgsparcitoisderidedby", "A relation according to which the cited entity contains ideas or conclusions for which the citing entity express derision.", [4825], [], "http://purl.org/spar/cito/isDeridedBy", "is derided by", [], []], "4835": ["http://purl.org/spar/cito/isDescribedBy", "http://purl.org/spar/cito/isDescribedBy", "prop-httppurlorgsparcitoisdescribedby", "A relation according to which the cited entity is described by the citing entity.", [4825], [], "http://purl.org/spar/cito/isDescribedBy", "is described by", [], []], "4836": ["http://purl.org/spar/cito/isDisagreedWithBy", "http://purl.org/spar/cito/isDisagreedWithBy", "prop-httppurlorgsparcitoisdisagreedwithby", "A relation according to which the cited entity presents statements, ideas or conclusions that are disagreed with by the citing entity.", [4825], [], "http://purl.org/spar/cito/isDisagreedWithBy", "is disagreed with by", [], []], "4837": ["http://purl.org/spar/cito/isDiscussedBy", "http://purl.org/spar/cito/isDiscussedBy", "prop-httppurlorgsparcitoisdiscussedby", "A relation according to which the cited entity presents statements, ideas or conclusions that are discussed by the citing entity.", [4825], [], "http://purl.org/spar/cito/isDiscussedBy", "is discussed by", [], []], "4838": ["http://purl.org/spar/cito/isDisputedBy", "http://purl.org/spar/cito/isDisputedBy", "prop-httppurlorgsparcitoisdisputedby", "A relation according to which the cited entity presents statements, ideas or conclusions that are disputed by the citing entity.", [4825], [], "http://purl.org/spar/cito/isDisputedBy", "is disputed by", [], []], "4839": ["http://purl.org/spar/cito/isDocumentedBy", "http://purl.org/spar/cito/isDocumentedBy", "prop-httppurlorgsparcitoisdocumentedby", "Information about the cited entity is documented by the citing entity.", [4825], [], "http://purl.org/spar/cito/isDocumentedBy", "is documented by", [], []], "4840": ["http://purl.org/spar/cito/isExtendedBy", "http://purl.org/spar/cito/isExtendedBy", "prop-httppurlorgsparcitoisextendedby", "A relation according to which the cited entity presents facts, ideas or understandings that are extended by the citing entity.", [4825], [], "http://purl.org/spar/cito/isExtendedBy", "is extended by", [], []], "4841": ["http://purl.org/spar/cito/isLinkedToBy", "http://purl.org/spar/cito/isLinkedToBy", "prop-httppurlorgsparcitoislinkedtoby", "A relation according to which the cited entity is the target for an HTTP Uniform Resource Locator (URL) link within the citing entity.", [4825], [], "http://purl.org/spar/cito/isLinkedToBy", "is linked to by", [], []], "4842": ["http://purl.org/spar/cito/isParodiedBy", "http://purl.org/spar/cito/isParodiedBy", "prop-httppurlorgsparcitoisparodiedby", "The characteristic style or content of the cited entity is imitated by the citing entity for comic effect, usually without explicit citation.", [4825], [], "http://purl.org/spar/cito/isParodiedBy", "is parodied by", [], []], "4843": ["http://purl.org/spar/cito/isPlagiarizedBy", "http://purl.org/spar/cito/isPlagiarizedBy", "prop-httppurlorgsparcitoisplagiarizedby", "A relation according to which the cited entity is plagiarized by the author of the citing entity, who includes within the citing entity textual or other elements from the cited entity without formal acknowledgement of their source. The cited entity is thus not explicitly cited from within the citing entity, according to the norms of scholarly practice, but is cited implicitly.", [4825], [], "http://purl.org/spar/cito/isPlagiarizedBy", "is plagiarized by", [], []], "4844": ["http://purl.org/spar/cito/isQualifiedBy", "http://purl.org/spar/cito/isQualifiedBy", "prop-httppurlorgsparcitoisqualifiedby", "A relation according to which the cited entity presents statements, ideas or conclusions that are qualified or have conditions placed upon them by the citing entity.", [4825], [], "http://purl.org/spar/cito/isQualifiedBy", "is qualified by", [], []], "4845": ["http://purl.org/spar/cito/isRefutedBy", "http://purl.org/spar/cito/isRefutedBy", "prop-httppurlorgsparcitoisrefutedby", "A relation according to which the cited entity presents statements, ideas or conclusions that are refuted by the citing entity.", [4825], [], "http://purl.org/spar/cito/isRefutedBy", "is refuted by", [], []], "4846": ["http://purl.org/spar/cito/isRetractedBy", "http://purl.org/spar/cito/isRetractedBy", "prop-httppurlorgsparcitoisretractedby", "A relation according to which the cited entity is formally retracted by the citing entity.", [4825], [], "http://purl.org/spar/cito/isRetractedBy", "is retracted by", [], []], "4847": ["http://purl.org/spar/cito/isReviewedBy", "http://purl.org/spar/cito/isReviewedBy", "prop-httppurlorgsparcitoisreviewedby", "A relation according to which the cited entity presents statements, ideas or conclusions that are reviewed by the citing entity.", [4825], [], "http://purl.org/spar/cito/isReviewedBy", "is reviewed by", [], []], "4848": ["http://purl.org/spar/cito/isRidiculedBy", "http://purl.org/spar/cito/isRidiculedBy", "prop-httppurlorgsparcitoisridiculedby", "A relation according to which the cited entity or aspects of its contents are ridiculed by the citing entity.", [4825], [], "http://purl.org/spar/cito/isRidiculedBy", "is ridiculed by", [], []], "4849": ["http://purl.org/spar/cito/isSpeculatedOnBy", "http://purl.org/spar/cito/isSpeculatedOnBy", "prop-httppurlorgsparcitoisspeculatedonby", "A relation according to which the cited entity is cited because the citing article contains speculations on its content or ideas.", [4825], [], "http://purl.org/spar/cito/isSpeculatedOnBy", "is speculated on by", [], []], "4850": ["http://purl.org/spar/cito/isSupportedBy", "http://purl.org/spar/cito/isSupportedBy", "prop-httppurlorgsparcitoissupportedby", "A relation according to which the cited entity receives intellectual or factual support from the citing entity.", [4825], [], "http://purl.org/spar/cito/isSupportedBy", "is supported by", [], []], "4851": ["http://purl.org/spar/cito/isUpdatedBy", "http://purl.org/spar/cito/isUpdatedBy", "prop-httppurlorgsparcitoisupdatedby", "A relation according to which the cited entity presents statements, ideas, hypotheses or understanding that are updated by the citing entity.", [4825], [], "http://purl.org/spar/cito/isUpdatedBy", "is updated by", [], []], "4852": ["http://purl.org/spar/cito/likes", "http://purl.org/spar/cito/likes", "prop-httppurlorgsparcitolikes", "A relation according to which the citing entity shows appreciation of or interest in the cited entity.", [], [], "http://purl.org/spar/cito/likes", "likes", [], []], "4853": ["http://purl.org/spar/cito/linksTo", "http://purl.org/spar/cito/linksTo", "prop-httppurlorgsparcitolinksto", "A relation according to which the citing entity provides a link, in the form of an HTTP Uniform Resource Locator (URL), to the cited entity.", [4784], [], "http://purl.org/spar/cito/linksTo", "links to", [], []], "4854": ["http://purl.org/spar/cito/obtainsBackgroundFrom", "http://purl.org/spar/cito/obtainsBackgroundFrom", "prop-httppurlorgsparcitoobtainsbackgroundfrom", "A relation according to which the citing entity obtains background information from the cited entity.", [4784], [], "http://purl.org/spar/cito/obtainsBackgroundFrom", "obtains background from", [], []], "4855": ["http://purl.org/spar/cito/obtainsSupportFrom", "http://purl.org/spar/cito/obtainsSupportFrom", "prop-httppurlorgsparcitoobtainssupportfrom", "A relation according to which the citing entity obtains intellectual or factual support from the cited entity.", [4784], [], "http://purl.org/spar/cito/obtainsSupportFrom", "obtains support from", [], []], "4856": ["http://purl.org/spar/cito/parodies", "http://purl.org/spar/cito/parodies", "prop-httppurlorgsparcitoparodies", "A relation according to which the citing entity imitates the characteristic style or content of the cited entity for comic effect, usually without explicit citation.", [4784], [], "http://purl.org/spar/cito/parodies", "parodies", [], []], "4857": ["http://purl.org/spar/cito/plagiarizes", "http://purl.org/spar/cito/plagiarizes", "prop-httppurlorgsparcitoplagiarizes", "A property indicating that the author of the citing entity plagiarizes the cited entity, by including textual or other elements from the cited entity without formal acknowledgement of their source. The citing entity thus contains no explicit citation of the cited entity, according to the norms of scholarly practice, but cites it implicitly.", [4784], [], "http://purl.org/spar/cito/plagiarizes", "plagiarizes", [], []], "4858": ["http://purl.org/spar/cito/providesAssertionFor", "http://purl.org/spar/cito/providesAssertionFor", "prop-httppurlorgsparcitoprovidesassertionfor", "A relation according to which the cited entity contains and is the original source of a statement of fact or a logical assertion (or a collection of such facts and/or assertions) that is to be found in the citing entity. This inverse object property is designed to be used to relate a cited entity to a separate abstract, summary or nanopublication based upon it.", [4825], [], "http://purl.org/spar/cito/providesAssertionFor", "provides assertion for", [], []], "4859": ["http://purl.org/spar/cito/providesConclusionsFor", "http://purl.org/spar/cito/providesConclusionsFor", "prop-httppurlorgsparcitoprovidesconclusionsfor", "A relation according to which the cited entity presents conclusions that are used in work described in the citing entity.", [4825], [], "http://purl.org/spar/cito/providesConclusionsFor", "provides conclusions for", [], []], "4860": ["http://purl.org/spar/cito/providesDataFor", "http://purl.org/spar/cito/providesDataFor", "prop-httppurlorgsparcitoprovidesdatafor", "A relation according to which the cited entity presents data that are used in work described in the citing entity.", [4825], [], "http://purl.org/spar/cito/providesDataFor", "provides data for", [], []], "4861": ["http://purl.org/spar/cito/providesExcerptFor", "http://purl.org/spar/cito/providesExcerptFor", "prop-httppurlorgsparcitoprovidesexcerptfor", "A relation according to which the cited entity contains information, usually of a textual nature, that is excerpted by (used as an excerpt within) the citing entity.", [4825], [], "http://purl.org/spar/cito/providesExcerptFor", "provides excerpt for", [], []], "4862": ["http://purl.org/spar/cito/providesMethodFor", "http://purl.org/spar/cito/providesMethodFor", "prop-httppurlorgsparcitoprovidesmethodfor", "A relation according to which the cited entity details a method that is used in work described by the citing entity.", [4825], [], "http://purl.org/spar/cito/providesMethodFor", "provides method for", [], []], "4863": ["http://purl.org/spar/cito/providesQuotationFor", "http://purl.org/spar/cito/providesQuotationFor", "prop-httppurlorgsparcitoprovidesquotationfor", "A relation according to which the cited entity contains information, usually of a textual nature, that is quoted by (used as a quotation within) the citing entity.", [4825], [], "http://purl.org/spar/cito/providesQuotationFor", "provides quotation for", [], []], "4864": ["http://purl.org/spar/cito/qualifies", "http://purl.org/spar/cito/qualifies", "prop-httppurlorgsparcitoqualifies", "A relation according to which the citing entity qualifies or places conditions or restrictions upon statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/qualifies", "qualifies", [], []], "4865": ["http://purl.org/spar/cito/refutes", "http://purl.org/spar/cito/refutes", "prop-httppurlorgsparcitorefutes", "A relation according to which the citing entity refutes statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/refutes", "refutes", [], []], "4866": ["http://purl.org/spar/cito/repliesTo", "http://purl.org/spar/cito/repliesTo", "prop-httppurlorgsparcitorepliesto", "A relation according to which the citing entity replies to statements, ideas or criticisms presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/repliesTo", "replies to", [], []], "4867": ["http://purl.org/spar/cito/retracts", "http://purl.org/spar/cito/retracts", "prop-httppurlorgsparcitoretracts", "A relation according to which the citing entity constitutes a formal retraction of the cited entity.", [4784], [], "http://purl.org/spar/cito/retracts", "retracts", [], []], "4868": ["http://purl.org/spar/cito/reviews", "http://purl.org/spar/cito/reviews", "prop-httppurlorgsparcitoreviews", "A relation according to which the citing entity reviews statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/reviews", "reviews", [], []], "4869": ["http://purl.org/spar/cito/ridicules", "http://purl.org/spar/cito/ridicules", "prop-httppurlorgsparcitoridicules", "A relation according to which the citing entity ridicules the cited entity or aspects of its contents.", [4784], [], "http://purl.org/spar/cito/ridicules", "ridicules", [], []], "4870": ["http://purl.org/spar/cito/sharesAuthorInstitutionWith", "http://purl.org/spar/cito/sharesAuthorInstitutionWith", "prop-httppurlorgsparcitosharesauthorinstitutionwith", "A relation according to which each entity has at least one author that shares a common institutional affiliation with an author of the other entity.", [], [], "http://purl.org/spar/cito/sharesAuthorInstitutionWith", "shares author institution with", [], []], "4871": ["http://purl.org/spar/cito/sharesAuthorWith", "http://purl.org/spar/cito/sharesAuthorWith", "prop-httppurlorgsparcitosharesauthorwith", "A relation according to which each entity has at least one author in common with the other entity.", [], [], "http://purl.org/spar/cito/sharesAuthorWith", "shares author with", [], []], "4872": ["http://purl.org/spar/cito/sharesFundingAgencyWith", "http://purl.org/spar/cito/sharesFundingAgencyWith", "prop-httppurlorgsparcitosharesfundingagencywith", "A relation according to which two entities result from activities that have been funded by the same funding agency.", [], [], "http://purl.org/spar/cito/sharesFundingAgencyWith", "shares funding agency with", [], []], "4873": ["http://purl.org/spar/cito/sharesJournalWith", "http://purl.org/spar/cito/sharesJournalWith", "prop-httppurlorgsparcitosharesjournalwith", "A relation according to which the citing and cited bibliographic resources are published in the same journal.", [4874], [], "http://purl.org/spar/cito/sharesJournalWith", "shares journal with", [], []], "4874": ["http://purl.org/spar/cito/sharesPublicationVenueWith", "http://purl.org/spar/cito/sharesPublicationVenueWith", "prop-httppurlorgsparcitosharespublicationvenuewith", "A relation according to which the citing and cited bibliographic resources are published in same publication venue.", [], [4873], "http://purl.org/spar/cito/sharesPublicationVenueWith", "shares publication venue with", [], []], "4875": ["http://purl.org/spar/cito/speculatesOn", "http://purl.org/spar/cito/speculatesOn", "prop-httppurlorgsparcitospeculateson", "A relation according to which the citing entity speculates on something within or related to the cited entity, without firm evidence.", [4784], [], "http://purl.org/spar/cito/speculatesOn", "speculates on", [], []], "4876": ["http://purl.org/spar/cito/supports", "http://purl.org/spar/cito/supports", "prop-httppurlorgsparcitosupports", "A relation according to which the citing entity provides intellectual or factual support for statements, ideas or conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/supports", "supports", [], []], "4877": ["http://purl.org/spar/cito/updates", "http://purl.org/spar/cito/updates", "prop-httppurlorgsparcitoupdates", "A relation according to which the citing entity updates statements, ideas, hypotheses or understanding presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/updates", "updates", [], []], "4878": ["http://purl.org/spar/cito/usesConclusionsFrom", "http://purl.org/spar/cito/usesConclusionsFrom", "prop-httppurlorgsparcitousesconclusionsfrom", "A relation according to which the citing entity describes work that uses conclusions presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/usesConclusionsFrom", "uses conclusions from", [], []], "4879": ["http://purl.org/spar/cito/usesDataFrom", "http://purl.org/spar/cito/usesDataFrom", "prop-httppurlorgsparcitousesdatafrom", "A relation according to which the citing entity describes work that uses data presented in the cited entity.", [4784], [], "http://purl.org/spar/cito/usesDataFrom", "uses data from", [], []], "4880": ["http://purl.org/spar/cito/usesMethodIn", "http://purl.org/spar/cito/usesMethodIn", "prop-httppurlorgsparcitousesmethodin", "A relation according to which the citing entity describes work that uses a method detailed in the cited entity.", [4784], [], "http://purl.org/spar/cito/usesMethodIn", "uses method in", [], []], "4775": ["owl:priorVersion", "owl:priorVersion", "prop-owlpriorversion", "", [], [], 0, 0, [], []], "4776": ["owl:versionInfo", "owl:versionInfo", "prop-owlversioninfo", "", [], [], 0, 0, [], []], "4773": ["rdfs:comment", "rdfs:comment", "prop-rdfscomment", "", [], [], 0, 0, [], []], "4774": ["rdfs:label", "rdfs:label", "prop-rdfslabel", "", [], [], 0, 0, [], []], "4881": ["schema1:citation", "schema1:citation", "prop-schema1citation", "A citation or reference to another creative work, such as another publication, web page, scholarly article, etc.", [4784], [], 0, 1, [], []], "4771": ["schema1:codeRepository", "schema1:codeRepository", "prop-schema1coderepository", "", [], [], 0, 0, [], []], "4772": ["schema1:includedInDataCatalog", "schema1:includedInDataCatalog", "prop-schema1includedindatacatalog", "", [], [], 0, 0, [], []], "4778": ["skos:note", "skos:note", "prop-skosnote", "", [], [], 0, 0, [], []], "4768": ["vann:example", "vann:example", "prop-vannexample", "", [], [], 0, 0, [], []], "4769": ["vann:preferredNamespacePrefix", "vann:preferredNamespacePrefix", "prop-vannpreferrednamespaceprefix", "", [], [], 0, 0, [], []], "4770": ["vann:preferredNamespaceUri", "vann:preferredNamespaceUri", "prop-vannpreferrednamespaceuri", "", [], [], 0, 0, [], []], "4777": ["vs:term_status", "vs:term_status", "prop-vsterm_status", "", [], [], 0, 0, [], []]}, "concepts": {}, "deprecated": [], "namespaces": {"bibo": "http://purl.org/ontology/bibo/", "dc": "http://purl.org/dc/elements/1.1/", "dcterms": "http://purl.org/dc/terms/", "foaf": "http://xmlns.com/foaf/0.1/", "owl": "http://www.w3.org/2002/07/owl#", "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "schema1": "http://schema.org/", "skos": "http://www.w3.org/2004/02/skos/core#", "vann": "http://purl.org/vocab/vann/", "vs": "http://www.w3.org/2003/06/sw-vocab-status/ns#", "xsd": "http://www.w3.org/2001/XMLSchema#"}};
+    var kinds = {
+      classes: {name: "Class", parents: "Superclasses", children: "Subclasses"},
+      properties: {name: "Property", parents: "Superproperties", children: "Subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "Narrower"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+    var pageBackground = getComputedStyle(document.body).backgroundColor;
+    if (pageBackground && pageBackground != "transparent" && pageBackground != "rgba(0, 0, 0, 0)") {
+      drawer.style.background = pageBackground;
+    }
+
+    // deprecated entities aren't in the charts, but the drawer can link to them, struck
+    // through as on the other pages
+    var deprecated = {};
+    info.deprecated.forEach(function(id) { deprecated[id] = true; });
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'" +
+          (deprecated[id] ? " class='deprecated'" : "") + ">" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    // a list of links, one per line, the first 10 shown, the rest behind a "N more" link
+    var SHOWN = 10;
+    function linkList(links) {
+      var items = links.map(function(link, i) {
+        return "<li" + (i >= SHOWN ? " hidden" : "") + ">" + link + "</li>";
+      });
+      if (links.length > SHOWN) {
+        items.push("<li><a href='#' class='show-more text-muted'>and " + (links.length - SHOWN) + " more</a></li>");
+      }
+      return "<ul class='list-unstyled'>" + items.join("") + "</ul>";
+    }
+
+    // the entity's URI: written in full only when its qname doesn't expand to it
+    function entityUri(e) {
+      if (e[6]) return e[6];
+      var i = e[1].lastIndexOf(":");
+      return info.namespaces[e[1].slice(0, i)] + e[1].slice(i + 1);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var uri = entityUri(e);
+      var label = e[7] === 1 ? e[1].slice(e[1].lastIndexOf(":") + 1) : e[7];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        (deprecated[id] ? " <span class='label label-default'>deprecated</span>" : "") +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        "<dl>" +
+        "<dt>URI</dt><dd class='entity-uri'><a href='" + escapeHtml(uri) + "' class='code-link' target='_blank' rel='noopener'><code>" + escapeHtml(uri) + "</code></a></dd>" +
+        "<dt>Label</dt><dd>" + (label ? escapeHtml(label) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "<dt>Description</dt><dd>" +
+        (e[3] ? "<span class='description'>" + escapeHtml(e[3]) + "</span>" : "<span class='text-muted'>None</span>") + "</dd>";
+      // the parents; a top class's is owl:Thing, a link that zooms the hierarchy out
+      if (e[4].length) {
+        html += "<dt>" + k.parents + " (" + e[4].length + ")</dt><dd>" +
+          linkList(e[4].map(function(p) { return entityLink(kind, p); })) + "</dd>";
+      } else if (kind == "classes") {
+        html += "<dt>" + k.parents + " (1)</dt><dd><a href='#' class='zoom-out'>owl:Thing</a></dd>";
+      } else {
+        html += "<dt>" + k.parents + " (0)</dt><dd><span class='text-muted'>None</span></dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[8]], ["Range", e[9]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              linkList(row[1].map(function(c) { return entityLink("classes", c[0], c[1]); })) + "</dd>";
+          }
+        });
+      }
+      html += "<dt>" + k.children + " (" + e[5].length + ")</dt><dd>" +
+        (e[5].length ? linkList(e[5].map(function(c) { return entityLink(kind, c); })) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "</dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html' target='_blank' rel='noopener'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      drawer.scrollTop = 0;
+      // a related entity: shown in the drawer, and in the charts
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var kind = this.getAttribute("data-kind"), id = this.getAttribute("data-id");
+          showEntity(kind, id);
+          focusCharts(kind, id);
+        });
+      });
+      contents.querySelectorAll(".show-more").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var item = this.parentNode;
+          item.parentNode.querySelectorAll("li[hidden]").forEach(function(li) { li.hidden = false; });
+          item.remove();
+        });
+      });
+      contents.querySelectorAll(".zoom-out").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          focusCharts(kind, null);
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};  // chart id: what drawBubbleChart / drawPackChart return, or null
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!(id in drawn)) {
+        drawn[id] = null;
+        // a click on a circle: the entity in the drawer, its circle marked
+        var onSelect = function(objid) {
+          showEntity(kind, objid);
+          if (drawn[id]) drawn[id].select(objid);
+        };
+        if (chart == "bubble") {
+          drawn[id] = drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawn[id] = drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart on the <a href='statistics.html'>Statistics</a> page.</i></p>";
+        }
+      }
+    }
+
+    // a link in the drawer moves the charts to that entity: a chart showing another kind
+    // switches to its kind, the pack zooms to it (or to its parent, for a leaf), the
+    // bubble chart marks it; scrolled into view if need be (backlog #68)
+    function focusCharts(kind, objid) {
+      document.querySelectorAll(".chart-switch").forEach(function(group) {
+        var chart = group.getAttribute("data-chart");
+        if (!group.querySelector("button[data-entities='" + kind + "']")) return;
+        show(chart, kind);
+        var handle = drawn["chart-" + chart + "-" + kind];
+        var el = handle && handle.select(objid, true);
+        if (el) el.scrollIntoView({block: "nearest", behavior: "smooth"});
+      });
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 

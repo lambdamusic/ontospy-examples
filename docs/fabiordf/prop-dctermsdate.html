@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/fabio</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -341,6 +345,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -349,12 +355,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +373,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -386,7 +396,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -398,6 +407,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -484,6 +497,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h1>
 
                 dcterms:date
+      
                 
 
             </h1>
@@ -492,31 +506,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-properties.html">owl:DatatypeProperty</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="dcterms:date: 'has date' - A point or period of time associated with an event in the lifecycle of a resource.">dcterms:date</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="prop-dctermscreated.html" title="dcterms:created: 'has creation date' - The date on which a resource has been created.">dcterms:created</a></li><li><a href="prop-dctermsdateaccepted.html" title="dcterms:dateAccepted: 'has acceptance date' - The date of acceptance of a resource.">dcterms:dateAccepted</a></li><li><a href="prop-dctermsdatecopyrighted.html" title="dcterms:dateCopyrighted: 'has copyright date' - The date on which a resource has been copyrighted.">dcterms:dateCopyrighted</a></li><li><a href="prop-dctermsdatesubmitted.html" title="dcterms:dateSubmitted: 'has submission date' - The date on which a resource has been submitted.">dcterms:dateSubmitted</a></li><li><a href="prop-dctermsissued.html" title="dcterms:issued: 'has issue date' - The date of formal issuance of a resource (e.g. a publication or a patent).">dcterms:issued</a></li><li><a href="prop-dctermsmodified.html" title="dcterms:modified: 'has modification date' - The date on which a resource has been modified.">dcterms:modified</a></li><li><a href="prop-dctermsvalid.html" title="dcterms:valid: 'has validity date' - The date (often a range) of validity of a resource.">dcterms:valid</a></li><li><a href="prop-httppurlorgsparfabiodatelastupdated.html" title="http://purl.org/spar/fabio/dateLastUpdated: 'has date last updated' - The date on which a particular endeavour, such as an ontology, was last updated.">http://purl.org/spar/fabio/dateLastUpdated</a></li><li><a href="prop-httppurlorgsparfabiohasaccessdate.html" title="http://purl.org/spar/fabio/hasAccessDate: 'has access date' - The date on which a particular digital item, such as a PDF or an HTML file, has been accessed by..">http://purl.org/spar/fabio/hasAccessDate</a></li><li><a href="prop-httppurlorgsparfabiohascopyrightyear.html" title="http://purl.org/spar/fabio/hasCopyrightYear: 'has copyright year' - The year in which a resource has been copyrighted.">http://purl.org/spar/fabio/hasCopyrightYear</a></li><li><a href="prop-httppurlorgsparfabiohascorrectiondate.html" title="http://purl.org/spar/fabio/hasCorrectionDate: 'has correction date' - The date on which something, for example a document, is corrected.">http://purl.org/spar/fabio/hasCorrectionDate</a></li><li><a href="prop-httppurlorgsparfabiohasdatecollected.html" title="http://purl.org/spar/fabio/hasDateCollected: 'has date collected' - The date on which some item has been collected, for example the data gathered by means of questionnaires.">http://purl.org/spar/fabio/hasDateCollected</a></li><li><a href="prop-httppurlorgsparfabiohasdatereceived.html" title="http://purl.org/spar/fabio/hasDateReceived: 'has date received' - The date on which some item is received, for example a document being received by a publisher.">http://purl.org/spar/fabio/hasDateReceived</a></li><li><a href="prop-httppurlorgsparfabiohasdeadline.html" title="http://purl.org/spar/fabio/hasDeadline: 'has deadline' - The date by which something has to be done.">http://purl.org/spar/fabio/hasDeadline</a></li><li><a href="prop-httppurlorgsparfabiohasdecisiondate.html" title="http://purl.org/spar/fabio/hasDecisionDate: 'has decision date' - The date on which a particular endeavour, such as a grant application, has been or will be approved or rejected..">http://purl.org/spar/fabio/hasDecisionDate</a></li><li><a href="prop-httppurlorgsparfabiohasdepositdate.html" title="http://purl.org/spar/fabio/hasDepositDate: 'has deposit date' - The date on which a resource has been deposited, for example in a library, repository, supplementary information archive, database or..">http://purl.org/spar/fabio/hasDepositDate</a></li><li><a href="prop-httppurlorgsparfabiohasdistributiondate.html" title="http://purl.org/spar/fabio/hasDistributionDate: 'has distribution date' - The date on which something is distributed, for example the date on which a preprint of a document is e-mailed..">http://purl.org/spar/fabio/hasDistributionDate</a></li><li><a href="prop-httppurlorgsparfabiohasembargodate.html" title="http://purl.org/spar/fabio/hasEmbargoDate: 'has embargo date' - The date before which a resource should not be published, or before which a press release should not be reported..">http://purl.org/spar/fabio/hasEmbargoDate</a></li><li><a href="prop-httppurlorgsparfabiohasembargoduration.html" title="http://purl.org/spar/fabio/hasEmbargoDuration: 'has embargo period' - The time period for which a resource is embargoed. During this period, the entity should not be published or, in..">http://purl.org/spar/fabio/hasEmbargoDuration</a></li><li><a href="prop-httppurlorgsparfabiohasrequestdate.html" title="http://purl.org/spar/fabio/hasRequestDate: 'has request date' - The date on which an agent is requested to do something, for example a reviewer is requested to write a..">http://purl.org/spar/fabio/hasRequestDate</a></li><li><a href="prop-httppurlorgsparfabiohasretractiondate.html" title="http://purl.org/spar/fabio/hasRetractionDate: 'has retraction date' - The date on which something, for example a claim or a journal article, is retracted.">http://purl.org/spar/fabio/hasRetractionDate</a></li>
+  
+</ul>
+  
+</div>
 
-                        <li><a href="entities-tree-properties.html">owl:DatatypeProperty</a>
-
-                          <ul>
-                            <li><a style="font-weight: bold;" title="'has date' - A point or period of time associated with an event in the lifecycle of a resource.">dcterms:date</a>
-
-                            
-                                <ul>
-                                  <li><a href="prop-dctermscreated.html" title="'has creation date' - The date on which a resource has been created.">dcterms:created</a></li><li><a href="prop-dctermsdateaccepted.html" title="'has acceptance date' - The date of acceptance of a resource.">dcterms:dateAccepted</a></li><li><a href="prop-dctermsdatecopyrighted.html" title="'has copyright date' - The date on which a resource has been copyrighted.">dcterms:dateCopyrighted</a></li><li><a href="prop-dctermsdatesubmitted.html" title="'has submission date' - The date on which a resource has been submitted.">dcterms:dateSubmitted</a></li><li><a href="prop-dctermsissued.html" title="'has issue date' - The date of formal issuance of a resource (e.g. a publication or a patent).">dcterms:issued</a></li><li><a href="prop-dctermsmodified.html" title="'has modification date' - The date on which a resource has been modified.">dcterms:modified</a></li><li><a href="prop-dctermsvalid.html" title="'has validity date' - The date (often a range) of validity of a resource.">dcterms:valid</a></li><li><a href="prop-httppurlorgsparfabiodatelastupdated.html" title="'has date last updated' - The date on which a particular endeavour, such as an ontology, was last updated.">http://purl.org/spar/fabio/dateLastUpdated</a></li><li><a href="prop-httppurlorgsparfabiohasaccessdate.html" title="'has access date' - The date on which a particular digital item, such as a PDF or an HTML file, has been accessed by..">http://purl.org/spar/fabio/hasAccessDate</a></li><li><a href="prop-httppurlorgsparfabiohascopyrightyear.html" title="'has copyright year' - The year in which a resource has been copyrighted.">http://purl.org/spar/fabio/hasCopyrightYear</a></li><li><a href="prop-httppurlorgsparfabiohascorrectiondate.html" title="'has correction date' - The date on which something, for example a document, is corrected.">http://purl.org/spar/fabio/hasCorrectionDate</a></li><li><a href="prop-httppurlorgsparfabiohasdatecollected.html" title="'has date collected' - The date on which some item has been collected, for example the data gathered by means of questionnaires.">http://purl.org/spar/fabio/hasDateCollected</a></li><li><a href="prop-httppurlorgsparfabiohasdatereceived.html" title="'has date received' - The date on which some item is received, for example a document being received by a publisher.">http://purl.org/spar/fabio/hasDateReceived</a></li><li><a href="prop-httppurlorgsparfabiohasdeadline.html" title="'has deadline' - The date by which something has to be done.">http://purl.org/spar/fabio/hasDeadline</a></li><li><a href="prop-httppurlorgsparfabiohasdecisiondate.html" title="'has decision date' - The date on which a particular endeavour, such as a grant application, has been or will be approved or rejected..">http://purl.org/spar/fabio/hasDecisionDate</a></li><li><a href="prop-httppurlorgsparfabiohasdepositdate.html" title="'has deposit date' - The date on which a resource has been deposited, for example in a library, repository, supplementary information archive, database or..">http://purl.org/spar/fabio/hasDepositDate</a></li><li><a href="prop-httppurlorgsparfabiohasdistributiondate.html" title="'has distribution date' - The date on which something is distributed, for example the date on which a preprint of a document is e-mailed..">http://purl.org/spar/fabio/hasDistributionDate</a></li><li><a href="prop-httppurlorgsparfabiohasembargodate.html" title="'has embargo date' - The date before which a resource should not be published, or before which a press release should not be reported..">http://purl.org/spar/fabio/hasEmbargoDate</a></li><li><a href="prop-httppurlorgsparfabiohasembargoduration.html" title="'has embargo period' - The time period for which a resource is embargoed. During this period, the entity should not be published or, in..">http://purl.org/spar/fabio/hasEmbargoDuration</a></li><li><a href="prop-httppurlorgsparfabiohasrequestdate.html" title="'has request date' - The date on which an agent is requested to do something, for example a reviewer is requested to write a..">http://purl.org/spar/fabio/hasRequestDate</a></li><li><a href="prop-httppurlorgsparfabiohasretractiondate.html" title="'has retraction date' - The date on which something, for example a claim or a journal article, is retracted.">http://purl.org/spar/fabio/hasRetractionDate</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                        </li>
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -528,7 +534,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://purl.org/dc/terms/date</code>
+                 <a href="http://purl.org/dc/terms/date" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/dc/terms/date</code></a>
              </div>
            </div>
             </div></div>
@@ -711,7 +717,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:49 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:40 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

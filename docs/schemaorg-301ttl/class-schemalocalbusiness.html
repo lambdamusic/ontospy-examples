@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,166 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:LocalBusiness
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemaorganization.html" title="'Organization' - An organization such as a school, NGO, corporation, club, etc.">schema:Organization</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'LocalBusiness' - A particular physical business or branch of an organization. Examples of LocalBusiness include a restaurant, a particular branch of a..">schema:LocalBusiness</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaanimalshelter.html" title="'AnimalShelter' - Animal shelter.">schema:AnimalShelter</a></li>
-                      
-                        <li><a href="class-schemaarchiveorganization.html" title="'ArchiveOrganization' - An organization with archival holdings. An organization which keeps and preserves archival material and typically makes it accessible to the..">schema:ArchiveOrganization</a></li>
-                      
-                        <li><a href="class-schemaautomotivebusiness.html" title="'AutomotiveBusiness' - Car repair, sales, or parts.">schema:AutomotiveBusiness</a></li>
-                      
-                        <li><a href="class-schemachildcare.html" title="'ChildCare' - A Childcare center.">schema:ChildCare</a></li>
-                      
-                        <li><a href="class-schemadentist.html" title="'Dentist' - A dentist.">schema:Dentist</a></li>
-                      
-                        <li><a href="class-schemadrycleaningorlaundry.html" title="'DryCleaningOrLaundry' - A dry-cleaning business.">schema:DryCleaningOrLaundry</a></li>
-                      
-                        <li><a href="class-schemaemergencyservice.html" title="'EmergencyService' - An emergency service, such as a fire station or ER.">schema:EmergencyService</a></li>
-                      
-                        <li><a href="class-schemaemploymentagency.html" title="'EmploymentAgency' - An employment agency.">schema:EmploymentAgency</a></li>
-                      
-                        <li><a href="class-schemaentertainmentbusiness.html" title="'EntertainmentBusiness' - A business providing entertainment.">schema:EntertainmentBusiness</a></li>
-                      
-                        <li><a href="class-schemafinancialservice.html" title="'FinancialService' - Financial services business.">schema:FinancialService</a></li>
-                      
-                        <li><a href="class-schemafoodestablishment.html" title="'FoodEstablishment' - A food-related business.">schema:FoodEstablishment</a></li>
-                      
-                        <li><a href="class-schemagovernmentoffice.html" title="'GovernmentOffice' - A government office&amp;#x2014;for example, an IRS or DMV office.">schema:GovernmentOffice</a></li>
-                      
-                        <li><a href="class-schemahealthandbeautybusiness.html" title="'HealthAndBeautyBusiness' - Health and beauty.">schema:HealthAndBeautyBusiness</a></li>
-                      
-                        <li><a href="class-schemahomeandconstructionbusiness.html" title="'HomeAndConstructionBusiness' - A construction business.\n\nA HomeAndConstructionBusiness is a [[LocalBusiness]] that provides services around homes and buildings.\n\nAs a [[LocalBusiness]] it can be described..">schema:HomeAndConstructionBusiness</a></li>
-                      
-                        <li><a href="class-schemainternetcafe.html" title="'InternetCafe' - An internet cafe.">schema:InternetCafe</a></li>
-                      
-                        <li><a href="class-schemalegalservice.html" title="'LegalService' - A LegalService is a business that provides legally-oriented services, advice and representation, e.g. law firms.\n\nAs a [[LocalBusiness]] it can be..">schema:LegalService</a></li>
-                      
-                        <li><a href="class-schemalibrary.html" title="'Library' - A library.">schema:Library</a></li>
-                      
-                        <li><a href="class-schemalodgingbusiness.html" title="'LodgingBusiness' - A lodging business, such as a motel, hotel, or inn.">schema:LodgingBusiness</a></li>
-                      
-                        <li><a href="class-schemamedicalbusiness.html" title="'MedicalBusiness' - A particular physical or virtual business of an organization for medical purposes. Examples of MedicalBusiness include different businesses run by..">schema:MedicalBusiness</a></li>
-                      
-                        <li><a href="class-schemaprofessionalservice.html" title="'ProfessionalService' - Original definition: &#34;provider of professional services.&#34;\n\nThe general [[ProfessionalService]] type for local businesses was deprecated due to confusion with [[Service]]. For..">schema:ProfessionalService</a></li>
-                      
-                        <li><a href="class-schemaradiostation.html" title="'RadioStation' - A radio station.">schema:RadioStation</a></li>
-                      
-                        <li><a href="class-schemarealestateagent.html" title="'RealEstateAgent' - A real-estate agent.">schema:RealEstateAgent</a></li>
-                      
-                        <li><a href="class-schemarecyclingcenter.html" title="'RecyclingCenter' - A recycling center.">schema:RecyclingCenter</a></li>
-                      
-                        <li><a href="class-schemaselfstorage.html" title="'SelfStorage' - A self-storage facility.">schema:SelfStorage</a></li>
-                      
-                        <li><a href="class-schemashoppingcenter.html" title="'ShoppingCenter' - A shopping center or mall.">schema:ShoppingCenter</a></li>
-                      
-                        <li><a href="class-schemasportsactivitylocation.html" title="'SportsActivityLocation' - A sports location, such as a playing field.">schema:SportsActivityLocation</a></li>
-                      
-                        <li><a href="class-schemastore.html" title="'Store' - A retail good store.">schema:Store</a></li>
-                      
-                        <li><a href="class-schematelevisionstation.html" title="'TelevisionStation' - A television station.">schema:TelevisionStation</a></li>
-                      
-                        <li><a href="class-schematouristinformationcenter.html" title="'TouristInformationCenter' - A tourist information center.">schema:TouristInformationCenter</a></li>
-                      
-                        <li><a href="class-schematravelagency.html" title="'TravelAgency' - A travel agency.">schema:TravelAgency</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-              <li>
-                <a href="class-schemaplace.html" title="'Place' - Entities that have a somewhat fixed, physical extension.">schema:Place</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'LocalBusiness' - A particular physical business or branch of an organization. Examples of LocalBusiness include a restaurant, a particular branch of a..">schema:LocalBusiness</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaanimalshelter.html" title="'AnimalShelter' - Animal shelter.">schema:AnimalShelter</a></li>
-                      
-                        <li><a href="class-schemaarchiveorganization.html" title="'ArchiveOrganization' - An organization with archival holdings. An organization which keeps and preserves archival material and typically makes it accessible to the..">schema:ArchiveOrganization</a></li>
-                      
-                        <li><a href="class-schemaautomotivebusiness.html" title="'AutomotiveBusiness' - Car repair, sales, or parts.">schema:AutomotiveBusiness</a></li>
-                      
-                        <li><a href="class-schemachildcare.html" title="'ChildCare' - A Childcare center.">schema:ChildCare</a></li>
-                      
-                        <li><a href="class-schemadentist.html" title="'Dentist' - A dentist.">schema:Dentist</a></li>
-                      
-                        <li><a href="class-schemadrycleaningorlaundry.html" title="'DryCleaningOrLaundry' - A dry-cleaning business.">schema:DryCleaningOrLaundry</a></li>
-                      
-                        <li><a href="class-schemaemergencyservice.html" title="'EmergencyService' - An emergency service, such as a fire station or ER.">schema:EmergencyService</a></li>
-                      
-                        <li><a href="class-schemaemploymentagency.html" title="'EmploymentAgency' - An employment agency.">schema:EmploymentAgency</a></li>
-                      
-                        <li><a href="class-schemaentertainmentbusiness.html" title="'EntertainmentBusiness' - A business providing entertainment.">schema:EntertainmentBusiness</a></li>
-                      
-                        <li><a href="class-schemafinancialservice.html" title="'FinancialService' - Financial services business.">schema:FinancialService</a></li>
-                      
-                        <li><a href="class-schemafoodestablishment.html" title="'FoodEstablishment' - A food-related business.">schema:FoodEstablishment</a></li>
-                      
-                        <li><a href="class-schemagovernmentoffice.html" title="'GovernmentOffice' - A government office&amp;#x2014;for example, an IRS or DMV office.">schema:GovernmentOffice</a></li>
-                      
-                        <li><a href="class-schemahealthandbeautybusiness.html" title="'HealthAndBeautyBusiness' - Health and beauty.">schema:HealthAndBeautyBusiness</a></li>
-                      
-                        <li><a href="class-schemahomeandconstructionbusiness.html" title="'HomeAndConstructionBusiness' - A construction business.\n\nA HomeAndConstructionBusiness is a [[LocalBusiness]] that provides services around homes and buildings.\n\nAs a [[LocalBusiness]] it can be described..">schema:HomeAndConstructionBusiness</a></li>
-                      
-                        <li><a href="class-schemainternetcafe.html" title="'InternetCafe' - An internet cafe.">schema:InternetCafe</a></li>
-                      
-                        <li><a href="class-schemalegalservice.html" title="'LegalService' - A LegalService is a business that provides legally-oriented services, advice and representation, e.g. law firms.\n\nAs a [[LocalBusiness]] it can be..">schema:LegalService</a></li>
-                      
-                        <li><a href="class-schemalibrary.html" title="'Library' - A library.">schema:Library</a></li>
-                      
-                        <li><a href="class-schemalodgingbusiness.html" title="'LodgingBusiness' - A lodging business, such as a motel, hotel, or inn.">schema:LodgingBusiness</a></li>
-                      
-                        <li><a href="class-schemamedicalbusiness.html" title="'MedicalBusiness' - A particular physical or virtual business of an organization for medical purposes. Examples of MedicalBusiness include different businesses run by..">schema:MedicalBusiness</a></li>
-                      
-                        <li><a href="class-schemaprofessionalservice.html" title="'ProfessionalService' - Original definition: &#34;provider of professional services.&#34;\n\nThe general [[ProfessionalService]] type for local businesses was deprecated due to confusion with [[Service]]. For..">schema:ProfessionalService</a></li>
-                      
-                        <li><a href="class-schemaradiostation.html" title="'RadioStation' - A radio station.">schema:RadioStation</a></li>
-                      
-                        <li><a href="class-schemarealestateagent.html" title="'RealEstateAgent' - A real-estate agent.">schema:RealEstateAgent</a></li>
-                      
-                        <li><a href="class-schemarecyclingcenter.html" title="'RecyclingCenter' - A recycling center.">schema:RecyclingCenter</a></li>
-                      
-                        <li><a href="class-schemaselfstorage.html" title="'SelfStorage' - A self-storage facility.">schema:SelfStorage</a></li>
-                      
-                        <li><a href="class-schemashoppingcenter.html" title="'ShoppingCenter' - A shopping center or mall.">schema:ShoppingCenter</a></li>
-                      
-                        <li><a href="class-schemasportsactivitylocation.html" title="'SportsActivityLocation' - A sports location, such as a playing field.">schema:SportsActivityLocation</a></li>
-                      
-                        <li><a href="class-schemastore.html" title="'Store' - A retail good store.">schema:Store</a></li>
-                      
-                        <li><a href="class-schematelevisionstation.html" title="'TelevisionStation' - A television station.">schema:TelevisionStation</a></li>
-                      
-                        <li><a href="class-schematouristinformationcenter.html" title="'TouristInformationCenter' - A tourist information center.">schema:TouristInformationCenter</a></li>
-                      
-                        <li><a href="class-schematravelagency.html" title="'TravelAgency' - A travel agency.">schema:TravelAgency</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents ft-several">
+  <li><a href="class-schemaorganization.html" title="schema:Organization: 'Organization' - An organization such as a school, NGO, corporation, club, etc.">schema:Organization</a></li><li><a href="class-schemaplace.html" title="schema:Place: 'Place' - Entities that have a somewhat fixed, physical extension.">schema:Place</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:LocalBusiness: 'LocalBusiness' - A particular physical business or branch of an organization. Examples of LocalBusiness include a restaurant, a particular branch of a..">schema:LocalBusiness</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaanimalshelter.html" title="schema:AnimalShelter: 'AnimalShelter' - Animal shelter.">schema:AnimalShelter</a></li><li><a href="class-schemaarchiveorganization.html" title="schema:ArchiveOrganization: 'ArchiveOrganization' - An organization with archival holdings. An organization which keeps and preserves archival material and typically makes it accessible to the..">schema:ArchiveOrganization</a></li><li><a href="class-schemaautomotivebusiness.html" title="schema:AutomotiveBusiness: 'AutomotiveBusiness' - Car repair, sales, or parts.">schema:AutomotiveBusiness</a></li><li><a href="class-schemachildcare.html" title="schema:ChildCare: 'ChildCare' - A Childcare center.">schema:ChildCare</a></li><li><a href="class-schemadentist.html" title="schema:Dentist: 'Dentist' - A dentist.">schema:Dentist</a></li><li><a href="class-schemadrycleaningorlaundry.html" title="schema:DryCleaningOrLaundry: 'DryCleaningOrLaundry' - A dry-cleaning business.">schema:DryCleaningOrLaundry</a></li><li><a href="class-schemaemergencyservice.html" title="schema:EmergencyService: 'EmergencyService' - An emergency service, such as a fire station or ER.">schema:EmergencyService</a></li><li><a href="class-schemaemploymentagency.html" title="schema:EmploymentAgency: 'EmploymentAgency' - An employment agency.">schema:EmploymentAgency</a></li><li><a href="class-schemaentertainmentbusiness.html" title="schema:EntertainmentBusiness: 'EntertainmentBusiness' - A business providing entertainment.">schema:EntertainmentBusiness</a></li><li><a href="class-schemafinancialservice.html" title="schema:FinancialService: 'FinancialService' - Financial services business.">schema:FinancialService</a></li><li><a href="class-schemafoodestablishment.html" title="schema:FoodEstablishment: 'FoodEstablishment' - A food-related business.">schema:FoodEstablishment</a></li><li><a href="class-schemagovernmentoffice.html" title="schema:GovernmentOffice: 'GovernmentOffice' - A government office&amp;#x2014;for example, an IRS or DMV office.">schema:GovernmentOffice</a></li><li><a href="class-schemahealthandbeautybusiness.html" title="schema:HealthAndBeautyBusiness: 'HealthAndBeautyBusiness' - Health and beauty.">schema:HealthAndBeautyBusiness</a></li><li><a href="class-schemahomeandconstructionbusiness.html" title="schema:HomeAndConstructionBusiness: 'HomeAndConstructionBusiness' - A construction business.\n\nA HomeAndConstructionBusiness is a [[LocalBusiness]] that provides services around homes and buildings.\n\nAs a [[LocalBusiness]] it can be described..">schema:HomeAndConstructionBusiness</a></li><li><a href="class-schemainternetcafe.html" title="schema:InternetCafe: 'InternetCafe' - An internet cafe.">schema:InternetCafe</a></li><li><a href="class-schemalegalservice.html" title="schema:LegalService: 'LegalService' - A LegalService is a business that provides legally-oriented services, advice and representation, e.g. law firms.\n\nAs a [[LocalBusiness]] it can be..">schema:LegalService</a></li><li><a href="class-schemalibrary.html" title="schema:Library: 'Library' - A library.">schema:Library</a></li><li><a href="class-schemalodgingbusiness.html" title="schema:LodgingBusiness: 'LodgingBusiness' - A lodging business, such as a motel, hotel, or inn.">schema:LodgingBusiness</a></li><li><a href="class-schemamedicalbusiness.html" title="schema:MedicalBusiness: 'MedicalBusiness' - A particular physical or virtual business of an organization for medical purposes. Examples of MedicalBusiness include different businesses run by..">schema:MedicalBusiness</a></li><li><a href="class-schemaprofessionalservice.html" title="schema:ProfessionalService: 'ProfessionalService' - Original definition: &#34;provider of professional services.&#34;\n\nThe general [[ProfessionalService]] type for local businesses was deprecated due to confusion with [[Service]]. For..">schema:ProfessionalService</a></li><li class="ft-extra"><a href="class-schemaradiostation.html" title="schema:RadioStation: 'RadioStation' - A radio station.">schema:RadioStation</a></li><li class="ft-extra"><a href="class-schemarealestateagent.html" title="schema:RealEstateAgent: 'RealEstateAgent' - A real-estate agent.">schema:RealEstateAgent</a></li><li class="ft-extra"><a href="class-schemarecyclingcenter.html" title="schema:RecyclingCenter: 'RecyclingCenter' - A recycling center.">schema:RecyclingCenter</a></li><li class="ft-extra"><a href="class-schemaselfstorage.html" title="schema:SelfStorage: 'SelfStorage' - A self-storage facility.">schema:SelfStorage</a></li><li class="ft-extra"><a href="class-schemashoppingcenter.html" title="schema:ShoppingCenter: 'ShoppingCenter' - A shopping center or mall.">schema:ShoppingCenter</a></li><li class="ft-extra"><a href="class-schemasportsactivitylocation.html" title="schema:SportsActivityLocation: 'SportsActivityLocation' - A sports location, such as a playing field.">schema:SportsActivityLocation</a></li><li class="ft-extra"><a href="class-schemastore.html" title="schema:Store: 'Store' - A retail good store.">schema:Store</a></li><li class="ft-extra"><a href="class-schematelevisionstation.html" title="schema:TelevisionStation: 'TelevisionStation' - A television station.">schema:TelevisionStation</a></li><li class="ft-extra"><a href="class-schematouristinformationcenter.html" title="schema:TouristInformationCenter: 'TouristInformationCenter' - A tourist information center.">schema:TouristInformationCenter</a></li><li class="ft-extra"><a href="class-schematravelagency.html" title="schema:TravelAgency: 'TravelAgency' - A travel agency.">schema:TravelAgency</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 30</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -647,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/LocalBusiness</code>
+            <a href="https://schema.org/LocalBusiness" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/LocalBusiness</code></a>
           </div>
         </div>
       </div>
@@ -804,7 +684,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

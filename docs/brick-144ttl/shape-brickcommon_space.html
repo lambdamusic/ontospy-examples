@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
       
+
+
+
+
 
 
 
@@ -478,46 +494,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     <h1>
         brick:Common_Space
+      <small class="label label-warning label-xs" title="owl:deprecated">deprecated</small>
         
     </h1>
     
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-              <a href="shape-brickspace.html" title="'Space' - A part of the physical world or a virtual world whose 3D spatial extent is bounded actually or theoretically, and..">brick:Space</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Common Space' - A class of spaces that are used by multiple people at the same time">brick:Common_Space</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-brickatrium.html" title="'Atrium' - a large open-air or skylight covered space surrounded by a building.">brick:Atrium</a></li>
-                      
-                        <li><a href="shape-brickauditorium.html" title="'Auditorium' - A space for performances or larger gatherings">brick:Auditorium</a></li>
-                      
-                        <li><a href="shape-brickcafeteria.html" title="'Cafeteria' - A space to serve food and beverages">brick:Cafeteria</a></li>
-                      
-                        <li><a href="shape-brickhallway.html" title="'Hallway' - A common space, used to connect other parts of a building">brick:Hallway</a></li>
-                      
-                        <li><a href="shape-bricklobby.html" title="'Lobby' - A space just after the entrance to a building or other space of a building, where visitors can wait">brick:Lobby</a></li>
-                      
-                        <li><a href="shape-bricklounge.html" title="'Lounge' - A room for lesiure activities or relaxing">brick:Lounge</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-brickspace.html" class="deprecated" title="brick:Space: 'Space' - A part of the physical world or a virtual world whose 3D spatial extent is bounded actually or theoretically, and..">brick:Space</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this deprecated" title="brick:Common_Space: 'Common Space' - A class of spaces that are used by multiple people at the same time">brick:Common_Space</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickatrium.html" class="deprecated" title="brick:Atrium: 'Atrium' - a large open-air or skylight covered space surrounded by a building.">brick:Atrium</a></li><li><a href="class-brickauditorium.html" class="deprecated" title="brick:Auditorium: 'Auditorium' - A space for performances or larger gatherings">brick:Auditorium</a></li><li><a href="class-brickcafeteria.html" class="deprecated" title="brick:Cafeteria: 'Cafeteria' - A space to serve food and beverages">brick:Cafeteria</a></li><li><a href="class-brickhallway.html" class="deprecated" title="brick:Hallway: 'Hallway' - A common space, used to connect other parts of a building">brick:Hallway</a></li><li><a href="class-bricklobby.html" class="deprecated" title="brick:Lobby: 'Lobby' - A space just after the entrance to a building or other space of a building, where visitors can wait">brick:Lobby</a></li><li><a href="class-bricklounge.html" class="deprecated" title="brick:Lounge: 'Lounge' - A room for lesiure activities or relaxing">brick:Lounge</a></li>
+  
+</ul>
+  
+</div>
+
 
 
 
@@ -529,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Common_Space</code>
+            <a href="https://brickschema.org/schema/Brick#Common_Space" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Common_Space</code></a>
           </div>
         </div>
       </div>
@@ -582,9 +586,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
               <ul class="entity-list">
               
                 
-                  <li><a href="class-brickspace.html">brick:Space</a></li>
+                  <li><a href="class-brickspace.html" class="deprecated">brick:Space</a></li>
                 
-                  <li><a href="class-bricklocation.html">brick:Location</a></li>
+                  <li><a href="class-bricklocation.html" class="deprecated">brick:Location</a></li>
                 
                   <li><a href="class-brickclass.html">brick:Class</a></li>
                 
@@ -612,7 +616,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <div class="panel-body">
               <ul class="entity-list">
               
-                <li><a title="https://brickschema.org/schema/Brick#Common_Space" href="class-brickcommon_space.html" class="rdfclass">brick:Common_Space</a> <small class="text-muted">implicit sh:targetClass</small></li>
+                <li><a title="https://brickschema.org/schema/Brick#Common_Space" href="class-brickcommon_space.html" class="rdfclass deprecated">brick:Common_Space</a> <small class="text-muted">implicit sh:targetClass</small></li>
               
               </ul>
             </div>
@@ -705,7 +709,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:32 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

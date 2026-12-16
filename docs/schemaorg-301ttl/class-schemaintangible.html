@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,161 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:Intangible
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemathing.html" title="'Thing' - The most generic type of item.">schema:Thing</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Intangible' - A utility class that serves as the umbrella for a number of &#39;intangible&#39; things such as quantities, structured values, etc.">schema:Intangible</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaactionaccessspecification.html" title="'ActionAccessSpecification' - A set of requirements that must be fulfilled in order to perform an Action.">schema:ActionAccessSpecification</a></li>
-                      
-                        <li><a href="class-schemaalignmentobject.html" title="'AlignmentObject' - An intangible item that describes an alignment between a learning resource and a node in an educational framework. Should not..">schema:AlignmentObject</a></li>
-                      
-                        <li><a href="class-schemaaudience.html" title="'Audience' - Intended audience for an item, i.e. the group for whom the item was created.">schema:Audience</a></li>
-                      
-                        <li><a href="class-schemabeddetails.html" title="'BedDetails' - An entity holding detailed information about the available bed types, e.g. the quantity of twin beds for a hotel room...">schema:BedDetails</a></li>
-                      
-                        <li><a href="class-schemabrand.html" title="'Brand' - A brand is a name used by an organization or business person for labeling a product, product group, or similar.">schema:Brand</a></li>
-                      
-                        <li><a href="class-schemabroadcastchannel.html" title="'BroadcastChannel' - A unique instance of a BroadcastService on a CableOrSatelliteService lineup.">schema:BroadcastChannel</a></li>
-                      
-                        <li><a href="class-schemabroadcastfrequencyspecification.html" title="'BroadcastFrequencySpecification' - The frequency in MHz and the modulation used for a particular BroadcastService.">schema:BroadcastFrequencySpecification</a></li>
-                      
-                        <li><a href="class-schemaclass.html" title="'Class' - A class, also often called a &#39;Type&#39;; equivalent to rdfs:Class.">schema:Class</a></li>
-                      
-                        <li><a href="class-schemacomputerlanguage.html" title="'ComputerLanguage' - This type covers computer programming languages such as Scheme and Lisp, as well as other language-like computer representations. Natural languages..">schema:ComputerLanguage</a></li>
-                      
-                        <li><a href="class-schemaconstraintnode.html" title="'ConstraintNode' - The ConstraintNode type is provided to support usecases in which a node in a structured data graph is described with..">schema:ConstraintNode</a></li>
-                      
-                        <li><a href="class-schemadatafeeditem.html" title="'DataFeedItem' - A single item within a larger data feed.">schema:DataFeedItem</a></li>
-                      
-                        <li><a href="class-schemadefinedterm.html" title="'DefinedTerm' - A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification,..">schema:DefinedTerm</a></li>
-                      
-                        <li><a href="class-schemademand.html" title="'Demand' - A demand entity represents the public, not necessarily binding, not necessarily exclusive, announcement by an organization or person to seek..">schema:Demand</a></li>
-                      
-                        <li><a href="class-schemadigitaldocumentpermission.html" title="'DigitalDocumentPermission' - A permission for a particular person or group to access a particular file.">schema:DigitalDocumentPermission</a></li>
-                      
-                        <li><a href="class-schemaeducationaloccupationalprogram.html" title="'EducationalOccupationalProgram' - A program offered by an institution which determines the learning progress to achieve an outcome, usually a credential like a..">schema:EducationalOccupationalProgram</a></li>
-                      
-                        <li><a href="class-schemaenergyconsumptiondetails.html" title="'EnergyConsumptionDetails' - EnergyConsumptionDetails represents information related to the energy efficiency of a product that consumes energy. The information that can be provided..">schema:EnergyConsumptionDetails</a></li>
-                      
-                        <li><a href="class-schemaentrypoint.html" title="'EntryPoint' - An entry point, within some Web-based protocol.">schema:EntryPoint</a></li>
-                      
-                        <li><a href="class-schemaenumeration.html" title="'Enumeration' - Lists or enumerations—for example, a list of cuisines or music genres, etc.">schema:Enumeration</a></li>
-                      
-                        <li><a href="class-schemafinancialincentive.html" title="'FinancialIncentive' - &lt;p&gt;Represents financial incentives for goods/services offered by an organization (or individual).&lt;/p&gt; &lt;p&gt;Typically contains the [[name]] of the incentive, the [[incentivizedItem]],..">schema:FinancialIncentive</a></li>
-                      
-                        <li><a href="class-schemafloorplan.html" title="'FloorPlan' - A FloorPlan is an explicit representation of a collection of similar accommodations, allowing the provision of common information (room counts,..">schema:FloorPlan</a></li>
-                      
-                        <li><a href="class-schemagameserver.html" title="'GameServer' - Server that provides game interaction in a multiplayer game.">schema:GameServer</a></li>
-                      
-                        <li><a href="class-schemageospatialgeometry.html" title="'GeospatialGeometry' - (Eventually to be defined as) a supertype of GeoShape designed to accommodate definitions from Geo-Spatial best practices.">schema:GeospatialGeometry</a></li>
-                      
-                        <li><a href="class-schemagrant.html" title="'Grant' - A grant, typically financial or otherwise quantifiable, of resources. Typically a [[funder]] sponsors some [[MonetaryAmount]] to an [[Organization]] or [[Person]],..">schema:Grant</a></li>
-                      
-                        <li><a href="class-schemahealthinsuranceplan.html" title="'HealthInsurancePlan' - A US-style health insurance plan, including PPOs, EPOs, and HMOs.">schema:HealthInsurancePlan</a></li>
-                      
-                        <li><a href="class-schemahealthplancostsharingspecification.html" title="'HealthPlanCostSharingSpecification' - A description of costs to the patient under a given network or formulary.">schema:HealthPlanCostSharingSpecification</a></li>
-                      
-                        <li><a href="class-schemahealthplanformulary.html" title="'HealthPlanFormulary' - For a given health insurance plan, the specification for costs and coverage of prescription drugs.">schema:HealthPlanFormulary</a></li>
-                      
-                        <li><a href="class-schemahealthplannetwork.html" title="'HealthPlanNetwork' - A US-style health insurance plan network.">schema:HealthPlanNetwork</a></li>
-                      
-                        <li><a href="class-schemainvoice.html" title="'Invoice' - A statement of the money due for goods or services; a bill.">schema:Invoice</a></li>
-                      
-                        <li><a href="class-schemaitemlist.html" title="'ItemList' - A list of items of any sort&amp;#x2014;for example, Top 10 Movies About Weathermen, or Top 100 Party Songs. Not to..">schema:ItemList</a></li>
-                      
-                        <li><a href="class-schemajobposting.html" title="'JobPosting' - A listing that describes a job opening in a certain organization.">schema:JobPosting</a></li>
-                      
-                        <li><a href="class-schemalanguage.html" title="'Language' - Natural languages such as Spanish, Tamil, Hindi, English, etc. Formal language code tags expressed in [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag) can be used..">schema:Language</a></li>
-                      
-                        <li><a href="class-schemalistitem.html" title="'ListItem' - An list item, e.g. a step in a checklist or how-to description.">schema:ListItem</a></li>
-                      
-                        <li><a href="class-schemamediasubscription.html" title="'MediaSubscription' - A subscription which allows a user to access media including audio, video, books, etc.">schema:MediaSubscription</a></li>
-                      
-                        <li><a href="class-schemamemberprogram.html" title="'MemberProgram' - A MemberProgram defines a loyalty (or membership) program that provides its members with certain benefits, for example better pricing, free..">schema:MemberProgram</a></li>
-                      
-                        <li><a href="class-schemamemberprogramtier.html" title="'MemberProgramTier' - A MemberProgramTier specifies a tier under a loyalty (member) program, for example &#34;gold&#34;.">schema:MemberProgramTier</a></li>
-                      
-                        <li><a href="class-schemamenuitem.html" title="'MenuItem' - A food or drink item listed in a menu or menu section.">schema:MenuItem</a></li>
-                      
-                        <li><a href="class-schemamerchantreturnpolicy.html" title="'MerchantReturnPolicy' - A MerchantReturnPolicy provides information about product return policies associated with an [[Organization]], [[Product]], or [[Offer]].">schema:MerchantReturnPolicy</a></li>
-                      
-                        <li><a href="class-schemamerchantreturnpolicyseasonaloverride.html" title="'MerchantReturnPolicySeasonalOverride' - A seasonal override of a return policy, for example used for holidays.">schema:MerchantReturnPolicySeasonalOverride</a></li>
-                      
-                        <li><a href="class-schemaobservation.html" title="'Observation' - Instances of the class [[Observation]] are used to specify observations about an entity at a particular time. The principal properties..">schema:Observation</a></li>
-                      
-                        <li><a href="class-schemaoccupation.html" title="'Occupation' - A profession, may involve prolonged training and/or a formal qualification.">schema:Occupation</a></li>
-                      
-                        <li><a href="class-schemaoccupationalexperiencerequirements.html" title="'OccupationalExperienceRequirements' - Indicates employment-related experience requirements, e.g. [[monthsOfExperience]].">schema:OccupationalExperienceRequirements</a></li>
-                      
-                        <li><a href="class-schemaoffer.html" title="'Offer' - An offer to transfer some rights to an item or to provide a service — for example, an offer to..">schema:Offer</a></li>
-                      
-                        <li><a href="class-schemaorder.html" title="'Order' - An order is a confirmation of a transaction (a receipt), which can contain multiple line items, each represented by an..">schema:Order</a></li>
-                      
-                        <li><a href="class-schemaparceldelivery.html" title="'ParcelDelivery' - The delivery of a parcel either via the postal service or a commercial service.">schema:ParcelDelivery</a></li>
-                      
-                        <li><a href="class-schemapaymentmethod.html" title="'PaymentMethod' - A payment method is a standardized procedure for transferring the monetary amount for a purchase. Payment methods are characterized by..">schema:PaymentMethod</a></li>
-                      
-                        <li><a href="class-schemapermit.html" title="'Permit' - A permit issued by an organization, e.g. a parking pass.">schema:Permit</a></li>
-                      
-                        <li><a href="class-schemaproductreturnpolicy.html" title="'ProductReturnPolicy' - A ProductReturnPolicy provides information about product return policies associated with an [[Organization]] or [[Product]].">schema:ProductReturnPolicy</a></li>
-                      
-                        <li><a href="class-schemaprogrammembership.html" title="'ProgramMembership' - Used to describe membership in a loyalty programs (e.g. &#34;StarAliance&#34;), traveler clubs (e.g. &#34;AAA&#34;), purchase clubs (&#34;Safeway Club&#34;), etc.">schema:ProgramMembership</a></li>
-                      
-                        <li><a href="class-schemaproperty.html" title="'Property' - A property, used to indicate attributes and relationships of some Thing; equivalent to rdf:Property.">schema:Property</a></li>
-                      
-                        <li><a href="class-schemapropertyvaluespecification.html" title="'PropertyValueSpecification' - A Property value specification.">schema:PropertyValueSpecification</a></li>
-                      
-                        <li><a href="class-schemarating.html" title="'Rating' - A rating is an evaluation on a numeric scale, such as 1 to 5 stars.">schema:Rating</a></li>
-                      
-                        <li><a href="class-schemareservation.html" title="'Reservation' - Describes a reservation for travel, dining or an event. Some reservations require tickets. \n\nNote: This type is for information about..">schema:Reservation</a></li>
-                      
-                        <li><a href="class-schemarole.html" title="'Role' - Represents additional information about a relationship or property. For example a Role can be used to say that a &#39;member&#39;..">schema:Role</a></li>
-                      
-                        <li><a href="class-schemaschedule.html" title="'Schedule' - A schedule defines a repeating time period used to describe a regularly occurring [[Event]]. At a minimum a schedule will..">schema:Schedule</a></li>
-                      
-                        <li><a href="class-schemaseat.html" title="'Seat' - Used to describe a seat, such as a reserved seat in an event reservation.">schema:Seat</a></li>
-                      
-                        <li><a href="class-schemaseries.html" title="'Series' - A Series in schema.org is a group of related items, typically but not necessarily of the same kind. See also..">schema:Series</a></li>
-                      
-                        <li><a href="class-schemaservice.html" title="'Service' - A service provided by an organization, e.g. delivery service, print services, etc.">schema:Service</a></li>
-                      
-                        <li><a href="class-schemaservicechannel.html" title="'ServiceChannel' - A means for accessing a service, e.g. a government office location, web site, or phone number.">schema:ServiceChannel</a></li>
-                      
-                        <li><a href="class-schemaspeakablespecification.html" title="'SpeakableSpecification' - A SpeakableSpecification indicates (typically via [[xpath]] or [[cssSelector]]) sections of a document that are highlighted as particularly [[speakable]]. Instances of..">schema:SpeakableSpecification</a></li>
-                      
-                        <li><a href="class-schemastatisticalpopulation.html" title="'StatisticalPopulation' - A StatisticalPopulation is a set of instances of a certain given type that satisfy some set of constraints. The property..">schema:StatisticalPopulation</a></li>
-                      
-                        <li><a href="class-schemastructuredvalue.html" title="'StructuredValue' - Structured values are used when the value of a property has a more complex structure than simply being a textual..">schema:StructuredValue</a></li>
-                      
-                        <li><a href="class-schematicket.html" title="'Ticket' - Used to describe a ticket to an event, a flight, a bus ride, etc.">schema:Ticket</a></li>
-                      
-                        <li><a href="class-schematrip.html" title="'Trip' - A trip or journey. An itinerary of visits to one or more places.">schema:Trip</a></li>
-                      
-                        <li><a href="class-schemavirtuallocation.html" title="'VirtualLocation' - An online or virtual location for attending events. For example, one may attend an online seminar or educational event. While..">schema:VirtualLocation</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemathing.html" title="schema:Thing: 'Thing' - The most generic type of item.">schema:Thing</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:Intangible: 'Intangible' - A utility class that serves as the umbrella for a number of &#39;intangible&#39; things such as quantities, structured values, etc.">schema:Intangible</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaactionaccessspecification.html" title="schema:ActionAccessSpecification: 'ActionAccessSpecification' - A set of requirements that must be fulfilled in order to perform an Action.">schema:ActionAccessSpecification</a></li><li><a href="class-schemaalignmentobject.html" title="schema:AlignmentObject: 'AlignmentObject' - An intangible item that describes an alignment between a learning resource and a node in an educational framework. Should not..">schema:AlignmentObject</a></li><li><a href="class-schemaaudience.html" title="schema:Audience: 'Audience' - Intended audience for an item, i.e. the group for whom the item was created.">schema:Audience</a></li><li><a href="class-schemabeddetails.html" title="schema:BedDetails: 'BedDetails' - An entity holding detailed information about the available bed types, e.g. the quantity of twin beds for a hotel room...">schema:BedDetails</a></li><li><a href="class-schemabrand.html" title="schema:Brand: 'Brand' - A brand is a name used by an organization or business person for labeling a product, product group, or similar.">schema:Brand</a></li><li><a href="class-schemabroadcastchannel.html" title="schema:BroadcastChannel: 'BroadcastChannel' - A unique instance of a BroadcastService on a CableOrSatelliteService lineup.">schema:BroadcastChannel</a></li><li><a href="class-schemabroadcastfrequencyspecification.html" title="schema:BroadcastFrequencySpecification: 'BroadcastFrequencySpecification' - The frequency in MHz and the modulation used for a particular BroadcastService.">schema:BroadcastFrequencySpecification</a></li><li><a href="class-schemaclass.html" title="schema:Class: 'Class' - A class, also often called a &#39;Type&#39;; equivalent to rdfs:Class.">schema:Class</a></li><li><a href="class-schemacomputerlanguage.html" title="schema:ComputerLanguage: 'ComputerLanguage' - This type covers computer programming languages such as Scheme and Lisp, as well as other language-like computer representations. Natural languages..">schema:ComputerLanguage</a></li><li><a href="class-schemaconstraintnode.html" title="schema:ConstraintNode: 'ConstraintNode' - The ConstraintNode type is provided to support usecases in which a node in a structured data graph is described with..">schema:ConstraintNode</a></li><li><a href="class-schemadatafeeditem.html" title="schema:DataFeedItem: 'DataFeedItem' - A single item within a larger data feed.">schema:DataFeedItem</a></li><li><a href="class-schemadefinedterm.html" title="schema:DefinedTerm: 'DefinedTerm' - A word, name, acronym, phrase, etc. with a formal definition. Often used in the context of category or subject classification,..">schema:DefinedTerm</a></li><li><a href="class-schemademand.html" title="schema:Demand: 'Demand' - A demand entity represents the public, not necessarily binding, not necessarily exclusive, announcement by an organization or person to seek..">schema:Demand</a></li><li><a href="class-schemadigitaldocumentpermission.html" title="schema:DigitalDocumentPermission: 'DigitalDocumentPermission' - A permission for a particular person or group to access a particular file.">schema:DigitalDocumentPermission</a></li><li><a href="class-schemaeducationaloccupationalprogram.html" title="schema:EducationalOccupationalProgram: 'EducationalOccupationalProgram' - A program offered by an institution which determines the learning progress to achieve an outcome, usually a credential like a..">schema:EducationalOccupationalProgram</a></li><li><a href="class-schemaenergyconsumptiondetails.html" title="schema:EnergyConsumptionDetails: 'EnergyConsumptionDetails' - EnergyConsumptionDetails represents information related to the energy efficiency of a product that consumes energy. The information that can be provided..">schema:EnergyConsumptionDetails</a></li><li><a href="class-schemaentrypoint.html" title="schema:EntryPoint: 'EntryPoint' - An entry point, within some Web-based protocol.">schema:EntryPoint</a></li><li><a href="class-schemaenumeration.html" title="schema:Enumeration: 'Enumeration' - Lists or enumerations—for example, a list of cuisines or music genres, etc.">schema:Enumeration</a></li><li><a href="class-schemafinancialincentive.html" title="schema:FinancialIncentive: 'FinancialIncentive' - &lt;p&gt;Represents financial incentives for goods/services offered by an organization (or individual).&lt;/p&gt; &lt;p&gt;Typically contains the [[name]] of the incentive, the [[incentivizedItem]],..">schema:FinancialIncentive</a></li><li><a href="class-schemafloorplan.html" title="schema:FloorPlan: 'FloorPlan' - A FloorPlan is an explicit representation of a collection of similar accommodations, allowing the provision of common information (room counts,..">schema:FloorPlan</a></li><li class="ft-extra"><a href="class-schemagameserver.html" title="schema:GameServer: 'GameServer' - Server that provides game interaction in a multiplayer game.">schema:GameServer</a></li><li class="ft-extra"><a href="class-schemageospatialgeometry.html" title="schema:GeospatialGeometry: 'GeospatialGeometry' - (Eventually to be defined as) a supertype of GeoShape designed to accommodate definitions from Geo-Spatial best practices.">schema:GeospatialGeometry</a></li><li class="ft-extra"><a href="class-schemagrant.html" title="schema:Grant: 'Grant' - A grant, typically financial or otherwise quantifiable, of resources. Typically a [[funder]] sponsors some [[MonetaryAmount]] to an [[Organization]] or [[Person]],..">schema:Grant</a></li><li class="ft-extra"><a href="class-schemahealthinsuranceplan.html" title="schema:HealthInsurancePlan: 'HealthInsurancePlan' - A US-style health insurance plan, including PPOs, EPOs, and HMOs.">schema:HealthInsurancePlan</a></li><li class="ft-extra"><a href="class-schemahealthplancostsharingspecification.html" title="schema:HealthPlanCostSharingSpecification: 'HealthPlanCostSharingSpecification' - A description of costs to the patient under a given network or formulary.">schema:HealthPlanCostSharingSpecification</a></li><li class="ft-extra"><a href="class-schemahealthplanformulary.html" title="schema:HealthPlanFormulary: 'HealthPlanFormulary' - For a given health insurance plan, the specification for costs and coverage of prescription drugs.">schema:HealthPlanFormulary</a></li><li class="ft-extra"><a href="class-schemahealthplannetwork.html" title="schema:HealthPlanNetwork: 'HealthPlanNetwork' - A US-style health insurance plan network.">schema:HealthPlanNetwork</a></li><li class="ft-extra"><a href="class-schemainvoice.html" title="schema:Invoice: 'Invoice' - A statement of the money due for goods or services; a bill.">schema:Invoice</a></li><li class="ft-extra"><a href="class-schemaitemlist.html" title="schema:ItemList: 'ItemList' - A list of items of any sort&amp;#x2014;for example, Top 10 Movies About Weathermen, or Top 100 Party Songs. Not to..">schema:ItemList</a></li><li class="ft-extra"><a href="class-schemajobposting.html" title="schema:JobPosting: 'JobPosting' - A listing that describes a job opening in a certain organization.">schema:JobPosting</a></li><li class="ft-extra"><a href="class-schemalanguage.html" title="schema:Language: 'Language' - Natural languages such as Spanish, Tamil, Hindi, English, etc. Formal language code tags expressed in [BCP 47](https://en.wikipedia.org/wiki/IETF_language_tag) can be used..">schema:Language</a></li><li class="ft-extra"><a href="class-schemalistitem.html" title="schema:ListItem: 'ListItem' - An list item, e.g. a step in a checklist or how-to description.">schema:ListItem</a></li><li class="ft-extra"><a href="class-schemamediasubscription.html" title="schema:MediaSubscription: 'MediaSubscription' - A subscription which allows a user to access media including audio, video, books, etc.">schema:MediaSubscription</a></li><li class="ft-extra"><a href="class-schemamemberprogram.html" title="schema:MemberProgram: 'MemberProgram' - A MemberProgram defines a loyalty (or membership) program that provides its members with certain benefits, for example better pricing, free..">schema:MemberProgram</a></li><li class="ft-extra"><a href="class-schemamemberprogramtier.html" title="schema:MemberProgramTier: 'MemberProgramTier' - A MemberProgramTier specifies a tier under a loyalty (member) program, for example &#34;gold&#34;.">schema:MemberProgramTier</a></li><li class="ft-extra"><a href="class-schemamenuitem.html" title="schema:MenuItem: 'MenuItem' - A food or drink item listed in a menu or menu section.">schema:MenuItem</a></li><li class="ft-extra"><a href="class-schemamerchantreturnpolicy.html" title="schema:MerchantReturnPolicy: 'MerchantReturnPolicy' - A MerchantReturnPolicy provides information about product return policies associated with an [[Organization]], [[Product]], or [[Offer]].">schema:MerchantReturnPolicy</a></li><li class="ft-extra"><a href="class-schemamerchantreturnpolicyseasonaloverride.html" title="schema:MerchantReturnPolicySeasonalOverride: 'MerchantReturnPolicySeasonalOverride' - A seasonal override of a return policy, for example used for holidays.">schema:MerchantReturnPolicySeasonalOverride</a></li><li class="ft-extra"><a href="class-schemaobservation.html" title="schema:Observation: 'Observation' - Instances of the class [[Observation]] are used to specify observations about an entity at a particular time. The principal properties..">schema:Observation</a></li><li class="ft-extra"><a href="class-schemaoccupation.html" title="schema:Occupation: 'Occupation' - A profession, may involve prolonged training and/or a formal qualification.">schema:Occupation</a></li><li class="ft-extra"><a href="class-schemaoccupationalexperiencerequirements.html" title="schema:OccupationalExperienceRequirements: 'OccupationalExperienceRequirements' - Indicates employment-related experience requirements, e.g. [[monthsOfExperience]].">schema:OccupationalExperienceRequirements</a></li><li class="ft-extra"><a href="class-schemaoffer.html" title="schema:Offer: 'Offer' - An offer to transfer some rights to an item or to provide a service — for example, an offer to..">schema:Offer</a></li><li class="ft-extra"><a href="class-schemaorder.html" title="schema:Order: 'Order' - An order is a confirmation of a transaction (a receipt), which can contain multiple line items, each represented by an..">schema:Order</a></li><li class="ft-extra"><a href="class-schemaparceldelivery.html" title="schema:ParcelDelivery: 'ParcelDelivery' - The delivery of a parcel either via the postal service or a commercial service.">schema:ParcelDelivery</a></li><li class="ft-extra"><a href="class-schemapaymentmethod.html" title="schema:PaymentMethod: 'PaymentMethod' - A payment method is a standardized procedure for transferring the monetary amount for a purchase. Payment methods are characterized by..">schema:PaymentMethod</a></li><li class="ft-extra"><a href="class-schemapermit.html" title="schema:Permit: 'Permit' - A permit issued by an organization, e.g. a parking pass.">schema:Permit</a></li><li class="ft-extra"><a href="class-schemaproductreturnpolicy.html" title="schema:ProductReturnPolicy: 'ProductReturnPolicy' - A ProductReturnPolicy provides information about product return policies associated with an [[Organization]] or [[Product]].">schema:ProductReturnPolicy</a></li><li class="ft-extra"><a href="class-schemaprogrammembership.html" title="schema:ProgramMembership: 'ProgramMembership' - Used to describe membership in a loyalty programs (e.g. &#34;StarAliance&#34;), traveler clubs (e.g. &#34;AAA&#34;), purchase clubs (&#34;Safeway Club&#34;), etc.">schema:ProgramMembership</a></li><li class="ft-extra"><a href="class-schemaproperty.html" title="schema:Property: 'Property' - A property, used to indicate attributes and relationships of some Thing; equivalent to rdf:Property.">schema:Property</a></li><li class="ft-extra"><a href="class-schemapropertyvaluespecification.html" title="schema:PropertyValueSpecification: 'PropertyValueSpecification' - A Property value specification.">schema:PropertyValueSpecification</a></li><li class="ft-extra"><a href="class-schemarating.html" title="schema:Rating: 'Rating' - A rating is an evaluation on a numeric scale, such as 1 to 5 stars.">schema:Rating</a></li><li class="ft-extra"><a href="class-schemareservation.html" title="schema:Reservation: 'Reservation' - Describes a reservation for travel, dining or an event. Some reservations require tickets. \n\nNote: This type is for information about..">schema:Reservation</a></li><li class="ft-extra"><a href="class-schemarole.html" title="schema:Role: 'Role' - Represents additional information about a relationship or property. For example a Role can be used to say that a &#39;member&#39;..">schema:Role</a></li><li class="ft-extra"><a href="class-schemaschedule.html" title="schema:Schedule: 'Schedule' - A schedule defines a repeating time period used to describe a regularly occurring [[Event]]. At a minimum a schedule will..">schema:Schedule</a></li><li class="ft-extra"><a href="class-schemaseat.html" title="schema:Seat: 'Seat' - Used to describe a seat, such as a reserved seat in an event reservation.">schema:Seat</a></li><li class="ft-extra"><a href="class-schemaseries.html" title="schema:Series: 'Series' - A Series in schema.org is a group of related items, typically but not necessarily of the same kind. See also..">schema:Series</a></li><li class="ft-extra"><a href="class-schemaservice.html" title="schema:Service: 'Service' - A service provided by an organization, e.g. delivery service, print services, etc.">schema:Service</a></li><li class="ft-extra"><a href="class-schemaservicechannel.html" title="schema:ServiceChannel: 'ServiceChannel' - A means for accessing a service, e.g. a government office location, web site, or phone number.">schema:ServiceChannel</a></li><li class="ft-extra"><a href="class-schemaspeakablespecification.html" title="schema:SpeakableSpecification: 'SpeakableSpecification' - A SpeakableSpecification indicates (typically via [[xpath]] or [[cssSelector]]) sections of a document that are highlighted as particularly [[speakable]]. Instances of..">schema:SpeakableSpecification</a></li><li class="ft-extra"><a href="class-schemastatisticalpopulation.html" title="schema:StatisticalPopulation: 'StatisticalPopulation' - A StatisticalPopulation is a set of instances of a certain given type that satisfy some set of constraints. The property..">schema:StatisticalPopulation</a></li><li class="ft-extra"><a href="class-schemastructuredvalue.html" title="schema:StructuredValue: 'StructuredValue' - Structured values are used when the value of a property has a more complex structure than simply being a textual..">schema:StructuredValue</a></li><li class="ft-extra"><a href="class-schematicket.html" title="schema:Ticket: 'Ticket' - Used to describe a ticket to an event, a flight, a bus ride, etc.">schema:Ticket</a></li><li class="ft-extra"><a href="class-schematrip.html" title="schema:Trip: 'Trip' - A trip or journey. An itinerary of visits to one or more places.">schema:Trip</a></li><li class="ft-extra"><a href="class-schemavirtuallocation.html" title="schema:VirtualLocation: 'VirtualLocation' - An online or virtual location for attending events. For example, one may attend an online seminar or educational event. While..">schema:VirtualLocation</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 64</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -642,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/Intangible</code>
+            <a href="https://schema.org/Intangible" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/Intangible</code></a>
           </div>
         </div>
       </div>
@@ -792,7 +677,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

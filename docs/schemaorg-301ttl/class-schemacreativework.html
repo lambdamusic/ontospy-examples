@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,181 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:CreativeWork
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemathing.html" title="'Thing' - The most generic type of item.">schema:Thing</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'CreativeWork' - The most generic kind of creative work, including books, movies, photographs, software programs, etc.">schema:CreativeWork</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaampstory.html" title="'AmpStory' - A creative work with a visual storytelling format intended to be viewed online, particularly on mobile devices.">schema:AmpStory</a></li>
-                      
-                        <li><a href="class-schemaarchivecomponent.html" title="'ArchiveComponent' - An intangible type to be applied to any archive content, carrying with it a set of properties required to describe..">schema:ArchiveComponent</a></li>
-                      
-                        <li><a href="class-schemaarticle.html" title="'Article' - An article, such as a news article or piece of investigative report. Newspapers and magazines have articles of many different..">schema:Article</a></li>
-                      
-                        <li><a href="class-schemaatlas.html" title="'Atlas' - A collection or bound volume of maps, charts, plates or tables, physical or in media form illustrating any subject.">schema:Atlas</a></li>
-                      
-                        <li><a href="class-schemablog.html" title="'Blog' - A [blog](https://en.wikipedia.org/wiki/Blog), sometimes known as a &#34;weblog&#34;. Note that the individual posts ([[BlogPosting]]s) in a [[Blog]] are often colloquially referred..">schema:Blog</a></li>
-                      
-                        <li><a href="class-schemabook.html" title="'Book' - A book.">schema:Book</a></li>
-                      
-                        <li><a href="class-schemacertification.html" title="'Certification' - A Certification is an official and authoritative statement about a subject, for example a product, service, person, or organization. A..">schema:Certification</a></li>
-                      
-                        <li><a href="class-schemachapter.html" title="'Chapter' - One of the sections into which a book is divided. A chapter usually has a section number or a name.">schema:Chapter</a></li>
-                      
-                        <li><a href="class-schemaclaim.html" title="'Claim' - A [[Claim]] in Schema.org represents a specific, factually-oriented claim that could be the [[itemReviewed]] in a [[ClaimReview]]. The content of..">schema:Claim</a></li>
-                      
-                        <li><a href="class-schemaclip.html" title="'Clip' - A short TV or radio program or a segment/part of a program.">schema:Clip</a></li>
-                      
-                        <li><a href="class-schemacode.html" title="'Code' - Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates.">schema:Code</a></li>
-                      
-                        <li><a href="class-schemacollection.html" title="'Collection' - A collection of items, e.g. creative works or products.">schema:Collection</a></li>
-                      
-                        <li><a href="class-schemacomicstory.html" title="'ComicStory' - The term &#34;story&#34; is any indivisible, re-printable unit of a comic, including the interior stories, covers, and backmatter. Most comics..">schema:ComicStory</a></li>
-                      
-                        <li><a href="class-schemacomment.html" title="'Comment' - A comment on an item - for example, a comment on a blog post. The comment&#39;s content is expressed via..">schema:Comment</a></li>
-                      
-                        <li><a href="class-schemaconversation.html" title="'Conversation' - One or more messages between organizations or people on a particular topic. Individual messages can be linked to the conversation..">schema:Conversation</a></li>
-                      
-                        <li><a href="class-schemacourse.html" title="'Course' - A description of an educational course which may be offered as distinct instances which take place at different times or..">schema:Course</a></li>
-                      
-                        <li><a href="class-schemacreativeworkseason.html" title="'CreativeWorkSeason' - A media season, e.g. TV, radio, video game etc.">schema:CreativeWorkSeason</a></li>
-                      
-                        <li><a href="class-schemacreativeworkseries.html" title="'CreativeWorkSeries' - A CreativeWorkSeries in schema.org is a group of related items, typically but not necessarily of the same kind. CreativeWorkSeries are..">schema:CreativeWorkSeries</a></li>
-                      
-                        <li><a href="class-schemacredential.html" title="'Credential' - A credential is a certificate that is used to verify the identity of a person or entity.">schema:Credential</a></li>
-                      
-                        <li><a href="class-schemadatacatalog.html" title="'DataCatalog' - A collection of datasets.">schema:DataCatalog</a></li>
-                      
-                        <li><a href="class-schemadataset.html" title="'Dataset' - A body of structured information describing some topic(s) of interest.">schema:Dataset</a></li>
-                      
-                        <li><a href="class-schemadefinedtermset.html" title="'DefinedTermSet' - A set of defined terms, for example a set of categories or a classification scheme, a glossary, dictionary or enumeration...">schema:DefinedTermSet</a></li>
-                      
-                        <li><a href="class-schemadiet.html" title="'Diet' - A strategy of regulating the intake of food to achieve or maintain a specific health-related goal.">schema:Diet</a></li>
-                      
-                        <li><a href="class-schemadigitaldocument.html" title="'DigitalDocument' - An electronic file or document.">schema:DigitalDocument</a></li>
-                      
-                        <li><a href="class-schemadrawing.html" title="'Drawing' - A picture or diagram made with a pencil, pen, or crayon rather than paint.">schema:Drawing</a></li>
-                      
-                        <li><a href="class-schemaepisode.html" title="'Episode' - A media episode (e.g. TV, radio, video game) which can be part of a series or season.">schema:Episode</a></li>
-                      
-                        <li><a href="class-schemaexerciseplan.html" title="'ExercisePlan' - Fitness-related activity designed for a specific health-related purpose, including defined exercise routines as well as activity prescribed by a clinician.">schema:ExercisePlan</a></li>
-                      
-                        <li><a href="class-schemagame.html" title="'Game' - The Game type represents things which are games. These are typically rule-governed recreational activities, e.g. role-playing games in which players..">schema:Game</a></li>
-                      
-                        <li><a href="class-schemaguide.html" title="'Guide' - [[Guide]] is a page or article that recommends specific products or services, or aspects of a thing for a user..">schema:Guide</a></li>
-                      
-                        <li><a href="class-schemahowto.html" title="'HowTo' - Instructions that explain how to achieve a result by performing a sequence of steps.">schema:HowTo</a></li>
-                      
-                        <li><a href="class-schemahowtodirection.html" title="'HowToDirection' - A direction indicating a single action to do in the instructions for how to achieve a result.">schema:HowToDirection</a></li>
-                      
-                        <li><a href="class-schemahowtosection.html" title="'HowToSection' - A sub-grouping of steps in the instructions for how to achieve a result (e.g. steps for making a pie crust..">schema:HowToSection</a></li>
-                      
-                        <li><a href="class-schemahowtostep.html" title="'HowToStep' - A step in the instructions for how to achieve a result. It is an ordered list with HowToDirection and/or HowToTip..">schema:HowToStep</a></li>
-                      
-                        <li><a href="class-schemahowtotip.html" title="'HowToTip' - An explanation in the instructions for how to achieve a result. It provides supplementary information about a technique, supply, author&#39;s..">schema:HowToTip</a></li>
-                      
-                        <li><a href="class-schemahypertoc.html" title="'HyperToc' - A HyperToc represents a hypertext table of contents for complex media objects, such as [[VideoObject]], [[AudioObject]]. Items in the table..">schema:HyperToc</a></li>
-                      
-                        <li><a href="class-schemahypertocentry.html" title="'HyperTocEntry' - A HyperToEntry is an item within a [[HyperToc]], which represents a hypertext table of contents for complex media objects, such..">schema:HyperTocEntry</a></li>
-                      
-                        <li><a href="class-schemalearningresource.html" title="'LearningResource' - The LearningResource type can be used to indicate [[CreativeWork]]s (whether physical or digital) that have a particular and explicit orientation..">schema:LearningResource</a></li>
-                      
-                        <li><a href="class-schemalegislation.html" title="'Legislation' - A legal document such as an act, decree, bill, etc. (enforceable or not) or a component of a legal act..">schema:Legislation</a></li>
-                      
-                        <li><a href="class-schemamanuscript.html" title="'Manuscript' - A book, document, or piece of music written by hand rather than typed or printed.">schema:Manuscript</a></li>
-                      
-                        <li><a href="class-schemamap.html" title="'Map' - A map.">schema:Map</a></li>
-                      
-                        <li><a href="class-schemamathsolver.html" title="'MathSolver' - A math solver which is capable of solving a subset of mathematical problems.">schema:MathSolver</a></li>
-                      
-                        <li><a href="class-schemamediaobject.html" title="'MediaObject' - A media object, such as an image, video, audio, or text object embedded in a web page or a downloadable..">schema:MediaObject</a></li>
-                      
-                        <li><a href="class-schemamediareviewitem.html" title="'MediaReviewItem' - Represents an item or group of closely related items treated as a unit for the sake of evaluation in a..">schema:MediaReviewItem</a></li>
-                      
-                        <li><a href="class-schemamenu.html" title="'Menu' - A structured representation of food or drink items available from a FoodEstablishment.">schema:Menu</a></li>
-                      
-                        <li><a href="class-schemamenusection.html" title="'MenuSection' - A sub-grouping of food or drink items in a menu. E.g. courses (such as &#39;Dinner&#39;, &#39;Breakfast&#39;, etc.), specific type of..">schema:MenuSection</a></li>
-                      
-                        <li><a href="class-schemamessage.html" title="'Message' - A single message from a sender to one or more organizations or people.">schema:Message</a></li>
-                      
-                        <li><a href="class-schemamovie.html" title="'Movie' - A movie.">schema:Movie</a></li>
-                      
-                        <li><a href="class-schemamusiccomposition.html" title="'MusicComposition' - A musical composition.">schema:MusicComposition</a></li>
-                      
-                        <li><a href="class-schemamusicplaylist.html" title="'MusicPlaylist' - A collection of music tracks in playlist form.">schema:MusicPlaylist</a></li>
-                      
-                        <li><a href="class-schemamusicrecording.html" title="'MusicRecording' - A music recording (track), usually a single song.">schema:MusicRecording</a></li>
-                      
-                        <li><a href="class-schemapainting.html" title="'Painting' - A painting.">schema:Painting</a></li>
-                      
-                        <li><a href="class-schemaphotograph.html" title="'Photograph' - A photograph.">schema:Photograph</a></li>
-                      
-                        <li><a href="class-schemaplay.html" title="'Play' - A play is a form of literature, usually consisting of dialogue between characters, intended for theatrical performance rather than just..">schema:Play</a></li>
-                      
-                        <li><a href="class-schemaposter.html" title="'Poster' - A large, usually printed placard, bill, or announcement, often illustrated, that is posted to advertise or publicize something.">schema:Poster</a></li>
-                      
-                        <li><a href="class-schemapublicationissue.html" title="'PublicationIssue' - A part of a successively published publication such as a periodical or publication volume, often numbered, usually containing a grouping..">schema:PublicationIssue</a></li>
-                      
-                        <li><a href="class-schemapublicationvolume.html" title="'PublicationVolume' - A part of a successively published publication such as a periodical or multi-volume work, often numbered. It may represent a..">schema:PublicationVolume</a></li>
-                      
-                        <li><a href="class-schemaquotation.html" title="'Quotation' - A quotation. Often but not necessarily from some written work, attributable to a real world author and - if associated..">schema:Quotation</a></li>
-                      
-                        <li><a href="class-schemareview.html" title="'Review' - A review of an item - for example, of a restaurant, movie, or store.">schema:Review</a></li>
-                      
-                        <li><a href="class-schemasculpture.html" title="'Sculpture' - A piece of sculpture.">schema:Sculpture</a></li>
-                      
-                        <li><a href="class-schemaseason.html" title="'Season' - A media season, e.g. TV, radio, video game etc.">schema:Season</a></li>
-                      
-                        <li><a href="class-schemasheetmusic.html" title="'SheetMusic' - Printed music, as opposed to performed or recorded music.">schema:SheetMusic</a></li>
-                      
-                        <li><a href="class-schemashortstory.html" title="'ShortStory' - Short story or tale. A brief work of literature, usually written in narrative prose.">schema:ShortStory</a></li>
-                      
-                        <li><a href="class-schemasoftwareapplication.html" title="'SoftwareApplication' - A software application.">schema:SoftwareApplication</a></li>
-                      
-                        <li><a href="class-schemasoftwaresourcecode.html" title="'SoftwareSourceCode' - Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates.">schema:SoftwareSourceCode</a></li>
-                      
-                        <li><a href="class-schemaspecialannouncement.html" title="'SpecialAnnouncement' - A SpecialAnnouncement combines a simple date-stamped textual information update with contextualized Web links and other structured data. It represents an..">schema:SpecialAnnouncement</a></li>
-                      
-                        <li><a href="class-schemastatement.html" title="'Statement' - A statement about something, for example a fun or interesting fact. If known, the main entity this statement is about..">schema:Statement</a></li>
-                      
-                        <li><a href="class-schematvseason.html" title="'TVSeason' - Season dedicated to TV broadcast and associated online delivery.">schema:TVSeason</a></li>
-                      
-                        <li><a href="class-schematvseries.html" title="'TVSeries' - CreativeWorkSeries dedicated to TV broadcast and associated online delivery.">schema:TVSeries</a></li>
-                      
-                        <li><a href="class-schemathesis.html" title="'Thesis' - A thesis or dissertation document submitted in support of candidature for an academic degree or professional qualification.">schema:Thesis</a></li>
-                      
-                        <li><a href="class-schemavisualartwork.html" title="'VisualArtwork' - A work of art that is primarily visual in character.">schema:VisualArtwork</a></li>
-                      
-                        <li><a href="class-schemawebcontent.html" title="'WebContent' - WebContent is a type representing all [[WebPage]], [[WebSite]] and [[WebPageElement]] content. It is sometimes the case that detailed distinctions between..">schema:WebContent</a></li>
-                      
-                        <li><a href="class-schemawebpage.html" title="'WebPage' - A web page. Every web page is implicitly assumed to be declared to be of type WebPage, so the various..">schema:WebPage</a></li>
-                      
-                        <li><a href="class-schemawebpageelement.html" title="'WebPageElement' - A web page element, like a table or an image.">schema:WebPageElement</a></li>
-                      
-                        <li><a href="class-schemawebsite.html" title="'WebSite' - A WebSite is a set of related web pages and other items typically served from a single web domain and..">schema:WebSite</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemathing.html" title="schema:Thing: 'Thing' - The most generic type of item.">schema:Thing</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:CreativeWork: 'CreativeWork' - The most generic kind of creative work, including books, movies, photographs, software programs, etc.">schema:CreativeWork</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaampstory.html" title="schema:AmpStory: 'AmpStory' - A creative work with a visual storytelling format intended to be viewed online, particularly on mobile devices.">schema:AmpStory</a></li><li><a href="class-schemaarchivecomponent.html" title="schema:ArchiveComponent: 'ArchiveComponent' - An intangible type to be applied to any archive content, carrying with it a set of properties required to describe..">schema:ArchiveComponent</a></li><li><a href="class-schemaarticle.html" title="schema:Article: 'Article' - An article, such as a news article or piece of investigative report. Newspapers and magazines have articles of many different..">schema:Article</a></li><li><a href="class-schemaatlas.html" title="schema:Atlas: 'Atlas' - A collection or bound volume of maps, charts, plates or tables, physical or in media form illustrating any subject.">schema:Atlas</a></li><li><a href="class-schemablog.html" title="schema:Blog: 'Blog' - A [blog](https://en.wikipedia.org/wiki/Blog), sometimes known as a &#34;weblog&#34;. Note that the individual posts ([[BlogPosting]]s) in a [[Blog]] are often colloquially referred..">schema:Blog</a></li><li><a href="class-schemabook.html" title="schema:Book: 'Book' - A book.">schema:Book</a></li><li><a href="class-schemacertification.html" title="schema:Certification: 'Certification' - A Certification is an official and authoritative statement about a subject, for example a product, service, person, or organization. A..">schema:Certification</a></li><li><a href="class-schemachapter.html" title="schema:Chapter: 'Chapter' - One of the sections into which a book is divided. A chapter usually has a section number or a name.">schema:Chapter</a></li><li><a href="class-schemaclaim.html" title="schema:Claim: 'Claim' - A [[Claim]] in Schema.org represents a specific, factually-oriented claim that could be the [[itemReviewed]] in a [[ClaimReview]]. The content of..">schema:Claim</a></li><li><a href="class-schemaclip.html" title="schema:Clip: 'Clip' - A short TV or radio program or a segment/part of a program.">schema:Clip</a></li><li><a href="class-schemacode.html" title="schema:Code: 'Code' - Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates.">schema:Code</a></li><li><a href="class-schemacollection.html" title="schema:Collection: 'Collection' - A collection of items, e.g. creative works or products.">schema:Collection</a></li><li><a href="class-schemacomicstory.html" title="schema:ComicStory: 'ComicStory' - The term &#34;story&#34; is any indivisible, re-printable unit of a comic, including the interior stories, covers, and backmatter. Most comics..">schema:ComicStory</a></li><li><a href="class-schemacomment.html" title="schema:Comment: 'Comment' - A comment on an item - for example, a comment on a blog post. The comment&#39;s content is expressed via..">schema:Comment</a></li><li><a href="class-schemaconversation.html" title="schema:Conversation: 'Conversation' - One or more messages between organizations or people on a particular topic. Individual messages can be linked to the conversation..">schema:Conversation</a></li><li><a href="class-schemacourse.html" title="schema:Course: 'Course' - A description of an educational course which may be offered as distinct instances which take place at different times or..">schema:Course</a></li><li><a href="class-schemacreativeworkseason.html" title="schema:CreativeWorkSeason: 'CreativeWorkSeason' - A media season, e.g. TV, radio, video game etc.">schema:CreativeWorkSeason</a></li><li><a href="class-schemacreativeworkseries.html" title="schema:CreativeWorkSeries: 'CreativeWorkSeries' - A CreativeWorkSeries in schema.org is a group of related items, typically but not necessarily of the same kind. CreativeWorkSeries are..">schema:CreativeWorkSeries</a></li><li><a href="class-schemacredential.html" title="schema:Credential: 'Credential' - A credential is a certificate that is used to verify the identity of a person or entity.">schema:Credential</a></li><li><a href="class-schemadatacatalog.html" title="schema:DataCatalog: 'DataCatalog' - A collection of datasets.">schema:DataCatalog</a></li><li class="ft-extra"><a href="class-schemadataset.html" title="schema:Dataset: 'Dataset' - A body of structured information describing some topic(s) of interest.">schema:Dataset</a></li><li class="ft-extra"><a href="class-schemadefinedtermset.html" title="schema:DefinedTermSet: 'DefinedTermSet' - A set of defined terms, for example a set of categories or a classification scheme, a glossary, dictionary or enumeration...">schema:DefinedTermSet</a></li><li class="ft-extra"><a href="class-schemadiet.html" title="schema:Diet: 'Diet' - A strategy of regulating the intake of food to achieve or maintain a specific health-related goal.">schema:Diet</a></li><li class="ft-extra"><a href="class-schemadigitaldocument.html" title="schema:DigitalDocument: 'DigitalDocument' - An electronic file or document.">schema:DigitalDocument</a></li><li class="ft-extra"><a href="class-schemadrawing.html" title="schema:Drawing: 'Drawing' - A picture or diagram made with a pencil, pen, or crayon rather than paint.">schema:Drawing</a></li><li class="ft-extra"><a href="class-schemaepisode.html" title="schema:Episode: 'Episode' - A media episode (e.g. TV, radio, video game) which can be part of a series or season.">schema:Episode</a></li><li class="ft-extra"><a href="class-schemaexerciseplan.html" title="schema:ExercisePlan: 'ExercisePlan' - Fitness-related activity designed for a specific health-related purpose, including defined exercise routines as well as activity prescribed by a clinician.">schema:ExercisePlan</a></li><li class="ft-extra"><a href="class-schemagame.html" title="schema:Game: 'Game' - The Game type represents things which are games. These are typically rule-governed recreational activities, e.g. role-playing games in which players..">schema:Game</a></li><li class="ft-extra"><a href="class-schemaguide.html" title="schema:Guide: 'Guide' - [[Guide]] is a page or article that recommends specific products or services, or aspects of a thing for a user..">schema:Guide</a></li><li class="ft-extra"><a href="class-schemahowto.html" title="schema:HowTo: 'HowTo' - Instructions that explain how to achieve a result by performing a sequence of steps.">schema:HowTo</a></li><li class="ft-extra"><a href="class-schemahowtodirection.html" title="schema:HowToDirection: 'HowToDirection' - A direction indicating a single action to do in the instructions for how to achieve a result.">schema:HowToDirection</a></li><li class="ft-extra"><a href="class-schemahowtosection.html" title="schema:HowToSection: 'HowToSection' - A sub-grouping of steps in the instructions for how to achieve a result (e.g. steps for making a pie crust..">schema:HowToSection</a></li><li class="ft-extra"><a href="class-schemahowtostep.html" title="schema:HowToStep: 'HowToStep' - A step in the instructions for how to achieve a result. It is an ordered list with HowToDirection and/or HowToTip..">schema:HowToStep</a></li><li class="ft-extra"><a href="class-schemahowtotip.html" title="schema:HowToTip: 'HowToTip' - An explanation in the instructions for how to achieve a result. It provides supplementary information about a technique, supply, author&#39;s..">schema:HowToTip</a></li><li class="ft-extra"><a href="class-schemahypertoc.html" title="schema:HyperToc: 'HyperToc' - A HyperToc represents a hypertext table of contents for complex media objects, such as [[VideoObject]], [[AudioObject]]. Items in the table..">schema:HyperToc</a></li><li class="ft-extra"><a href="class-schemahypertocentry.html" title="schema:HyperTocEntry: 'HyperTocEntry' - A HyperToEntry is an item within a [[HyperToc]], which represents a hypertext table of contents for complex media objects, such..">schema:HyperTocEntry</a></li><li class="ft-extra"><a href="class-schemalearningresource.html" title="schema:LearningResource: 'LearningResource' - The LearningResource type can be used to indicate [[CreativeWork]]s (whether physical or digital) that have a particular and explicit orientation..">schema:LearningResource</a></li><li class="ft-extra"><a href="class-schemalegislation.html" title="schema:Legislation: 'Legislation' - A legal document such as an act, decree, bill, etc. (enforceable or not) or a component of a legal act..">schema:Legislation</a></li><li class="ft-extra"><a href="class-schemamanuscript.html" title="schema:Manuscript: 'Manuscript' - A book, document, or piece of music written by hand rather than typed or printed.">schema:Manuscript</a></li><li class="ft-extra"><a href="class-schemamap.html" title="schema:Map: 'Map' - A map.">schema:Map</a></li><li class="ft-extra"><a href="class-schemamathsolver.html" title="schema:MathSolver: 'MathSolver' - A math solver which is capable of solving a subset of mathematical problems.">schema:MathSolver</a></li><li class="ft-extra"><a href="class-schemamediaobject.html" title="schema:MediaObject: 'MediaObject' - A media object, such as an image, video, audio, or text object embedded in a web page or a downloadable..">schema:MediaObject</a></li><li class="ft-extra"><a href="class-schemamediareviewitem.html" title="schema:MediaReviewItem: 'MediaReviewItem' - Represents an item or group of closely related items treated as a unit for the sake of evaluation in a..">schema:MediaReviewItem</a></li><li class="ft-extra"><a href="class-schemamenu.html" title="schema:Menu: 'Menu' - A structured representation of food or drink items available from a FoodEstablishment.">schema:Menu</a></li><li class="ft-extra"><a href="class-schemamenusection.html" title="schema:MenuSection: 'MenuSection' - A sub-grouping of food or drink items in a menu. E.g. courses (such as &#39;Dinner&#39;, &#39;Breakfast&#39;, etc.), specific type of..">schema:MenuSection</a></li><li class="ft-extra"><a href="class-schemamessage.html" title="schema:Message: 'Message' - A single message from a sender to one or more organizations or people.">schema:Message</a></li><li class="ft-extra"><a href="class-schemamovie.html" title="schema:Movie: 'Movie' - A movie.">schema:Movie</a></li><li class="ft-extra"><a href="class-schemamusiccomposition.html" title="schema:MusicComposition: 'MusicComposition' - A musical composition.">schema:MusicComposition</a></li><li class="ft-extra"><a href="class-schemamusicplaylist.html" title="schema:MusicPlaylist: 'MusicPlaylist' - A collection of music tracks in playlist form.">schema:MusicPlaylist</a></li><li class="ft-extra"><a href="class-schemamusicrecording.html" title="schema:MusicRecording: 'MusicRecording' - A music recording (track), usually a single song.">schema:MusicRecording</a></li><li class="ft-extra"><a href="class-schemapainting.html" title="schema:Painting: 'Painting' - A painting.">schema:Painting</a></li><li class="ft-extra"><a href="class-schemaphotograph.html" title="schema:Photograph: 'Photograph' - A photograph.">schema:Photograph</a></li><li class="ft-extra"><a href="class-schemaplay.html" title="schema:Play: 'Play' - A play is a form of literature, usually consisting of dialogue between characters, intended for theatrical performance rather than just..">schema:Play</a></li><li class="ft-extra"><a href="class-schemaposter.html" title="schema:Poster: 'Poster' - A large, usually printed placard, bill, or announcement, often illustrated, that is posted to advertise or publicize something.">schema:Poster</a></li><li class="ft-extra"><a href="class-schemapublicationissue.html" title="schema:PublicationIssue: 'PublicationIssue' - A part of a successively published publication such as a periodical or publication volume, often numbered, usually containing a grouping..">schema:PublicationIssue</a></li><li class="ft-extra"><a href="class-schemapublicationvolume.html" title="schema:PublicationVolume: 'PublicationVolume' - A part of a successively published publication such as a periodical or multi-volume work, often numbered. It may represent a..">schema:PublicationVolume</a></li><li class="ft-extra"><a href="class-schemaquotation.html" title="schema:Quotation: 'Quotation' - A quotation. Often but not necessarily from some written work, attributable to a real world author and - if associated..">schema:Quotation</a></li><li class="ft-extra"><a href="class-schemareview.html" title="schema:Review: 'Review' - A review of an item - for example, of a restaurant, movie, or store.">schema:Review</a></li><li class="ft-extra"><a href="class-schemasculpture.html" title="schema:Sculpture: 'Sculpture' - A piece of sculpture.">schema:Sculpture</a></li><li class="ft-extra"><a href="class-schemaseason.html" title="schema:Season: 'Season' - A media season, e.g. TV, radio, video game etc.">schema:Season</a></li><li class="ft-extra"><a href="class-schemasheetmusic.html" title="schema:SheetMusic: 'SheetMusic' - Printed music, as opposed to performed or recorded music.">schema:SheetMusic</a></li><li class="ft-extra"><a href="class-schemashortstory.html" title="schema:ShortStory: 'ShortStory' - Short story or tale. A brief work of literature, usually written in narrative prose.">schema:ShortStory</a></li><li class="ft-extra"><a href="class-schemasoftwareapplication.html" title="schema:SoftwareApplication: 'SoftwareApplication' - A software application.">schema:SoftwareApplication</a></li><li class="ft-extra"><a href="class-schemasoftwaresourcecode.html" title="schema:SoftwareSourceCode: 'SoftwareSourceCode' - Computer programming source code. Example: Full (compile ready) solutions, code snippet samples, scripts, templates.">schema:SoftwareSourceCode</a></li><li class="ft-extra"><a href="class-schemaspecialannouncement.html" title="schema:SpecialAnnouncement: 'SpecialAnnouncement' - A SpecialAnnouncement combines a simple date-stamped textual information update with contextualized Web links and other structured data. It represents an..">schema:SpecialAnnouncement</a></li><li class="ft-extra"><a href="class-schemastatement.html" title="schema:Statement: 'Statement' - A statement about something, for example a fun or interesting fact. If known, the main entity this statement is about..">schema:Statement</a></li><li class="ft-extra"><a href="class-schematvseason.html" title="schema:TVSeason: 'TVSeason' - Season dedicated to TV broadcast and associated online delivery.">schema:TVSeason</a></li><li class="ft-extra"><a href="class-schematvseries.html" title="schema:TVSeries: 'TVSeries' - CreativeWorkSeries dedicated to TV broadcast and associated online delivery.">schema:TVSeries</a></li><li class="ft-extra"><a href="class-schemathesis.html" title="schema:Thesis: 'Thesis' - A thesis or dissertation document submitted in support of candidature for an academic degree or professional qualification.">schema:Thesis</a></li><li class="ft-extra"><a href="class-schemavisualartwork.html" title="schema:VisualArtwork: 'VisualArtwork' - A work of art that is primarily visual in character.">schema:VisualArtwork</a></li><li class="ft-extra"><a href="class-schemawebcontent.html" title="schema:WebContent: 'WebContent' - WebContent is a type representing all [[WebPage]], [[WebSite]] and [[WebPageElement]] content. It is sometimes the case that detailed distinctions between..">schema:WebContent</a></li><li class="ft-extra"><a href="class-schemawebpage.html" title="schema:WebPage: 'WebPage' - A web page. Every web page is implicitly assumed to be declared to be of type WebPage, so the various..">schema:WebPage</a></li><li class="ft-extra"><a href="class-schemawebpageelement.html" title="schema:WebPageElement: 'WebPageElement' - A web page element, like a table or an image.">schema:WebPageElement</a></li><li class="ft-extra"><a href="class-schemawebsite.html" title="schema:WebSite: 'WebSite' - A WebSite is a set of related web pages and other items typically served from a single web domain and..">schema:WebSite</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 74</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -662,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/CreativeWork</code>
+            <a href="https://schema.org/CreativeWork" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/CreativeWork</code></a>
           </div>
         </div>
       </div>
@@ -813,7 +678,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

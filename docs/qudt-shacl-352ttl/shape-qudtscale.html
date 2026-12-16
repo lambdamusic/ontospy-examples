@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://qudt.org/3.5.2/schema/shacl/qudt</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (252)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
       
+
+
+
+
 
 
 
@@ -478,69 +494,38 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     <h1>
         qudt:Scale
+      
         
     </h1>
     
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-              <a href="shape-qudtconcept.html" title="'QUDT Concept' - The root class for all QUDT concepts.">qudt:Concept</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Scale' - 
-  &lt;p&gt;Scales (also called &#34;scales of measurement&#34; or &#34;levels of measurement&#34;) are expressions that typically are based on scale types.
-  &lt;/p&gt;">qudt:Scale</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-qudtintervalscale.html" title="'Interval scale' - &lt;p&gt;The interval type allows for the degree of difference between items, but not the ratio between them. Examples include temperature..">qudt:IntervalScale</a></li>
-                      
-                        <li><a href="shape-qudtnominalscale.html" title="'Nominal scale' - A nominal scale differentiates between items or subjects based only on their names or (meta-)categories and other qualitative classifications they..">qudt:NominalScale</a></li>
-                      
-                        <li><a href="shape-qudtordinalscale.html" title="'Ordinal scale' - &lt;p&gt;The ordinal type allows for rank order (1st, 2nd, 3rd, etc.) by which data can be sorted, but still does..">qudt:OrdinalScale</a></li>
-                      
-                        <li><a href="shape-qudtratioscale.html" title="'Ratio scale' - &lt;p&gt;A &lt;em&gt;Ratio Scale&lt;/em&gt; possesses a meaningful (unique and non-arbitrary) zero value. Most measurement in the physical sciences and engineering is..">qudt:RatioScale</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-              <li>
-              <a href="shape-qudtverifiable.html" title="'Verifiable' - 
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents ft-several">
+  <li><a href="class-qudtconcept.html" title="qudt:Concept: 'QUDT Concept' - The root class for all QUDT concepts.">qudt:Concept</a></li><li><a href="class-qudtverifiable.html" title="qudt:Verifiable: 'Verifiable' - 
   An aspect class that holds properties that provide external knowledge and specifications of a given resource.
-  ">qudt:Verifiable</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Scale' - 
+  ">qudt:Verifiable</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="qudt:Scale: 'Scale' - 
   &lt;p&gt;Scales (also called &#34;scales of measurement&#34; or &#34;levels of measurement&#34;) are expressions that typically are based on scale types.
-  &lt;/p&gt;">qudt:Scale</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-qudtintervalscale.html" title="'Interval scale' - &lt;p&gt;The interval type allows for the degree of difference between items, but not the ratio between them. Examples include temperature..">qudt:IntervalScale</a></li>
-                      
-                        <li><a href="shape-qudtnominalscale.html" title="'Nominal scale' - A nominal scale differentiates between items or subjects based only on their names or (meta-)categories and other qualitative classifications they..">qudt:NominalScale</a></li>
-                      
-                        <li><a href="shape-qudtordinalscale.html" title="'Ordinal scale' - &lt;p&gt;The ordinal type allows for rank order (1st, 2nd, 3rd, etc.) by which data can be sorted, but still does..">qudt:OrdinalScale</a></li>
-                      
-                        <li><a href="shape-qudtratioscale.html" title="'Ratio scale' - &lt;p&gt;A &lt;em&gt;Ratio Scale&lt;/em&gt; possesses a meaningful (unique and non-arbitrary) zero value. Most measurement in the physical sciences and engineering is..">qudt:RatioScale</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+  &lt;/p&gt;">qudt:Scale</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-qudtintervalscale.html" title="qudt:IntervalScale: 'Interval scale' - &lt;p&gt;The interval type allows for the degree of difference between items, but not the ratio between them. Examples include temperature..">qudt:IntervalScale</a></li><li><a href="class-qudtnominalscale.html" title="qudt:NominalScale: 'Nominal scale' - A nominal scale differentiates between items or subjects based only on their names or (meta-)categories and other qualitative classifications they..">qudt:NominalScale</a></li><li><a href="class-qudtordinalscale.html" title="qudt:OrdinalScale: 'Ordinal scale' - &lt;p&gt;The ordinal type allows for rank order (1st, 2nd, 3rd, etc.) by which data can be sorted, but still does..">qudt:OrdinalScale</a></li><li><a href="class-qudtratioscale.html" title="qudt:RatioScale: 'Ratio scale' - &lt;p&gt;A &lt;em&gt;Ratio Scale&lt;/em&gt; possesses a meaningful (unique and non-arbitrary) zero value. Most measurement in the physical sciences and engineering is..">qudt:RatioScale</a></li>
+  
+</ul>
+  
+</div>
+
 
 
 
@@ -552,7 +537,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>http://qudt.org/schema/qudt/Scale</code>
+            <a href="http://qudt.org/schema/qudt/Scale" class="code-link" target="_blank" rel="noopener"><code>http://qudt.org/schema/qudt/Scale</code></a>
           </div>
         </div>
       </div>
@@ -794,7 +779,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:55 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:46 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

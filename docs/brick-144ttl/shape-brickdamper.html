@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
       
+
+
+
+
 
 
 
@@ -478,52 +494,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     <h1>
         brick:Damper
+      
         
     </h1>
     
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-              <a href="shape-brickhvac_equipment.html" title="'HVAC Equipment' - See Heating_Ventilation_Air_Conditioning_System">brick:HVAC_Equipment</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Damper' - Element inserted into an air-distribution system or element of an air-distribution system permitting modification of the air resistance of the..">brick:Damper</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-brickbypass_damper.html" title="'Bypass Damper' - A bypass damper is a type of damper that is employed in forced-air bypass applications to reduce the buildup of..">brick:Bypass_Damper</a></li>
-                      
-                        <li><a href="shape-brickeconomizer_damper.html" title="'Economizer Damper' - A damper that is part of an economizer that is used to module the flow of air">brick:Economizer_Damper</a></li>
-                      
-                        <li><a href="shape-brickexhaust_damper.html" title="'Exhaust Damper' - A damper that modulates the flow of exhaust air">brick:Exhaust_Damper</a></li>
-                      
-                        <li><a href="shape-brickisolation_damper.html" title="'Isolation Damper' - A damper that isolates a section of ductwork or other air handling system.">brick:Isolation_Damper</a></li>
-                      
-                        <li><a href="shape-brickmixed_damper.html" title="'Mixed Damper' - A damper that modulates the flow of the mixed outside and return air streams">brick:Mixed_Damper</a></li>
-                      
-                        <li><a href="shape-brickoutside_damper.html" title="'Outside Damper' - A damper that modulates the flow of outside air">brick:Outside_Damper</a></li>
-                      
-                        <li><a href="shape-brickrelief_damper.html" title="'Relief Damper' - A damper that is a component of a Relief Air System, ensuring building doesn&#39;t become over-pressurised">brick:Relief_Damper</a></li>
-                      
-                        <li><a href="shape-brickreturn_damper.html" title="'Return Damper' - A damper that modulates the flow of return air">brick:Return_Damper</a></li>
-                      
-                        <li><a href="shape-brickzone_damper.html" title="'Zone Damper' - Dampers open and close to regulate zone temperatures in an HVAC system.">brick:Zone_Damper</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-brickhvac_equipment.html" title="brick:HVAC_Equipment: 'HVAC Equipment' - See Heating_Ventilation_Air_Conditioning_System">brick:HVAC_Equipment</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:Damper: 'Damper' - Element inserted into an air-distribution system or element of an air-distribution system permitting modification of the air resistance of the..">brick:Damper</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickbypass_damper.html" title="brick:Bypass_Damper: 'Bypass Damper' - A bypass damper is a type of damper that is employed in forced-air bypass applications to reduce the buildup of..">brick:Bypass_Damper</a></li><li><a href="class-brickeconomizer_damper.html" title="brick:Economizer_Damper: 'Economizer Damper' - A damper that is part of an economizer that is used to module the flow of air">brick:Economizer_Damper</a></li><li><a href="class-brickexhaust_damper.html" title="brick:Exhaust_Damper: 'Exhaust Damper' - A damper that modulates the flow of exhaust air">brick:Exhaust_Damper</a></li><li><a href="class-brickisolation_damper.html" title="brick:Isolation_Damper: 'Isolation Damper' - A damper that isolates a section of ductwork or other air handling system.">brick:Isolation_Damper</a></li><li><a href="class-brickmixed_damper.html" title="brick:Mixed_Damper: 'Mixed Damper' - A damper that modulates the flow of the mixed outside and return air streams">brick:Mixed_Damper</a></li><li><a href="class-brickoutside_damper.html" title="brick:Outside_Damper: 'Outside Damper' - A damper that modulates the flow of outside air">brick:Outside_Damper</a></li><li><a href="class-brickrelief_damper.html" title="brick:Relief_Damper: 'Relief Damper' - A damper that is a component of a Relief Air System, ensuring building doesn&#39;t become over-pressurised">brick:Relief_Damper</a></li><li><a href="class-brickreturn_damper.html" title="brick:Return_Damper: 'Return Damper' - A damper that modulates the flow of return air">brick:Return_Damper</a></li><li><a href="class-brickzone_damper.html" title="brick:Zone_Damper: 'Zone Damper' - Dampers open and close to regulate zone temperatures in an HVAC system.">brick:Zone_Damper</a></li>
+  
+</ul>
+  
+</div>
+
 
 
 
@@ -535,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Damper</code>
+            <a href="https://brickschema.org/schema/Brick#Damper" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Damper</code></a>
           </div>
         </div>
       </div>
@@ -700,7 +698,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:41 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

@@ -13,7 +13,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/coar-resource-types.nt</title>
+		<title>Ontospy > coar-resource-types.nt</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -273,24 +279,22 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/coar-resource-types.nt</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">coar-resource-types.nt</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
         
         
-        <li ><a href="entities-tree-concepts.html">SKOS</a></li>
+        <li ><a href="entities-tree-concepts.html">Concepts</a></li>
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -331,6 +335,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -339,12 +345,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -354,8 +363,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -376,7 +386,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -390,6 +399,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -478,6 +491,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
          <h1>
 
              http://purl.org/coar/resource_type/c_ddb1
+      
              
 
          </h1>
@@ -487,31 +501,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-concepts.html">skos:Concept</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="http://purl.org/coar/resource_type/c_ddb1: 'dataset' - A collection of related facts and data encoded in a defined structure. [Source: Adapted from http://purl.org/spar/fabio/Dataset]">http://purl.org/coar/resource_type/c_ddb1</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="concept-httppurlorgcoarresource_type2h0m-x761.html" title="http://purl.org/coar/resource_type/2H0M-X761: 'geospatial data' - Geospatial data are any type of data with spatial coordinates that allow them to be mapped to the Earth&#39;s surface...">http://purl.org/coar/resource_type/2H0M-X761</a></li><li><a href="concept-httppurlorgcoarresource_type63ng-b465.html" title="http://purl.org/coar/resource_type/63NG-B465: 'experimental data' - Data resulting from the experimental research method involving the manipulation of some or all of the independent variables included in..">http://purl.org/coar/resource_type/63NG-B465</a></li><li><a href="concept-httppurlorgcoarresource_typea8f1-npv9.html" title="http://purl.org/coar/resource_type/A8F1-NPV9: 'genomic data' - Genomic data refers to the genome and DNA data of an organism. They are used in bioinformatics for collecting, storing..">http://purl.org/coar/resource_type/A8F1-NPV9</a></li><li><a href="concept-httppurlorgcoarresource_typeacf7-8yt9.html" title="http://purl.org/coar/resource_type/ACF7-8YT9: 'aggregated data' - Statistics that relate to broad classes, groups, or categories. The data are averaged, totaled, or otherwise derived from individual-level data,..">http://purl.org/coar/resource_type/ACF7-8YT9</a></li><li><a href="concept-httppurlorgcoarresource_typeam6w-6qaw.html" title="http://purl.org/coar/resource_type/AM6W-6QAW: 'encoded data' - Qualitative data (textual, video, audio or still-image) originally produced for other purposes into quantitative data (expressed in unit-by-variable matrices) by..">http://purl.org/coar/resource_type/AM6W-6QAW</a></li><li><a href="concept-httppurlorgcoarresource_typecqmr-7k63.html" title="http://purl.org/coar/resource_type/CQMR-7K63: 'recorded data' - Data registered by mechanical or electronic means, in a form that allows the information to be retrieved and/or reproduced. For..">http://purl.org/coar/resource_type/CQMR-7K63</a></li><li><a href="concept-httppurlorgcoarresource_typedd58-gfsx.html" title="http://purl.org/coar/resource_type/DD58-GFSX: 'measurement and test data' - Data resulting from assessing specific properties (or characteristics) of beings, things, phenomena, (and/ or processes) by applying pre-established standards and/or..">http://purl.org/coar/resource_type/DD58-GFSX</a></li><li><a href="concept-httppurlorgcoarresource_typeff4c-28rk.html" title="http://purl.org/coar/resource_type/FF4C-28RK: 'observational data' - Data resulting from observational research, which involves collecting observations as they occur (for example, observing behaviors, events, development of condition..">http://purl.org/coar/resource_type/FF4C-28RK</a></li><li><a href="concept-httppurlorgcoarresource_typefxf3-d3g7.html" title="http://purl.org/coar/resource_type/FXF3-D3G7: 'compiled data' - Data collected or assembled from multiple, often heterogeneous sources that have one or more reference points in common, and at..">http://purl.org/coar/resource_type/FXF3-D3G7</a></li><li><a href="concept-httppurlorgcoarresource_typeh41y-fw7b.html" title="http://purl.org/coar/resource_type/H41Y-FW7B: 'laboratory notebook' - A laboratory notebook (colloq. lab notebook or lab book) is a primary record of research. Researchers use a lab notebook..">http://purl.org/coar/resource_type/H41Y-FW7B</a></li><li><a href="concept-httppurlorgcoarresource_typenhd0-w6sy.html" title="http://purl.org/coar/resource_type/NHD0-W6SY: 'survey data' - Data resulting from a survey, which is defined as an investigation about the characteristics of a given population by means..">http://purl.org/coar/resource_type/NHD0-W6SY</a></li><li><a href="concept-httppurlorgcoarresource_typew2xt-7017.html" title="http://purl.org/coar/resource_type/W2XT-7017: 'simulation data' - Data resulting from modeling or imitative representation of real-world processes, events, or systems, often using computer programs. For example, a..">http://purl.org/coar/resource_type/W2XT-7017</a></li><li><a href="concept-httppurlorgcoarresource_typec_cb28.html" title="http://purl.org/coar/resource_type/c_cb28: 'clinical trial data' - Data resulting from a research study in which one or more human subjects are prospectively assigned to one or more..">http://purl.org/coar/resource_type/c_cb28</a></li>
+  
+</ul>
+  
+</div>
 
-                        <li><a href="entities-tree-properties.html">skos:Concept</a>
-
-                          <ul>
-                            <li><a style="font-weight: bold;" title="'dataset' - A collection of related facts and data encoded in a defined structure. [Source: Adapted from http://purl.org/spar/fabio/Dataset]">http://purl.org/coar/resource_type/c_ddb1</a>
-
-                            
-                                <ul>
-                                  <li><a href="concept-httppurlorgcoarresource_type2h0m-x761.html" title="'geospatial data' - Geospatial data are any type of data with spatial coordinates that allow them to be mapped to the Earth&#39;s surface...">http://purl.org/coar/resource_type/2H0M-X761</a></li><li><a href="concept-httppurlorgcoarresource_type63ng-b465.html" title="'experimental data' - Data resulting from the experimental research method involving the manipulation of some or all of the independent variables included in..">http://purl.org/coar/resource_type/63NG-B465</a></li><li><a href="concept-httppurlorgcoarresource_typea8f1-npv9.html" title="'genomic data' - Genomic data refers to the genome and DNA data of an organism. They are used in bioinformatics for collecting, storing..">http://purl.org/coar/resource_type/A8F1-NPV9</a></li><li><a href="concept-httppurlorgcoarresource_typeacf7-8yt9.html" title="'aggregated data' - Statistics that relate to broad classes, groups, or categories. The data are averaged, totaled, or otherwise derived from individual-level data,..">http://purl.org/coar/resource_type/ACF7-8YT9</a></li><li><a href="concept-httppurlorgcoarresource_typeam6w-6qaw.html" title="'encoded data' - Qualitative data (textual, video, audio or still-image) originally produced for other purposes into quantitative data (expressed in unit-by-variable matrices) by..">http://purl.org/coar/resource_type/AM6W-6QAW</a></li><li><a href="concept-httppurlorgcoarresource_typecqmr-7k63.html" title="'recorded data' - Data registered by mechanical or electronic means, in a form that allows the information to be retrieved and/or reproduced. For..">http://purl.org/coar/resource_type/CQMR-7K63</a></li><li><a href="concept-httppurlorgcoarresource_typedd58-gfsx.html" title="'measurement and test data' - Data resulting from assessing specific properties (or characteristics) of beings, things, phenomena, (and/ or processes) by applying pre-established standards and/or..">http://purl.org/coar/resource_type/DD58-GFSX</a></li><li><a href="concept-httppurlorgcoarresource_typeff4c-28rk.html" title="'observational data' - Data resulting from observational research, which involves collecting observations as they occur (for example, observing behaviors, events, development of condition..">http://purl.org/coar/resource_type/FF4C-28RK</a></li><li><a href="concept-httppurlorgcoarresource_typefxf3-d3g7.html" title="'compiled data' - Data collected or assembled from multiple, often heterogeneous sources that have one or more reference points in common, and at..">http://purl.org/coar/resource_type/FXF3-D3G7</a></li><li><a href="concept-httppurlorgcoarresource_typeh41y-fw7b.html" title="'laboratory notebook' - A laboratory notebook (colloq. lab notebook or lab book) is a primary record of research. Researchers use a lab notebook..">http://purl.org/coar/resource_type/H41Y-FW7B</a></li><li><a href="concept-httppurlorgcoarresource_typenhd0-w6sy.html" title="'survey data' - Data resulting from a survey, which is defined as an investigation about the characteristics of a given population by means..">http://purl.org/coar/resource_type/NHD0-W6SY</a></li><li><a href="concept-httppurlorgcoarresource_typew2xt-7017.html" title="'simulation data' - Data resulting from modeling or imitative representation of real-world processes, events, or systems, often using computer programs. For example, a..">http://purl.org/coar/resource_type/W2XT-7017</a></li><li><a href="concept-httppurlorgcoarresource_typec_cb28.html" title="'clinical trial data' - Data resulting from a research study in which one or more human subjects are prospectively assigned to one or more..">http://purl.org/coar/resource_type/c_cb28</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                        </li>
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -523,7 +529,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://purl.org/coar/resource_type/c_ddb1</code>
+                 <a href="http://purl.org/coar/resource_type/c_ddb1" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/coar/resource_type/c_ddb1</code></a>
              </div>
            </div>
             </div></div>
@@ -713,7 +719,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:46 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:37 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -284,6 +290,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://www.co-ode.org/ontologies/pizza</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -295,14 +303,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -344,6 +348,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -352,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -367,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -388,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -397,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -482,77 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       pizza.owl:NamedPizza
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-pizzaowlpizza.html" title="'Pizza'">pizza.owl:Pizza</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'PizzaComUmNome' - A pizza that can be found on a pizza menu">pizza.owl:NamedPizza</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-pizzaowlamerican.html" title="'American'">pizza.owl:American</a></li>
-                      
-                        <li><a href="class-pizzaowlamericanhot.html" title="'AmericanHot'">pizza.owl:AmericanHot</a></li>
-                      
-                        <li><a href="class-pizzaowlcajun.html" title="'Cajun'">pizza.owl:Cajun</a></li>
-                      
-                        <li><a href="class-pizzaowlcapricciosa.html" title="'Capricciosa'">pizza.owl:Capricciosa</a></li>
-                      
-                        <li><a href="class-pizzaowlcaprina.html" title="'Caprina'">pizza.owl:Caprina</a></li>
-                      
-                        <li><a href="class-pizzaowlfiorentina.html" title="'Fiorentina'">pizza.owl:Fiorentina</a></li>
-                      
-                        <li><a href="class-pizzaowlfourseasons.html" title="'FourSeasons'">pizza.owl:FourSeasons</a></li>
-                      
-                        <li><a href="class-pizzaowlfruttidimare.html" title="'FruttiDiMare'">pizza.owl:FruttiDiMare</a></li>
-                      
-                        <li><a href="class-pizzaowlgiardiniera.html" title="'Giardiniera'">pizza.owl:Giardiniera</a></li>
-                      
-                        <li><a href="class-pizzaowllareine.html" title="'LaReine'">pizza.owl:LaReine</a></li>
-                      
-                        <li><a href="class-pizzaowlmargherita.html" title="'Margherita'">pizza.owl:Margherita</a></li>
-                      
-                        <li><a href="class-pizzaowlmushroom.html" title="'Mushroom'">pizza.owl:Mushroom</a></li>
-                      
-                        <li><a href="class-pizzaowlnapoletana.html" title="'Napoletana'">pizza.owl:Napoletana</a></li>
-                      
-                        <li><a href="class-pizzaowlparmense.html" title="'Parmense'">pizza.owl:Parmense</a></li>
-                      
-                        <li><a href="class-pizzaowlpolloadastra.html" title="'PolloAdAstra'">pizza.owl:PolloAdAstra</a></li>
-                      
-                        <li><a href="class-pizzaowlprincecarlo.html" title="'PrinceCarlo'">pizza.owl:PrinceCarlo</a></li>
-                      
-                        <li><a href="class-pizzaowlquattroformaggi.html" title="'QuattroFormaggi'">pizza.owl:QuattroFormaggi</a></li>
-                      
-                        <li><a href="class-pizzaowlrosa.html" title="'Rosa'">pizza.owl:Rosa</a></li>
-                      
-                        <li><a href="class-pizzaowlsiciliana.html" title="'Siciliana'">pizza.owl:Siciliana</a></li>
-                      
-                        <li><a href="class-pizzaowlsloppygiuseppe.html" title="'SloppyGiuseppe'">pizza.owl:SloppyGiuseppe</a></li>
-                      
-                        <li><a href="class-pizzaowlsoho.html" title="'Soho'">pizza.owl:Soho</a></li>
-                      
-                        <li><a href="class-pizzaowlveneziana.html" title="'Veneziana'">pizza.owl:Veneziana</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-pizzaowlpizza.html" title="pizza.owl:Pizza: 'Pizza'">pizza.owl:Pizza</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="pizza.owl:NamedPizza: 'PizzaComUmNome' - A pizza that can be found on a pizza menu">pizza.owl:NamedPizza</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-pizzaowlamerican.html" title="pizza.owl:American: 'American'">pizza.owl:American</a></li><li><a href="class-pizzaowlamericanhot.html" title="pizza.owl:AmericanHot: 'AmericanHot'">pizza.owl:AmericanHot</a></li><li><a href="class-pizzaowlcajun.html" title="pizza.owl:Cajun: 'Cajun'">pizza.owl:Cajun</a></li><li><a href="class-pizzaowlcapricciosa.html" title="pizza.owl:Capricciosa: 'Capricciosa'">pizza.owl:Capricciosa</a></li><li><a href="class-pizzaowlcaprina.html" title="pizza.owl:Caprina: 'Caprina'">pizza.owl:Caprina</a></li><li><a href="class-pizzaowlfiorentina.html" title="pizza.owl:Fiorentina: 'Fiorentina'">pizza.owl:Fiorentina</a></li><li><a href="class-pizzaowlfourseasons.html" title="pizza.owl:FourSeasons: 'FourSeasons'">pizza.owl:FourSeasons</a></li><li><a href="class-pizzaowlfruttidimare.html" title="pizza.owl:FruttiDiMare: 'FruttiDiMare'">pizza.owl:FruttiDiMare</a></li><li><a href="class-pizzaowlgiardiniera.html" title="pizza.owl:Giardiniera: 'Giardiniera'">pizza.owl:Giardiniera</a></li><li><a href="class-pizzaowllareine.html" title="pizza.owl:LaReine: 'LaReine'">pizza.owl:LaReine</a></li><li><a href="class-pizzaowlmargherita.html" title="pizza.owl:Margherita: 'Margherita'">pizza.owl:Margherita</a></li><li><a href="class-pizzaowlmushroom.html" title="pizza.owl:Mushroom: 'Mushroom'">pizza.owl:Mushroom</a></li><li><a href="class-pizzaowlnapoletana.html" title="pizza.owl:Napoletana: 'Napoletana'">pizza.owl:Napoletana</a></li><li><a href="class-pizzaowlparmense.html" title="pizza.owl:Parmense: 'Parmense'">pizza.owl:Parmense</a></li><li><a href="class-pizzaowlpolloadastra.html" title="pizza.owl:PolloAdAstra: 'PolloAdAstra'">pizza.owl:PolloAdAstra</a></li><li><a href="class-pizzaowlprincecarlo.html" title="pizza.owl:PrinceCarlo: 'PrinceCarlo'">pizza.owl:PrinceCarlo</a></li><li><a href="class-pizzaowlquattroformaggi.html" title="pizza.owl:QuattroFormaggi: 'QuattroFormaggi'">pizza.owl:QuattroFormaggi</a></li><li><a href="class-pizzaowlrosa.html" title="pizza.owl:Rosa: 'Rosa'">pizza.owl:Rosa</a></li><li><a href="class-pizzaowlsiciliana.html" title="pizza.owl:Siciliana: 'Siciliana'">pizza.owl:Siciliana</a></li><li><a href="class-pizzaowlsloppygiuseppe.html" title="pizza.owl:SloppyGiuseppe: 'SloppyGiuseppe'">pizza.owl:SloppyGiuseppe</a></li><li><a href="class-pizzaowlsoho.html" title="pizza.owl:Soho: 'Soho'">pizza.owl:Soho</a></li><li><a href="class-pizzaowlveneziana.html" title="pizza.owl:Veneziana: 'Veneziana'">pizza.owl:Veneziana</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -563,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>http://www.co-ode.org/ontologies/pizza/pizza.owl#NamedPizza</code>
+            <a href="http://www.co-ode.org/ontologies/pizza/pizza.owl#NamedPizza" class="code-link" target="_blank" rel="noopener"><code>http://www.co-ode.org/ontologies/pizza/pizza.owl#NamedPizza</code></a>
           </div>
         </div>
       </div>
@@ -718,7 +687,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:54 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:44 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

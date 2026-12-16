@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
       
+
+
+
+
 
 
 
@@ -478,138 +494,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     <h1>
         rec:Room
+      
         
     </h1>
     
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-              <a href="shape-recarchitecture.html" title="'Architecture' - A designed/landscaped (or potentially designed/landscaped) part of the physical world that has a 3D spatial extent. E.g., a building site,..">rec:Architecture</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Room'">rec:Room</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-recatrium.html" title="'Atrium'">rec:Atrium</a></li>
-                      
-                        <li><a href="shape-recauditorium.html" title="'Auditorium'">rec:Auditorium</a></li>
-                      
-                        <li><a href="shape-recbackoffice.html" title="'Back office'">rec:BackOffice</a></li>
-                      
-                        <li><a href="shape-recbathroom.html" title="'Bathroom'">rec:Bathroom</a></li>
-                      
-                        <li><a href="shape-recbedroom.html" title="'Bedroom'">rec:Bedroom</a></li>
-                      
-                        <li><a href="shape-reccinema.html" title="'Cinema'">rec:Cinema</a></li>
-                      
-                        <li><a href="shape-reccleaningroom.html" title="'Cleaning room'">rec:CleaningRoom</a></li>
-                      
-                        <li><a href="shape-reccloakroom.html" title="'Cloak room'">rec:CloakRoom</a></li>
-                      
-                        <li><a href="shape-recconferenceroom.html" title="'Conference room'">rec:ConferenceRoom</a></li>
-                      
-                        <li><a href="shape-recconversationroom.html" title="'Conversation room'">rec:ConversationRoom</a></li>
-                      
-                        <li><a href="shape-reccopyingroom.html" title="'Copying room'">rec:CopyingRoom</a></li>
-                      
-                        <li><a href="shape-recdressingroom.html" title="'Dressing room'">rec:DressingRoom</a></li>
-                      
-                        <li><a href="shape-receducationalroom.html" title="'Educational room'">rec:EducationalRoom</a></li>
-                      
-                        <li><a href="shape-recelevatorroom.html" title="'Elevator room'">rec:ElevatorRoom</a></li>
-                      
-                        <li><a href="shape-recelevatorshaft.html" title="'Elevator shaft'">rec:ElevatorShaft</a></li>
-                      
-                        <li><a href="shape-recentrance.html" title="'Entrance'">rec:Entrance</a></li>
-                      
-                        <li><a href="shape-recexerciseroom.html" title="'Exercise room'">rec:ExerciseRoom</a></li>
-                      
-                        <li><a href="shape-recexhibitionroom.html" title="'Exhibition room'">rec:ExhibitionRoom</a></li>
-                      
-                        <li><a href="shape-recfoodhandlingroom.html" title="'Food-handling room'">rec:FoodHandlingRoom</a></li>
-                      
-                        <li><a href="shape-recgarage.html" title="'Garage'">rec:Garage</a></li>
-                      
-                        <li><a href="shape-rechallway.html" title="'Hallway'">rec:Hallway</a></li>
-                      
-                        <li><a href="shape-rechealthcareroom.html" title="'Healthcare room'">rec:HealthcareRoom</a></li>
-                      
-                        <li><a href="shape-reclaboratory.html" title="'Laboratory'">rec:Laboratory</a></li>
-                      
-                        <li><a href="shape-reclaundryroom.html" title="'Laundry room'">rec:LaundryRoom</a></li>
-                      
-                        <li><a href="shape-reclibrary.html" title="'Library'">rec:Library</a></li>
-                      
-                        <li><a href="shape-reclivingroom.html" title="'Living room'">rec:LivingRoom</a></li>
-                      
-                        <li><a href="shape-recloadingreceivingroom.html" title="'Loading/receiving room'">rec:LoadingReceivingRoom</a></li>
-                      
-                        <li><a href="shape-reclobby.html" title="'Lobby' - This concept definition comes from the Brick distribution until it is added in the REC ontology Turtle distribution.">rec:Lobby</a></li>
-                      
-                        <li><a href="shape-reclockerroom.html" title="'Locker room'">rec:LockerRoom</a></li>
-                      
-                        <li><a href="shape-reclounge.html" title="'Lounge' - This concept definition comes from the Brick distribution until it is added in the REC ontology Turtle distribution.">rec:Lounge</a></li>
-                      
-                        <li><a href="shape-recmeditationroom.html" title="'Meditation room'">rec:MeditationRoom</a></li>
-                      
-                        <li><a href="shape-recmothersroom.html" title="'Mothers&#39; room'">rec:MothersRoom</a></li>
-                      
-                        <li><a href="shape-recmultipurposeroom.html" title="'Multi-purpose room'">rec:MultiPurposeRoom</a></li>
-                      
-                        <li><a href="shape-recoffice.html" title="'Office'">rec:Office</a></li>
-                      
-                        <li><a href="shape-recpersonalhygiene.html" title="'Personal hygiene room'">rec:PersonalHygiene</a></li>
-                      
-                        <li><a href="shape-recreception.html" title="'Reception'">rec:Reception</a></li>
-                      
-                        <li><a href="shape-recrecordingroom.html" title="'Recording room'">rec:RecordingRoom</a></li>
-                      
-                        <li><a href="shape-recrecreationalroom.html" title="'Recreational room'">rec:RecreationalRoom</a></li>
-                      
-                        <li><a href="shape-recrestingroom.html" title="'Resting room'">rec:RestingRoom</a></li>
-                      
-                        <li><a href="shape-recretailroom.html" title="'Retail room'">rec:RetailRoom</a></li>
-                      
-                        <li><a href="shape-recsecurityroom.html" title="'Security room'">rec:SecurityRoom</a></li>
-                      
-                        <li><a href="shape-recserviceshaft.html" title="'Service shaft'">rec:ServiceShaft</a></li>
-                      
-                        <li><a href="shape-recshelter.html" title="'Shelter'">rec:Shelter</a></li>
-                      
-                        <li><a href="shape-recstaffroom.html" title="'Staff room'">rec:StaffRoom</a></li>
-                      
-                        <li><a href="shape-recstairwell.html" title="'Stairwell'">rec:Stairwell</a></li>
-                      
-                        <li><a href="shape-recstorage.html" title="'Storage'">rec:Storage</a></li>
-                      
-                        <li><a href="shape-recteamroom.html" title="'Team Room' - This concept definition comes from the Brick distribution until it is added in the REC ontology Turtle distribution.">rec:TeamRoom</a></li>
-                      
-                        <li><a href="shape-rectheater.html" title="'Theater'">rec:Theater</a></li>
-                      
-                        <li><a href="shape-rectreatmentroom.html" title="'Treatment room'">rec:TreatmentRoom</a></li>
-                      
-                        <li><a href="shape-recutilitiesroom.html" title="'Utilities room'">rec:UtilitiesRoom</a></li>
-                      
-                        <li><a href="shape-recwastemanagementroom.html" title="'Waste management room'">rec:WasteManagementRoom</a></li>
-                      
-                        <li><a href="shape-recworkshop.html" title="'Workshop'">rec:Workshop</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-recarchitecture.html" title="rec:Architecture: 'Architecture' - A designed/landscaped (or potentially designed/landscaped) part of the physical world that has a 3D spatial extent. E.g., a building site,..">rec:Architecture</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="rec:Room: 'Room'">rec:Room</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-recatrium.html" title="rec:Atrium: 'Atrium'">rec:Atrium</a></li><li><a href="class-recauditorium.html" title="rec:Auditorium: 'Auditorium'">rec:Auditorium</a></li><li><a href="class-recbackoffice.html" title="rec:BackOffice: 'Back office'">rec:BackOffice</a></li><li><a href="class-recbathroom.html" title="rec:Bathroom: 'Bathroom'">rec:Bathroom</a></li><li><a href="class-recbedroom.html" title="rec:Bedroom: 'Bedroom'">rec:Bedroom</a></li><li><a href="class-reccinema.html" title="rec:Cinema: 'Cinema'">rec:Cinema</a></li><li><a href="class-reccleaningroom.html" title="rec:CleaningRoom: 'Cleaning room'">rec:CleaningRoom</a></li><li><a href="class-reccloakroom.html" title="rec:CloakRoom: 'Cloak room'">rec:CloakRoom</a></li><li><a href="class-recconferenceroom.html" title="rec:ConferenceRoom: 'Conference room'">rec:ConferenceRoom</a></li><li><a href="class-recconversationroom.html" title="rec:ConversationRoom: 'Conversation room'">rec:ConversationRoom</a></li><li><a href="class-reccopyingroom.html" title="rec:CopyingRoom: 'Copying room'">rec:CopyingRoom</a></li><li><a href="class-recdressingroom.html" title="rec:DressingRoom: 'Dressing room'">rec:DressingRoom</a></li><li><a href="class-receducationalroom.html" title="rec:EducationalRoom: 'Educational room'">rec:EducationalRoom</a></li><li><a href="class-recelevatorroom.html" title="rec:ElevatorRoom: 'Elevator room'">rec:ElevatorRoom</a></li><li><a href="class-recelevatorshaft.html" title="rec:ElevatorShaft: 'Elevator shaft'">rec:ElevatorShaft</a></li><li><a href="class-recentrance.html" title="rec:Entrance: 'Entrance'">rec:Entrance</a></li><li><a href="class-recexerciseroom.html" title="rec:ExerciseRoom: 'Exercise room'">rec:ExerciseRoom</a></li><li><a href="class-recexhibitionroom.html" title="rec:ExhibitionRoom: 'Exhibition room'">rec:ExhibitionRoom</a></li><li><a href="class-recfoodhandlingroom.html" title="rec:FoodHandlingRoom: 'Food-handling room'">rec:FoodHandlingRoom</a></li><li><a href="class-recgarage.html" title="rec:Garage: 'Garage'">rec:Garage</a></li><li class="ft-extra"><a href="class-rechallway.html" title="rec:Hallway: 'Hallway'">rec:Hallway</a></li><li class="ft-extra"><a href="class-rechealthcareroom.html" title="rec:HealthcareRoom: 'Healthcare room'">rec:HealthcareRoom</a></li><li class="ft-extra"><a href="class-reclaboratory.html" title="rec:Laboratory: 'Laboratory'">rec:Laboratory</a></li><li class="ft-extra"><a href="class-reclaundryroom.html" title="rec:LaundryRoom: 'Laundry room'">rec:LaundryRoom</a></li><li class="ft-extra"><a href="class-reclibrary.html" title="rec:Library: 'Library'">rec:Library</a></li><li class="ft-extra"><a href="class-reclivingroom.html" title="rec:LivingRoom: 'Living room'">rec:LivingRoom</a></li><li class="ft-extra"><a href="class-recloadingreceivingroom.html" title="rec:LoadingReceivingRoom: 'Loading/receiving room'">rec:LoadingReceivingRoom</a></li><li class="ft-extra"><a href="class-reclobby.html" title="rec:Lobby: 'Lobby' - This concept definition comes from the Brick distribution until it is added in the REC ontology Turtle distribution.">rec:Lobby</a></li><li class="ft-extra"><a href="class-reclockerroom.html" title="rec:LockerRoom: 'Locker room'">rec:LockerRoom</a></li><li class="ft-extra"><a href="class-reclounge.html" title="rec:Lounge: 'Lounge' - This concept definition comes from the Brick distribution until it is added in the REC ontology Turtle distribution.">rec:Lounge</a></li><li class="ft-extra"><a href="class-recmeditationroom.html" title="rec:MeditationRoom: 'Meditation room'">rec:MeditationRoom</a></li><li class="ft-extra"><a href="class-recmothersroom.html" title="rec:MothersRoom: 'Mothers&#39; room'">rec:MothersRoom</a></li><li class="ft-extra"><a href="class-recmultipurposeroom.html" title="rec:MultiPurposeRoom: 'Multi-purpose room'">rec:MultiPurposeRoom</a></li><li class="ft-extra"><a href="class-recoffice.html" title="rec:Office: 'Office'">rec:Office</a></li><li class="ft-extra"><a href="class-recpersonalhygiene.html" title="rec:PersonalHygiene: 'Personal hygiene room'">rec:PersonalHygiene</a></li><li class="ft-extra"><a href="class-recreception.html" title="rec:Reception: 'Reception'">rec:Reception</a></li><li class="ft-extra"><a href="class-recrecordingroom.html" title="rec:RecordingRoom: 'Recording room'">rec:RecordingRoom</a></li><li class="ft-extra"><a href="class-recrecreationalroom.html" title="rec:RecreationalRoom: 'Recreational room'">rec:RecreationalRoom</a></li><li class="ft-extra"><a href="class-recrestingroom.html" title="rec:RestingRoom: 'Resting room'">rec:RestingRoom</a></li><li class="ft-extra"><a href="class-recretailroom.html" title="rec:RetailRoom: 'Retail room'">rec:RetailRoom</a></li><li class="ft-extra"><a href="class-recsecurityroom.html" title="rec:SecurityRoom: 'Security room'">rec:SecurityRoom</a></li><li class="ft-extra"><a href="class-recserviceshaft.html" title="rec:ServiceShaft: 'Service shaft'">rec:ServiceShaft</a></li><li class="ft-extra"><a href="class-recshelter.html" title="rec:Shelter: 'Shelter'">rec:Shelter</a></li><li class="ft-extra"><a href="class-recstaffroom.html" title="rec:StaffRoom: 'Staff room'">rec:StaffRoom</a></li><li class="ft-extra"><a href="class-recstairwell.html" title="rec:Stairwell: 'Stairwell'">rec:Stairwell</a></li><li class="ft-extra"><a href="class-recstorage.html" title="rec:Storage: 'Storage'">rec:Storage</a></li><li class="ft-extra"><a href="class-recteamroom.html" title="rec:TeamRoom: 'Team Room' - This concept definition comes from the Brick distribution until it is added in the REC ontology Turtle distribution.">rec:TeamRoom</a></li><li class="ft-extra"><a href="class-rectheater.html" title="rec:Theater: 'Theater'">rec:Theater</a></li><li class="ft-extra"><a href="class-rectreatmentroom.html" title="rec:TreatmentRoom: 'Treatment room'">rec:TreatmentRoom</a></li><li class="ft-extra"><a href="class-recutilitiesroom.html" title="rec:UtilitiesRoom: 'Utilities room'">rec:UtilitiesRoom</a></li><li class="ft-extra"><a href="class-recwastemanagementroom.html" title="rec:WasteManagementRoom: 'Waste management room'">rec:WasteManagementRoom</a></li><li class="ft-extra"><a href="class-recworkshop.html" title="rec:Workshop: 'Workshop'">rec:Workshop</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 52</a></li>
+</ul>
+  
+</div>
+
 
 
 
@@ -621,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://w3id.org/rec#Room</code>
+            <a href="https://w3id.org/rec#Room" class="code-link" target="_blank" rel="noopener"><code>https://w3id.org/rec#Room</code></a>
           </div>
         </div>
       </div>
@@ -754,7 +666,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:44 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:36 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

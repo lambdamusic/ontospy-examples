@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -274,6 +280,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://scigraph.springernature.com/ontologies/core/</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -285,14 +293,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -336,6 +340,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -344,12 +350,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -359,8 +368,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -381,7 +391,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -393,6 +402,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -479,6 +492,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h1>
 
                 ns1:dateInfo
+      
                 
 
             </h1>
@@ -487,31 +501,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-properties.html">owl:DatatypeProperty</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="ns1:dateInfo: 'Property: dateInfo' - The :dateInfo property is an abstract property used to group together all date-related properties.">ns1:dateInfo</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="prop-ns1coverdate.html" title="ns1:coverDate: 'Property: cover date' - The :coverDate property specifies the full date of a publication as it is displayed on its cover. This is not..">ns1:coverDate</a></li><li><a href="prop-ns1coveryear.html" title="ns1:coverYear: 'Property: cover year' - The :coverDate property specifies the year date of a publication as it is displayed on its cover. This is not..">ns1:coverYear</a></li><li><a href="prop-ns1coveryearmonth.html" title="ns1:coverYearMonth: 'Property: cover year-month' - The :coverDate property specifies the year and month date of a publication as it is displayed on its cover. This..">ns1:coverYearMonth</a></li><li><a href="prop-ns1date.html" title="ns1:date: 'Property: date' - The :date property specifies the full date for a thing, e.g. a publication or an event.">ns1:date</a></li><li><a href="prop-ns1dateend.html" title="ns1:dateEnd: 'Property: date end' - The :dateEnd property specifies the end date for a thing, e.g. a publication or an event. Note that for a..">ns1:dateEnd</a></li><li><a href="prop-ns1datestart.html" title="ns1:dateStart: 'Property: date start' - The :dateStart property specifies the start date for a thing, e.g. a publication or an event. Note that for a..">ns1:dateStart</a></li><li><a href="prop-ns1datetime.html" title="ns1:datetime: 'Property: datetime' - The :datetime property specifies a system-generated datetime for an entity.">ns1:datetime</a></li><li><a href="prop-ns1endyear.html" title="ns1:endYear: 'Property: end year' - The :endYear property specifies an end year for a thing.">ns1:endYear</a></li><li><a href="prop-ns1publicationdate.html" title="ns1:publicationDate: 'Property: publication date' - The :publicationDate property specifies the first known full date of a publication, either in electronic form or print, as a..">ns1:publicationDate</a></li><li><a href="prop-ns1publicationdatetime.html" title="ns1:publicationDateTime: 'Property: publication datetime' - The :publicationDateTime property specifies the first known date of a publication, either in electronic form or print, including the time..">ns1:publicationDateTime</a></li><li><a href="prop-ns1publicationendyear.html" title="ns1:publicationEndYear: 'Property: publication end year' - The :publicationEndYear property specifies the year date of a publication&#39;s end as a string. Note that this date relates to..">ns1:publicationEndYear</a></li><li><a href="prop-ns1publicationendyearmonth.html" title="ns1:publicationEndYearMonth: 'Property: publication end year-month' - The :publicationEndYearMonth property specifies the year and month date of a publication&#39;s end as a string. Note that this date..">ns1:publicationEndYearMonth</a></li><li><a href="prop-ns1publicationstartyear.html" title="ns1:publicationStartYear: 'Property: publication start year' - The :publicationStartYear property specifies the year date of a publication&#39;s start as a string. Note that this date relates to..">ns1:publicationStartYear</a></li><li><a href="prop-ns1publicationstartyearmonth.html" title="ns1:publicationStartYearMonth: 'Property: publication start year-month' - The :publicationStartYearMonth property specifies the year and month date of a publication&#39;s start as a string. Note that this date..">ns1:publicationStartYearMonth</a></li><li><a href="prop-ns1publicationyear.html" title="ns1:publicationYear: 'Property: publication year' - The :publicationYear property specifies the first known year date of a publication, either in electronic form or print, as a..">ns1:publicationYear</a></li><li><a href="prop-ns1publicationyearmonth.html" title="ns1:publicationYearMonth: 'Property: publication year-month' - The :publicationYearMonth property specifies the first known year and month date of a publication, either in electronic form or print,..">ns1:publicationYearMonth</a></li><li><a href="prop-ns1startyear.html" title="ns1:startYear: 'Property: start year' - The :startYear property specifies a start year for a thing.">ns1:startYear</a></li><li><a href="prop-ns1titleaddedyear.html" title="ns1:titleAddedYear: 'Property: title added year' - The :titleAddedYear property specifies the year date in which a publication was added to the database.">ns1:titleAddedYear</a></li><li><a href="prop-ns1year.html" title="ns1:year: 'Property: year' - The :date property specifies the year date of an event as a string.">ns1:year</a></li><li><a href="prop-ns1yearmonth.html" title="ns1:yearMonth: 'Property: year-month' - The :date property specifies the year and month date of an event as a string.">ns1:yearMonth</a></li>
+  
+</ul>
+  
+</div>
 
-                        <li><a href="entities-tree-properties.html">owl:DatatypeProperty</a>
-
-                          <ul>
-                            <li><a style="font-weight: bold;" title="'Property: dateInfo' - The :dateInfo property is an abstract property used to group together all date-related properties.">ns1:dateInfo</a>
-
-                            
-                                <ul>
-                                  <li><a href="prop-ns1coverdate.html" title="'Property: cover date' - The :coverDate property specifies the full date of a publication as it is displayed on its cover. This is not..">ns1:coverDate</a></li><li><a href="prop-ns1coveryear.html" title="'Property: cover year' - The :coverDate property specifies the year date of a publication as it is displayed on its cover. This is not..">ns1:coverYear</a></li><li><a href="prop-ns1coveryearmonth.html" title="'Property: cover year-month' - The :coverDate property specifies the year and month date of a publication as it is displayed on its cover. This..">ns1:coverYearMonth</a></li><li><a href="prop-ns1date.html" title="'Property: date' - The :date property specifies the full date for a thing, e.g. a publication or an event.">ns1:date</a></li><li><a href="prop-ns1dateend.html" title="'Property: date end' - The :dateEnd property specifies the end date for a thing, e.g. a publication or an event. Note that for a..">ns1:dateEnd</a></li><li><a href="prop-ns1datestart.html" title="'Property: date start' - The :dateStart property specifies the start date for a thing, e.g. a publication or an event. Note that for a..">ns1:dateStart</a></li><li><a href="prop-ns1datetime.html" title="'Property: datetime' - The :datetime property specifies a system-generated datetime for an entity.">ns1:datetime</a></li><li><a href="prop-ns1endyear.html" title="'Property: end year' - The :endYear property specifies an end year for a thing.">ns1:endYear</a></li><li><a href="prop-ns1publicationdate.html" title="'Property: publication date' - The :publicationDate property specifies the first known full date of a publication, either in electronic form or print, as a..">ns1:publicationDate</a></li><li><a href="prop-ns1publicationdatetime.html" title="'Property: publication datetime' - The :publicationDateTime property specifies the first known date of a publication, either in electronic form or print, including the time..">ns1:publicationDateTime</a></li><li><a href="prop-ns1publicationendyear.html" title="'Property: publication end year' - The :publicationEndYear property specifies the year date of a publication&#39;s end as a string. Note that this date relates to..">ns1:publicationEndYear</a></li><li><a href="prop-ns1publicationendyearmonth.html" title="'Property: publication end year-month' - The :publicationEndYearMonth property specifies the year and month date of a publication&#39;s end as a string. Note that this date..">ns1:publicationEndYearMonth</a></li><li><a href="prop-ns1publicationstartyear.html" title="'Property: publication start year' - The :publicationStartYear property specifies the year date of a publication&#39;s start as a string. Note that this date relates to..">ns1:publicationStartYear</a></li><li><a href="prop-ns1publicationstartyearmonth.html" title="'Property: publication start year-month' - The :publicationStartYearMonth property specifies the year and month date of a publication&#39;s start as a string. Note that this date..">ns1:publicationStartYearMonth</a></li><li><a href="prop-ns1publicationyear.html" title="'Property: publication year' - The :publicationYear property specifies the first known year date of a publication, either in electronic form or print, as a..">ns1:publicationYear</a></li><li><a href="prop-ns1publicationyearmonth.html" title="'Property: publication year-month' - The :publicationYearMonth property specifies the first known year and month date of a publication, either in electronic form or print,..">ns1:publicationYearMonth</a></li><li><a href="prop-ns1startyear.html" title="'Property: start year' - The :startYear property specifies a start year for a thing.">ns1:startYear</a></li><li><a href="prop-ns1titleaddedyear.html" title="'Property: title added year' - The :titleAddedYear property specifies the year date in which a publication was added to the database.">ns1:titleAddedYear</a></li><li><a href="prop-ns1year.html" title="'Property: year' - The :date property specifies the year date of an event as a string.">ns1:year</a></li><li><a href="prop-ns1yearmonth.html" title="'Property: year-month' - The :date property specifies the year and month date of an event as a string.">ns1:yearMonth</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                        </li>
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -523,7 +529,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://scigraph.springernature.com/ontologies/core/dateInfo</code>
+                 <a href="http://scigraph.springernature.com/ontologies/core/dateInfo" class="code-link" target="_blank" rel="noopener"><code>http://scigraph.springernature.com/ontologies/core/dateInfo</code></a>
              </div>
            </div>
             </div></div>
@@ -694,7 +700,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:59 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:50 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

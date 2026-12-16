@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -184,9 +190,7 @@
   <body>
 
 
-
     
-
     
 <!-- Fixed navbar -->
 <nav class="navbar navbar-default navbar-fixed-top">
@@ -207,6 +211,8 @@
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://vocab.deri.ie/void</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -218,21 +224,14 @@
         
         
         
-        <li class="active" ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li class="active"><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
 </nav>
-
-    
-
 
 
 
@@ -245,9 +244,8 @@
 
 
     
-
     
-        
+    
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
@@ -271,6 +269,8 @@
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -279,12 +279,15 @@
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -294,8 +297,9 @@
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -308,22 +312,21 @@
   })();
 </script>
 <!-- /#sidebar-wrapper -->
-    
-
 
 
 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
-
-
     
-        
+    
+
+
+
+
 
 
 
@@ -394,21 +397,10 @@
 
 
 
-    
 
-
-
-
-        <div class="page-header">
-
-            <h3>Statistics
-
-            </h3>
-
-        </div>
-
-
-
+    <div class="page-header">
+      <h3>Statistics</h3>
+    </div>
 
       
       <style>
@@ -450,36 +442,12 @@
 
       </div>
 
+    
+    
 
-      
-      
-      
-      <div class="row"><div class="col-md-12">
-        <div class="panel panel-default">
-          <div class="panel-heading">
-            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
-              
-              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
-              
-              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
-              
-            </div>
-            <h3 class="panel-title">Entity Hierarchy</h3>
-          </div>
-          <div class="panel-body">
-            <p class="text-muted chart-hint">
-              
-              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
-              
-            </p>
-            
-            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
-            
-            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
-            
-          </div>
-        </div>
-      </div></div>
+
+
+
       
       <div class="row"><div class="col-md-12">
         <div class="panel panel-default">
@@ -508,24 +476,18 @@
         </div>
       </div></div>
       
-      
-
 
       <div id="entity-drawer" aria-hidden="true">
-        <button type="button" class="close" id="entity-drawer-close" title="Close (ESC)">&times;</button>
+        <button type="button" class="btn btn-default btn-xs pull-right" id="entity-drawer-close" title="Close (Escape key)">Esc &times;</button>
         <div id="entity-drawer-contents"></div>
       </div>
 
 
 
 
-    <div class="container margin50">
+    <div class="container margin50"></div>
 
 
-    </div> <!-- /container -->
-
-
-  
 
 
 	</div><!-- /#page-content-wrapper -->
@@ -543,7 +505,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:46:02 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:53 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>
@@ -603,6 +565,8 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+
+
 <style type="text/css">
   .entity-chart svg {
     display: block;
@@ -619,8 +583,8 @@ $('#search-input-sidebar').keyup(function() {
     z-index: 1040;
     overflow-y: auto;
     padding: 20px;
-    background: white;
-    border-left: 1px solid #ddd;
+    background: white;  /* the page's own, set below: dark themes have light text */
+    border-left: 1px solid rgba(128, 128, 128, 0.3);
     box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
     transform: translateX(105%);
     visibility: hidden;
@@ -636,6 +600,15 @@ $('#search-input-sidebar').keyup(function() {
   }
   #entity-drawer dt {
     margin-top: 10px;
+  }
+  #entity-drawer dd ul {
+    margin-bottom: 0;
+  }
+  #entity-drawer .entity-uri code {
+    word-break: break-all;
+  }
+  #entity-drawer .description {
+    white-space: pre-line;  /* the description's own line breaks */
   }
 </style>
 
@@ -753,6 +726,11 @@ $('#search-input-sidebar').keyup(function() {
 		stroke-width: 1.5px;
 	}
 
+	.bubble circle.selected, .pack circle.selected {
+		stroke: #ff7f0e;
+		stroke-width: 3px;
+	}
+
 	.pack circle.focus {
 		stroke: #555;
 		stroke-width: 1px;
@@ -845,6 +823,18 @@ $('#search-input-sidebar').keyup(function() {
 					d3.select(this).remove();
 				}
 			});
+
+		return {
+			select: function(objid) {
+				var found = null;
+				node.select("circle").classed("selected", function(d) {
+					var hit = String(d.data.objid) === String(objid);
+					if (hit) found = this;
+					return hit;
+				});
+				return found;
+			}
+		};
 	}
 
 
@@ -876,7 +866,6 @@ $('#search-input-sidebar').keyup(function() {
 			.attr("width", size)
 			.style("max-width", "100%")
 			.style("height", "auto")
-			.style("background", "white")
 			.style("cursor", "pointer")
 			.on("click", function(event) { zoom(event, focus.parent || root); });
 
@@ -973,6 +962,20 @@ $('#search-input-sidebar').keyup(function() {
 			});
 		}
 
+		// mark an entity's circle (its first, as one with several parents appears under
+		// each) and, with zoom, zoom to it, or to its parent's for a leaf
+		function select(objid, withZoom) {
+			var found = root.descendants().find(function(d) { return String(d.data.objid) === String(objid); });
+			circle.classed("selected", function(d) { return d === found; });
+			if (objid == null) {
+				if (withZoom) zoom(null, root);
+				return svg.node();
+			}
+			if (!found) return null;
+			if (withZoom) zoom(null, found.children ? found : (found.parent || root));
+			return svg.node();
+		}
+
 		function zoom(event, d) {
 			focus = d;
 			label.style("display", "none");
@@ -984,6 +987,8 @@ $('#search-input-sidebar').keyup(function() {
 				});
 			transition.on("end", showLabels);
 		}
+
+		return {select: select};
 	}
 
 </script>
@@ -991,23 +996,52 @@ $('#search-input-sidebar').keyup(function() {
 <script type="text/javascript">
 
   (function() {
-    var data = {"classes": {"bubble": {"children": [{"qname": "foaf:Document", "name": "foaf:Document", "objid": 12263, "size": 6, "realsize": 1}, {"qname": "foaf:Document", "name": "foaf:Document", "objid": 12263, "children": [{"qname": "void:DatasetDescription", "name": "void:DatasetDescription", "objid": 12260, "size": 1, "realsize": 0}]}, {"qname": "void:Dataset", "name": "void:Dataset", "objid": 12259, "size": 6, "realsize": 1}, {"qname": "void:Dataset", "name": "void:Dataset", "objid": 12259, "children": [{"qname": "void:Linkset", "name": "void:Linkset", "objid": 12261, "size": 1, "realsize": 0}]}, {"qname": "void:TechnicalFeature", "name": "void:TechnicalFeature", "objid": 12262, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack": {"children": [{"qname": "foaf:Document", "name": "foaf:Document", "objid": 12263, "size": 6, "realsize": 1, "children": [{"qname": "void:DatasetDescription", "name": "void:DatasetDescription", "objid": 12260, "size": 1, "realsize": 0}]}, {"qname": "void:Dataset", "name": "void:Dataset", "objid": 12259, "size": 6, "realsize": 1, "children": [{"qname": "void:Linkset", "name": "void:Linkset", "objid": 12261, "size": 1, "realsize": 0}]}, {"qname": "void:TechnicalFeature", "name": "void:TechnicalFeature", "objid": 12262, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 6}, "properties": {"bubble": {"children": [{"qname": "void:class", "name": "void:class", "objid": 12264, "size": 1, "realsize": 0}, {"qname": "void:classes", "name": "void:classes", "objid": 12266, "size": 1, "realsize": 0}, {"qname": "void:dataDump", "name": "void:dataDump", "objid": 12267, "size": 1, "realsize": 0}, {"qname": "void:distinctObjects", "name": "void:distinctObjects", "objid": 12268, "size": 1, "realsize": 0}, {"qname": "void:distinctSubjects", "name": "void:distinctSubjects", "objid": 12269, "size": 1, "realsize": 0}, {"qname": "void:documents", "name": "void:documents", "objid": 12270, "size": 1, "realsize": 0}, {"qname": "void:entities", "name": "void:entities", "objid": 12271, "size": 1, "realsize": 0}, {"qname": "void:exampleResource", "name": "void:exampleResource", "objid": 12272, "size": 1, "realsize": 0}, {"qname": "void:feature", "name": "void:feature", "objid": 12273, "size": 1, "realsize": 0}, {"qname": "void:inDataset", "name": "void:inDataset", "objid": 12274, "size": 1, "realsize": 0}, {"qname": "void:linkPredicate", "name": "void:linkPredicate", "objid": 12275, "size": 1, "realsize": 0}, {"qname": "void:openSearchDescription", "name": "void:openSearchDescription", "objid": 12277, "size": 1, "realsize": 0}, {"qname": "void:properties", "name": "void:properties", "objid": 12278, "size": 1, "realsize": 0}, {"qname": "void:property", "name": "void:property", "objid": 12279, "size": 1, "realsize": 0}, {"qname": "void:rootResource", "name": "void:rootResource", "objid": 12281, "size": 1, "realsize": 0}, {"qname": "void:sparqlEndpoint", "name": "void:sparqlEndpoint", "objid": 12282, "size": 1, "realsize": 0}, {"qname": "void:subset", "name": "void:subset", "objid": 12284, "size": 7, "realsize": 2}, {"qname": "void:subset", "name": "void:subset", "objid": 12284, "children": [{"qname": "void:classPartition", "name": "void:classPartition", "objid": 12265, "size": 1, "realsize": 0}, {"qname": "void:propertyPartition", "name": "void:propertyPartition", "objid": 12280, "size": 1, "realsize": 0}]}, {"qname": "void:target", "name": "void:target", "objid": 12285, "size": 7, "realsize": 2}, {"qname": "void:target", "name": "void:target", "objid": 12285, "children": [{"qname": "void:objectsTarget", "name": "void:objectsTarget", "objid": 12276, "size": 1, "realsize": 0}, {"qname": "void:subjectsTarget", "name": "void:subjectsTarget", "objid": 12283, "size": 1, "realsize": 0}]}, {"qname": "void:triples", "name": "void:triples", "objid": 12286, "size": 1, "realsize": 0}, {"qname": "void:uriLookupEndpoint", "name": "void:uriLookupEndpoint", "objid": 12287, "size": 1, "realsize": 0}, {"qname": "void:uriRegexPattern", "name": "void:uriRegexPattern", "objid": 12288, "size": 1, "realsize": 0}, {"qname": "void:uriSpace", "name": "void:uriSpace", "objid": 12289, "size": 1, "realsize": 0}, {"qname": "void:vocabulary", "name": "void:vocabulary", "objid": 12290, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack": {"children": [{"qname": "void:class", "name": "void:class", "objid": 12264, "size": 1, "realsize": 0}, {"qname": "void:classes", "name": "void:classes", "objid": 12266, "size": 1, "realsize": 0}, {"qname": "void:dataDump", "name": "void:dataDump", "objid": 12267, "size": 1, "realsize": 0}, {"qname": "void:distinctObjects", "name": "void:distinctObjects", "objid": 12268, "size": 1, "realsize": 0}, {"qname": "void:distinctSubjects", "name": "void:distinctSubjects", "objid": 12269, "size": 1, "realsize": 0}, {"qname": "void:documents", "name": "void:documents", "objid": 12270, "size": 1, "realsize": 0}, {"qname": "void:entities", "name": "void:entities", "objid": 12271, "size": 1, "realsize": 0}, {"qname": "void:exampleResource", "name": "void:exampleResource", "objid": 12272, "size": 1, "realsize": 0}, {"qname": "void:feature", "name": "void:feature", "objid": 12273, "size": 1, "realsize": 0}, {"qname": "void:inDataset", "name": "void:inDataset", "objid": 12274, "size": 1, "realsize": 0}, {"qname": "void:linkPredicate", "name": "void:linkPredicate", "objid": 12275, "size": 1, "realsize": 0}, {"qname": "void:openSearchDescription", "name": "void:openSearchDescription", "objid": 12277, "size": 1, "realsize": 0}, {"qname": "void:properties", "name": "void:properties", "objid": 12278, "size": 1, "realsize": 0}, {"qname": "void:property", "name": "void:property", "objid": 12279, "size": 1, "realsize": 0}, {"qname": "void:rootResource", "name": "void:rootResource", "objid": 12281, "size": 1, "realsize": 0}, {"qname": "void:sparqlEndpoint", "name": "void:sparqlEndpoint", "objid": 12282, "size": 1, "realsize": 0}, {"qname": "void:subset", "name": "void:subset", "objid": 12284, "size": 7, "realsize": 2, "children": [{"qname": "void:classPartition", "name": "void:classPartition", "objid": 12265, "size": 1, "realsize": 0}, {"qname": "void:propertyPartition", "name": "void:propertyPartition", "objid": 12280, "size": 1, "realsize": 0}]}, {"qname": "void:target", "name": "void:target", "objid": 12285, "size": 7, "realsize": 2, "children": [{"qname": "void:objectsTarget", "name": "void:objectsTarget", "objid": 12276, "size": 1, "realsize": 0}, {"qname": "void:subjectsTarget", "name": "void:subjectsTarget", "objid": 12283, "size": 1, "realsize": 0}]}, {"qname": "void:triples", "name": "void:triples", "objid": 12286, "size": 1, "realsize": 0}, {"qname": "void:uriLookupEndpoint", "name": "void:uriLookupEndpoint", "objid": 12287, "size": 1, "realsize": 0}, {"qname": "void:uriRegexPattern", "name": "void:uriRegexPattern", "objid": 12288, "size": 1, "realsize": 0}, {"qname": "void:uriSpace", "name": "void:uriSpace", "objid": 12289, "size": 1, "realsize": 0}, {"qname": "void:vocabulary", "name": "void:vocabulary", "objid": 12290, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 28}};
-    var info = {"classes": {"12263": ["foaf:Document", "foaf:Document", "class-foafdocument", "", [], 1], "12259": ["void:Dataset", "void:Dataset", "class-voiddataset", "A set of RDF triples that are published, maintained or aggregated by a single provider.", [], 1], "12260": ["void:DatasetDescription", "void:DatasetDescription", "class-voiddatasetdescription", "A web resource whose foaf:primaryTopic or foaf:topics include void:Datasets.", [12263], 0], "12261": ["void:Linkset", "void:Linkset", "class-voidlinkset", "A collection of RDF links between two void:Datasets.", [12259], 0], "12262": ["void:TechnicalFeature", "void:TechnicalFeature", "class-voidtechnicalfeature", "A technical feature of a void:Dataset, such as a supported RDF serialization format.", [], 0]}, "properties": {"12264": ["void:class", "void:class", "prop-voidclass", "The rdfs:Class that is the rdf:type of all entities in a class-based partition.", [], 0, [[12259, "void:Dataset"]], [[12291, "rdfs:Class"]]], "12265": ["void:classPartition", "void:classPartition", "prop-voidclasspartition", "A subset of a void:Dataset that contains only the entities of a certain rdfs:Class.", [12284], 0, [[12259, "void:Dataset"]], [[12259, "void:Dataset"]]], "12266": ["void:classes", "void:classes", "prop-voidclasses", "The total number of distinct classes in a void:Dataset. In other words, the number of distinct resources occuring as objects of rdf:type triples in the dataset.", [], 0, [[12259, "void:Dataset"]], [[12292, "xsd:integer"]]], "12267": ["void:dataDump", "void:dataDump", "prop-voiddatadump", "An RDF dump, partial or complete, of a void:Dataset.", [], 0, [[12259, "void:Dataset"]], [[12293, "rdfs:Resource"]]], "12268": ["void:distinctObjects", "void:distinctObjects", "prop-voiddistinctobjects", "The total number of distinct objects in a void:Dataset. In other words, the number of distinct resources that occur in the object position of triples in the dataset. Literals are included in this count.", [], 0, [[12259, "void:Dataset"]], [[12294, "xsd:integer"]]], "12269": ["void:distinctSubjects", "void:distinctSubjects", "prop-voiddistinctsubjects", "The total number of distinct subjects in a void:Dataset. In other words, the number of distinct resources that occur in the subject position of triples in the dataset.", [], 0, [[12259, "void:Dataset"]], [[12295, "xsd:integer"]]], "12270": ["void:documents", "void:documents", "prop-voiddocuments", "The total number of documents, for datasets that are published as a set of individual documents, such as RDF/XML documents or RDFa-annotated web pages. Non-RDF documents, such as web pages in HTML or images, are usually not included in this count. This property is intended for datasets where the…", [], 0, [[12259, "void:Dataset"]], [[12296, "xsd:integer"]]], "12271": ["void:entities", "void:entities", "prop-voidentities", "The total number of entities that are described in a void:Dataset.", [], 0, [[12259, "void:Dataset"]], [[12297, "xsd:integer"]]], "12272": ["void:exampleResource", "void:exampleResource", "prop-voidexampleresource", "", [], 0, [[12259, "void:Dataset"]], [[12298, "rdfs:Resource"]]], "12273": ["void:feature", "void:feature", "prop-voidfeature", "", [], 0, [[12259, "void:Dataset"]], [[12262, "void:TechnicalFeature"]]], "12274": ["void:inDataset", "void:inDataset", "prop-voidindataset", "Points to the void:Dataset that a document is a part of.", [], 0, [[12263, "foaf:Document"]], [[12259, "void:Dataset"]]], "12275": ["void:linkPredicate", "void:linkPredicate", "prop-voidlinkpredicate", "", [], 0, [[12261, "void:Linkset"]], [[12299, "rdf:Property"]]], "12276": ["void:objectsTarget", "void:objectsTarget", "prop-voidobjectstarget", "The dataset describing the objects of the triples contained in the Linkset.", [12285], 0, [[12261, "void:Linkset"]], [[12259, "void:Dataset"]]], "12277": ["void:openSearchDescription", "void:openSearchDescription", "prop-voidopensearchdescription", "An OpenSearch description document for a free-text search service over a void:Dataset.", [], 0, [[12259, "void:Dataset"]], [[12263, "foaf:Document"]]], "12278": ["void:properties", "void:properties", "prop-voidproperties", "The total number of distinct properties in a void:Dataset. In other words, the number of distinct resources that occur in the predicate position of triples in the dataset.", [], 0, [[12259, "void:Dataset"]], [[12300, "xsd:integer"]]], "12279": ["void:property", "void:property", "prop-voidproperty", "The rdf:Property that is the predicate of all triples in a property-based partition.", [], 0, [[12259, "void:Dataset"]], [[12301, "rdf:Property"]]], "12280": ["void:propertyPartition", "void:propertyPartition", "prop-voidpropertypartition", "A subset of a void:Dataset that contains only the triples of a certain rdf:Property.", [12284], 0, [[12259, "void:Dataset"]], [[12259, "void:Dataset"]]], "12281": ["void:rootResource", "void:rootResource", "prop-voidrootresource", "A top concept or entry point for a void:Dataset that is structured in a tree-like fashion. All resources in a dataset can be reached by following links from its root resources in a small number of steps.", [], 0, [[12259, "void:Dataset"]], []], "12282": ["void:sparqlEndpoint", "void:sparqlEndpoint", "prop-voidsparqlendpoint", "", [], 0, [[12259, "void:Dataset"]], []], "12283": ["void:subjectsTarget", "void:subjectsTarget", "prop-voidsubjectstarget", "The dataset describing the subjects of triples contained in the Linkset.", [12285], 0, [[12261, "void:Linkset"]], [[12259, "void:Dataset"]]], "12284": ["void:subset", "void:subset", "prop-voidsubset", "", [], 2, [[12259, "void:Dataset"]], [[12259, "void:Dataset"]]], "12285": ["void:target", "void:target", "prop-voidtarget", "One of the two datasets linked by the Linkset.", [], 2, [[12261, "void:Linkset"]], [[12259, "void:Dataset"]]], "12286": ["void:triples", "void:triples", "prop-voidtriples", "The total number of triples contained in a void:Dataset.", [], 0, [[12259, "void:Dataset"]], [[12302, "xsd:integer"]]], "12287": ["void:uriLookupEndpoint", "void:uriLookupEndpoint", "prop-voidurilookupendpoint", "Defines a simple URI look-up protocol for accessing a dataset.", [], 0, [[12259, "void:Dataset"]], []], "12288": ["void:uriRegexPattern", "void:uriRegexPattern", "prop-voiduriregexpattern", "Defines a regular expression pattern matching URIs in the dataset.", [], 0, [[12259, "void:Dataset"]], []], "12289": ["void:uriSpace", "void:uriSpace", "prop-voidurispace", "A URI that is a common string prefix of all the entity URIs in a void:Dataset.", [], 0, [[12259, "void:Dataset"]], [[12303, "rdfs:Literal"]]], "12290": ["void:vocabulary", "void:vocabulary", "prop-voidvocabulary", "A vocabulary that is used in the dataset.", [], 0, [[12259, "void:Dataset"]], []]}, "concepts": {}};
+    var data = {"classes": {"bubble": {"children": [{"qname": "foaf:Document", "name": "foaf:Document", "objid": 12263, "size": 6, "realsize": 1}, {"qname": "foaf:Document", "name": "foaf:Document", "objid": 12263, "children": [{"qname": "void:DatasetDescription", "name": "void:DatasetDescription", "objid": 12260, "size": 1, "realsize": 0}]}, {"qname": "void:Dataset", "name": "void:Dataset", "objid": 12259, "size": 6, "realsize": 1}, {"qname": "void:Dataset", "name": "void:Dataset", "objid": 12259, "children": [{"qname": "void:Linkset", "name": "void:Linkset", "objid": 12261, "size": 1, "realsize": 0}]}, {"qname": "void:TechnicalFeature", "name": "void:TechnicalFeature", "objid": 12262, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}}, "properties": {"bubble": {"children": [{"qname": "void:class", "name": "void:class", "objid": 12264, "size": 1, "realsize": 0}, {"qname": "void:classes", "name": "void:classes", "objid": 12266, "size": 1, "realsize": 0}, {"qname": "void:dataDump", "name": "void:dataDump", "objid": 12267, "size": 1, "realsize": 0}, {"qname": "void:distinctObjects", "name": "void:distinctObjects", "objid": 12268, "size": 1, "realsize": 0}, {"qname": "void:distinctSubjects", "name": "void:distinctSubjects", "objid": 12269, "size": 1, "realsize": 0}, {"qname": "void:documents", "name": "void:documents", "objid": 12270, "size": 1, "realsize": 0}, {"qname": "void:entities", "name": "void:entities", "objid": 12271, "size": 1, "realsize": 0}, {"qname": "void:exampleResource", "name": "void:exampleResource", "objid": 12272, "size": 1, "realsize": 0}, {"qname": "void:feature", "name": "void:feature", "objid": 12273, "size": 1, "realsize": 0}, {"qname": "void:inDataset", "name": "void:inDataset", "objid": 12274, "size": 1, "realsize": 0}, {"qname": "void:linkPredicate", "name": "void:linkPredicate", "objid": 12275, "size": 1, "realsize": 0}, {"qname": "void:openSearchDescription", "name": "void:openSearchDescription", "objid": 12277, "size": 1, "realsize": 0}, {"qname": "void:properties", "name": "void:properties", "objid": 12278, "size": 1, "realsize": 0}, {"qname": "void:property", "name": "void:property", "objid": 12279, "size": 1, "realsize": 0}, {"qname": "void:rootResource", "name": "void:rootResource", "objid": 12281, "size": 1, "realsize": 0}, {"qname": "void:sparqlEndpoint", "name": "void:sparqlEndpoint", "objid": 12282, "size": 1, "realsize": 0}, {"qname": "void:subset", "name": "void:subset", "objid": 12284, "size": 7, "realsize": 2}, {"qname": "void:subset", "name": "void:subset", "objid": 12284, "children": [{"qname": "void:classPartition", "name": "void:classPartition", "objid": 12265, "size": 1, "realsize": 0}, {"qname": "void:propertyPartition", "name": "void:propertyPartition", "objid": 12280, "size": 1, "realsize": 0}]}, {"qname": "void:target", "name": "void:target", "objid": 12285, "size": 7, "realsize": 2}, {"qname": "void:target", "name": "void:target", "objid": 12285, "children": [{"qname": "void:objectsTarget", "name": "void:objectsTarget", "objid": 12276, "size": 1, "realsize": 0}, {"qname": "void:subjectsTarget", "name": "void:subjectsTarget", "objid": 12283, "size": 1, "realsize": 0}]}, {"qname": "void:triples", "name": "void:triples", "objid": 12286, "size": 1, "realsize": 0}, {"qname": "void:uriLookupEndpoint", "name": "void:uriLookupEndpoint", "objid": 12287, "size": 1, "realsize": 0}, {"qname": "void:uriRegexPattern", "name": "void:uriRegexPattern", "objid": 12288, "size": 1, "realsize": 0}, {"qname": "void:uriSpace", "name": "void:uriSpace", "objid": 12289, "size": 1, "realsize": 0}, {"qname": "void:vocabulary", "name": "void:vocabulary", "objid": 12290, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}}};
+    var info = {"classes": {"12263": ["foaf:Document", "foaf:Document", "class-foafdocument", "", [], [12260], 0, 0], "12259": ["void:Dataset", "void:Dataset", "class-voiddataset", "A set of RDF triples that are published, maintained or aggregated by a single provider.", [], [12261], 0, "dataset"], "12260": ["void:DatasetDescription", "void:DatasetDescription", "class-voiddatasetdescription", "A web resource whose foaf:primaryTopic or foaf:topics include void:Datasets.", [12263], [], 0, "dataset description"], "12261": ["void:Linkset", "void:Linkset", "class-voidlinkset", "A collection of RDF links between two void:Datasets.", [12259], [], 0, "linkset"], "12262": ["void:TechnicalFeature", "void:TechnicalFeature", "class-voidtechnicalfeature", "A technical feature of a void:Dataset, such as a supported RDF serialization format.", [], [], 0, "technical feature"]}, "properties": {"12264": ["void:class", "void:class", "prop-voidclass", "The rdfs:Class that is the rdf:type of all entities in a class-based partition.", [], [], 0, 1, [[12259, "void:Dataset"]], [[12291, "rdfs:Class"]]], "12265": ["void:classPartition", "void:classPartition", "prop-voidclasspartition", "A subset of a void:Dataset that contains only the entities of a certain rdfs:Class.", [12284], [], 0, "class partition", [[12259, "void:Dataset"]], [[12259, "void:Dataset"]]], "12266": ["void:classes", "void:classes", "prop-voidclasses", "The total number of distinct classes in a void:Dataset. In other words, the number of distinct resources occuring as objects of rdf:type triples in the dataset.", [], [], 0, 1, [[12259, "void:Dataset"]], [[12292, "xsd:integer"]]], "12267": ["void:dataDump", "void:dataDump", "prop-voiddatadump", "An RDF dump, partial or complete, of a void:Dataset.", [], [], 0, "Data Dump", [[12259, "void:Dataset"]], [[12293, "rdfs:Resource"]]], "12268": ["void:distinctObjects", "void:distinctObjects", "prop-voiddistinctobjects", "The total number of distinct objects in a void:Dataset. In other words, the number of distinct resources that occur in the object position of triples in the dataset. Literals are included in this count.", [], [], 0, "distinct objects", [[12259, "void:Dataset"]], [[12294, "xsd:integer"]]], "12269": ["void:distinctSubjects", "void:distinctSubjects", "prop-voiddistinctsubjects", "The total number of distinct subjects in a void:Dataset. In other words, the number of distinct resources that occur in the subject position of triples in the dataset.", [], [], 0, "distinct subjects", [[12259, "void:Dataset"]], [[12295, "xsd:integer"]]], "12270": ["void:documents", "void:documents", "prop-voiddocuments", "The total number of documents, for datasets that are published as a set of individual documents, such as RDF/XML documents or RDFa-annotated web pages. Non-RDF documents, such as web pages in HTML or images, are usually not included in this count. This property is intended for datasets where the total number of triples or entities is hard to determine. void:triples or void:entities should be preferred where practical.", [], [], 0, "number of documents", [[12259, "void:Dataset"]], [[12296, "xsd:integer"]]], "12271": ["void:entities", "void:entities", "prop-voidentities", "The total number of entities that are described in a void:Dataset.", [], [], 0, "number of entities", [[12259, "void:Dataset"]], [[12297, "xsd:integer"]]], "12272": ["void:exampleResource", "void:exampleResource", "prop-voidexampleresource", "", [], [], 0, "example resource of dataset", [[12259, "void:Dataset"]], [[12298, "rdfs:Resource"]]], "12273": ["void:feature", "void:feature", "prop-voidfeature", "", [], [], 0, 1, [[12259, "void:Dataset"]], [[12262, "void:TechnicalFeature"]]], "12274": ["void:inDataset", "void:inDataset", "prop-voidindataset", "Points to the void:Dataset that a document is a part of.", [], [], 0, "in dataset", [[12263, "foaf:Document"]], [[12259, "void:Dataset"]]], "12275": ["void:linkPredicate", "void:linkPredicate", "prop-voidlinkpredicate", "", [], [], 0, "a link predicate", [[12261, "void:Linkset"]], [[12299, "rdf:Property"]]], "12276": ["void:objectsTarget", "void:objectsTarget", "prop-voidobjectstarget", "The dataset describing the objects of the triples contained in the Linkset.", [12285], [], 0, "Objects Target", [[12261, "void:Linkset"]], [[12259, "void:Dataset"]]], "12277": ["void:openSearchDescription", "void:openSearchDescription", "prop-voidopensearchdescription", "An OpenSearch description document for a free-text search service over a void:Dataset.", [], [], 0, "open search description", [[12259, "void:Dataset"]], [[12263, "foaf:Document"]]], "12278": ["void:properties", "void:properties", "prop-voidproperties", "The total number of distinct properties in a void:Dataset. In other words, the number of distinct resources that occur in the predicate position of triples in the dataset.", [], [], 0, "number of properties", [[12259, "void:Dataset"]], [[12300, "xsd:integer"]]], "12279": ["void:property", "void:property", "prop-voidproperty", "The rdf:Property that is the predicate of all triples in a property-based partition.", [], [], 0, 1, [[12259, "void:Dataset"]], [[12301, "rdf:Property"]]], "12280": ["void:propertyPartition", "void:propertyPartition", "prop-voidpropertypartition", "A subset of a void:Dataset that contains only the triples of a certain rdf:Property.", [12284], [], 0, "property partition", [[12259, "void:Dataset"]], [[12259, "void:Dataset"]]], "12281": ["void:rootResource", "void:rootResource", "prop-voidrootresource", "A top concept or entry point for a void:Dataset that is structured in a tree-like fashion. All resources in a dataset can be reached by following links from its root resources in a small number of steps.", [], [], 0, "root resource", [[12259, "void:Dataset"]], []], "12282": ["void:sparqlEndpoint", "void:sparqlEndpoint", "prop-voidsparqlendpoint", "", [], [], 0, "has a SPARQL endpoint at", [[12259, "void:Dataset"]], []], "12283": ["void:subjectsTarget", "void:subjectsTarget", "prop-voidsubjectstarget", "The dataset describing the subjects of triples contained in the Linkset.", [12285], [], 0, "Subjects Target", [[12261, "void:Linkset"]], [[12259, "void:Dataset"]]], "12284": ["void:subset", "void:subset", "prop-voidsubset", "", [], [12265, 12280], 0, "has subset", [[12259, "void:Dataset"]], [[12259, "void:Dataset"]]], "12285": ["void:target", "void:target", "prop-voidtarget", "One of the two datasets linked by the Linkset.", [], [12276, 12283], 0, "Target", [[12261, "void:Linkset"]], [[12259, "void:Dataset"]]], "12286": ["void:triples", "void:triples", "prop-voidtriples", "The total number of triples contained in a void:Dataset.", [], [], 0, "number of triples", [[12259, "void:Dataset"]], [[12302, "xsd:integer"]]], "12287": ["void:uriLookupEndpoint", "void:uriLookupEndpoint", "prop-voidurilookupendpoint", "Defines a simple URI look-up protocol for accessing a dataset.", [], [], 0, "has an URI look-up endpoint at", [[12259, "void:Dataset"]], []], "12288": ["void:uriRegexPattern", "void:uriRegexPattern", "prop-voiduriregexpattern", "Defines a regular expression pattern matching URIs in the dataset.", [], [], 0, "has URI regular expression pattern", [[12259, "void:Dataset"]], []], "12289": ["void:uriSpace", "void:uriSpace", "prop-voidurispace", "A URI that is a common string prefix of all the entity URIs in a void:Dataset.", [], [], 0, "URI space", [[12259, "void:Dataset"]], [[12303, "rdfs:Literal"]]], "12290": ["void:vocabulary", "void:vocabulary", "prop-voidvocabulary", "A vocabulary that is used in the dataset.", [], [], 0, 1, [[12259, "void:Dataset"]], []]}, "concepts": {}, "deprecated": [], "namespaces": {"adms": "http://www.w3.org/ns/adms#", "dc": "http://purl.org/dc/elements/1.1/", "dcterms": "http://purl.org/dc/terms/", "foaf": "http://xmlns.com/foaf/0.1/", "owl": "http://www.w3.org/2002/07/owl#", "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "vann": "http://purl.org/vocab/vann/", "void": "http://rdfs.org/ns/void#", "xsd": "http://www.w3.org/2001/XMLSchema#"}};
     var kinds = {
-      classes: {name: "Class", parents: "Subclass of", children: "subclasses"},
-      properties: {name: "Property", parents: "Subproperty of", children: "subproperties"},
-      concepts: {name: "Concept", parents: "Broader", children: "narrower concepts"}
+      classes: {name: "Class", parents: "Superclasses", children: "Subclasses"},
+      properties: {name: "Property", parents: "Superproperties", children: "Subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "Narrower"}
     };
 
     // THE DRAWER: the basics of an entity, with links to its page and to related entities
     var drawer = document.getElementById("entity-drawer");
     var contents = document.getElementById("entity-drawer-contents");
+    var pageBackground = getComputedStyle(document.body).backgroundColor;
+    if (pageBackground && pageBackground != "transparent" && pageBackground != "rgba(0, 0, 0, 0)") {
+      drawer.style.background = pageBackground;
+    }
+
+    // deprecated entities aren't in the charts, but the drawer can link to them, struck
+    // through as on the other pages
+    var deprecated = {};
+    info.deprecated.forEach(function(id) { deprecated[id] = true; });
 
     function entityLink(kind, id, name) {
       if (id != null && info[kind][id]) {
-        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'>" + escapeHtml(name || info[kind][id][0]) + "</a>";
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'" +
+          (deprecated[id] ? " class='deprecated'" : "") + ">" + escapeHtml(name || info[kind][id][0]) + "</a>";
       }
       return escapeHtml(name);
+    }
+
+    // a list of links, one per line, the first 10 shown, the rest behind a "N more" link
+    var SHOWN = 10;
+    function linkList(links) {
+      var items = links.map(function(link, i) {
+        return "<li" + (i >= SHOWN ? " hidden" : "") + ">" + link + "</li>";
+      });
+      if (links.length > SHOWN) {
+        items.push("<li><a href='#' class='show-more text-muted'>and " + (links.length - SHOWN) + " more</a></li>");
+      }
+      return "<ul class='list-unstyled'>" + items.join("") + "</ul>";
+    }
+
+    // the entity's URI: written in full only when its qname doesn't expand to it
+    function entityUri(e) {
+      if (e[6]) return e[6];
+      var i = e[1].lastIndexOf(":");
+      return info.namespaces[e[1].slice(0, i)] + e[1].slice(i + 1);
     }
 
     function showEntity(kind, id) {
@@ -1016,30 +1050,61 @@ $('#search-input-sidebar').keyup(function() {
         return;
       }
       var k = kinds[kind];
+      var uri = entityUri(e);
+      var label = e[7] === 1 ? e[1].slice(e[1].lastIndexOf(":") + 1) : e[7];
       var html = "<small class='text-muted'>" + k.name + "</small>" +
+        (deprecated[id] ? " <span class='label label-default'>deprecated</span>" : "") +
         "<h4>" + escapeHtml(e[0]) + "</h4>" +
         (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
-        (e[3] ? "<p>" + escapeHtml(e[3]) + "</p>" : "<p class='text-muted'>No description.</p>") +
-        "<dl>";
+        "<dl>" +
+        "<dt>URI</dt><dd class='entity-uri'><a href='" + escapeHtml(uri) + "' class='code-link' target='_blank' rel='noopener'><code>" + escapeHtml(uri) + "</code></a></dd>" +
+        "<dt>Label</dt><dd>" + (label ? escapeHtml(label) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "<dt>Description</dt><dd>" +
+        (e[3] ? "<span class='description'>" + escapeHtml(e[3]) + "</span>" : "<span class='text-muted'>None</span>") + "</dd>";
+      // the parents; a top class's is owl:Thing, a link that zooms the hierarchy out
       if (e[4].length) {
-        html += "<dt>" + k.parents + "</dt><dd>" +
-          e[4].map(function(p) { return entityLink(kind, p); }).join(", ") + "</dd>";
+        html += "<dt>" + k.parents + " (" + e[4].length + ")</dt><dd>" +
+          linkList(e[4].map(function(p) { return entityLink(kind, p); })) + "</dd>";
+      } else if (kind == "classes") {
+        html += "<dt>" + k.parents + " (1)</dt><dd><a href='#' class='zoom-out'>owl:Thing</a></dd>";
+      } else {
+        html += "<dt>" + k.parents + " (0)</dt><dd><span class='text-muted'>None</span></dd>";
       }
       if (kind == "properties") {
-        [["Domain", e[6]], ["Range", e[7]]].forEach(function(row) {
+        [["Domain", e[8]], ["Range", e[9]]].forEach(function(row) {
           if (row[1].length) {
             html += "<dt>" + row[0] + "</dt><dd>" +
-              row[1].map(function(c) { return entityLink("classes", c[0], c[1]); }).join(", ") + "</dd>";
+              linkList(row[1].map(function(c) { return entityLink("classes", c[0], c[1]); })) + "</dd>";
           }
         });
       }
-      html += "<dt>Direct " + k.children + "</dt><dd>" + e[5] + "</dd></dl>" +
-        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      html += "<dt>" + k.children + " (" + e[5].length + ")</dt><dd>" +
+        (e[5].length ? linkList(e[5].map(function(c) { return entityLink(kind, c); })) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "</dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html' target='_blank' rel='noopener'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
       contents.innerHTML = html;
+      drawer.scrollTop = 0;
+      // a related entity: shown in the drawer, and in the charts
       contents.querySelectorAll("a[data-id]").forEach(function(a) {
         a.addEventListener("click", function(event) {
           event.preventDefault();
-          showEntity(this.getAttribute("data-kind"), this.getAttribute("data-id"));
+          var kind = this.getAttribute("data-kind"), id = this.getAttribute("data-id");
+          showEntity(kind, id);
+          focusCharts(kind, id);
+        });
+      });
+      contents.querySelectorAll(".show-more").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var item = this.parentNode;
+          item.parentNode.querySelectorAll("li[hidden]").forEach(function(li) { li.hidden = false; });
+          item.remove();
+        });
+      });
+      contents.querySelectorAll(".zoom-out").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          focusCharts(kind, null);
         });
       });
       drawer.classList.add("open");
@@ -1060,7 +1125,7 @@ $('#search-input-sidebar').keyup(function() {
 
     // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
     // first shown, since its labels are measured and so must be visible
-    var drawn = {};
+    var drawn = {};  // chart id: what drawBubbleChart / drawPackChart return, or null
 
     function show(chart, kind) {
       document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
@@ -1070,21 +1135,39 @@ $('#search-input-sidebar').keyup(function() {
         div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
       });
       var id = "chart-" + chart + "-" + kind;
-      if (!drawn[id]) {
-        drawn[id] = true;
-        var onSelect = function(objid) { showEntity(kind, objid); };
+      if (!(id in drawn)) {
+        drawn[id] = null;
+        // a click on a circle: the entity in the drawer, its circle marked
+        var onSelect = function(objid) {
+          showEntity(kind, objid);
+          if (drawn[id]) drawn[id].select(objid);
+        };
         if (chart == "bubble") {
-          drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+          drawn[id] = drawBubbleChart("#" + id, data[kind].bubble, onSelect);
         } else if (data[kind].pack) {
-          drawPackChart("#" + id, data[kind].pack, onSelect);
+          drawn[id] = drawPackChart("#" + id, data[kind].pack, onSelect);
         } else {
           // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
           document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
             "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
             " circles, as an entity with several parents appears under each of them. " +
-            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart below.</i></p>";
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart on the <a href='statistics.html'>Statistics</a> page.</i></p>";
         }
       }
+    }
+
+    // a link in the drawer moves the charts to that entity: a chart showing another kind
+    // switches to its kind, the pack zooms to it (or to its parent, for a leaf), the
+    // bubble chart marks it; scrolled into view if need be (backlog #68)
+    function focusCharts(kind, objid) {
+      document.querySelectorAll(".chart-switch").forEach(function(group) {
+        var chart = group.getAttribute("data-chart");
+        if (!group.querySelector("button[data-entities='" + kind + "']")) return;
+        show(chart, kind);
+        var handle = drawn["chart-" + chart + "-" + kind];
+        var el = handle && handle.select(objid, true);
+        if (el) el.scrollIntoView({block: "nearest", behavior: "smooth"});
+      });
     }
 
     document.querySelectorAll(".chart-switch").forEach(function(group) {
@@ -1097,8 +1180,6 @@ $('#search-input-sidebar').keyup(function() {
   })();
 
 </script>
-
-
 
 
 
@@ -1246,8 +1327,6 @@ $('#search-input-sidebar').keyup(function() {
 
 
 </script>
-
-
 
 
 

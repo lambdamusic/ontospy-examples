@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
       
+
+
+
+
 
 
 
@@ -478,64 +494,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     <h1>
         brick:Valve
+      
         
     </h1>
     
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-              <a href="shape-brickequipment.html" title="'Equipment' - devices that serve all or part of the building and may include electric power, lighting, transportation, or service water heating,..">brick:Equipment</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'Valve' - A device that regulates, directs or controls the flow of a fluid by opening, closing or partially obstructing various passageways">brick:Valve</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-brickbypass_valve.html" title="'Bypass Valve' - A type of valve installed in a bypass pipeline">brick:Bypass_Valve</a></li>
-                      
-                        <li><a href="shape-brickcheck_valve.html" title="'Check Valve' - Valve that allows fluid to flow in only one direction, preventing reverse flow.">brick:Check_Valve</a></li>
-                      
-                        <li><a href="shape-brickcooling_valve.html" title="'Cooling Valve' - A valve that controls air temperature by modulating the amount of cold water flowing through a cooling coil">brick:Cooling_Valve</a></li>
-                      
-                        <li><a href="shape-brickgas_valve.html" title="'Gas Valve'">brick:Gas_Valve</a></li>
-                      
-                        <li><a href="shape-brickhvac_valve.html" title="'HVAC Valve'">brick:HVAC_Valve</a></li>
-                      
-                        <li><a href="shape-brickheating_valve.html" title="'Heating Valve' - A valve that controls air temperature by modulating the amount of hot water flowing through a heating coil">brick:Heating_Valve</a></li>
-                      
-                        <li><a href="shape-brickisolation_valve.html" title="'Isolation Valve' - A valve that stops the flow of a fluid, usually for maintenance or safety purposes">brick:Isolation_Valve</a></li>
-                      
-                        <li><a href="shape-brickmixing_valve.html" title="'Mixing Valve' - Valve used for mixing hot and cold fluid to a desired temperature.">brick:Mixing_Valve</a></li>
-                      
-                        <li><a href="shape-bricknatural_gas_seismic_shutoff_valve.html" title="'Natural Gas Seismic Shutoff Valve' - Valves that automatically shut off your natural gas service when an earthquake of a sufficient magnitude occurs at the location.">brick:Natural_Gas_Seismic_Shutoff_Valve</a></li>
-                      
-                        <li><a href="shape-brickpressure_reducing_valve.html" title="'Pressure Reducing Valve' - Valve used to reduce a high supply pressure to a usable level; maintains uniform outlet pressure despite inlet pressure variation.">brick:Pressure_Reducing_Valve</a></li>
-                      
-                        <li><a href="shape-brickpressure_regulator_valve.html" title="'Pressure Regulator Valve' - Device to maintain controlled downstream fluid pressure with varying upstream pressure.">brick:Pressure_Regulator_Valve</a></li>
-                      
-                        <li><a href="shape-brickpressure_relief_valve.html" title="'Pressure Relief Valve' - Pressure-actuated valve to automatically relieve excessive pressure; prevents explosive shattering of the housing.">brick:Pressure_Relief_Valve</a></li>
-                      
-                        <li><a href="shape-brickrefrigerant_valve.html" title="'Refrigerant Valve' - A valve controlling the flow or pressure of refrigerant in refrigeration or air conditioning systems, crucial for system efficiency">brick:Refrigerant_Valve</a></li>
-                      
-                        <li><a href="shape-bricksteam_valve.html" title="'Steam Valve'">brick:Steam_Valve</a></li>
-                      
-                        <li><a href="shape-brickwater_valve.html" title="'Water Valve' - A valve that modulates the flow of water">brick:Water_Valve</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-brickequipment.html" title="brick:Equipment: 'Equipment' - devices that serve all or part of the building and may include electric power, lighting, transportation, or service water heating,..">brick:Equipment</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:Valve: 'Valve' - A device that regulates, directs or controls the flow of a fluid by opening, closing or partially obstructing various passageways">brick:Valve</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickbypass_valve.html" title="brick:Bypass_Valve: 'Bypass Valve' - A type of valve installed in a bypass pipeline">brick:Bypass_Valve</a></li><li><a href="class-brickcheck_valve.html" title="brick:Check_Valve: 'Check Valve' - Valve that allows fluid to flow in only one direction, preventing reverse flow.">brick:Check_Valve</a></li><li><a href="class-brickcooling_valve.html" title="brick:Cooling_Valve: 'Cooling Valve' - A valve that controls air temperature by modulating the amount of cold water flowing through a cooling coil">brick:Cooling_Valve</a></li><li><a href="class-brickgas_valve.html" title="brick:Gas_Valve: 'Gas Valve'">brick:Gas_Valve</a></li><li><a href="class-brickhvac_valve.html" title="brick:HVAC_Valve: 'HVAC Valve'">brick:HVAC_Valve</a></li><li><a href="class-brickheating_valve.html" title="brick:Heating_Valve: 'Heating Valve' - A valve that controls air temperature by modulating the amount of hot water flowing through a heating coil">brick:Heating_Valve</a></li><li><a href="class-brickisolation_valve.html" title="brick:Isolation_Valve: 'Isolation Valve' - A valve that stops the flow of a fluid, usually for maintenance or safety purposes">brick:Isolation_Valve</a></li><li><a href="class-brickmixing_valve.html" title="brick:Mixing_Valve: 'Mixing Valve' - Valve used for mixing hot and cold fluid to a desired temperature.">brick:Mixing_Valve</a></li><li><a href="class-bricknatural_gas_seismic_shutoff_valve.html" title="brick:Natural_Gas_Seismic_Shutoff_Valve: 'Natural Gas Seismic Shutoff Valve' - Valves that automatically shut off your natural gas service when an earthquake of a sufficient magnitude occurs at the location.">brick:Natural_Gas_Seismic_Shutoff_Valve</a></li><li><a href="class-brickpressure_reducing_valve.html" title="brick:Pressure_Reducing_Valve: 'Pressure Reducing Valve' - Valve used to reduce a high supply pressure to a usable level; maintains uniform outlet pressure despite inlet pressure variation.">brick:Pressure_Reducing_Valve</a></li><li><a href="class-brickpressure_regulator_valve.html" title="brick:Pressure_Regulator_Valve: 'Pressure Regulator Valve' - Device to maintain controlled downstream fluid pressure with varying upstream pressure.">brick:Pressure_Regulator_Valve</a></li><li><a href="class-brickpressure_relief_valve.html" title="brick:Pressure_Relief_Valve: 'Pressure Relief Valve' - Pressure-actuated valve to automatically relieve excessive pressure; prevents explosive shattering of the housing.">brick:Pressure_Relief_Valve</a></li><li><a href="class-brickrefrigerant_valve.html" title="brick:Refrigerant_Valve: 'Refrigerant Valve' - A valve controlling the flow or pressure of refrigerant in refrigeration or air conditioning systems, crucial for system efficiency">brick:Refrigerant_Valve</a></li><li><a href="class-bricksteam_valve.html" title="brick:Steam_Valve: 'Steam Valve'">brick:Steam_Valve</a></li><li><a href="class-brickwater_valve.html" title="brick:Water_Valve: 'Water Valve' - A valve that modulates the flow of water">brick:Water_Valve</a></li>
+  
+</ul>
+  
+</div>
+
 
 
 
@@ -547,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Valve</code>
+            <a href="https://brickschema.org/schema/Brick#Valve" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Valve</code></a>
           </div>
         </div>
       </div>
@@ -711,7 +697,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:43 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:35 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

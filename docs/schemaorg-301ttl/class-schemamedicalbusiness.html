@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,85 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:MedicalBusiness
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemalocalbusiness.html" title="'LocalBusiness' - A particular physical business or branch of an organization. Examples of LocalBusiness include a restaurant, a particular branch of a..">schema:LocalBusiness</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'MedicalBusiness' - A particular physical or virtual business of an organization for medical purposes. Examples of MedicalBusiness include different businesses run by..">schema:MedicalBusiness</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaaudiology.html" title="'Audiology' - A specific branch of medical science concerned with the diagnosis, management, and non-surgical treatment of hearing, balance, and related auditory..">schema:Audiology</a></li>
-                      
-                        <li><a href="class-schemacommunityhealth.html" title="'CommunityHealth' - A field of public health focusing on improving health characteristics of a defined population in relation with their geographical or..">schema:CommunityHealth</a></li>
-                      
-                        <li><a href="class-schemadentist.html" title="'Dentist' - A dentist.">schema:Dentist</a></li>
-                      
-                        <li><a href="class-schemadermatology.html" title="'Dermatology' - A specific branch of medical science that pertains to diagnosis and treatment of disorders of skin.">schema:Dermatology</a></li>
-                      
-                        <li><a href="class-schemadietnutrition.html" title="'DietNutrition' - Dietetics and nutrition as a medical specialty.">schema:DietNutrition</a></li>
-                      
-                        <li><a href="class-schemaemergency.html" title="'Emergency' - A specific branch of medical science that deals with the evaluation and initial treatment of medical conditions caused by trauma..">schema:Emergency</a></li>
-                      
-                        <li><a href="class-schemageriatric.html" title="'Geriatric' - A specific branch of medical science that is concerned with the diagnosis and treatment of diseases, debilities and provision of..">schema:Geriatric</a></li>
-                      
-                        <li><a href="class-schemagynecologic.html" title="'Gynecologic' - A specific branch of medical science that pertains to the health care of women, particularly in the diagnosis and treatment..">schema:Gynecologic</a></li>
-                      
-                        <li><a href="class-schemamedicalclinic.html" title="'MedicalClinic' - A facility, often associated with a hospital or medical school, that is devoted to the specific diagnosis and/or healthcare. Previously..">schema:MedicalClinic</a></li>
-                      
-                        <li><a href="class-schemamidwifery.html" title="'Midwifery' - A nurse-like health profession that deals with pregnancy, childbirth, and the postpartum period (including care of the newborn), besides sexual..">schema:Midwifery</a></li>
-                      
-                        <li><a href="class-schemanursing.html" title="'Nursing' - A health profession of a person formally educated and trained in the care of the sick or infirm person.">schema:Nursing</a></li>
-                      
-                        <li><a href="class-schemaobstetric.html" title="'Obstetric' - A specific branch of medical science that specializes in the care of women during the prenatal and postnatal care and..">schema:Obstetric</a></li>
-                      
-                        <li><a href="class-schemaoncologic.html" title="'Oncologic' - A specific branch of medical science that deals with benign and malignant tumors, including the study of their development, diagnosis,..">schema:Oncologic</a></li>
-                      
-                        <li><a href="class-schemaophthalmology.html" title="'Ophthalmology' - A specific branch of medical science that pertains to the diagnosis and treatment of disorders of the eye and its..">schema:Ophthalmology</a></li>
-                      
-                        <li><a href="class-schemaoptician.html" title="'Optician' - A store that sells reading glasses and similar devices for improving vision.">schema:Optician</a></li>
-                      
-                        <li><a href="class-schemaoptometric.html" title="'Optometric' - The science or practice of testing visual acuity and prescribing corrective lenses.">schema:Optometric</a></li>
-                      
-                        <li><a href="class-schemaotolaryngologic.html" title="'Otolaryngologic' - A specific branch of medical science that is concerned with the ear, nose and throat and their respective disease states.">schema:Otolaryngologic</a></li>
-                      
-                        <li><a href="class-schemapediatric.html" title="'Pediatric' - A specific branch of medical science that specializes in the care of infants, children and adolescents.">schema:Pediatric</a></li>
-                      
-                        <li><a href="class-schemapharmacy.html" title="'Pharmacy' - A pharmacy or drugstore.">schema:Pharmacy</a></li>
-                      
-                        <li><a href="class-schemaphysician.html" title="'Physician' - An individual physician or a physician&#39;s office considered as a [[MedicalOrganization]].">schema:Physician</a></li>
-                      
-                        <li><a href="class-schemaphysiotherapy.html" title="'Physiotherapy' - The practice of treatment of disease, injury, or deformity by physical methods such as massage, heat treatment, and exercise rather..">schema:Physiotherapy</a></li>
-                      
-                        <li><a href="class-schemaplasticsurgery.html" title="'PlasticSurgery' - A specific branch of medical science that pertains to therapeutic or cosmetic repair or re-formation of missing, injured or malformed..">schema:PlasticSurgery</a></li>
-                      
-                        <li><a href="class-schemapodiatric.html" title="'Podiatric' - Podiatry is the care of the human foot, especially the diagnosis and treatment of foot disorders.">schema:Podiatric</a></li>
-                      
-                        <li><a href="class-schemaprimarycare.html" title="'PrimaryCare' - The medical care by a physician, or other health-care professional, who is the patient&#39;s first contact with the health-care system..">schema:PrimaryCare</a></li>
-                      
-                        <li><a href="class-schemapsychiatric.html" title="'Psychiatric' - A specific branch of medical science that is concerned with the study, treatment, and prevention of mental illness, using both..">schema:Psychiatric</a></li>
-                      
-                        <li><a href="class-schemapublichealth.html" title="'PublicHealth' - Branch of medicine that pertains to the health services to improve and protect community health, especially epidemiology, sanitation, immunization, and..">schema:PublicHealth</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemalocalbusiness.html" title="schema:LocalBusiness: 'LocalBusiness' - A particular physical business or branch of an organization. Examples of LocalBusiness include a restaurant, a particular branch of a..">schema:LocalBusiness</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:MedicalBusiness: 'MedicalBusiness' - A particular physical or virtual business of an organization for medical purposes. Examples of MedicalBusiness include different businesses run by..">schema:MedicalBusiness</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaaudiology.html" title="schema:Audiology: 'Audiology' - A specific branch of medical science concerned with the diagnosis, management, and non-surgical treatment of hearing, balance, and related auditory..">schema:Audiology</a></li><li><a href="class-schemacommunityhealth.html" title="schema:CommunityHealth: 'CommunityHealth' - A field of public health focusing on improving health characteristics of a defined population in relation with their geographical or..">schema:CommunityHealth</a></li><li><a href="class-schemadentist.html" title="schema:Dentist: 'Dentist' - A dentist.">schema:Dentist</a></li><li><a href="class-schemadermatology.html" title="schema:Dermatology: 'Dermatology' - A specific branch of medical science that pertains to diagnosis and treatment of disorders of skin.">schema:Dermatology</a></li><li><a href="class-schemadietnutrition.html" title="schema:DietNutrition: 'DietNutrition' - Dietetics and nutrition as a medical specialty.">schema:DietNutrition</a></li><li><a href="class-schemaemergency.html" title="schema:Emergency: 'Emergency' - A specific branch of medical science that deals with the evaluation and initial treatment of medical conditions caused by trauma..">schema:Emergency</a></li><li><a href="class-schemageriatric.html" title="schema:Geriatric: 'Geriatric' - A specific branch of medical science that is concerned with the diagnosis and treatment of diseases, debilities and provision of..">schema:Geriatric</a></li><li><a href="class-schemagynecologic.html" title="schema:Gynecologic: 'Gynecologic' - A specific branch of medical science that pertains to the health care of women, particularly in the diagnosis and treatment..">schema:Gynecologic</a></li><li><a href="class-schemamedicalclinic.html" title="schema:MedicalClinic: 'MedicalClinic' - A facility, often associated with a hospital or medical school, that is devoted to the specific diagnosis and/or healthcare. Previously..">schema:MedicalClinic</a></li><li><a href="class-schemamidwifery.html" title="schema:Midwifery: 'Midwifery' - A nurse-like health profession that deals with pregnancy, childbirth, and the postpartum period (including care of the newborn), besides sexual..">schema:Midwifery</a></li><li><a href="class-schemanursing.html" title="schema:Nursing: 'Nursing' - A health profession of a person formally educated and trained in the care of the sick or infirm person.">schema:Nursing</a></li><li><a href="class-schemaobstetric.html" title="schema:Obstetric: 'Obstetric' - A specific branch of medical science that specializes in the care of women during the prenatal and postnatal care and..">schema:Obstetric</a></li><li><a href="class-schemaoncologic.html" title="schema:Oncologic: 'Oncologic' - A specific branch of medical science that deals with benign and malignant tumors, including the study of their development, diagnosis,..">schema:Oncologic</a></li><li><a href="class-schemaophthalmology.html" title="schema:Ophthalmology: 'Ophthalmology' - A specific branch of medical science that pertains to the diagnosis and treatment of disorders of the eye and its..">schema:Ophthalmology</a></li><li><a href="class-schemaoptician.html" title="schema:Optician: 'Optician' - A store that sells reading glasses and similar devices for improving vision.">schema:Optician</a></li><li><a href="class-schemaoptometric.html" title="schema:Optometric: 'Optometric' - The science or practice of testing visual acuity and prescribing corrective lenses.">schema:Optometric</a></li><li><a href="class-schemaotolaryngologic.html" title="schema:Otolaryngologic: 'Otolaryngologic' - A specific branch of medical science that is concerned with the ear, nose and throat and their respective disease states.">schema:Otolaryngologic</a></li><li><a href="class-schemapediatric.html" title="schema:Pediatric: 'Pediatric' - A specific branch of medical science that specializes in the care of infants, children and adolescents.">schema:Pediatric</a></li><li><a href="class-schemapharmacy.html" title="schema:Pharmacy: 'Pharmacy' - A pharmacy or drugstore.">schema:Pharmacy</a></li><li><a href="class-schemaphysician.html" title="schema:Physician: 'Physician' - An individual physician or a physician&#39;s office considered as a [[MedicalOrganization]].">schema:Physician</a></li><li class="ft-extra"><a href="class-schemaphysiotherapy.html" title="schema:Physiotherapy: 'Physiotherapy' - The practice of treatment of disease, injury, or deformity by physical methods such as massage, heat treatment, and exercise rather..">schema:Physiotherapy</a></li><li class="ft-extra"><a href="class-schemaplasticsurgery.html" title="schema:PlasticSurgery: 'PlasticSurgery' - A specific branch of medical science that pertains to therapeutic or cosmetic repair or re-formation of missing, injured or malformed..">schema:PlasticSurgery</a></li><li class="ft-extra"><a href="class-schemapodiatric.html" title="schema:Podiatric: 'Podiatric' - Podiatry is the care of the human foot, especially the diagnosis and treatment of foot disorders.">schema:Podiatric</a></li><li class="ft-extra"><a href="class-schemaprimarycare.html" title="schema:PrimaryCare: 'PrimaryCare' - The medical care by a physician, or other health-care professional, who is the patient&#39;s first contact with the health-care system..">schema:PrimaryCare</a></li><li class="ft-extra"><a href="class-schemapsychiatric.html" title="schema:Psychiatric: 'Psychiatric' - A specific branch of medical science that is concerned with the study, treatment, and prevention of mental illness, using both..">schema:Psychiatric</a></li><li class="ft-extra"><a href="class-schemapublichealth.html" title="schema:PublicHealth: 'PublicHealth' - Branch of medicine that pertains to the health services to improve and protect community health, especially epidemiology, sanitation, immunization, and..">schema:PublicHealth</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 26</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -566,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/MedicalBusiness</code>
+            <a href="https://schema.org/MedicalBusiness" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/MedicalBusiness</code></a>
           </div>
         </div>
       </div>
@@ -723,7 +684,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

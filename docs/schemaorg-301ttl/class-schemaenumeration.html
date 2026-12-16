@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,147 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:Enumeration
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemaintangible.html" title="'Intangible' - A utility class that serves as the umbrella for a number of &#39;intangible&#39; things such as quantities, structured values, etc.">schema:Intangible</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Enumeration' - Lists or enumerations—for example, a list of cuisines or music genres, etc.">schema:Enumeration</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaadultorientedenumeration.html" title="'AdultOrientedEnumeration' - Enumeration of considerations that make a product relevant or potentially restricted for adults only.">schema:AdultOrientedEnumeration</a></li>
-                      
-                        <li><a href="class-schemaboardingpolicytype.html" title="'BoardingPolicyType' - A type of boarding policy used by an airline.">schema:BoardingPolicyType</a></li>
-                      
-                        <li><a href="class-schemabookformattype.html" title="'BookFormatType' - The publication format of the book.">schema:BookFormatType</a></li>
-                      
-                        <li><a href="class-schemabusinessentitytype.html" title="'BusinessEntityType' - A business entity type is a conceptual entity representing the legal form, the size, the main line of business, the..">schema:BusinessEntityType</a></li>
-                      
-                        <li><a href="class-schemabusinessfunction.html" title="'BusinessFunction' - The business function specifies the type of activity or access (i.e., the bundle of rights) offered by the organization or..">schema:BusinessFunction</a></li>
-                      
-                        <li><a href="class-schemacarusagetype.html" title="'CarUsageType' - A value indicating a special usage of a car, e.g. commercial rental, driving school, or as a taxi.">schema:CarUsageType</a></li>
-                      
-                        <li><a href="class-schemacertificationstatusenumeration.html" title="'CertificationStatusEnumeration' - Enumerates the different statuses of a Certification (Active and Inactive).">schema:CertificationStatusEnumeration</a></li>
-                      
-                        <li><a href="class-schemacontactpointoption.html" title="'ContactPointOption' - Enumerated options related to a ContactPoint.">schema:ContactPointOption</a></li>
-                      
-                        <li><a href="class-schemadayofweek.html" title="'DayOfWeek' - The day of the week, e.g. used to specify to which day the opening hours of an OpeningHoursSpecification refer. Originally,..">schema:DayOfWeek</a></li>
-                      
-                        <li><a href="class-schemadeliverymethod.html" title="'DeliveryMethod' - A delivery method is a standardized procedure for transferring the product or service to the destination of fulfillment chosen by..">schema:DeliveryMethod</a></li>
-                      
-                        <li><a href="class-schemadigitaldocumentpermissiontype.html" title="'DigitalDocumentPermissionType' - A type of permission which can be granted for accessing a digital document.">schema:DigitalDocumentPermissionType</a></li>
-                      
-                        <li><a href="class-schemadigitalplatformenumeration.html" title="'DigitalPlatformEnumeration' - Enumerates some common technology platforms, for use with properties such as [[actionPlatform]]. It is not supposed to be comprehensive -..">schema:DigitalPlatformEnumeration</a></li>
-                      
-                        <li><a href="class-schemaenergyefficiencyenumeration.html" title="'EnergyEfficiencyEnumeration' - Enumerates energy efficiency levels (also known as &#34;classes&#34; or &#34;ratings&#34;) and certifications that are part of several international energy efficiency..">schema:EnergyEfficiencyEnumeration</a></li>
-                      
-                        <li><a href="class-schemaeventattendancemodeenumeration.html" title="'EventAttendanceModeEnumeration' - An EventAttendanceModeEnumeration value is one of potentially several modes of organising an event, relating to whether it is online or..">schema:EventAttendanceModeEnumeration</a></li>
-                      
-                        <li><a href="class-schemafulfillmenttypeenumeration.html" title="'FulfillmentTypeEnumeration' - A type of product fulfillment.">schema:FulfillmentTypeEnumeration</a></li>
-                      
-                        <li><a href="class-schemagameavailabilityenumeration.html" title="'GameAvailabilityEnumeration' - For a [[VideoGame]], such as used with a [[PlayGameAction]], an enumeration of the kind of game availability offered. ">schema:GameAvailabilityEnumeration</a></li>
-                      
-                        <li><a href="class-schemagameplaymode.html" title="'GamePlayMode' - Indicates whether this game is multi-player, co-op or single-player.">schema:GamePlayMode</a></li>
-                      
-                        <li><a href="class-schemagendertype.html" title="'GenderType' - An enumeration of genders.">schema:GenderType</a></li>
-                      
-                        <li><a href="class-schemagovernmentbenefitstype.html" title="'GovernmentBenefitsType' - GovernmentBenefitsType enumerates several kinds of government benefits to support the COVID-19 situation. Note that this structure may not capture all..">schema:GovernmentBenefitsType</a></li>
-                      
-                        <li><a href="class-schemahealthaspectenumeration.html" title="'HealthAspectEnumeration' - HealthAspectEnumeration enumerates several aspects of health content online, each of which might be described using [[hasHealthAspect]] and [[HealthTopicContent]].">schema:HealthAspectEnumeration</a></li>
-                      
-                        <li><a href="class-schemaincentivequalifiedexpensetype.html" title="'IncentiveQualifiedExpenseType' - The types of expenses that are covered by the incentive. For example some incentives are only for the goods (tangible..">schema:IncentiveQualifiedExpenseType</a></li>
-                      
-                        <li><a href="class-schemaincentivestatus.html" title="'IncentiveStatus' - Enumerates a status for an incentive, such as whether it is active.">schema:IncentiveStatus</a></li>
-                      
-                        <li><a href="class-schemaincentivetype.html" title="'IncentiveType' - Enumerates common financial incentives for products, including tax credits, tax deductions, rebates and subsidies, etc.">schema:IncentiveType</a></li>
-                      
-                        <li><a href="class-schemaitemavailability.html" title="'ItemAvailability' - A list of possible product availability options.">schema:ItemAvailability</a></li>
-                      
-                        <li><a href="class-schemaitemlistordertype.html" title="'ItemListOrderType' - Enumerated for values for itemListOrder for indicating how an ordered ItemList is organized.">schema:ItemListOrderType</a></li>
-                      
-                        <li><a href="class-schemalegalvaluelevel.html" title="'LegalValueLevel' - A list of possible levels for the legal validity of a legislation.">schema:LegalValueLevel</a></li>
-                      
-                        <li><a href="class-schemamapcategorytype.html" title="'MapCategoryType' - An enumeration of several kinds of Map.">schema:MapCategoryType</a></li>
-                      
-                        <li><a href="class-schemameasurementmethodenum.html" title="'MeasurementMethodEnum' - Enumeration(s) for use with [[measurementMethod]].">schema:MeasurementMethodEnum</a></li>
-                      
-                        <li><a href="class-schemameasurementtypeenumeration.html" title="'MeasurementTypeEnumeration' - Enumeration of common measurement types (or dimensions), for example &#34;chest&#34; for a person, &#34;inseam&#34; for pants, &#34;gauge&#34; for screws, or..">schema:MeasurementTypeEnumeration</a></li>
-                      
-                        <li><a href="class-schemamediaenumeration.html" title="'MediaEnumeration' - MediaEnumeration enumerations are lists of codes, labels etc. useful for describing media objects. They may be reflections of externally developed..">schema:MediaEnumeration</a></li>
-                      
-                        <li><a href="class-schemamediamanipulationratingenumeration.html" title="'MediaManipulationRatingEnumeration' - Codes for use with the [[mediaAuthenticityCategory]] property, indicating the authenticity of a media object (in the context of how it..">schema:MediaManipulationRatingEnumeration</a></li>
-                      
-                        <li><a href="class-schemamedicalenumeration.html" title="'MedicalEnumeration' - Enumerations related to health and the practice of medicine: A concept that is used to attribute a quality to another..">schema:MedicalEnumeration</a></li>
-                      
-                        <li><a href="class-schemamerchantreturnenumeration.html" title="'MerchantReturnEnumeration' - Enumerates several kinds of product return policies.">schema:MerchantReturnEnumeration</a></li>
-                      
-                        <li><a href="class-schemamusicalbumproductiontype.html" title="'MusicAlbumProductionType' - Classification of the album by its type of content: soundtrack, live album, studio album, etc.">schema:MusicAlbumProductionType</a></li>
-                      
-                        <li><a href="class-schemamusicalbumreleasetype.html" title="'MusicAlbumReleaseType' - The kind of release which this album is: single, EP or album.">schema:MusicAlbumReleaseType</a></li>
-                      
-                        <li><a href="class-schemamusicreleaseformattype.html" title="'MusicReleaseFormatType' - Format of this release (the type of recording media used, i.e. compact disc, digital media, LP, etc.).">schema:MusicReleaseFormatType</a></li>
-                      
-                        <li><a href="class-schemanonprofittype.html" title="'NonprofitType' - NonprofitType enumerates several kinds of official non-profit types of which a non-profit organization can be.">schema:NonprofitType</a></li>
-                      
-                        <li><a href="class-schemaofferitemcondition.html" title="'OfferItemCondition' - A list of possible conditions for the item.">schema:OfferItemCondition</a></li>
-                      
-                        <li><a href="class-schemapaymentmethodtype.html" title="'PaymentMethodType' - The type of payment method, only for generic payment types, specific forms of payments, like card payment should be expressed..">schema:PaymentMethodType</a></li>
-                      
-                        <li><a href="class-schemaphysicalactivitycategory.html" title="'PhysicalActivityCategory' - Categories of physical activity, organized by physiologic classification.">schema:PhysicalActivityCategory</a></li>
-                      
-                        <li><a href="class-schemapricecomponenttypeenumeration.html" title="'PriceComponentTypeEnumeration' - Enumerates different price components that together make up the total price for an offered product.">schema:PriceComponentTypeEnumeration</a></li>
-                      
-                        <li><a href="class-schemapricetypeenumeration.html" title="'PriceTypeEnumeration' - Enumerates different price types, for example list price, invoice price, and sale price.">schema:PriceTypeEnumeration</a></li>
-                      
-                        <li><a href="class-schemaproductreturnenumeration.html" title="'ProductReturnEnumeration' - ProductReturnEnumeration enumerates several kinds of product return policy. Note that this structure may not capture all aspects of the policy.">schema:ProductReturnEnumeration</a></li>
-                      
-                        <li><a href="class-schemapurchasetype.html" title="'PurchaseType' - Enumerates a purchase type for an item.">schema:PurchaseType</a></li>
-                      
-                        <li><a href="class-schemaqualitativevalue.html" title="'QualitativeValue' - A predefined value for a product characteristic, e.g. the power cord plug type &#39;US&#39; or the garment sizes &#39;S&#39;, &#39;M&#39;,..">schema:QualitativeValue</a></li>
-                      
-                        <li><a href="class-schemarefundtypeenumeration.html" title="'RefundTypeEnumeration' - Enumerates several kinds of product return refund types.">schema:RefundTypeEnumeration</a></li>
-                      
-                        <li><a href="class-schemarestricteddiet.html" title="'RestrictedDiet' - A diet restricted to certain foods or preparations for cultural, religious, health or lifestyle reasons. ">schema:RestrictedDiet</a></li>
-                      
-                        <li><a href="class-schemareturnfeesenumeration.html" title="'ReturnFeesEnumeration' - Enumerates several kinds of policies for product return fees.">schema:ReturnFeesEnumeration</a></li>
-                      
-                        <li><a href="class-schemareturnlabelsourceenumeration.html" title="'ReturnLabelSourceEnumeration' - Enumerates several types of return labels for product returns.">schema:ReturnLabelSourceEnumeration</a></li>
-                      
-                        <li><a href="class-schemareturnmethodenumeration.html" title="'ReturnMethodEnumeration' - Enumerates several types of product return methods.">schema:ReturnMethodEnumeration</a></li>
-                      
-                        <li><a href="class-schemarsvpresponsetype.html" title="'RsvpResponseType' - RsvpResponseType is an enumeration type whose instances represent responding to an RSVP request.">schema:RsvpResponseType</a></li>
-                      
-                        <li><a href="class-schemasizegroupenumeration.html" title="'SizeGroupEnumeration' - Enumerates common size groups for various product categories.">schema:SizeGroupEnumeration</a></li>
-                      
-                        <li><a href="class-schemasizesystemenumeration.html" title="'SizeSystemEnumeration' - Enumerates common size systems for different categories of products, for example &#34;EN-13402&#34; or &#34;UK&#34; for wearables or &#34;Imperial&#34; for screws.">schema:SizeSystemEnumeration</a></li>
-                      
-                        <li><a href="class-schemaspecialty.html" title="'Specialty' - Any branch of a field in which people typically develop specific expertise, usually after significant study, time, and effort.">schema:Specialty</a></li>
-                      
-                        <li><a href="class-schemastatusenumeration.html" title="'StatusEnumeration' - Lists or enumerations dealing with status types.">schema:StatusEnumeration</a></li>
-                      
-                        <li><a href="class-schematierbenefitenumeration.html" title="'TierBenefitEnumeration' - An enumeration of possible benefits as part of a loyalty (members) program.">schema:TierBenefitEnumeration</a></li>
-                      
-                        <li><a href="class-schemawarrantyscope.html" title="'WarrantyScope' - A range of services that will be provided to a customer free of charge in case of a defect or..">schema:WarrantyScope</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemaintangible.html" title="schema:Intangible: 'Intangible' - A utility class that serves as the umbrella for a number of &#39;intangible&#39; things such as quantities, structured values, etc.">schema:Intangible</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:Enumeration: 'Enumeration' - Lists or enumerations—for example, a list of cuisines or music genres, etc.">schema:Enumeration</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaadultorientedenumeration.html" title="schema:AdultOrientedEnumeration: 'AdultOrientedEnumeration' - Enumeration of considerations that make a product relevant or potentially restricted for adults only.">schema:AdultOrientedEnumeration</a></li><li><a href="class-schemaboardingpolicytype.html" title="schema:BoardingPolicyType: 'BoardingPolicyType' - A type of boarding policy used by an airline.">schema:BoardingPolicyType</a></li><li><a href="class-schemabookformattype.html" title="schema:BookFormatType: 'BookFormatType' - The publication format of the book.">schema:BookFormatType</a></li><li><a href="class-schemabusinessentitytype.html" title="schema:BusinessEntityType: 'BusinessEntityType' - A business entity type is a conceptual entity representing the legal form, the size, the main line of business, the..">schema:BusinessEntityType</a></li><li><a href="class-schemabusinessfunction.html" title="schema:BusinessFunction: 'BusinessFunction' - The business function specifies the type of activity or access (i.e., the bundle of rights) offered by the organization or..">schema:BusinessFunction</a></li><li><a href="class-schemacarusagetype.html" title="schema:CarUsageType: 'CarUsageType' - A value indicating a special usage of a car, e.g. commercial rental, driving school, or as a taxi.">schema:CarUsageType</a></li><li><a href="class-schemacertificationstatusenumeration.html" title="schema:CertificationStatusEnumeration: 'CertificationStatusEnumeration' - Enumerates the different statuses of a Certification (Active and Inactive).">schema:CertificationStatusEnumeration</a></li><li><a href="class-schemacontactpointoption.html" title="schema:ContactPointOption: 'ContactPointOption' - Enumerated options related to a ContactPoint.">schema:ContactPointOption</a></li><li><a href="class-schemadayofweek.html" title="schema:DayOfWeek: 'DayOfWeek' - The day of the week, e.g. used to specify to which day the opening hours of an OpeningHoursSpecification refer. Originally,..">schema:DayOfWeek</a></li><li><a href="class-schemadeliverymethod.html" title="schema:DeliveryMethod: 'DeliveryMethod' - A delivery method is a standardized procedure for transferring the product or service to the destination of fulfillment chosen by..">schema:DeliveryMethod</a></li><li><a href="class-schemadigitaldocumentpermissiontype.html" title="schema:DigitalDocumentPermissionType: 'DigitalDocumentPermissionType' - A type of permission which can be granted for accessing a digital document.">schema:DigitalDocumentPermissionType</a></li><li><a href="class-schemadigitalplatformenumeration.html" title="schema:DigitalPlatformEnumeration: 'DigitalPlatformEnumeration' - Enumerates some common technology platforms, for use with properties such as [[actionPlatform]]. It is not supposed to be comprehensive -..">schema:DigitalPlatformEnumeration</a></li><li><a href="class-schemaenergyefficiencyenumeration.html" title="schema:EnergyEfficiencyEnumeration: 'EnergyEfficiencyEnumeration' - Enumerates energy efficiency levels (also known as &#34;classes&#34; or &#34;ratings&#34;) and certifications that are part of several international energy efficiency..">schema:EnergyEfficiencyEnumeration</a></li><li><a href="class-schemaeventattendancemodeenumeration.html" title="schema:EventAttendanceModeEnumeration: 'EventAttendanceModeEnumeration' - An EventAttendanceModeEnumeration value is one of potentially several modes of organising an event, relating to whether it is online or..">schema:EventAttendanceModeEnumeration</a></li><li><a href="class-schemafulfillmenttypeenumeration.html" title="schema:FulfillmentTypeEnumeration: 'FulfillmentTypeEnumeration' - A type of product fulfillment.">schema:FulfillmentTypeEnumeration</a></li><li><a href="class-schemagameavailabilityenumeration.html" title="schema:GameAvailabilityEnumeration: 'GameAvailabilityEnumeration' - For a [[VideoGame]], such as used with a [[PlayGameAction]], an enumeration of the kind of game availability offered. ">schema:GameAvailabilityEnumeration</a></li><li><a href="class-schemagameplaymode.html" title="schema:GamePlayMode: 'GamePlayMode' - Indicates whether this game is multi-player, co-op or single-player.">schema:GamePlayMode</a></li><li><a href="class-schemagendertype.html" title="schema:GenderType: 'GenderType' - An enumeration of genders.">schema:GenderType</a></li><li><a href="class-schemagovernmentbenefitstype.html" title="schema:GovernmentBenefitsType: 'GovernmentBenefitsType' - GovernmentBenefitsType enumerates several kinds of government benefits to support the COVID-19 situation. Note that this structure may not capture all..">schema:GovernmentBenefitsType</a></li><li><a href="class-schemahealthaspectenumeration.html" title="schema:HealthAspectEnumeration: 'HealthAspectEnumeration' - HealthAspectEnumeration enumerates several aspects of health content online, each of which might be described using [[hasHealthAspect]] and [[HealthTopicContent]].">schema:HealthAspectEnumeration</a></li><li class="ft-extra"><a href="class-schemaincentivequalifiedexpensetype.html" title="schema:IncentiveQualifiedExpenseType: 'IncentiveQualifiedExpenseType' - The types of expenses that are covered by the incentive. For example some incentives are only for the goods (tangible..">schema:IncentiveQualifiedExpenseType</a></li><li class="ft-extra"><a href="class-schemaincentivestatus.html" title="schema:IncentiveStatus: 'IncentiveStatus' - Enumerates a status for an incentive, such as whether it is active.">schema:IncentiveStatus</a></li><li class="ft-extra"><a href="class-schemaincentivetype.html" title="schema:IncentiveType: 'IncentiveType' - Enumerates common financial incentives for products, including tax credits, tax deductions, rebates and subsidies, etc.">schema:IncentiveType</a></li><li class="ft-extra"><a href="class-schemaitemavailability.html" title="schema:ItemAvailability: 'ItemAvailability' - A list of possible product availability options.">schema:ItemAvailability</a></li><li class="ft-extra"><a href="class-schemaitemlistordertype.html" title="schema:ItemListOrderType: 'ItemListOrderType' - Enumerated for values for itemListOrder for indicating how an ordered ItemList is organized.">schema:ItemListOrderType</a></li><li class="ft-extra"><a href="class-schemalegalvaluelevel.html" title="schema:LegalValueLevel: 'LegalValueLevel' - A list of possible levels for the legal validity of a legislation.">schema:LegalValueLevel</a></li><li class="ft-extra"><a href="class-schemamapcategorytype.html" title="schema:MapCategoryType: 'MapCategoryType' - An enumeration of several kinds of Map.">schema:MapCategoryType</a></li><li class="ft-extra"><a href="class-schemameasurementmethodenum.html" title="schema:MeasurementMethodEnum: 'MeasurementMethodEnum' - Enumeration(s) for use with [[measurementMethod]].">schema:MeasurementMethodEnum</a></li><li class="ft-extra"><a href="class-schemameasurementtypeenumeration.html" title="schema:MeasurementTypeEnumeration: 'MeasurementTypeEnumeration' - Enumeration of common measurement types (or dimensions), for example &#34;chest&#34; for a person, &#34;inseam&#34; for pants, &#34;gauge&#34; for screws, or..">schema:MeasurementTypeEnumeration</a></li><li class="ft-extra"><a href="class-schemamediaenumeration.html" title="schema:MediaEnumeration: 'MediaEnumeration' - MediaEnumeration enumerations are lists of codes, labels etc. useful for describing media objects. They may be reflections of externally developed..">schema:MediaEnumeration</a></li><li class="ft-extra"><a href="class-schemamediamanipulationratingenumeration.html" title="schema:MediaManipulationRatingEnumeration: 'MediaManipulationRatingEnumeration' - Codes for use with the [[mediaAuthenticityCategory]] property, indicating the authenticity of a media object (in the context of how it..">schema:MediaManipulationRatingEnumeration</a></li><li class="ft-extra"><a href="class-schemamedicalenumeration.html" title="schema:MedicalEnumeration: 'MedicalEnumeration' - Enumerations related to health and the practice of medicine: A concept that is used to attribute a quality to another..">schema:MedicalEnumeration</a></li><li class="ft-extra"><a href="class-schemamerchantreturnenumeration.html" title="schema:MerchantReturnEnumeration: 'MerchantReturnEnumeration' - Enumerates several kinds of product return policies.">schema:MerchantReturnEnumeration</a></li><li class="ft-extra"><a href="class-schemamusicalbumproductiontype.html" title="schema:MusicAlbumProductionType: 'MusicAlbumProductionType' - Classification of the album by its type of content: soundtrack, live album, studio album, etc.">schema:MusicAlbumProductionType</a></li><li class="ft-extra"><a href="class-schemamusicalbumreleasetype.html" title="schema:MusicAlbumReleaseType: 'MusicAlbumReleaseType' - The kind of release which this album is: single, EP or album.">schema:MusicAlbumReleaseType</a></li><li class="ft-extra"><a href="class-schemamusicreleaseformattype.html" title="schema:MusicReleaseFormatType: 'MusicReleaseFormatType' - Format of this release (the type of recording media used, i.e. compact disc, digital media, LP, etc.).">schema:MusicReleaseFormatType</a></li><li class="ft-extra"><a href="class-schemanonprofittype.html" title="schema:NonprofitType: 'NonprofitType' - NonprofitType enumerates several kinds of official non-profit types of which a non-profit organization can be.">schema:NonprofitType</a></li><li class="ft-extra"><a href="class-schemaofferitemcondition.html" title="schema:OfferItemCondition: 'OfferItemCondition' - A list of possible conditions for the item.">schema:OfferItemCondition</a></li><li class="ft-extra"><a href="class-schemapaymentmethodtype.html" title="schema:PaymentMethodType: 'PaymentMethodType' - The type of payment method, only for generic payment types, specific forms of payments, like card payment should be expressed..">schema:PaymentMethodType</a></li><li class="ft-extra"><a href="class-schemaphysicalactivitycategory.html" title="schema:PhysicalActivityCategory: 'PhysicalActivityCategory' - Categories of physical activity, organized by physiologic classification.">schema:PhysicalActivityCategory</a></li><li class="ft-extra"><a href="class-schemapricecomponenttypeenumeration.html" title="schema:PriceComponentTypeEnumeration: 'PriceComponentTypeEnumeration' - Enumerates different price components that together make up the total price for an offered product.">schema:PriceComponentTypeEnumeration</a></li><li class="ft-extra"><a href="class-schemapricetypeenumeration.html" title="schema:PriceTypeEnumeration: 'PriceTypeEnumeration' - Enumerates different price types, for example list price, invoice price, and sale price.">schema:PriceTypeEnumeration</a></li><li class="ft-extra"><a href="class-schemaproductreturnenumeration.html" title="schema:ProductReturnEnumeration: 'ProductReturnEnumeration' - ProductReturnEnumeration enumerates several kinds of product return policy. Note that this structure may not capture all aspects of the policy.">schema:ProductReturnEnumeration</a></li><li class="ft-extra"><a href="class-schemapurchasetype.html" title="schema:PurchaseType: 'PurchaseType' - Enumerates a purchase type for an item.">schema:PurchaseType</a></li><li class="ft-extra"><a href="class-schemaqualitativevalue.html" title="schema:QualitativeValue: 'QualitativeValue' - A predefined value for a product characteristic, e.g. the power cord plug type &#39;US&#39; or the garment sizes &#39;S&#39;, &#39;M&#39;,..">schema:QualitativeValue</a></li><li class="ft-extra"><a href="class-schemarefundtypeenumeration.html" title="schema:RefundTypeEnumeration: 'RefundTypeEnumeration' - Enumerates several kinds of product return refund types.">schema:RefundTypeEnumeration</a></li><li class="ft-extra"><a href="class-schemarestricteddiet.html" title="schema:RestrictedDiet: 'RestrictedDiet' - A diet restricted to certain foods or preparations for cultural, religious, health or lifestyle reasons. ">schema:RestrictedDiet</a></li><li class="ft-extra"><a href="class-schemareturnfeesenumeration.html" title="schema:ReturnFeesEnumeration: 'ReturnFeesEnumeration' - Enumerates several kinds of policies for product return fees.">schema:ReturnFeesEnumeration</a></li><li class="ft-extra"><a href="class-schemareturnlabelsourceenumeration.html" title="schema:ReturnLabelSourceEnumeration: 'ReturnLabelSourceEnumeration' - Enumerates several types of return labels for product returns.">schema:ReturnLabelSourceEnumeration</a></li><li class="ft-extra"><a href="class-schemareturnmethodenumeration.html" title="schema:ReturnMethodEnumeration: 'ReturnMethodEnumeration' - Enumerates several types of product return methods.">schema:ReturnMethodEnumeration</a></li><li class="ft-extra"><a href="class-schemarsvpresponsetype.html" title="schema:RsvpResponseType: 'RsvpResponseType' - RsvpResponseType is an enumeration type whose instances represent responding to an RSVP request.">schema:RsvpResponseType</a></li><li class="ft-extra"><a href="class-schemasizegroupenumeration.html" title="schema:SizeGroupEnumeration: 'SizeGroupEnumeration' - Enumerates common size groups for various product categories.">schema:SizeGroupEnumeration</a></li><li class="ft-extra"><a href="class-schemasizesystemenumeration.html" title="schema:SizeSystemEnumeration: 'SizeSystemEnumeration' - Enumerates common size systems for different categories of products, for example &#34;EN-13402&#34; or &#34;UK&#34; for wearables or &#34;Imperial&#34; for screws.">schema:SizeSystemEnumeration</a></li><li class="ft-extra"><a href="class-schemaspecialty.html" title="schema:Specialty: 'Specialty' - Any branch of a field in which people typically develop specific expertise, usually after significant study, time, and effort.">schema:Specialty</a></li><li class="ft-extra"><a href="class-schemastatusenumeration.html" title="schema:StatusEnumeration: 'StatusEnumeration' - Lists or enumerations dealing with status types.">schema:StatusEnumeration</a></li><li class="ft-extra"><a href="class-schematierbenefitenumeration.html" title="schema:TierBenefitEnumeration: 'TierBenefitEnumeration' - An enumeration of possible benefits as part of a loyalty (members) program.">schema:TierBenefitEnumeration</a></li><li class="ft-extra"><a href="class-schemawarrantyscope.html" title="schema:WarrantyScope: 'WarrantyScope' - A range of services that will be provided to a customer free of charge in case of a defect or..">schema:WarrantyScope</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 57</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -628,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/Enumeration</code>
+            <a href="https://schema.org/Enumeration" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/Enumeration</code></a>
           </div>
         </div>
       </div>
@@ -780,7 +679,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

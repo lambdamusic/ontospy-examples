@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/fabio</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -341,6 +345,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -349,12 +355,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +373,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -386,7 +396,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -398,6 +407,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -484,6 +497,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h1>
 
                 dcterms:identifier
+      
                 
 
             </h1>
@@ -492,31 +506,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-properties.html">owl:DatatypeProperty</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="dcterms:identifier: 'has identifier' - A unique and unambiguous reference to the resource within a given context.">dcterms:identifier</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="prop-httpprismstandardorgnamespacesbasic20doi.html" title="http://prismstandard.org/namespaces/basic/2.0/doi: 'has DOI' - A Digital Object Identifier for a serial publication item, a dataset or some other entity.">http://prismstandard.org/namespaces/basic/2.0/doi</a></li><li><a href="prop-httpprismstandardorgnamespacesbasic20eissn.html" title="http://prismstandard.org/namespaces/basic/2.0/eIssn: 'has eISSN' - An International Standard Serial Number, ISSN, for electronic versions of serial publications.">http://prismstandard.org/namespaces/basic/2.0/eIssn</a></li><li><a href="prop-httpprismstandardorgnamespacesbasic20isbn.html" title="http://prismstandard.org/namespaces/basic/2.0/isbn: 'has ISBN' - The International Standard Book Number, ISBN, used to identify published books or, more rarely, journal issues.">http://prismstandard.org/namespaces/basic/2.0/isbn</a></li><li><a href="prop-httpprismstandardorgnamespacesbasic20issn.html" title="http://prismstandard.org/namespaces/basic/2.0/issn: 'has ISSN' - The International Standard Serial Number, ISSN, an identifier for serial publications.">http://prismstandard.org/namespaces/basic/2.0/issn</a></li><li><a href="prop-httppurlorgsparfabiohasarxivid.html" title="http://purl.org/spar/fabio/hasArXivId: 'has ArXiv identifier' - An identifier used by the preprint repository ArXiv.">http://purl.org/spar/fabio/hasArXivId</a></li><li><a href="prop-httppurlorgsparfabiohascoden.html" title="http://purl.org/spar/fabio/hasCODEN: 'has CODEN' - A six character, alphanumeric bibliographic identification code, that provides concise, unique and unambiguous identification of the titles of serials and..">http://purl.org/spar/fabio/hasCODEN</a></li><li><a href="prop-httppurlorgsparfabiohashandle.html" title="http://purl.org/spar/fabio/hasHandle: 'has handle' - A persistent identifier of the Handle system for digital objects and other resources on the Internet.">http://purl.org/spar/fabio/hasHandle</a></li><li><a href="prop-httppurlorgsparfabiohasissnl.html" title="http://purl.org/spar/fabio/hasIssnL: 'has ISSN-L' - A linking International Standard Serial Number.">http://purl.org/spar/fabio/hasIssnL</a></li><li><a href="prop-httppurlorgsparfabiohasnlmjournaltitleabbreviation.html" title="http://purl.org/spar/fabio/hasNLMJournalTitleAbbreviation: 'has National Library of Medicine journal title abbreviation' - An internal identifier for the abbreviation of the title of journals available from the National Library of Medicine repository.">http://purl.org/spar/fabio/hasNLMJournalTitleAbbreviation</a></li><li><a href="prop-httppurlorgsparfabiohasnationallibraryofmedicinejournalid.html" title="http://purl.org/spar/fabio/hasNationalLibraryOfMedicineJournalId: 'has National Library of Medicine journal identifier' - An internal identifier for journals available from the National Library of Medicine repository.">http://purl.org/spar/fabio/hasNationalLibraryOfMedicineJournalId</a></li><li><a href="prop-httppurlorgsparfabiohaspii.html" title="http://purl.org/spar/fabio/hasPII: 'has PII' - A unique identifier used by several scientific journal publishers to identify resources.">http://purl.org/spar/fabio/hasPII</a></li><li><a href="prop-httppurlorgsparfabiohaspatentnumber.html" title="http://purl.org/spar/fabio/hasPatentNumber: 'has patent number' - A unique identifying number issued by a patent authority to identify a patent, displayed at the beginning of the patent..">http://purl.org/spar/fabio/hasPatentNumber</a></li><li><a href="prop-httppurlorgsparfabiohaspubmedcentralid.html" title="http://purl.org/spar/fabio/hasPubMedCentralId: 'has PubMed Central identifier' - An identifier for bibliographic entities hosted by the PubMed Central repository.">http://purl.org/spar/fabio/hasPubMedCentralId</a></li><li><a href="prop-httppurlorgsparfabiohaspubmedid.html" title="http://purl.org/spar/fabio/hasPubMedId: 'has PubMed identifier' - An identifier for bibliographic records held by the PubMed repository.">http://purl.org/spar/fabio/hasPubMedId</a></li><li><a href="prop-httppurlorgsparfabiohassici.html" title="http://purl.org/spar/fabio/hasSICI: 'has SICI' - A code used to uniquely identify specific volumes, articles or other identifiable parts of a periodical. It is intended primarily..">http://purl.org/spar/fabio/hasSICI</a></li><li><a href="prop-httppurlorgsparfabiohasstandardnumber.html" title="http://purl.org/spar/fabio/hasStandardNumber: 'has standard number' - The number defining an international standard, for example Z39.96 - 201x, identifying NISO JATS, the Journal Article Tag Suite.">http://purl.org/spar/fabio/hasStandardNumber</a></li><li><a href="prop-httppurlorgsparfabiohasurl.html" title="http://purl.org/spar/fabio/hasURL: 'has URL' - An identifier, in form of an HTTP Universal Resource Locator (URL), for a particular resource on the World Wide Web.">http://purl.org/spar/fabio/hasURL</a></li>
+  
+</ul>
+  
+</div>
 
-                        <li><a href="entities-tree-properties.html">owl:DatatypeProperty</a>
-
-                          <ul>
-                            <li><a style="font-weight: bold;" title="'has identifier' - A unique and unambiguous reference to the resource within a given context.">dcterms:identifier</a>
-
-                            
-                                <ul>
-                                  <li><a href="prop-httpprismstandardorgnamespacesbasic20doi.html" title="'has DOI' - A Digital Object Identifier for a serial publication item, a dataset or some other entity.">http://prismstandard.org/namespaces/basic/2.0/doi</a></li><li><a href="prop-httpprismstandardorgnamespacesbasic20eissn.html" title="'has eISSN' - An International Standard Serial Number, ISSN, for electronic versions of serial publications.">http://prismstandard.org/namespaces/basic/2.0/eIssn</a></li><li><a href="prop-httpprismstandardorgnamespacesbasic20isbn.html" title="'has ISBN' - The International Standard Book Number, ISBN, used to identify published books or, more rarely, journal issues.">http://prismstandard.org/namespaces/basic/2.0/isbn</a></li><li><a href="prop-httpprismstandardorgnamespacesbasic20issn.html" title="'has ISSN' - The International Standard Serial Number, ISSN, an identifier for serial publications.">http://prismstandard.org/namespaces/basic/2.0/issn</a></li><li><a href="prop-httppurlorgsparfabiohasarxivid.html" title="'has ArXiv identifier' - An identifier used by the preprint repository ArXiv.">http://purl.org/spar/fabio/hasArXivId</a></li><li><a href="prop-httppurlorgsparfabiohascoden.html" title="'has CODEN' - A six character, alphanumeric bibliographic identification code, that provides concise, unique and unambiguous identification of the titles of serials and..">http://purl.org/spar/fabio/hasCODEN</a></li><li><a href="prop-httppurlorgsparfabiohashandle.html" title="'has handle' - A persistent identifier of the Handle system for digital objects and other resources on the Internet.">http://purl.org/spar/fabio/hasHandle</a></li><li><a href="prop-httppurlorgsparfabiohasissnl.html" title="'has ISSN-L' - A linking International Standard Serial Number.">http://purl.org/spar/fabio/hasIssnL</a></li><li><a href="prop-httppurlorgsparfabiohasnlmjournaltitleabbreviation.html" title="'has National Library of Medicine journal title abbreviation' - An internal identifier for the abbreviation of the title of journals available from the National Library of Medicine repository.">http://purl.org/spar/fabio/hasNLMJournalTitleAbbreviation</a></li><li><a href="prop-httppurlorgsparfabiohasnationallibraryofmedicinejournalid.html" title="'has National Library of Medicine journal identifier' - An internal identifier for journals available from the National Library of Medicine repository.">http://purl.org/spar/fabio/hasNationalLibraryOfMedicineJournalId</a></li><li><a href="prop-httppurlorgsparfabiohaspii.html" title="'has PII' - A unique identifier used by several scientific journal publishers to identify resources.">http://purl.org/spar/fabio/hasPII</a></li><li><a href="prop-httppurlorgsparfabiohaspatentnumber.html" title="'has patent number' - A unique identifying number issued by a patent authority to identify a patent, displayed at the beginning of the patent..">http://purl.org/spar/fabio/hasPatentNumber</a></li><li><a href="prop-httppurlorgsparfabiohaspubmedcentralid.html" title="'has PubMed Central identifier' - An identifier for bibliographic entities hosted by the PubMed Central repository.">http://purl.org/spar/fabio/hasPubMedCentralId</a></li><li><a href="prop-httppurlorgsparfabiohaspubmedid.html" title="'has PubMed identifier' - An identifier for bibliographic records held by the PubMed repository.">http://purl.org/spar/fabio/hasPubMedId</a></li><li><a href="prop-httppurlorgsparfabiohassici.html" title="'has SICI' - A code used to uniquely identify specific volumes, articles or other identifiable parts of a periodical. It is intended primarily..">http://purl.org/spar/fabio/hasSICI</a></li><li><a href="prop-httppurlorgsparfabiohasstandardnumber.html" title="'has standard number' - The number defining an international standard, for example Z39.96 - 201x, identifying NISO JATS, the Journal Article Tag Suite.">http://purl.org/spar/fabio/hasStandardNumber</a></li><li><a href="prop-httppurlorgsparfabiohasurl.html" title="'has URL' - An identifier, in form of an HTTP Universal Resource Locator (URL), for a particular resource on the World Wide Web.">http://purl.org/spar/fabio/hasURL</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                        </li>
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -528,7 +534,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://purl.org/dc/terms/identifier</code>
+                 <a href="http://purl.org/dc/terms/identifier" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/dc/terms/identifier</code></a>
              </div>
            </div>
             </div></div>
@@ -708,7 +714,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:49 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:40 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

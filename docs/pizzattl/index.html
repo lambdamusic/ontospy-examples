@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -154,7 +160,81 @@
 
 
 /*pygments css*/
-
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #ffffcc }
+.highlight { background: #f8f8f8; }
+.highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.highlight .err { border: 1px solid #F00 } /* Error */
+.highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.highlight .o { color: #666 } /* Operator */
+.highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #A00000 } /* Generic.Deleted */
+.highlight .ge { font-style: italic } /* Generic.Emph */
+.highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #E40000 } /* Generic.Error */
+.highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #008400 } /* Generic.Inserted */
+.highlight .go { color: #717171 } /* Generic.Output */
+.highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.highlight .gs { font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.highlight .gt { color: #04D } /* Generic.Traceback */
+.highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.highlight .kt { color: #B00040 } /* Keyword.Type */
+.highlight .m { color: #666 } /* Literal.Number */
+.highlight .s { color: #BA2121 } /* Literal.String */
+.highlight .na { color: #687822 } /* Name.Attribute */
+.highlight .nb { color: #008000 } /* Name.Builtin */
+.highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.highlight .no { color: #800 } /* Name.Constant */
+.highlight .nd { color: #A2F } /* Name.Decorator */
+.highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #00F } /* Name.Function */
+.highlight .nl { color: #767600 } /* Name.Label */
+.highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.highlight .nv { color: #19177C } /* Name.Variable */
+.highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.highlight .w { color: #BBB } /* Text.Whitespace */
+.highlight .mb { color: #666 } /* Literal.Number.Bin */
+.highlight .mf { color: #666 } /* Literal.Number.Float */
+.highlight .mh { color: #666 } /* Literal.Number.Hex */
+.highlight .mi { color: #666 } /* Literal.Number.Integer */
+.highlight .mo { color: #666 } /* Literal.Number.Oct */
+.highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.highlight .sx { color: #008000 } /* Literal.String.Other */
+.highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #00F } /* Name.Function.Magic */
+.highlight .vc { color: #19177C } /* Name.Variable.Class */
+.highlight .vg { color: #19177C } /* Name.Variable.Global */
+.highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.highlight .il { color: #666 } /* Literal.Number.Integer.Long */
 
 /*overloading this class from pygments*/
 .highlight {
@@ -184,9 +264,7 @@
   <body>
 
 
-
     
-
     
 <!-- Fixed navbar -->
 <nav class="navbar navbar-default navbar-fixed-top">
@@ -207,6 +285,8 @@
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li class="active"><a href="index.html"><code style="font-size: 115%;">http://www.co-ode.org/ontologies/pizza</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -218,21 +298,14 @@
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
 </nav>
-
-    
-
 
 
 
@@ -245,9 +318,8 @@
 
 
     
-
     
-        
+    
 
 <!-- Sidebar -->
 <div id="sidebar-wrapper">
@@ -271,6 +343,8 @@
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -279,12 +353,15 @@
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -294,8 +371,9 @@
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -308,21 +386,17 @@
   })();
 </script>
 <!-- /#sidebar-wrapper -->
-    
-
 
 
 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
-
     
-        
+    
 
 
 <ol class="breadcrumb">
@@ -390,56 +464,160 @@
 
 
 
+
+
+
+
+
+    <div class="page-header">
+      <h3>Home</h3>
+    </div>
+
+    <style>
+      .ontology-panel details { margin-top: 8px; }
+      .ontology-panel .highlight pre { max-height: 500px; overflow: auto; margin-bottom: 15px; }
+      .ontology-panel .source-toggle { margin-top: -2px; }
+      /* the metadata as rows, label left and value right (not the nested lists, eg a
+         creator's details, which stay under their value) */
+      @media (min-width: 768px) {
+        .ontology-panel .panel-body > dl > dt { float: left; clear: left; width: 230px; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl > dd { margin-left: 245px; margin-bottom: 6px; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl::after { content: ""; display: table; clear: both; }
+        /* nested lists too, with a narrower label column */
+        .ontology-panel .panel-body > dl > dd dl > dt { float: left; clear: left; width: 140px; font-weight: normal; opacity: 0.75; overflow-wrap: anywhere; }
+        .ontology-panel .panel-body > dl > dd dl > dd { margin-left: 150px; overflow-wrap: anywhere; }
+        /* its own block context, so that its labels' clear doesn't clear the outer label */
+        .ontology-panel .panel-body > dl > dd dl { display: flow-root; }
+        /* label and value rows of the same height, so they stay level */
+        .ontology-panel .panel-body > dl > dd dl > dt,
+        .ontology-panel .panel-body > dl > dd dl > dd { line-height: 22px; margin-top: 0; margin-bottom: 4px; }
+        .ontology-panel .panel-body > dl > dd dl > dd p { margin: 0; }
+      }
+      .info-tip { cursor: help; }
+      .ontology-panel .meta-group { text-transform: uppercase; font-size: 11px; letter-spacing: 0.05em; opacity: 0.6;
+        margin: 22px 0 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(128, 128, 128, 0.25); }
+      /* display: list-item brings back the disclosure triangle, which Bootstrap 3 hides */
+      .ontology-panel summary, .ontologies-group > summary { display: list-item; cursor: pointer; }
+      .ontologies-group > summary { margin: 30px 0 15px; font-size: 18px; }
+      /* a long panel cut short, fading out, with a "Show all" link (cap_script) */
+      .capped > .panel-body { max-height: var(--cap, 420px); overflow: hidden; position: relative; }
+      .capped > .panel-body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60px;
+        background: linear-gradient(to bottom, transparent, var(--panel-bg, #fff)); pointer-events: none; }
+      .cap-toggle { display: none; padding: 4px 15px 12px; }
+      .capped > .cap-toggle, .uncapped > .cap-toggle { display: block; }
+    </style>
+
+    
+    <style>
+      @media (min-width: 992px) {
+        .home-grid { display: flex; flex-wrap: wrap; }
+        .home-grid > [class*="col-"] { display: flex; flex-direction: column; }
+        .home-grid > [class*="col-"] > .panel { flex: 1 1 auto; }
+        .home-grid > [class*="col-"] > .panel + .panel { flex: 0 0 auto; }
+        /* a panel shown in full: the others in its row keep their own height */
+        .home-grid.uneven, .home-grid.measuring { align-items: flex-start; }
+        .home-grid.uneven > [class*="col-"] > .panel, .home-grid.measuring > [class*="col-"] > .panel { flex: 0 0 auto; }
+      }
+      /* the metadata rows in a narrower column */
+      @media (min-width: 768px) {
+        .home-grid .ontology-panel .panel-body > dl > dt { width: 150px; }
+        .home-grid .ontology-panel .panel-body > dl > dd { margin-left: 165px; }
+      }
+      /* the metrics: labels left aligned, like the other panels */
+      .metrics-panel .dl-horizontal dt { width: 200px; text-align: left; font-weight: normal; }
+      .metrics-panel .dl-horizontal dd { margin-left: 210px; }
+      .metrics-panel .dl-horizontal dt, .metrics-panel .dl-horizontal dd { line-height: 26px; margin-top: 0; margin-bottom: 0; }
+    </style>
+
+    
+    
+    
+    <div class="row home-grid">
+      <div class="col-md-7">
+      
+        
+    
     
 
+    
 
+    
+      <div class="panel panel-default ontology-panel" id="ontology-httpwwwco-odeorgontologiespizza">
+  <div class="panel-heading">
+    <button type="button" class="btn btn-default btn-xs pull-right source-toggle" aria-expanded="false">Turtle source</button>
+    <h3 class="panel-title">Ontology Metadata</h3>
+  </div>
+  <div class="panel-body">
+    <div class="ontology-source" hidden><div class="highlight"><pre><span></span><span class="k">@prefix</span><span class="w"> </span><span class="nn">dc:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/elements/1.1/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">dcterms:</span><span class="w"> </span><span class="nv">&lt;http://purl.org/dc/terms/&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">owl:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2002/07/owl#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">rdfs:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2000/01/rdf-schema#&gt;</span><span class="w"> </span><span class="p">.</span>
+<span class="k">@prefix</span><span class="w"> </span><span class="nn">xsd:</span><span class="w"> </span><span class="nv">&lt;http://www.w3.org/2001/XMLSchema#&gt;</span><span class="w"> </span><span class="p">.</span>
 
-        <div class="page-header">
+<span class="nv">&lt;http://www.co-ode.org/ontologies/pizza&gt;</span> <span class="kt">a</span> <span class="nn">owl</span><span class="p">:</span><span class="nt">Ontology</span> <span class="p">;</span>
+    <span class="nn">rdfs</span><span class="p">:</span><span class="nt">label</span> <span class="s">"pizza"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">;</span>
+    <span class="nn">dc</span><span class="p">:</span><span class="nt">description</span> <span class="s">"""An ontology about pizzas and their toppings.</span>
 
-            <h3>Home
+<span class="s">This is an example ontology that contains all constructs required for the various versions of the Pizza Tutorial run by Manchester University (see http://owl.cs.manchester.ac.uk/publications/talks-and-tutorials/protg-owl-tutorial)."""@en ;</span>
+<span class="s">    dc:title "pizza"@en ;</span>
+<span class="s">    dcterms:contributor "Alan Rector",</span>
+<span class="s">        "Chris Wroe",</span>
+<span class="s">        "Matthew Horridge",</span>
+<span class="s">        "Nick Drummond",</span>
+<span class="s">        "Robert Stevens" ;</span>
+<span class="s">    dcterms:license "Creative Commons Attribution 3.0 (CC BY 3.0)"^^xsd:string ;</span>
+<span class="s">    dcterms:provenance """v2.0 Added new annotations to the ontology using standard/well-know annotation properties</span>
 
-            </h3>
+<span class="s">v1.5. Removed protege.owl import and references. Made ontology URI date-independent</span>
 
-        </div>
+<span class="s">v1.4. Added Food class (used in domain/range of hasIngredient), Added several hasCountryOfOrigin restrictions on pizzas, Made hasTopping invers functional"""</span><span class="o">@</span><span class="ge">en</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">versionIRI</span> <span class="nv">&lt;http://www.co-ode.org/ontologies/pizza/2.0.0&gt;</span> <span class="p">;</span>
+    <span class="nn">owl</span><span class="p">:</span><span class="nt">versionInfo</span> <span class="s">"2.0"</span><span class="p">^^</span><span class="nn">xsd</span><span class="p">:</span><span class="nt">string</span> <span class="p">.</span>
+</pre></div>
+</div>
+    <dl>
+      <dt>URI</dt>
+      <dd><a href="http://www.co-ode.org/ontologies/pizza" class="code-link" target="_blank" rel="noopener"><code>http://www.co-ode.org/ontologies/pizza</code></a></dd>
+    </dl>
 
+    
+    <h5 class="meta-group">Versions</h5>
+    <dl>
+    
+      <dt>owl:versionInfo</dt>
+      <dd>2.0</dd>
+    
+      <dt>owl:versionIRI</dt>
+      <dd><a href="http://www.co-ode.org/ontologies/pizza/2.0.0" target="_blank">http://www.co-ode.org/ontologies/pizza/2.0.0</a></dd>
+    
+    </dl>
+    
 
-
-
-      <div class="row">
-
-        
-        <div class="col-md-6">
-
-           
-
-           
-
-           <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title">Ontology Metadata</h3>
-            </div>
-            <div class="panel-body">
-              
-              <dl>
-                <dt>URI</dt>
-                <dd><code>http://www.co-ode.org/ontologies/pizza</code></dd>
-              </dl>
-                
-                    
-                    <dl>
-  <dt>dc:description</dt>
-  <dd><p>An ontology about pizzas and their toppings.</p>
-
-<p>This is an example ontology that contains all constructs required for the various versions of the Pizza Tutorial run by Manchester University (see http://owl.cs.manchester.ac.uk/publications/talks-and-tutorials/protg-owl-tutorial).</p></dd>
-  <dt>dc:title</dt>
-  <dd><p>pizza</p></dd>
+    
+    
+    <h5 class="meta-group">Credits</h5>
+    <dl>
   <dt>dcterms:contributor</dt>
   <dd><p>Alan Rector</p></dd>
   <dd><p>Chris Wroe</p></dd>
   <dd><p>Matthew Horridge</p></dd>
   <dd><p>Nick Drummond</p></dd>
   <dd><p>Robert Stevens</p></dd>
+</dl>
+    
+
+    
+
+    
+    <h5 class="meta-group">Other</h5>
+    
+      <dl>
+  <dt>dc:description</dt>
+  <dd><p>An ontology about pizzas and their toppings.</p>
+
+<p>This is an example ontology that contains all constructs required for the various versions of the Pizza Tutorial run by Manchester University (see http://owl.cs.manchester.ac.uk/publications/talks-and-tutorials/protg-owl-tutorial).</p></dd>
+  <dt>dc:title</dt>
+  <dd><p>pizza</p></dd>
   <dt>dcterms:license</dt>
   <dd><p>Creative Commons Attribution 3.0 (CC BY 3.0)</p></dd>
   <dt>dcterms:provenance</dt>
@@ -448,201 +626,173 @@
 <p>v1.5. Removed protege.owl import and references. Made ontology URI date-independent</p>
 
 <p>v1.4. Added Food class (used in domain/range of hasIngredient), Added several hasCountryOfOrigin restrictions on pizzas, Made hasTopping invers functional</p></dd>
-  <dt>owl:versionIRI</dt>
-  <dd><a href="http://www.co-ode.org/ontologies/pizza/2.0.0" target="_blank">http://www.co-ode.org/ontologies/pizza/2.0.0</a></dd>
-  <dt>owl:versionInfo</dt>
-  <dd><p>2.0</p></dd>
   <dt>rdf:type</dt>
   <dd><a href="http://www.w3.org/2002/07/owl#Ontology" target="_blank">http://www.w3.org/2002/07/owl#Ontology</a></dd>
   <dt>rdfs:label</dt>
   <dd><p>pizza</p></dd>
 </dl>
-                
+    
 
+    <h5 class="meta-group">Defines</h5>
+    <p>99 classes, 8 properties</p>
+    <details><summary>The entities</summary><dl>
+  <dt>Classes (99)</dt>
+  <dd><a href="class-pizzaowlamerican.html">pizza.owl:American</a>, <a href="class-pizzaowlamericanhot.html">pizza.owl:AmericanHot</a>, <a href="class-pizzaowlanchoviestopping.html">pizza.owl:AnchoviesTopping</a>, <a href="class-pizzaowlartichoketopping.html">pizza.owl:ArtichokeTopping</a>, <a href="class-pizzaowlasparagustopping.html">pizza.owl:AsparagusTopping</a>, <a href="class-pizzaowlcajun.html">pizza.owl:Cajun</a>, <a href="class-pizzaowlcajunspicetopping.html">pizza.owl:CajunSpiceTopping</a>, <a href="class-pizzaowlcapertopping.html">pizza.owl:CaperTopping</a>, <a href="class-pizzaowlcapricciosa.html">pizza.owl:Capricciosa</a>, <a href="class-pizzaowlcaprina.html">pizza.owl:Caprina</a>, <a href="class-pizzaowlcheesetopping.html">pizza.owl:CheeseTopping</a>, <a href="class-pizzaowlcheeseypizza.html">pizza.owl:CheeseyPizza</a>, <a href="class-pizzaowlcheeseyvegetabletopping.html">pizza.owl:CheeseyVegetableTopping</a>, <a href="class-pizzaowlchickentopping.html">pizza.owl:ChickenTopping</a>, <a href="class-pizzaowlcountry.html">pizza.owl:Country</a>, <a href="class-pizzaowldeeppanbase.html">pizza.owl:DeepPanBase</a>, <a href="class-pizzaowldomainconcept.html">pizza.owl:DomainConcept</a>, <a href="class-pizzaowlfiorentina.html">pizza.owl:Fiorentina</a>, <a href="class-pizzaowlfishtopping.html">pizza.owl:FishTopping</a>, <a href="class-pizzaowlfood.html">pizza.owl:Food</a>, <a href="class-pizzaowlfourcheesestopping.html">pizza.owl:FourCheesesTopping</a>, <a href="class-pizzaowlfourseasons.html">pizza.owl:FourSeasons</a>, <a href="class-pizzaowlfruittopping.html">pizza.owl:FruitTopping</a>, <a href="class-pizzaowlfruttidimare.html">pizza.owl:FruttiDiMare</a>, <a href="class-pizzaowlgarlictopping.html">pizza.owl:GarlicTopping</a>, <a href="class-pizzaowlgiardiniera.html">pizza.owl:Giardiniera</a>, <a href="class-pizzaowlgoatscheesetopping.html">pizza.owl:GoatsCheeseTopping</a>, <a href="class-pizzaowlgorgonzolatopping.html">pizza.owl:GorgonzolaTopping</a>, <a href="class-pizzaowlgreenpeppertopping.html">pizza.owl:GreenPepperTopping</a>, <a href="class-pizzaowlhamtopping.html">pizza.owl:HamTopping</a>, <a href="class-pizzaowlherbspicetopping.html">pizza.owl:HerbSpiceTopping</a>, <a href="class-pizzaowlhot.html">pizza.owl:Hot</a>, <a href="class-pizzaowlhotgreenpeppertopping.html">pizza.owl:HotGreenPepperTopping</a>, <a href="class-pizzaowlhotspicedbeeftopping.html">pizza.owl:HotSpicedBeefTopping</a>, <a href="class-pizzaowlicecream.html">pizza.owl:IceCream</a>, <a href="class-pizzaowlinterestingpizza.html">pizza.owl:InterestingPizza</a>, <a href="class-pizzaowljalapenopeppertopping.html">pizza.owl:JalapenoPepperTopping</a>, <a href="class-pizzaowllareine.html">pizza.owl:LaReine</a>, <a href="class-pizzaowlleektopping.html">pizza.owl:LeekTopping</a>, <a href="class-pizzaowlmargherita.html">pizza.owl:Margherita</a>, <a href="class-pizzaowlmeattopping.html">pizza.owl:MeatTopping</a>, <a href="class-pizzaowlmeatypizza.html">pizza.owl:MeatyPizza</a>, <a href="class-pizzaowlmedium.html">pizza.owl:Medium</a>, <a href="class-pizzaowlmild.html">pizza.owl:Mild</a>, <a href="class-pizzaowlmixedseafoodtopping.html">pizza.owl:MixedSeafoodTopping</a>, <a href="class-pizzaowlmozzarellatopping.html">pizza.owl:MozzarellaTopping</a>, <a href="class-pizzaowlmushroom.html">pizza.owl:Mushroom</a>, <a href="class-pizzaowlmushroomtopping.html">pizza.owl:MushroomTopping</a>, <a href="class-pizzaowlnamedpizza.html">pizza.owl:NamedPizza</a>, <a href="class-pizzaowlnapoletana.html">pizza.owl:Napoletana</a>, <a href="class-pizzaowlnonvegetarianpizza.html">pizza.owl:NonVegetarianPizza</a>, <a href="class-pizzaowlnuttopping.html">pizza.owl:NutTopping</a>, <a href="class-pizzaowlolivetopping.html">pizza.owl:OliveTopping</a>, <a href="class-pizzaowloniontopping.html">pizza.owl:OnionTopping</a>, <a href="class-pizzaowlparmahamtopping.html">pizza.owl:ParmaHamTopping</a>, <a href="class-pizzaowlparmense.html">pizza.owl:Parmense</a>, <a href="class-pizzaowlparmesantopping.html">pizza.owl:ParmesanTopping</a>, <a href="class-pizzaowlpeperonatatopping.html">pizza.owl:PeperonataTopping</a>, <a href="class-pizzaowlpeperonisausagetopping.html">pizza.owl:PeperoniSausageTopping</a>, <a href="class-pizzaowlpeppertopping.html">pizza.owl:PepperTopping</a>, <a href="class-pizzaowlpetitpoistopping.html">pizza.owl:PetitPoisTopping</a>, <a href="class-pizzaowlpinekernels.html">pizza.owl:PineKernels</a>, <a href="class-pizzaowlpizza.html">pizza.owl:Pizza</a>, <a href="class-pizzaowlpizzabase.html">pizza.owl:PizzaBase</a>, <a href="class-pizzaowlpizzatopping.html">pizza.owl:PizzaTopping</a>, <a href="class-pizzaowlpolloadastra.html">pizza.owl:PolloAdAstra</a>, <a href="class-pizzaowlprawnstopping.html">pizza.owl:PrawnsTopping</a>, <a href="class-pizzaowlprincecarlo.html">pizza.owl:PrinceCarlo</a>, <a href="class-pizzaowlquattroformaggi.html">pizza.owl:QuattroFormaggi</a>, <a href="class-pizzaowlrealitalianpizza.html">pizza.owl:RealItalianPizza</a>, <a href="class-pizzaowlredoniontopping.html">pizza.owl:RedOnionTopping</a>, <a href="class-pizzaowlrockettopping.html">pizza.owl:RocketTopping</a>, <a href="class-pizzaowlrosa.html">pizza.owl:Rosa</a>, <a href="class-pizzaowlrosemarytopping.html">pizza.owl:RosemaryTopping</a>, <a href="class-pizzaowlsaucetopping.html">pizza.owl:SauceTopping</a>, <a href="class-pizzaowlsiciliana.html">pizza.owl:Siciliana</a>, <a href="class-pizzaowlslicedtomatotopping.html">pizza.owl:SlicedTomatoTopping</a>, <a href="class-pizzaowlsloppygiuseppe.html">pizza.owl:SloppyGiuseppe</a>, <a href="class-pizzaowlsoho.html">pizza.owl:Soho</a>, <a href="class-pizzaowlspiciness.html">pizza.owl:Spiciness</a>, <a href="class-pizzaowlspicypizza.html">pizza.owl:SpicyPizza</a>, <a href="class-pizzaowlspicypizzaequivalent.html">pizza.owl:SpicyPizzaEquivalent</a>, <a href="class-pizzaowlspicytopping.html">pizza.owl:SpicyTopping</a>, <a href="class-pizzaowlspinachtopping.html">pizza.owl:SpinachTopping</a>, <a href="class-pizzaowlsultanatopping.html">pizza.owl:SultanaTopping</a>, <a href="class-pizzaowlsundriedtomatotopping.html">pizza.owl:SundriedTomatoTopping</a>, <a href="class-pizzaowlsweetpeppertopping.html">pizza.owl:SweetPepperTopping</a>, <a href="class-pizzaowlthinandcrispybase.html">pizza.owl:ThinAndCrispyBase</a>, <a href="class-pizzaowlthinandcrispypizza.html">pizza.owl:ThinAndCrispyPizza</a>, <a href="class-pizzaowltobascopeppersauce.html">pizza.owl:TobascoPepperSauce</a>, <a href="class-pizzaowltomatotopping.html">pizza.owl:TomatoTopping</a>, <a href="class-pizzaowlunclosedpizza.html">pizza.owl:UnclosedPizza</a>, <a href="class-pizzaowlvaluepartition.html">pizza.owl:ValuePartition</a>, <a href="class-pizzaowlvegetabletopping.html">pizza.owl:VegetableTopping</a>, <a href="class-pizzaowlvegetarianpizza.html">pizza.owl:VegetarianPizza</a>, <a href="class-pizzaowlvegetarianpizzaequivalent1.html">pizza.owl:VegetarianPizzaEquivalent1</a>, <a href="class-pizzaowlvegetarianpizzaequivalent2.html">pizza.owl:VegetarianPizzaEquivalent2</a>, <a href="class-pizzaowlvegetariantopping.html">pizza.owl:VegetarianTopping</a>, <a href="class-pizzaowlveneziana.html">pizza.owl:Veneziana</a></dd>
+  <dt>Properties (8)</dt>
+  <dd><a href="prop-pizzaowlhasbase.html">pizza.owl:hasBase</a>, <a href="prop-pizzaowlhascountryoforigin.html">pizza.owl:hasCountryOfOrigin</a>, <a href="prop-pizzaowlhasingredient.html">pizza.owl:hasIngredient</a>, <a href="prop-pizzaowlhasspiciness.html">pizza.owl:hasSpiciness</a>, <a href="prop-pizzaowlhastopping.html">pizza.owl:hasTopping</a>, <a href="prop-pizzaowlisbaseof.html">pizza.owl:isBaseOf</a>, <a href="prop-pizzaowlisingredientof.html">pizza.owl:isIngredientOf</a>, <a href="prop-pizzaowlistoppingof.html">pizza.owl:isToppingOf</a></dd>
+</dl></details>
+  </div>
+</div>
+    
 
-            </div>
+    
+
+    
+      
+      </div>
+
+      <div class="col-md-5">
+      
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <h3 class="panel-title">Namespaces (8)</h3>
           </div>
-           </div></div>
-           
-        
-
-
-           <div class="row"><div class="col-md-12">
-              <div class="panel panel-default">
-            <div class="panel-heading">
-              <h3 class="panel-title">Metrics</h3>
-            </div>
-            <div class="panel-body">
-                <dl>
-
-                 
-
-                  
-
-                      <dt>Ontologies</dt>
-                      <dd>1</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Triples</dt>
-                      <dd>1944</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Classes</dt>
-                      <dd>99</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Properties</dt>
-                      <dd>16</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Annotation Properties</dt>
-                      <dd>8</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Object Properties</dt>
-                      <dd>8</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Datatype Properties</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Skos Concepts</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                      <dt>Data Shapes</dt>
-                      <dd>0</dd>
-
-                  
-
-                    
-
-                  
-
-                    
-
-                </dl>
-            </div>
+          <div class="panel-body">
+            <table class="table table-condensed namespaces-table">
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">:</span></td><td style="word-break: break-all;"><a href="http://www.co-ode.org/ontologies/pizza/pizza.owl#" target="_blank">http://www.co-ode.org/ontologies/pizza/pizza.owl#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">dc</span></td><td style="word-break: break-all;"><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">dcterms</span></td><td style="word-break: break-all;"><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">owl</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">rdf</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">rdfs</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">skos</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2004/02/skos/core#" target="_blank">http://www.w3.org/2004/02/skos/core#</a></td></tr>
+              
+              <tr><td style="width: 1%; white-space: nowrap;"><span class="label label-info">xsd</span></td><td style="word-break: break-all;"><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></td></tr>
+              
+            </table>
           </div>
-           </div></div>
-
-
-
-
         </div>
-         
+      
+      
+      </div>
+    </div>
 
-
+    
+    <div class="row home-grid">
+      <div class="col-md-7">
+    <div class="panel panel-default ontology-panel" id="defined-elsewhere">
+      <div class="panel-heading">
+        <h3 class="panel-title">Defined elsewhere</h3>
+      </div>
+      <div class="panel-body">
         
-        <div class="col-md-6">
-
-
+        <p class="text-muted">Entities this graph refers to but doesn't define, eg a superclass from another ontology.
+          <span class="info-tip" title="An entity belongs to the ontology its rdfs:isDefinedBy names, else to the one whose URI its own starts with.">&#9432;</span></p>
+        <p>8 properties</p>
+        <details><summary>Entities (8)</summary><dl>
+  <dt>Properties (8)</dt>
+  <dd><a href="prop-dcdescription.html">dc:description</a>, <a href="prop-dctitle.html">dc:title</a>, <a href="prop-dctermscontributor.html">dcterms:contributor</a>, <a href="prop-dctermslicense.html">dcterms:license</a>, <a href="prop-dctermsprovenance.html">dcterms:provenance</a>, <a href="prop-skosaltlabel.html">skos:altLabel</a>, <a href="prop-skosdefinition.html">skos:definition</a>, <a href="prop-skospreflabel.html">skos:prefLabel</a></dd>
+</dl></details>
+      </div>
+    </div>
+    </div>
+      <div class="col-md-5">
+      <div class="panel panel-default metrics-panel">
+        <div class="panel-heading">
+          <h3 class="panel-title">Metrics</h3>
+        </div>
+        <div class="panel-body">
+          <dl class="dl-horizontal">
           
-            <div class="row">
-              <div class="col-md-12">
-                <div class="panel panel-default">
-              <div class="panel-heading">
-                <h3 class="panel-title">Namespaces</h3>
-              </div>
-              <div class="panel-body" style="overflow: auto;">
-                 <dl class="-dl-horizontal" style="--margin-left: -100px;">
-
-                 
-                     <dt><span class="label label-info"></span></dt>
-                     <dd><a href="http://www.co-ode.org/ontologies/pizza/pizza.owl#" target="_blank">http://www.co-ode.org/ontologies/pizza/pizza.owl#</a></dd>
-
-                 
-                     <dt><span class="label label-info">dc</span></dt>
-                     <dd><a href="http://purl.org/dc/elements/1.1/" target="_blank">http://purl.org/dc/elements/1.1/</a></dd>
-
-                 
-                     <dt><span class="label label-info">dcterms</span></dt>
-                     <dd><a href="http://purl.org/dc/terms/" target="_blank">http://purl.org/dc/terms/</a></dd>
-
-                 
-                     <dt><span class="label label-info">owl</span></dt>
-                     <dd><a href="http://www.w3.org/2002/07/owl#" target="_blank">http://www.w3.org/2002/07/owl#</a></dd>
-
-                 
-                     <dt><span class="label label-info">rdf</span></dt>
-                     <dd><a href="http://www.w3.org/1999/02/22-rdf-syntax-ns#" target="_blank">http://www.w3.org/1999/02/22-rdf-syntax-ns#</a></dd>
-
-                 
-                     <dt><span class="label label-info">rdfs</span></dt>
-                     <dd><a href="http://www.w3.org/2000/01/rdf-schema#" target="_blank">http://www.w3.org/2000/01/rdf-schema#</a></dd>
-
-                 
-                     <dt><span class="label label-info">skos</span></dt>
-                     <dd><a href="http://www.w3.org/2004/02/skos/core#" target="_blank">http://www.w3.org/2004/02/skos/core#</a></dd>
-
-                 
-                     <dt><span class="label label-info">xsd</span></dt>
-                     <dd><a href="http://www.w3.org/2001/XMLSchema#" target="_blank">http://www.w3.org/2001/XMLSchema#</a></dd>
-
-                 
-
-                </dl>
-              </div>
-            </div>
-              </div>
-            </div>
-            
+            <dt>Ontologies</dt>
+            <dd>1</dd>
+          
+            <dt>Triples</dt>
+            <dd>1,944</dd>
+          
+            <dt>Classes</dt>
+            <dd>99</dd>
+          
+            <dt>Properties</dt>
+            <dd>16</dd>
+          
+            <dt>Annotation Properties</dt>
+            <dd>8</dd>
+          
+            <dt>Object Properties</dt>
+            <dd>8</dd>
+          
+            <dt>Datatype Properties</dt>
+            <dd>0</dd>
+          
+            <dt>Skos Concepts</dt>
+            <dd>0</dd>
+          
+            <dt>Data Shapes</dt>
+            <dd>0</dd>
+          
+          </dl>
         </div>
-         
+      </div>
+    </div>
+    </div>
+    
 
+    
+    
+    
+
+
+
+
+      
+      <div class="row"><div class="col-md-12">
+        <div class="panel panel-default">
+          <div class="panel-heading">
+            <div class="btn-group btn-group-xs pull-right chart-switch" role="group" data-chart="pack">
+              
+              <button type="button" class="btn btn-default" data-entities="classes">Classes</button>
+              
+              <button type="button" class="btn btn-default" data-entities="properties">Properties</button>
+              
+            </div>
+            <h3 class="panel-title">Entity Hierarchy</h3>
+          </div>
+          <div class="panel-body">
+            <p class="text-muted chart-hint">
+              
+              The hierarchy as nested circles. Click a circle to zoom into it, click the circle in focus (or one with nothing inside) to see its details, click outside the circles to zoom out.
+              
+            </p>
+            
+            <div class="entity-chart" id="chart-pack-classes" style="display: none;"></div>
+            
+            <div class="entity-chart" id="chart-pack-properties" style="display: none;"></div>
+            
+          </div>
+        </div>
+      </div></div>
+      
+
+      <div id="entity-drawer" aria-hidden="true">
+        <button type="button" class="btn btn-default btn-xs pull-right" id="entity-drawer-close" title="Close (Escape key)">Esc &times;</button>
+        <div id="entity-drawer-contents"></div>
       </div>
 
 
 
 
-    <div class="container margin50">
+
+    <div class="container margin50"></div>
 
 
-    </div> <!-- /container -->
-
-
-  
 
 
 	</div><!-- /#page-content-wrapper -->
@@ -660,7 +810,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:53 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:44 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>
@@ -716,6 +866,726 @@ $('#search-input-sidebar').keyup(function() {
 
 
 
+<script type="text/javascript">
+  // the button in an ontology's heading shows or hides its RDF source
+  document.querySelectorAll(".source-toggle").forEach(function(button) {
+    button.addEventListener("click", function() {
+      var source = this.closest(".ontology-panel").querySelector(".ontology-source");
+      source.hidden = !source.hidden;
+      this.classList.toggle("active", !source.hidden);
+      this.setAttribute("aria-expanded", String(!source.hidden));
+    });
+  });
+
+  // a link to an ontology in the folded group of headers opens the group first
+  (function() {
+    function reveal() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      for (var el = target.parentNode; el; el = el.parentNode) {
+        if (el.tagName == "DETAILS") el.open = true;
+      }
+      target.scrollIntoView();
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
+<script type="text/javascript">
+  (function() {
+    var panels = document.querySelectorAll(".home-grid \u003e [class*=\u0027col-\u0027] \u003e .panel");
+    panels.forEach(function(panel) {
+      // the fade ends in the panel's own background, whatever the theme
+      var bg = getComputedStyle(panel).backgroundColor;
+      if (bg && bg != "rgba(0, 0, 0, 0)") panel.style.setProperty("--panel-bg", bg);
+      var link = document.createElement("div");
+      link.className = "cap-toggle";
+      link.innerHTML = '<a href="#">Show all</a>';
+      panel.appendChild(link);
+      link.firstChild.addEventListener("click", function(e) {
+        e.preventDefault();
+        setCapped(panel, !panel.classList.contains("capped"));
+      });
+      panel.classList.add("capped");
+      // opening something inside (the Turtle source, a folded list) shows it in full
+      panel.addEventListener("toggle", function() { expand(panel); uneven(panel); }, true);
+      panel.querySelectorAll(".source-toggle").forEach(function(b) {
+        b.addEventListener("click", function() { expand(panel); });
+      });
+    });
+    // home page: a capped panel alone in its column takes the height of the column beside it
+    document.querySelectorAll(".home-grid").forEach(function(row) {
+      row.classList.add("measuring");
+      var cols = [].slice.call(row.children);
+      var heights = cols.map(function(c) { return c.getBoundingClientRect().height; });
+      cols.forEach(function(col, i) {
+        var own = col.querySelectorAll(":scope > .panel");
+        var extra = Math.max.apply(null, heights) - heights[i];
+        if (own.length == 1 && extra > 0) {
+          var body = own[0].querySelector(":scope > .panel-body");
+          own[0].style.setProperty("--cap", (body.clientHeight + extra) + "px");
+        }
+      });
+      row.classList.remove("measuring");
+    });
+    // no link for the panels short enough; those in a closed group are measured when it opens
+    function fit(panel) {
+      if (panel.classList.contains("uncapped") || !panel.offsetParent) return;
+      var body = panel.querySelector(":scope > .panel-body");
+      panel.classList.toggle("capped", body.scrollHeight > body.clientHeight + 1);
+    }
+    panels.forEach(fit);
+    document.querySelectorAll("details.ontologies-group").forEach(function(group) {
+      group.addEventListener("toggle", function() {
+        group.querySelectorAll(".capped, .ontology-panel:not(.uncapped)").forEach(function(p) {
+          if ([].indexOf.call(panels, p) >= 0) { p.classList.add("capped"); fit(p); }
+        });
+      });
+    });
+    function setCapped(panel, capped) {
+      panel.classList.toggle("capped", capped);
+      panel.classList.toggle("uncapped", !capped);
+      panel.querySelector(":scope > .cap-toggle a").textContent = capped ? "Show all" : "Show less";
+      uneven(panel);
+      if (capped) panel.scrollIntoView({block: "nearest"});
+    }
+    // home page: with a panel shown in full or a list opened, the others in its row keep their height
+    function uneven(panel) {
+      var row = panel.closest(".home-grid");
+      if (row) row.classList.toggle("uneven", !!row.querySelector(".uncapped, details[open]"));
+    }
+    function expand(panel) {
+      if (panel.classList.contains("capped")) setCapped(panel, false);
+    }
+    // a link to something inside a capped panel shows the panel in full
+    function reveal() {
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      var panel = target && target.closest(".capped");
+      if (panel && panel != target) { expand(panel); target.scrollIntoView(); }
+    }
+    window.addEventListener("hashchange", reveal);
+    reveal();
+  })();
+</script>
+
+
+
+
+
+
+<style type="text/css">
+  .entity-chart svg {
+    display: block;
+    margin: 0 auto;
+    max-height: 85vh;
+  }
+  #entity-drawer {
+    position: fixed;
+    top: 50px;
+    right: 0;
+    bottom: 0;
+    width: 380px;
+    max-width: 100%;
+    z-index: 1040;
+    overflow-y: auto;
+    padding: 20px;
+    background: white;  /* the page's own, set below: dark themes have light text */
+    border-left: 1px solid rgba(128, 128, 128, 0.3);
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.12);
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+  }
+  #entity-drawer.open {
+    transform: none;
+    visibility: visible;
+  }
+  #entity-drawer h4 {
+    margin-top: 4px;
+    word-break: break-word;
+  }
+  #entity-drawer dt {
+    margin-top: 10px;
+  }
+  #entity-drawer dd ul {
+    margin-bottom: 0;
+  }
+  #entity-drawer .entity-uri code {
+    word-break: break-all;
+  }
+  #entity-drawer .description {
+    white-space: pre-line;  /* the description's own line breaks */
+  }
+</style>
+
+<script src="../static/libs/d3-v7/d3.v7.min.js"></script>
+
+
+<style type="text/css">
+	.d3-tooltip {
+		position: absolute;
+		z-index: 1050;
+		display: none;
+		max-width: 400px;
+		padding: 6px 9px;
+		color: white;
+		background-color: rgba(0, 0, 0, 0.8);
+		border-radius: 4px;
+		font: 12px sans-serif;
+		pointer-events: none;
+	}
+</style>
+
+<script type="text/javascript">
+
+	// the tooltip: showTooltip(event, html) on mouseover/mousemove, hideTooltip() on mouseout
+	var tooltipDiv = document.createElement("div");
+	tooltipDiv.className = "d3-tooltip";
+	document.body.appendChild(tooltipDiv);
+
+	function showTooltip(event, html) {
+		if (html !== undefined) {
+			tooltipDiv.innerHTML = html;
+		}
+		tooltipDiv.style.display = "block";
+		var x = event.pageX + 14,
+			y = event.pageY + 14;
+		// keep it inside the window
+		var maxX = window.scrollX + document.documentElement.clientWidth - tooltipDiv.offsetWidth - 10;
+		tooltipDiv.style.left = Math.min(x, maxX) + "px";
+		tooltipDiv.style.top = y + "px";
+	}
+
+	function hideTooltip() {
+		tooltipDiv.style.display = "none";
+	}
+
+	// a label that fits a width: the full name, else the part after the prefix
+	// (eg "AmericanHot" for "pizza.owl:AmericanHot"), else none
+	function shortName(name) {
+		var i = String(name).lastIndexOf(":");
+		return i > 0 && i < name.length - 1 ? name.slice(i + 1) : null;
+	}
+
+	function fitLabel(textEl, name, width) {
+		textEl.textContent = name;
+		if (textEl.getComputedTextLength() <= width) {
+			return true;
+		}
+		var shorter = shortName(name);
+		if (shorter) {
+			textEl.textContent = shorter;
+			if (textEl.getComputedTextLength() <= width) {
+				return true;
+			}
+		}
+		textEl.textContent = "";
+		return false;
+	}
+
+	// text for the tooltip: the title, and the qname if different
+	function escapeHtml(s) {
+		return String(s == null ? "" : s).replace(/[&<>"']/g, function(c) {
+			return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
+		});
+	}
+
+	function entityTooltip(data, extra) {
+		var html = "<b>" + escapeHtml(data.name) + "</b>";
+		if (data.qname && data.qname != data.name) {
+			html += "<br>" + escapeHtml(data.qname);
+		}
+		if (extra) {
+			html += "<br><span style='color: #ccc'>" + escapeHtml(extra) + "</span>";
+		}
+		return html;
+	}
+
+</script>
+
+
+<style type="text/css">
+
+	.bubble circle {
+		stroke: #999;
+		stroke-width: 0.5px;
+		cursor: pointer;
+	}
+
+	.bubble circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 2px;
+	}
+
+	.bubble text {
+		font-size: 11px;
+		pointer-events: none;
+		fill: #222;
+	}
+
+	.pack circle {
+		cursor: pointer;
+	}
+
+	.pack circle:hover {
+		stroke: #ff7f0e;
+		stroke-width: 1.5px;
+	}
+
+	.bubble circle.selected, .pack circle.selected {
+		stroke: #ff7f0e;
+		stroke-width: 3px;
+	}
+
+	.pack circle.focus {
+		stroke: #555;
+		stroke-width: 1px;
+	}
+
+	.pack text {
+		font-size: 12px;
+		pointer-events: none;
+		paint-order: stroke;
+		stroke: white;
+		stroke-width: 3px;
+		stroke-linejoin: round;
+		fill: #222;
+	}
+
+	.focus-bar {
+		font-size: 13px;
+		margin-bottom: 8px;
+		min-height: 1.4em;
+	}
+
+</style>
+
+<script type="text/javascript">
+
+	// the bubble chart: the entities as a flat list of circles, sized by their number of
+	// sub-entities and coloured by their parent
+	function drawBubbleChart(container, data, onSelect, diameter) {
+
+		diameter = diameter || 960;
+
+		// an entity with children appears once as a circle of its own, and its children
+		// carry its name as their group (see build_D3bubbleChart)
+		function flatten(root) {
+			var out = [];
+			function recurse(groupName, node) {
+				if (node.children) {
+					node.children.forEach(function(child) { recurse(node.name, child); });
+				} else {
+					out.push({group: groupName, name: node.name, qname: node.qname,
+						value: node.size, realsize: node.realsize, objid: node.objid});
+				}
+			}
+			recurse(null, root);
+			return {children: out};
+		}
+
+		var root = d3.hierarchy(flatten(data))
+			.sum(function(d) { return d.value; });
+
+		d3.pack()
+			.size([diameter, diameter])
+			.padding(1.5)(root);
+
+		var color = d3.scaleOrdinal(d3.schemeTableau10.concat(d3.schemeSet3));
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "bubble")
+			.attr("viewBox", [0, 0, diameter, diameter])
+			.attr("width", diameter)
+			.style("max-width", "100%")
+			.style("height", "auto");
+
+		var node = svg.selectAll("g")
+			.data(root.leaves())
+			.join("g")
+			.attr("transform", function(d) { return "translate(" + d.x + "," + d.y + ")"; });
+
+		node.append("circle")
+			.attr("r", function(d) { return d.r; })
+			.attr("fill", function(d) { return color(d.data.group); })
+			.attr("fill-opacity", 0.75)
+			.on("mouseover", function(event, d) {
+				var n = d.data.realsize;
+				var extra = (n ? n + " direct sub-entities" : "") +
+					(d.data.group && d.data.group != d.data.name ? (n ? " · " : "") + "in " + d.data.group : "");
+				showTooltip(event, entityTooltip(d.data, extra));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) { hideTooltip(); onSelect(d.data.objid); });
+
+		// the label inside the circle: always the name without its prefix, so that all
+		// bubbles read the same way, and only when it fits (the tooltip has the full name)
+		node.append("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.each(function(d) {
+				if (!fitLabel(this, shortName(d.data.name) || d.data.name, 2 * d.r - 6)) {
+					d3.select(this).remove();
+				}
+			});
+
+		return {
+			select: function(objid) {
+				var found = null;
+				node.select("circle").classed("selected", function(d) {
+					var hit = String(d.data.objid) === String(objid);
+					if (hit) found = this;
+					return hit;
+				});
+				return found;
+			}
+		};
+	}
+
+
+	// the zoomable pack: the hierarchy as nested circles. A click on a circle zooms into
+	// it; on the circle in focus, or on one with no children, it selects the entity; on
+	// the background it zooms out. A bar above shows the path to the circle in focus.
+	function drawPackChart(container, data, onSelect, size) {
+
+		size = size || 900;
+
+		var root = d3.pack()
+			.size([size, size])
+			.padding(3)(
+				d3.hierarchy(data)
+					.sum(function(d) { return d.children ? 0 : 1; })
+					.sort(function(a, b) { return b.value - a.value; })
+			);
+
+		var color = d3.scaleLinear()
+			.domain([0, Math.max(root.height, 1)])
+			.range(["hsl(205,60%,92%)", "hsl(220,45%,45%)"])
+			.interpolate(d3.interpolateHcl);
+
+		var focusBar = d3.select(container).append("div").attr("class", "focus-bar");
+
+		var svg = d3.select(container).append("svg")
+			.attr("class", "pack")
+			.attr("viewBox", [-size / 2, -size / 2, size, size])
+			.attr("width", size)
+			.style("max-width", "100%")
+			.style("height", "auto")
+			.style("cursor", "pointer")
+			.on("click", function(event) { zoom(event, focus.parent || root); });
+
+		var circle = svg.append("g")
+			.selectAll("circle")
+			.data(root.descendants())
+			.join("circle")
+			.attr("fill", function(d) { return d.children ? color(d.depth) : "white"; })
+			.attr("stroke", function(d) { return d.children ? null : "hsl(220,30%,70%)"; })
+			.on("mouseover", function(event, d) {
+				var n = d.children ? d.children.length : 0;
+				showTooltip(event, entityTooltip(d.data, n ? n + " direct sub-entities" : ""));
+			})
+			.on("mousemove", function(event) { showTooltip(event); })
+			.on("mouseout", hideTooltip)
+			.on("click", function(event, d) {
+				event.stopPropagation();
+				hideTooltip();
+				if (focus === d || !d.children) {
+					onSelect(d.data.objid);
+				} else {
+					zoom(event, d);
+				}
+			});
+
+		var label = svg.append("g")
+			.selectAll("text")
+			.data(root.descendants())
+			.join("text")
+			.attr("dy", "0.32em")
+			.attr("text-anchor", "middle")
+			.style("display", "none")
+			.text(function(d) { return d.data.name; });
+
+		// measure the labels once, to show only those that fit their circle: the full name,
+		// else the name without its prefix
+		label.each(function(d) {
+			this.style.display = null;
+			d.labelWidth = this.getComputedTextLength();
+			d.shortLabel = shortName(d.data.name);
+			if (d.shortLabel) {
+				this.textContent = d.shortLabel;
+				d.shortWidth = this.getComputedTextLength();
+				this.textContent = d.data.name;
+			}
+			this.style.display = "none";
+		});
+
+		var focus = root;
+		var view;
+		zoomTo([root.x, root.y, root.r * 2]);
+		showLabels();
+
+
+		function zoomTo(v) {
+			var k = size / v[2];
+			view = v;
+			label.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("transform", function(d) { return "translate(" + (d.x - v[0]) * k + "," + (d.y - v[1]) * k + ")"; });
+			circle.attr("r", function(d) { return d.r * k; });
+		}
+
+		// labels for the children of the circle in focus, when they fit inside their circle
+		function labelText(d) {
+			var room = 2 * d.r * size / (focus.r * 2) - 4;
+			if (d.parent !== focus) return null;
+			if (d.labelWidth <= room) return d.data.name;
+			if (d.shortLabel && d.shortWidth <= room) return d.shortLabel;
+			return null;
+		}
+
+		function showLabels() {
+			label.each(function(d) {
+				var text = labelText(d);
+				this.style.display = text ? null : "none";
+				if (text) this.textContent = text;
+			});
+			circle.classed("focus", function(d) { return d === focus; });
+			var path = focus.ancestors().reverse().map(function(d) {
+				return "<a href='#' data-depth='" + d.depth + "'>" + escapeHtml(d.data.name) + "</a>";
+			});
+			focusBar.html(path.join(" &rsaquo; ") +
+				(focus.data.objid && focus.data.objid != "None" ? " &nbsp; <a href='#' class='greylink' data-select>details</a>" : ""));
+			focusBar.selectAll("a[data-depth]").on("click", function(event) {
+				event.preventDefault();
+				var depth = +this.getAttribute("data-depth");
+				var target = focus;
+				while (target.depth > depth) target = target.parent;
+				zoom(event, target);
+			});
+			focusBar.selectAll("a[data-select]").on("click", function(event) {
+				event.preventDefault();
+				onSelect(focus.data.objid);
+			});
+		}
+
+		// mark an entity's circle (its first, as one with several parents appears under
+		// each) and, with zoom, zoom to it, or to its parent's for a leaf
+		function select(objid, withZoom) {
+			var found = root.descendants().find(function(d) { return String(d.data.objid) === String(objid); });
+			circle.classed("selected", function(d) { return d === found; });
+			if (objid == null) {
+				if (withZoom) zoom(null, root);
+				return svg.node();
+			}
+			if (!found) return null;
+			if (withZoom) zoom(null, found.children ? found : (found.parent || root));
+			return svg.node();
+		}
+
+		function zoom(event, d) {
+			focus = d;
+			label.style("display", "none");
+			var transition = svg.transition()
+				.duration(event && event.altKey ? 7500 : 750)
+				.tween("zoom", function() {
+					var i = d3.interpolateZoom(view, [focus.x, focus.y, focus.r * 2]);
+					return function(t) { zoomTo(i(t)); };
+				});
+			transition.on("end", showLabels);
+		}
+
+		return {select: select};
+	}
+
+</script>
+
+<script type="text/javascript">
+
+  (function() {
+    var data = {"classes": {"pack": {"children": [{"qname": "pizza.owl:CheeseyPizza", "name": "pizza.owl:CheeseyPizza", "objid": 7629, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Country", "name": "pizza.owl:Country", "objid": 7632, "size": 1, "realsize": 0}, {"qname": "pizza.owl:DomainConcept", "name": "pizza.owl:DomainConcept", "objid": 7634, "size": 6, "realsize": 1, "children": [{"qname": "pizza.owl:Food", "name": "pizza.owl:Food", "objid": 7637, "size": 9, "realsize": 4, "children": [{"qname": "pizza.owl:IceCream", "name": "pizza.owl:IceCream", "objid": 7652, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Pizza", "name": "pizza.owl:Pizza", "objid": 7680, "size": 7, "realsize": 2, "children": [{"qname": "pizza.owl:NamedPizza", "name": "pizza.owl:NamedPizza", "objid": 7666, "size": 27, "realsize": 22, "children": [{"qname": "pizza.owl:American", "name": "pizza.owl:American", "objid": 7618, "size": 1, "realsize": 0}, {"qname": "pizza.owl:AmericanHot", "name": "pizza.owl:AmericanHot", "objid": 7619, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Cajun", "name": "pizza.owl:Cajun", "objid": 7623, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Capricciosa", "name": "pizza.owl:Capricciosa", "objid": 7626, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Caprina", "name": "pizza.owl:Caprina", "objid": 7627, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Fiorentina", "name": "pizza.owl:Fiorentina", "objid": 7635, "size": 1, "realsize": 0}, {"qname": "pizza.owl:FourSeasons", "name": "pizza.owl:FourSeasons", "objid": 7639, "size": 1, "realsize": 0}, {"qname": "pizza.owl:FruttiDiMare", "name": "pizza.owl:FruttiDiMare", "objid": 7641, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Giardiniera", "name": "pizza.owl:Giardiniera", "objid": 7643, "size": 1, "realsize": 0}, {"qname": "pizza.owl:LaReine", "name": "pizza.owl:LaReine", "objid": 7655, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Margherita", "name": "pizza.owl:Margherita", "objid": 7657, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Mushroom", "name": "pizza.owl:Mushroom", "objid": 7664, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Napoletana", "name": "pizza.owl:Napoletana", "objid": 7667, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Parmense", "name": "pizza.owl:Parmense", "objid": 7673, "size": 1, "realsize": 0}, {"qname": "pizza.owl:PolloAdAstra", "name": "pizza.owl:PolloAdAstra", "objid": 7683, "size": 1, "realsize": 0}, {"qname": "pizza.owl:PrinceCarlo", "name": "pizza.owl:PrinceCarlo", "objid": 7685, "size": 1, "realsize": 0}, {"qname": "pizza.owl:QuattroFormaggi", "name": "pizza.owl:QuattroFormaggi", "objid": 7686, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Rosa", "name": "pizza.owl:Rosa", "objid": 7690, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Siciliana", "name": "pizza.owl:Siciliana", "objid": 7693, "size": 1, "realsize": 0}, {"qname": "pizza.owl:SloppyGiuseppe", "name": "pizza.owl:SloppyGiuseppe", "objid": 7695, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Soho", "name": "pizza.owl:Soho", "objid": 7696, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Veneziana", "name": "pizza.owl:Veneziana", "objid": 7716, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:UnclosedPizza", "name": "pizza.owl:UnclosedPizza", "objid": 7709, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:PizzaBase", "name": "pizza.owl:PizzaBase", "objid": 7681, "size": 7, "realsize": 2, "children": [{"qname": "pizza.owl:DeepPanBase", "name": "pizza.owl:DeepPanBase", "objid": 7633, "size": 1, "realsize": 0}, {"qname": "pizza.owl:ThinAndCrispyBase", "name": "pizza.owl:ThinAndCrispyBase", "objid": 7705, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:PizzaTopping", "name": "pizza.owl:PizzaTopping", "objid": 7682, "size": 13, "realsize": 8, "children": [{"qname": "pizza.owl:CheeseTopping", "name": "pizza.owl:CheeseTopping", "objid": 7628, "size": 11, "realsize": 6, "children": [{"qname": "pizza.owl:CheeseyVegetableTopping", "name": "pizza.owl:CheeseyVegetableTopping", "objid": 7630, "size": 1, "realsize": 0}, {"qname": "pizza.owl:FourCheesesTopping", "name": "pizza.owl:FourCheesesTopping", "objid": 7638, "size": 1, "realsize": 0}, {"qname": "pizza.owl:GoatsCheeseTopping", "name": "pizza.owl:GoatsCheeseTopping", "objid": 7644, "size": 1, "realsize": 0}, {"qname": "pizza.owl:GorgonzolaTopping", "name": "pizza.owl:GorgonzolaTopping", "objid": 7645, "size": 1, "realsize": 0}, {"qname": "pizza.owl:MozzarellaTopping", "name": "pizza.owl:MozzarellaTopping", "objid": 7663, "size": 1, "realsize": 0}, {"qname": "pizza.owl:ParmesanTopping", "name": "pizza.owl:ParmesanTopping", "objid": 7674, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:FishTopping", "name": "pizza.owl:FishTopping", "objid": 7636, "size": 8, "realsize": 3, "children": [{"qname": "pizza.owl:AnchoviesTopping", "name": "pizza.owl:AnchoviesTopping", "objid": 7620, "size": 1, "realsize": 0}, {"qname": "pizza.owl:MixedSeafoodTopping", "name": "pizza.owl:MixedSeafoodTopping", "objid": 7662, "size": 1, "realsize": 0}, {"qname": "pizza.owl:PrawnsTopping", "name": "pizza.owl:PrawnsTopping", "objid": 7684, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:FruitTopping", "name": "pizza.owl:FruitTopping", "objid": 7640, "size": 6, "realsize": 1, "children": [{"qname": "pizza.owl:SultanaTopping", "name": "pizza.owl:SultanaTopping", "objid": 7702, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:HerbSpiceTopping", "name": "pizza.owl:HerbSpiceTopping", "objid": 7648, "size": 7, "realsize": 2, "children": [{"qname": "pizza.owl:CajunSpiceTopping", "name": "pizza.owl:CajunSpiceTopping", "objid": 7624, "size": 1, "realsize": 0}, {"qname": "pizza.owl:RosemaryTopping", "name": "pizza.owl:RosemaryTopping", "objid": 7691, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:MeatTopping", "name": "pizza.owl:MeatTopping", "objid": 7658, "size": 9, "realsize": 4, "children": [{"qname": "pizza.owl:ChickenTopping", "name": "pizza.owl:ChickenTopping", "objid": 7631, "size": 1, "realsize": 0}, {"qname": "pizza.owl:HamTopping", "name": "pizza.owl:HamTopping", "objid": 7647, "size": 6, "realsize": 1, "children": [{"qname": "pizza.owl:ParmaHamTopping", "name": "pizza.owl:ParmaHamTopping", "objid": 7672, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:HotSpicedBeefTopping", "name": "pizza.owl:HotSpicedBeefTopping", "objid": 7651, "size": 1, "realsize": 0}, {"qname": "pizza.owl:PeperoniSausageTopping", "name": "pizza.owl:PeperoniSausageTopping", "objid": 7676, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:NutTopping", "name": "pizza.owl:NutTopping", "objid": 7669, "size": 6, "realsize": 1, "children": [{"qname": "pizza.owl:PineKernels", "name": "pizza.owl:PineKernels", "objid": 7679, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:SauceTopping", "name": "pizza.owl:SauceTopping", "objid": 7692, "size": 6, "realsize": 1, "children": [{"qname": "pizza.owl:TobascoPepperSauce", "name": "pizza.owl:TobascoPepperSauce", "objid": 7707, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:VegetableTopping", "name": "pizza.owl:VegetableTopping", "objid": 7711, "size": 19, "realsize": 14, "children": [{"qname": "pizza.owl:ArtichokeTopping", "name": "pizza.owl:ArtichokeTopping", "objid": 7621, "size": 1, "realsize": 0}, {"qname": "pizza.owl:AsparagusTopping", "name": "pizza.owl:AsparagusTopping", "objid": 7622, "size": 1, "realsize": 0}, {"qname": "pizza.owl:CaperTopping", "name": "pizza.owl:CaperTopping", "objid": 7625, "size": 1, "realsize": 0}, {"qname": "pizza.owl:CheeseyVegetableTopping", "name": "pizza.owl:CheeseyVegetableTopping", "objid": 7630, "size": 1, "realsize": 0}, {"qname": "pizza.owl:GarlicTopping", "name": "pizza.owl:GarlicTopping", "objid": 7642, "size": 1, "realsize": 0}, {"qname": "pizza.owl:LeekTopping", "name": "pizza.owl:LeekTopping", "objid": 7656, "size": 1, "realsize": 0}, {"qname": "pizza.owl:MushroomTopping", "name": "pizza.owl:MushroomTopping", "objid": 7665, "size": 1, "realsize": 0}, {"qname": "pizza.owl:OliveTopping", "name": "pizza.owl:OliveTopping", "objid": 7670, "size": 1, "realsize": 0}, {"qname": "pizza.owl:OnionTopping", "name": "pizza.owl:OnionTopping", "objid": 7671, "size": 6, "realsize": 1, "children": [{"qname": "pizza.owl:RedOnionTopping", "name": "pizza.owl:RedOnionTopping", "objid": 7688, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:PepperTopping", "name": "pizza.owl:PepperTopping", "objid": 7677, "size": 9, "realsize": 4, "children": [{"qname": "pizza.owl:GreenPepperTopping", "name": "pizza.owl:GreenPepperTopping", "objid": 7646, "size": 6, "realsize": 1, "children": [{"qname": "pizza.owl:HotGreenPepperTopping", "name": "pizza.owl:HotGreenPepperTopping", "objid": 7650, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:JalapenoPepperTopping", "name": "pizza.owl:JalapenoPepperTopping", "objid": 7654, "size": 1, "realsize": 0}, {"qname": "pizza.owl:PeperonataTopping", "name": "pizza.owl:PeperonataTopping", "objid": 7675, "size": 1, "realsize": 0}, {"qname": "pizza.owl:SweetPepperTopping", "name": "pizza.owl:SweetPepperTopping", "objid": 7704, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:PetitPoisTopping", "name": "pizza.owl:PetitPoisTopping", "objid": 7678, "size": 1, "realsize": 0}, {"qname": "pizza.owl:RocketTopping", "name": "pizza.owl:RocketTopping", "objid": 7689, "size": 1, "realsize": 0}, {"qname": "pizza.owl:SpinachTopping", "name": "pizza.owl:SpinachTopping", "objid": 7701, "size": 1, "realsize": 0}, {"qname": "pizza.owl:TomatoTopping", "name": "pizza.owl:TomatoTopping", "objid": 7708, "size": 7, "realsize": 2, "children": [{"qname": "pizza.owl:SlicedTomatoTopping", "name": "pizza.owl:SlicedTomatoTopping", "objid": 7694, "size": 1, "realsize": 0}, {"qname": "pizza.owl:SundriedTomatoTopping", "name": "pizza.owl:SundriedTomatoTopping", "objid": 7703, "size": 1, "realsize": 0}]}]}]}]}]}, {"qname": "pizza.owl:InterestingPizza", "name": "pizza.owl:InterestingPizza", "objid": 7653, "size": 1, "realsize": 0}, {"qname": "pizza.owl:MeatyPizza", "name": "pizza.owl:MeatyPizza", "objid": 7659, "size": 1, "realsize": 0}, {"qname": "pizza.owl:NonVegetarianPizza", "name": "pizza.owl:NonVegetarianPizza", "objid": 7668, "size": 1, "realsize": 0}, {"qname": "pizza.owl:RealItalianPizza", "name": "pizza.owl:RealItalianPizza", "objid": 7687, "size": 1, "realsize": 0}, {"qname": "pizza.owl:SpicyPizza", "name": "pizza.owl:SpicyPizza", "objid": 7698, "size": 1, "realsize": 0}, {"qname": "pizza.owl:SpicyPizzaEquivalent", "name": "pizza.owl:SpicyPizzaEquivalent", "objid": 7699, "size": 1, "realsize": 0}, {"qname": "pizza.owl:SpicyTopping", "name": "pizza.owl:SpicyTopping", "objid": 7700, "size": 1, "realsize": 0}, {"qname": "pizza.owl:ThinAndCrispyPizza", "name": "pizza.owl:ThinAndCrispyPizza", "objid": 7706, "size": 1, "realsize": 0}, {"qname": "pizza.owl:ValuePartition", "name": "pizza.owl:ValuePartition", "objid": 7710, "size": 6, "realsize": 1, "children": [{"qname": "pizza.owl:Spiciness", "name": "pizza.owl:Spiciness", "objid": 7697, "size": 8, "realsize": 3, "children": [{"qname": "pizza.owl:Hot", "name": "pizza.owl:Hot", "objid": 7649, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Medium", "name": "pizza.owl:Medium", "objid": 7660, "size": 1, "realsize": 0}, {"qname": "pizza.owl:Mild", "name": "pizza.owl:Mild", "objid": 7661, "size": 1, "realsize": 0}]}]}, {"qname": "pizza.owl:VegetarianPizza", "name": "pizza.owl:VegetarianPizza", "objid": 7712, "size": 1, "realsize": 0}, {"qname": "pizza.owl:VegetarianPizzaEquivalent1", "name": "pizza.owl:VegetarianPizzaEquivalent1", "objid": 7713, "size": 1, "realsize": 0}, {"qname": "pizza.owl:VegetarianPizzaEquivalent2", "name": "pizza.owl:VegetarianPizzaEquivalent2", "objid": 7714, "size": 1, "realsize": 0}, {"qname": "pizza.owl:VegetarianTopping", "name": "pizza.owl:VegetarianTopping", "objid": 7715, "size": 1, "realsize": 0}], "name": "owl:Thing", "id": "None"}, "pack_nodes": 101}, "properties": {"pack": {"children": [{"qname": "dc:description", "name": "dc:description", "objid": 7717, "size": 1, "realsize": 0}, {"qname": "dc:title", "name": "dc:title", "objid": 7718, "size": 1, "realsize": 0}, {"qname": "dcterms:contributor", "name": "dcterms:contributor", "objid": 7719, "size": 1, "realsize": 0}, {"qname": "dcterms:license", "name": "dcterms:license", "objid": 7720, "size": 1, "realsize": 0}, {"qname": "dcterms:provenance", "name": "dcterms:provenance", "objid": 7721, "size": 1, "realsize": 0}, {"qname": "pizza.owl:hasCountryOfOrigin", "name": "pizza.owl:hasCountryOfOrigin", "objid": 7730, "size": 1, "realsize": 0}, {"qname": "pizza.owl:hasIngredient", "name": "pizza.owl:hasIngredient", "objid": 7731, "size": 7, "realsize": 2, "children": [{"qname": "pizza.owl:hasBase", "name": "pizza.owl:hasBase", "objid": 7725, "size": 1, "realsize": 0}, {"qname": "pizza.owl:hasTopping", "name": "pizza.owl:hasTopping", "objid": 7729, "size": 1, "realsize": 0}]}, {"qname": "pizza.owl:hasSpiciness", "name": "pizza.owl:hasSpiciness", "objid": 7726, "size": 1, "realsize": 0}, {"qname": "pizza.owl:isIngredientOf", "name": "pizza.owl:isIngredientOf", "objid": 7732, "size": 7, "realsize": 2, "children": [{"qname": "pizza.owl:isBaseOf", "name": "pizza.owl:isBaseOf", "objid": 7727, "size": 1, "realsize": 0}, {"qname": "pizza.owl:isToppingOf", "name": "pizza.owl:isToppingOf", "objid": 7728, "size": 1, "realsize": 0}]}, {"qname": "skos:altLabel", "name": "skos:altLabel", "objid": 7722, "size": 1, "realsize": 0}, {"qname": "skos:definition", "name": "skos:definition", "objid": 7723, "size": 1, "realsize": 0}, {"qname": "skos:prefLabel", "name": "skos:prefLabel", "objid": 7724, "size": 1, "realsize": 0}], "name": "Properties", "id": "None"}, "pack_nodes": 17}};
+    var info = {"classes": {"7618": ["pizza.owl:American", "pizza.owl:American", "class-pizzaowlamerican", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#American", 1], "7619": ["pizza.owl:AmericanHot", "pizza.owl:AmericanHot", "class-pizzaowlamericanhot", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#AmericanHot", 1], "7620": ["pizza.owl:AnchoviesTopping", "pizza.owl:AnchoviesTopping", "class-pizzaowlanchoviestopping", "", [7636], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#AnchoviesTopping", 1], "7621": ["pizza.owl:ArtichokeTopping", "pizza.owl:ArtichokeTopping", "class-pizzaowlartichoketopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#ArtichokeTopping", 1], "7622": ["pizza.owl:AsparagusTopping", "pizza.owl:AsparagusTopping", "class-pizzaowlasparagustopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#AsparagusTopping", 1], "7623": ["pizza.owl:Cajun", "pizza.owl:Cajun", "class-pizzaowlcajun", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Cajun", 1], "7624": ["pizza.owl:CajunSpiceTopping", "pizza.owl:CajunSpiceTopping", "class-pizzaowlcajunspicetopping", "", [7648], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#CajunSpiceTopping", 1], "7625": ["pizza.owl:CaperTopping", "pizza.owl:CaperTopping", "class-pizzaowlcapertopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#CaperTopping", 1], "7626": ["pizza.owl:Capricciosa", "pizza.owl:Capricciosa", "class-pizzaowlcapricciosa", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Capricciosa", 1], "7627": ["pizza.owl:Caprina", "pizza.owl:Caprina", "class-pizzaowlcaprina", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Caprina", 1], "7628": ["pizza.owl:CheeseTopping", "pizza.owl:CheeseTopping", "class-pizzaowlcheesetopping", "", [7682], [7630, 7638, 7644, 7645, 7663, 7674], "http://www.co-ode.org/ontologies/pizza/pizza.owl#CheeseTopping", 1], "7629": ["pizza.owl:CheeseyPizza", "pizza.owl:CheeseyPizza", "class-pizzaowlcheeseypizza", "Any pizza that has at least 1 cheese topping.", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#CheeseyPizza", "CheesyPizza"], "7630": ["pizza.owl:CheeseyVegetableTopping", "pizza.owl:CheeseyVegetableTopping", "class-pizzaowlcheeseyvegetabletopping", "This class will be unsatisfiable. This is because we have given it 2 disjoint parents, which means it could never have any instances (as nothing can be both a CheeseTopping and a VegetableTopping). NB Called ProbeInconsistentTopping in the ProtegeOWL Tutorial.", [7628, 7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#CheeseyVegetableTopping", "CheesyVegetableTopping"], "7631": ["pizza.owl:ChickenTopping", "pizza.owl:ChickenTopping", "class-pizzaowlchickentopping", "", [7658], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#ChickenTopping", 1], "7632": ["pizza.owl:Country", "pizza.owl:Country", "class-pizzaowlcountry", "A class that is equivalent to the set of individuals that are described in the enumeration - ie Countries can only be either America, England, France, Germany or Italy and nothing else. Note that these individuals have been asserted to be allDifferent from each other.", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Country", 1], "7633": ["pizza.owl:DeepPanBase", "pizza.owl:DeepPanBase", "class-pizzaowldeeppanbase", "", [7681], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#DeepPanBase", 1], "7634": ["pizza.owl:DomainConcept", "pizza.owl:DomainConcept", "class-pizzaowldomainconcept", "", [], [7637], "http://www.co-ode.org/ontologies/pizza/pizza.owl#DomainConcept", "DomainThing"], "7635": ["pizza.owl:Fiorentina", "pizza.owl:Fiorentina", "class-pizzaowlfiorentina", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Fiorentina", 1], "7636": ["pizza.owl:FishTopping", "pizza.owl:FishTopping", "class-pizzaowlfishtopping", "", [7682], [7620, 7662, 7684], "http://www.co-ode.org/ontologies/pizza/pizza.owl#FishTopping", "SeafoodTopping"], "7637": ["pizza.owl:Food", "pizza.owl:Food", "class-pizzaowlfood", "", [7634], [7652, 7680, 7681, 7682], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Food", 1], "7638": ["pizza.owl:FourCheesesTopping", "pizza.owl:FourCheesesTopping", "class-pizzaowlfourcheesestopping", "", [7628], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#FourCheesesTopping", 1], "7639": ["pizza.owl:FourSeasons", "pizza.owl:FourSeasons", "class-pizzaowlfourseasons", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#FourSeasons", 1], "7640": ["pizza.owl:FruitTopping", "pizza.owl:FruitTopping", "class-pizzaowlfruittopping", "", [7682], [7702], "http://www.co-ode.org/ontologies/pizza/pizza.owl#FruitTopping", 1], "7641": ["pizza.owl:FruttiDiMare", "pizza.owl:FruttiDiMare", "class-pizzaowlfruttidimare", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#FruttiDiMare", 1], "7642": ["pizza.owl:GarlicTopping", "pizza.owl:GarlicTopping", "class-pizzaowlgarlictopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#GarlicTopping", 1], "7643": ["pizza.owl:Giardiniera", "pizza.owl:Giardiniera", "class-pizzaowlgiardiniera", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Giardiniera", 1], "7644": ["pizza.owl:GoatsCheeseTopping", "pizza.owl:GoatsCheeseTopping", "class-pizzaowlgoatscheesetopping", "", [7628], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#GoatsCheeseTopping", 1], "7645": ["pizza.owl:GorgonzolaTopping", "pizza.owl:GorgonzolaTopping", "class-pizzaowlgorgonzolatopping", "", [7628], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#GorgonzolaTopping", 1], "7646": ["pizza.owl:GreenPepperTopping", "pizza.owl:GreenPepperTopping", "class-pizzaowlgreenpeppertopping", "", [7677], [7650], "http://www.co-ode.org/ontologies/pizza/pizza.owl#GreenPepperTopping", 1], "7647": ["pizza.owl:HamTopping", "pizza.owl:HamTopping", "class-pizzaowlhamtopping", "", [7658], [7672], "http://www.co-ode.org/ontologies/pizza/pizza.owl#HamTopping", 1], "7648": ["pizza.owl:HerbSpiceTopping", "pizza.owl:HerbSpiceTopping", "class-pizzaowlherbspicetopping", "", [7682], [7624, 7691], "http://www.co-ode.org/ontologies/pizza/pizza.owl#HerbSpiceTopping", 1], "7649": ["pizza.owl:Hot", "pizza.owl:Hot", "class-pizzaowlhot", "", [7697], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Hot", 1], "7650": ["pizza.owl:HotGreenPepperTopping", "pizza.owl:HotGreenPepperTopping", "class-pizzaowlhotgreenpeppertopping", "", [7646], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#HotGreenPepperTopping", 1], "7651": ["pizza.owl:HotSpicedBeefTopping", "pizza.owl:HotSpicedBeefTopping", "class-pizzaowlhotspicedbeeftopping", "", [7658], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#HotSpicedBeefTopping", 1], "7652": ["pizza.owl:IceCream", "pizza.owl:IceCream", "class-pizzaowlicecream", "A class to demonstrate mistakes made with setting a property domain. The property hasTopping has a domain of Pizza. This means that the reasoner can infer that all individuals using the hasTopping property must be of type Pizza. Because of the restriction on this class, all members of IceCream must use the hasTopping property, and therefore must also be members of Pizza. However, Pizza and IceCream are disjoint, so this causes an inconsistency. If they were not disjoint, IceCream would be inferred to be a subclass of Pizza.", [7637], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#IceCream", 1], "7653": ["pizza.owl:InterestingPizza", "pizza.owl:InterestingPizza", "class-pizzaowlinterestingpizza", "Any pizza that has at least 3 toppings. Note that this is a cardinality constraint on the hasTopping property and NOT a qualified cardinality constraint (QCR). A QCR would specify from which class the members in this relationship must be. eg has at least 3 toppings from PizzaTopping. This is currently not supported in OWL.", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#InterestingPizza", 1], "7654": ["pizza.owl:JalapenoPepperTopping", "pizza.owl:JalapenoPepperTopping", "class-pizzaowljalapenopeppertopping", "", [7677], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#JalapenoPepperTopping", 1], "7655": ["pizza.owl:LaReine", "pizza.owl:LaReine", "class-pizzaowllareine", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#LaReine", 1], "7656": ["pizza.owl:LeekTopping", "pizza.owl:LeekTopping", "class-pizzaowlleektopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#LeekTopping", 1], "7657": ["pizza.owl:Margherita", "pizza.owl:Margherita", "class-pizzaowlmargherita", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Margherita", 1], "7658": ["pizza.owl:MeatTopping", "pizza.owl:MeatTopping", "class-pizzaowlmeattopping", "", [7682], [7631, 7647, 7651, 7676], "http://www.co-ode.org/ontologies/pizza/pizza.owl#MeatTopping", 1], "7659": ["pizza.owl:MeatyPizza", "pizza.owl:MeatyPizza", "class-pizzaowlmeatypizza", "Any pizza that has at least one meat topping", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#MeatyPizza", 1], "7660": ["pizza.owl:Medium", "pizza.owl:Medium", "class-pizzaowlmedium", "", [7697], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Medium", 1], "7661": ["pizza.owl:Mild", "pizza.owl:Mild", "class-pizzaowlmild", "", [7697], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Mild", 1], "7662": ["pizza.owl:MixedSeafoodTopping", "pizza.owl:MixedSeafoodTopping", "class-pizzaowlmixedseafoodtopping", "", [7636], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#MixedSeafoodTopping", 1], "7663": ["pizza.owl:MozzarellaTopping", "pizza.owl:MozzarellaTopping", "class-pizzaowlmozzarellatopping", "", [7628], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#MozzarellaTopping", 1], "7664": ["pizza.owl:Mushroom", "pizza.owl:Mushroom", "class-pizzaowlmushroom", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Mushroom", 1], "7665": ["pizza.owl:MushroomTopping", "pizza.owl:MushroomTopping", "class-pizzaowlmushroomtopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#MushroomTopping", 1], "7666": ["pizza.owl:NamedPizza", "pizza.owl:NamedPizza", "class-pizzaowlnamedpizza", "A pizza that can be found on a pizza menu", [7680], [7618, 7619, 7623, 7626, 7627, 7635, 7639, 7641, 7643, 7655, 7657, 7664, 7667, 7673, 7683, 7685, 7686, 7690, 7693, 7695, 7696, 7716], "http://www.co-ode.org/ontologies/pizza/pizza.owl#NamedPizza", "PizzaComUmNome"], "7667": ["pizza.owl:Napoletana", "pizza.owl:Napoletana", "class-pizzaowlnapoletana", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Napoletana", 1], "7668": ["pizza.owl:NonVegetarianPizza", "pizza.owl:NonVegetarianPizza", "class-pizzaowlnonvegetarianpizza", "Any Pizza that is not a VegetarianPizza", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#NonVegetarianPizza", 1], "7669": ["pizza.owl:NutTopping", "pizza.owl:NutTopping", "class-pizzaowlnuttopping", "", [7682], [7679], "http://www.co-ode.org/ontologies/pizza/pizza.owl#NutTopping", 1], "7670": ["pizza.owl:OliveTopping", "pizza.owl:OliveTopping", "class-pizzaowlolivetopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#OliveTopping", 1], "7671": ["pizza.owl:OnionTopping", "pizza.owl:OnionTopping", "class-pizzaowloniontopping", "", [7711], [7688], "http://www.co-ode.org/ontologies/pizza/pizza.owl#OnionTopping", 1], "7672": ["pizza.owl:ParmaHamTopping", "pizza.owl:ParmaHamTopping", "class-pizzaowlparmahamtopping", "", [7647], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#ParmaHamTopping", 1], "7673": ["pizza.owl:Parmense", "pizza.owl:Parmense", "class-pizzaowlparmense", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Parmense", 1], "7674": ["pizza.owl:ParmesanTopping", "pizza.owl:ParmesanTopping", "class-pizzaowlparmesantopping", "", [7628], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#ParmesanTopping", "ParmezanTopping"], "7675": ["pizza.owl:PeperonataTopping", "pizza.owl:PeperonataTopping", "class-pizzaowlpeperonatatopping", "", [7677], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PeperonataTopping", 1], "7676": ["pizza.owl:PeperoniSausageTopping", "pizza.owl:PeperoniSausageTopping", "class-pizzaowlpeperonisausagetopping", "", [7658], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PeperoniSausageTopping", 1], "7677": ["pizza.owl:PepperTopping", "pizza.owl:PepperTopping", "class-pizzaowlpeppertopping", "", [7711], [7646, 7654, 7675, 7704], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PepperTopping", 1], "7678": ["pizza.owl:PetitPoisTopping", "pizza.owl:PetitPoisTopping", "class-pizzaowlpetitpoistopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PetitPoisTopping", 1], "7679": ["pizza.owl:PineKernels", "pizza.owl:PineKernels", "class-pizzaowlpinekernels", "", [7669], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PineKernels", "PineKernelTopping"], "7680": ["pizza.owl:Pizza", "pizza.owl:Pizza", "class-pizzaowlpizza", "", [7637], [7666, 7709], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Pizza", 1], "7681": ["pizza.owl:PizzaBase", "pizza.owl:PizzaBase", "class-pizzaowlpizzabase", "", [7637], [7633, 7705], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PizzaBase", 1], "7682": ["pizza.owl:PizzaTopping", "pizza.owl:PizzaTopping", "class-pizzaowlpizzatopping", "", [7637], [7628, 7636, 7640, 7648, 7658, 7669, 7692, 7711], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PizzaTopping", 1], "7683": ["pizza.owl:PolloAdAstra", "pizza.owl:PolloAdAstra", "class-pizzaowlpolloadastra", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PolloAdAstra", 1], "7684": ["pizza.owl:PrawnsTopping", "pizza.owl:PrawnsTopping", "class-pizzaowlprawnstopping", "", [7636], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PrawnsTopping", 1], "7685": ["pizza.owl:PrinceCarlo", "pizza.owl:PrinceCarlo", "class-pizzaowlprincecarlo", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#PrinceCarlo", 1], "7686": ["pizza.owl:QuattroFormaggi", "pizza.owl:QuattroFormaggi", "class-pizzaowlquattroformaggi", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#QuattroFormaggi", 1], "7687": ["pizza.owl:RealItalianPizza", "pizza.owl:RealItalianPizza", "class-pizzaowlrealitalianpizza", "Any Pizza that has the country of origin, Italy. RealItalianPizzas must also only have ThinAndCrispy bases.", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#RealItalianPizza", 1], "7688": ["pizza.owl:RedOnionTopping", "pizza.owl:RedOnionTopping", "class-pizzaowlredoniontopping", "", [7671], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#RedOnionTopping", 1], "7689": ["pizza.owl:RocketTopping", "pizza.owl:RocketTopping", "class-pizzaowlrockettopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#RocketTopping", 1], "7690": ["pizza.owl:Rosa", "pizza.owl:Rosa", "class-pizzaowlrosa", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Rosa", 1], "7691": ["pizza.owl:RosemaryTopping", "pizza.owl:RosemaryTopping", "class-pizzaowlrosemarytopping", "", [7648], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#RosemaryTopping", 1], "7692": ["pizza.owl:SauceTopping", "pizza.owl:SauceTopping", "class-pizzaowlsaucetopping", "", [7682], [7707], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SauceTopping", 1], "7693": ["pizza.owl:Siciliana", "pizza.owl:Siciliana", "class-pizzaowlsiciliana", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Siciliana", 1], "7694": ["pizza.owl:SlicedTomatoTopping", "pizza.owl:SlicedTomatoTopping", "class-pizzaowlslicedtomatotopping", "", [7708], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SlicedTomatoTopping", 1], "7695": ["pizza.owl:SloppyGiuseppe", "pizza.owl:SloppyGiuseppe", "class-pizzaowlsloppygiuseppe", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SloppyGiuseppe", 1], "7696": ["pizza.owl:Soho", "pizza.owl:Soho", "class-pizzaowlsoho", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Soho", 1], "7697": ["pizza.owl:Spiciness", "pizza.owl:Spiciness", "class-pizzaowlspiciness", "A ValuePartition that describes only values from Hot, Medium or Mild. NB Subclasses can themselves be divided up into further partitions.", [7710], [7649, 7660, 7661], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Spiciness", 1], "7698": ["pizza.owl:SpicyPizza", "pizza.owl:SpicyPizza", "class-pizzaowlspicypizza", "Any pizza that has a spicy topping is a SpicyPizza", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SpicyPizza", 1], "7699": ["pizza.owl:SpicyPizzaEquivalent", "pizza.owl:SpicyPizzaEquivalent", "class-pizzaowlspicypizzaequivalent", "An alternative definition for the SpicyPizza which does away with needing a definition of SpicyTopping and uses a slightly more complicated restriction: Pizzas that have at least one topping that is both a PizzaTopping and has spiciness hot are members of this class.", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SpicyPizzaEquivalent", 1], "7700": ["pizza.owl:SpicyTopping", "pizza.owl:SpicyTopping", "class-pizzaowlspicytopping", "Any pizza topping that has spiciness Hot", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SpicyTopping", 1], "7701": ["pizza.owl:SpinachTopping", "pizza.owl:SpinachTopping", "class-pizzaowlspinachtopping", "", [7711], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SpinachTopping", 1], "7702": ["pizza.owl:SultanaTopping", "pizza.owl:SultanaTopping", "class-pizzaowlsultanatopping", "", [7640], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SultanaTopping", 1], "7703": ["pizza.owl:SundriedTomatoTopping", "pizza.owl:SundriedTomatoTopping", "class-pizzaowlsundriedtomatotopping", "", [7708], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SundriedTomatoTopping", 1], "7704": ["pizza.owl:SweetPepperTopping", "pizza.owl:SweetPepperTopping", "class-pizzaowlsweetpeppertopping", "", [7677], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#SweetPepperTopping", 1], "7705": ["pizza.owl:ThinAndCrispyBase", "pizza.owl:ThinAndCrispyBase", "class-pizzaowlthinandcrispybase", "", [7681], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#ThinAndCrispyBase", 1], "7706": ["pizza.owl:ThinAndCrispyPizza", "pizza.owl:ThinAndCrispyPizza", "class-pizzaowlthinandcrispypizza", "", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#ThinAndCrispyPizza", 1], "7707": ["pizza.owl:TobascoPepperSauce", "pizza.owl:TobascoPepperSauce", "class-pizzaowltobascopeppersauce", "", [7692], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#TobascoPepperSauce", "TobascoPepperSauceTopping"], "7708": ["pizza.owl:TomatoTopping", "pizza.owl:TomatoTopping", "class-pizzaowltomatotopping", "", [7711], [7694, 7703], "http://www.co-ode.org/ontologies/pizza/pizza.owl#TomatoTopping", 1], "7709": ["pizza.owl:UnclosedPizza", "pizza.owl:UnclosedPizza", "class-pizzaowlunclosedpizza", "An unclosed Pizza cannot be inferred to be either a VegetarianPizza or a NonVegetarianPizza, because it might have other toppings.", [7680], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#UnclosedPizza", 1], "7710": ["pizza.owl:ValuePartition", "pizza.owl:ValuePartition", "class-pizzaowlvaluepartition", "A ValuePartition is a pattern that describes a restricted set of classes from which a property can be associated. The parent class is used in restrictions, and the covering axiom means that only members of the subclasses may be used as values. The possible subclasses cannot be extended without updating the ValuePartition class.", [], [7697], "http://www.co-ode.org/ontologies/pizza/pizza.owl#ValuePartition", 1], "7711": ["pizza.owl:VegetableTopping", "pizza.owl:VegetableTopping", "class-pizzaowlvegetabletopping", "", [7682], [7621, 7622, 7625, 7630, 7642, 7656, 7665, 7670, 7671, 7677, 7678, 7689, 7701, 7708], "http://www.co-ode.org/ontologies/pizza/pizza.owl#VegetableTopping", 1], "7712": ["pizza.owl:VegetarianPizza", "pizza.owl:VegetarianPizza", "class-pizzaowlvegetarianpizza", "Any pizza that does not have fish topping and does not have meat topping is a VegetarianPizza. Note that instances of this class do not need to have any toppings at all.", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#VegetarianPizza", 1], "7713": ["pizza.owl:VegetarianPizzaEquivalent1", "pizza.owl:VegetarianPizzaEquivalent1", "class-pizzaowlvegetarianpizzaequivalent1", "Any pizza that only has vegetarian toppings or no toppings is a VegetarianPizzaEquiv1. Should be inferred to be equivalent to VegetarianPizzaEquiv2. Not equivalent to VegetarianPizza because PizzaTopping is not covering", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#VegetarianPizzaEquivalent1", "VegetarianPizza1"], "7714": ["pizza.owl:VegetarianPizzaEquivalent2", "pizza.owl:VegetarianPizzaEquivalent2", "class-pizzaowlvegetarianpizzaequivalent2", "An alternative to VegetarianPizzaEquiv1 that does not require a definition of VegetarianTopping. Perhaps more difficult to maintain. Not equivalent to VegetarianPizza", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#VegetarianPizzaEquivalent2", "VegetarianPizza2"], "7715": ["pizza.owl:VegetarianTopping", "pizza.owl:VegetarianTopping", "class-pizzaowlvegetariantopping", "An example of a covering axiom. VegetarianTopping is equivalent to the union of all toppings in the given axiom. VegetarianToppings can only be Cheese or Vegetable or....etc.", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#VegetarianTopping", 1], "7716": ["pizza.owl:Veneziana", "pizza.owl:Veneziana", "class-pizzaowlveneziana", "", [7666], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#Veneziana", 1]}, "properties": {"7717": ["dc:description", "dc:description", "prop-dcdescription", "", [], [], 0, 0, [], []], "7718": ["dc:title", "dc:title", "prop-dctitle", "", [], [], 0, 0, [], []], "7719": ["dcterms:contributor", "dcterms:contributor", "prop-dctermscontributor", "", [], [], 0, 0, [], []], "7720": ["dcterms:license", "dcterms:license", "prop-dctermslicense", "", [], [], 0, 0, [], []], "7721": ["dcterms:provenance", "dcterms:provenance", "prop-dctermsprovenance", "", [], [], 0, 0, [], []], "7725": ["pizza.owl:hasBase", "pizza.owl:hasBase", "prop-pizzaowlhasbase", "", [7731], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasBase", 0, [[7680, "pizza.owl:Pizza"]], [[7681, "pizza.owl:PizzaBase"]]], "7730": ["pizza.owl:hasCountryOfOrigin", "pizza.owl:hasCountryOfOrigin", "prop-pizzaowlhascountryoforigin", "", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasCountryOfOrigin", 0, [], []], "7731": ["pizza.owl:hasIngredient", "pizza.owl:hasIngredient", "prop-pizzaowlhasingredient", "NB Transitive - the ingredients of ingredients are ingredients of the whole", [], [7725, 7729], "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasIngredient", 0, [[7637, "pizza.owl:Food"]], [[7637, "pizza.owl:Food"]]], "7726": ["pizza.owl:hasSpiciness", "pizza.owl:hasSpiciness", "prop-pizzaowlhasspiciness", "A property created to be used with the ValuePartition - Spiciness.", [], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasSpiciness", 0, [], [[7697, "pizza.owl:Spiciness"]]], "7729": ["pizza.owl:hasTopping", "pizza.owl:hasTopping", "prop-pizzaowlhastopping", "Note that hasTopping is inverse functional because isToppingOf is functional", [7731], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#hasTopping", 0, [[7680, "pizza.owl:Pizza"]], [[7682, "pizza.owl:PizzaTopping"]]], "7727": ["pizza.owl:isBaseOf", "pizza.owl:isBaseOf", "prop-pizzaowlisbaseof", "", [7732], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#isBaseOf", 0, [], []], "7732": ["pizza.owl:isIngredientOf", "pizza.owl:isIngredientOf", "prop-pizzaowlisingredientof", "The inverse property tree to hasIngredient - all subproperties and attributes of the properties should reflect those under hasIngredient.", [], [7727, 7728], "http://www.co-ode.org/ontologies/pizza/pizza.owl#isIngredientOf", 0, [], []], "7728": ["pizza.owl:isToppingOf", "pizza.owl:isToppingOf", "prop-pizzaowlistoppingof", "Any given instance of topping should only be added to a single pizza (no cheap half-measures on our pizzas)", [7732], [], "http://www.co-ode.org/ontologies/pizza/pizza.owl#isToppingOf", 0, [], []], "7722": ["skos:altLabel", "skos:altLabel", "prop-skosaltlabel", "", [], [], 0, 0, [], []], "7723": ["skos:definition", "skos:definition", "prop-skosdefinition", "", [], [], 0, 0, [], []], "7724": ["skos:prefLabel", "skos:prefLabel", "prop-skospreflabel", "", [], [], 0, 0, [], []]}, "concepts": {}, "deprecated": [], "namespaces": {"": "http://www.co-ode.org/ontologies/pizza/pizza.owl#", "dc": "http://purl.org/dc/elements/1.1/", "dcterms": "http://purl.org/dc/terms/", "owl": "http://www.w3.org/2002/07/owl#", "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#", "skos": "http://www.w3.org/2004/02/skos/core#", "xsd": "http://www.w3.org/2001/XMLSchema#"}};
+    var kinds = {
+      classes: {name: "Class", parents: "Superclasses", children: "Subclasses"},
+      properties: {name: "Property", parents: "Superproperties", children: "Subproperties"},
+      concepts: {name: "Concept", parents: "Broader", children: "Narrower"}
+    };
+
+    // THE DRAWER: the basics of an entity, with links to its page and to related entities
+    var drawer = document.getElementById("entity-drawer");
+    var contents = document.getElementById("entity-drawer-contents");
+    var pageBackground = getComputedStyle(document.body).backgroundColor;
+    if (pageBackground && pageBackground != "transparent" && pageBackground != "rgba(0, 0, 0, 0)") {
+      drawer.style.background = pageBackground;
+    }
+
+    // deprecated entities aren't in the charts, but the drawer can link to them, struck
+    // through as on the other pages
+    var deprecated = {};
+    info.deprecated.forEach(function(id) { deprecated[id] = true; });
+
+    function entityLink(kind, id, name) {
+      if (id != null && info[kind][id]) {
+        return "<a href='#' data-kind='" + kind + "' data-id='" + id + "'" +
+          (deprecated[id] ? " class='deprecated'" : "") + ">" + escapeHtml(name || info[kind][id][0]) + "</a>";
+      }
+      return escapeHtml(name);
+    }
+
+    // a list of links, one per line, the first 10 shown, the rest behind a "N more" link
+    var SHOWN = 10;
+    function linkList(links) {
+      var items = links.map(function(link, i) {
+        return "<li" + (i >= SHOWN ? " hidden" : "") + ">" + link + "</li>";
+      });
+      if (links.length > SHOWN) {
+        items.push("<li><a href='#' class='show-more text-muted'>and " + (links.length - SHOWN) + " more</a></li>");
+      }
+      return "<ul class='list-unstyled'>" + items.join("") + "</ul>";
+    }
+
+    // the entity's URI: written in full only when its qname doesn't expand to it
+    function entityUri(e) {
+      if (e[6]) return e[6];
+      var i = e[1].lastIndexOf(":");
+      return info.namespaces[e[1].slice(0, i)] + e[1].slice(i + 1);
+    }
+
+    function showEntity(kind, id) {
+      var e = info[kind][id];
+      if (!e) {
+        return;
+      }
+      var k = kinds[kind];
+      var uri = entityUri(e);
+      var label = e[7] === 1 ? e[1].slice(e[1].lastIndexOf(":") + 1) : e[7];
+      var html = "<small class='text-muted'>" + k.name + "</small>" +
+        (deprecated[id] ? " <span class='label label-default'>deprecated</span>" : "") +
+        "<h4>" + escapeHtml(e[0]) + "</h4>" +
+        (e[1] != e[0] ? "<p><code>" + escapeHtml(e[1]) + "</code></p>" : "") +
+        "<dl>" +
+        "<dt>URI</dt><dd class='entity-uri'><a href='" + escapeHtml(uri) + "' class='code-link' target='_blank' rel='noopener'><code>" + escapeHtml(uri) + "</code></a></dd>" +
+        "<dt>Label</dt><dd>" + (label ? escapeHtml(label) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "<dt>Description</dt><dd>" +
+        (e[3] ? "<span class='description'>" + escapeHtml(e[3]) + "</span>" : "<span class='text-muted'>None</span>") + "</dd>";
+      // the parents; a top class's is owl:Thing, a link that zooms the hierarchy out
+      if (e[4].length) {
+        html += "<dt>" + k.parents + " (" + e[4].length + ")</dt><dd>" +
+          linkList(e[4].map(function(p) { return entityLink(kind, p); })) + "</dd>";
+      } else if (kind == "classes") {
+        html += "<dt>" + k.parents + " (1)</dt><dd><a href='#' class='zoom-out'>owl:Thing</a></dd>";
+      } else {
+        html += "<dt>" + k.parents + " (0)</dt><dd><span class='text-muted'>None</span></dd>";
+      }
+      if (kind == "properties") {
+        [["Domain", e[8]], ["Range", e[9]]].forEach(function(row) {
+          if (row[1].length) {
+            html += "<dt>" + row[0] + "</dt><dd>" +
+              linkList(row[1].map(function(c) { return entityLink("classes", c[0], c[1]); })) + "</dd>";
+          }
+        });
+      }
+      html += "<dt>" + k.children + " (" + e[5].length + ")</dt><dd>" +
+        (e[5].length ? linkList(e[5].map(function(c) { return entityLink(kind, c); })) : "<span class='text-muted'>None</span>") + "</dd>";
+      html += "</dl>" +
+        "<p style='margin-top: 20px;'><a class='btn btn-primary btn-sm' href='" + e[2] + ".html' target='_blank' rel='noopener'>Open the " + k.name.toLowerCase() + " page &rarr;</a></p>";
+      contents.innerHTML = html;
+      drawer.scrollTop = 0;
+      // a related entity: shown in the drawer, and in the charts
+      contents.querySelectorAll("a[data-id]").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var kind = this.getAttribute("data-kind"), id = this.getAttribute("data-id");
+          showEntity(kind, id);
+          focusCharts(kind, id);
+        });
+      });
+      contents.querySelectorAll(".show-more").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          var item = this.parentNode;
+          item.parentNode.querySelectorAll("li[hidden]").forEach(function(li) { li.hidden = false; });
+          item.remove();
+        });
+      });
+      contents.querySelectorAll(".zoom-out").forEach(function(a) {
+        a.addEventListener("click", function(event) {
+          event.preventDefault();
+          focusCharts(kind, null);
+        });
+      });
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+    }
+
+    function hideDrawer() {
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("entity-drawer-close").addEventListener("click", hideDrawer);
+    document.addEventListener("keydown", function(event) {
+      if (event.key == "Escape") {
+        hideDrawer();
+      }
+    });
+
+    // THE CHARTS: each panel shows one kind of entity at a time; a chart is drawn when
+    // first shown, since its labels are measured and so must be visible
+    var drawn = {};  // chart id: what drawBubbleChart / drawPackChart return, or null
+
+    function show(chart, kind) {
+      document.querySelectorAll(".chart-switch[data-chart='" + chart + "'] button").forEach(function(button) {
+        button.classList.toggle("active", button.getAttribute("data-entities") == kind);
+      });
+      document.querySelectorAll("[id^='chart-" + chart + "-']").forEach(function(div) {
+        div.style.display = div.id == "chart-" + chart + "-" + kind ? "" : "none";
+      });
+      var id = "chart-" + chart + "-" + kind;
+      if (!(id in drawn)) {
+        drawn[id] = null;
+        // a click on a circle: the entity in the drawer, its circle marked
+        var onSelect = function(objid) {
+          showEntity(kind, objid);
+          if (drawn[id]) drawn[id].select(objid);
+        };
+        if (chart == "bubble") {
+          drawn[id] = drawBubbleChart("#" + id, data[kind].bubble, onSelect);
+        } else if (data[kind].pack) {
+          drawn[id] = drawPackChart("#" + id, data[kind].pack, onSelect);
+        } else {
+          // too many circles to draw (MAX_PACK_NODES in viz_html_multi.py)
+          document.getElementById(id).innerHTML = "<p class='text-muted chart-too-big'><i>" +
+            "This hierarchy is too large to draw here: " + data[kind].pack_nodes.toLocaleString("en") +
+            " circles, as an entity with several parents appears under each of them. " +
+            "See the <a href='entities-tree-" + kind + ".html'>tree page</a>, or the density chart on the <a href='statistics.html'>Statistics</a> page.</i></p>";
+        }
+      }
+    }
+
+    // a link in the drawer moves the charts to that entity: a chart showing another kind
+    // switches to its kind, the pack zooms to it (or to its parent, for a leaf), the
+    // bubble chart marks it; scrolled into view if need be (backlog #68)
+    function focusCharts(kind, objid) {
+      document.querySelectorAll(".chart-switch").forEach(function(group) {
+        var chart = group.getAttribute("data-chart");
+        if (!group.querySelector("button[data-entities='" + kind + "']")) return;
+        show(chart, kind);
+        var handle = drawn["chart-" + chart + "-" + kind];
+        var el = handle && handle.select(objid, true);
+        if (el) el.scrollIntoView({block: "nearest", behavior: "smooth"});
+      });
+    }
+
+    document.querySelectorAll(".chart-switch").forEach(function(group) {
+      var chart = group.getAttribute("data-chart");
+      group.querySelectorAll("button").forEach(function(button) {
+        button.addEventListener("click", function() { show(chart, this.getAttribute("data-entities")); });
+      });
+      show(chart, group.querySelector("button").getAttribute("data-entities"));
+    });
+  })();
+
+</script>
 
 
 

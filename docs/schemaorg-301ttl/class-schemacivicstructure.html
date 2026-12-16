@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,95 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:CivicStructure
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemaplace.html" title="'Place' - Entities that have a somewhat fixed, physical extension.">schema:Place</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'CivicStructure' - A public structure, such as a town hall or concert hall.">schema:CivicStructure</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaairport.html" title="'Airport' - An airport.">schema:Airport</a></li>
-                      
-                        <li><a href="class-schemaaquarium.html" title="'Aquarium' - Aquarium.">schema:Aquarium</a></li>
-                      
-                        <li><a href="class-schemabeach.html" title="'Beach' - Beach.">schema:Beach</a></li>
-                      
-                        <li><a href="class-schemaboatterminal.html" title="'BoatTerminal' - A terminal for boats, ships, and other water vessels.">schema:BoatTerminal</a></li>
-                      
-                        <li><a href="class-schemabridge.html" title="'Bridge' - A bridge.">schema:Bridge</a></li>
-                      
-                        <li><a href="class-schemabusstation.html" title="'BusStation' - A bus station.">schema:BusStation</a></li>
-                      
-                        <li><a href="class-schemabusstop.html" title="'BusStop' - A bus stop.">schema:BusStop</a></li>
-                      
-                        <li><a href="class-schemacampground.html" title="'Campground' - A camping site, campsite, or [[Campground]] is a place used for overnight stay in the outdoors, typically containing individual [[CampingPitch]]..">schema:Campground</a></li>
-                      
-                        <li><a href="class-schemacemetery.html" title="'Cemetery' - A graveyard.">schema:Cemetery</a></li>
-                      
-                        <li><a href="class-schemacrematorium.html" title="'Crematorium' - A crematorium.">schema:Crematorium</a></li>
-                      
-                        <li><a href="class-schemaeducationalorganization.html" title="'EducationalOrganization' - An educational organization.">schema:EducationalOrganization</a></li>
-                      
-                        <li><a href="class-schemaeventvenue.html" title="'EventVenue' - An event venue.">schema:EventVenue</a></li>
-                      
-                        <li><a href="class-schemafirestation.html" title="'FireStation' - A fire station. With firemen.">schema:FireStation</a></li>
-                      
-                        <li><a href="class-schemagovernmentbuilding.html" title="'GovernmentBuilding' - A government building.">schema:GovernmentBuilding</a></li>
-                      
-                        <li><a href="class-schemahospital.html" title="'Hospital' - A hospital.">schema:Hospital</a></li>
-                      
-                        <li><a href="class-schemamovietheater.html" title="'MovieTheater' - A movie theater.">schema:MovieTheater</a></li>
-                      
-                        <li><a href="class-schemamuseum.html" title="'Museum' - A museum.">schema:Museum</a></li>
-                      
-                        <li><a href="class-schemamusicvenue.html" title="'MusicVenue' - A music venue.">schema:MusicVenue</a></li>
-                      
-                        <li><a href="class-schemapark.html" title="'Park' - A park.">schema:Park</a></li>
-                      
-                        <li><a href="class-schemaparkingfacility.html" title="'ParkingFacility' - A parking lot or other parking facility.">schema:ParkingFacility</a></li>
-                      
-                        <li><a href="class-schemaperformingartstheater.html" title="'PerformingArtsTheater' - A theater or other performing art center.">schema:PerformingArtsTheater</a></li>
-                      
-                        <li><a href="class-schemaplaceofworship.html" title="'PlaceOfWorship' - Place of worship, such as a church, synagogue, or mosque.">schema:PlaceOfWorship</a></li>
-                      
-                        <li><a href="class-schemaplayground.html" title="'Playground' - A playground.">schema:Playground</a></li>
-                      
-                        <li><a href="class-schemapolicestation.html" title="'PoliceStation' - A police station.">schema:PoliceStation</a></li>
-                      
-                        <li><a href="class-schemapublictoilet.html" title="'PublicToilet' - A public toilet is a room or small building containing one or more toilets (and possibly also urinals) which is..">schema:PublicToilet</a></li>
-                      
-                        <li><a href="class-schemarvpark.html" title="'RVPark' - A place offering space for &#34;Recreational Vehicles&#34;, Caravans, mobile homes and the like.">schema:RVPark</a></li>
-                      
-                        <li><a href="class-schemastadiumorarena.html" title="'StadiumOrArena' - A stadium.">schema:StadiumOrArena</a></li>
-                      
-                        <li><a href="class-schemasubwaystation.html" title="'SubwayStation' - A subway station.">schema:SubwayStation</a></li>
-                      
-                        <li><a href="class-schemataxistand.html" title="'TaxiStand' - A taxi stand.">schema:TaxiStand</a></li>
-                      
-                        <li><a href="class-schematrainstation.html" title="'TrainStation' - A train station.">schema:TrainStation</a></li>
-                      
-                        <li><a href="class-schemazoo.html" title="'Zoo' - A zoo.">schema:Zoo</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemaplace.html" title="schema:Place: 'Place' - Entities that have a somewhat fixed, physical extension.">schema:Place</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:CivicStructure: 'CivicStructure' - A public structure, such as a town hall or concert hall.">schema:CivicStructure</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaairport.html" title="schema:Airport: 'Airport' - An airport.">schema:Airport</a></li><li><a href="class-schemaaquarium.html" title="schema:Aquarium: 'Aquarium' - Aquarium.">schema:Aquarium</a></li><li><a href="class-schemabeach.html" title="schema:Beach: 'Beach' - Beach.">schema:Beach</a></li><li><a href="class-schemaboatterminal.html" title="schema:BoatTerminal: 'BoatTerminal' - A terminal for boats, ships, and other water vessels.">schema:BoatTerminal</a></li><li><a href="class-schemabridge.html" title="schema:Bridge: 'Bridge' - A bridge.">schema:Bridge</a></li><li><a href="class-schemabusstation.html" title="schema:BusStation: 'BusStation' - A bus station.">schema:BusStation</a></li><li><a href="class-schemabusstop.html" title="schema:BusStop: 'BusStop' - A bus stop.">schema:BusStop</a></li><li><a href="class-schemacampground.html" title="schema:Campground: 'Campground' - A camping site, campsite, or [[Campground]] is a place used for overnight stay in the outdoors, typically containing individual [[CampingPitch]]..">schema:Campground</a></li><li><a href="class-schemacemetery.html" title="schema:Cemetery: 'Cemetery' - A graveyard.">schema:Cemetery</a></li><li><a href="class-schemacrematorium.html" title="schema:Crematorium: 'Crematorium' - A crematorium.">schema:Crematorium</a></li><li><a href="class-schemaeducationalorganization.html" title="schema:EducationalOrganization: 'EducationalOrganization' - An educational organization.">schema:EducationalOrganization</a></li><li><a href="class-schemaeventvenue.html" title="schema:EventVenue: 'EventVenue' - An event venue.">schema:EventVenue</a></li><li><a href="class-schemafirestation.html" title="schema:FireStation: 'FireStation' - A fire station. With firemen.">schema:FireStation</a></li><li><a href="class-schemagovernmentbuilding.html" title="schema:GovernmentBuilding: 'GovernmentBuilding' - A government building.">schema:GovernmentBuilding</a></li><li><a href="class-schemahospital.html" title="schema:Hospital: 'Hospital' - A hospital.">schema:Hospital</a></li><li><a href="class-schemamovietheater.html" title="schema:MovieTheater: 'MovieTheater' - A movie theater.">schema:MovieTheater</a></li><li><a href="class-schemamuseum.html" title="schema:Museum: 'Museum' - A museum.">schema:Museum</a></li><li><a href="class-schemamusicvenue.html" title="schema:MusicVenue: 'MusicVenue' - A music venue.">schema:MusicVenue</a></li><li><a href="class-schemapark.html" title="schema:Park: 'Park' - A park.">schema:Park</a></li><li><a href="class-schemaparkingfacility.html" title="schema:ParkingFacility: 'ParkingFacility' - A parking lot or other parking facility.">schema:ParkingFacility</a></li><li class="ft-extra"><a href="class-schemaperformingartstheater.html" title="schema:PerformingArtsTheater: 'PerformingArtsTheater' - A theater or other performing art center.">schema:PerformingArtsTheater</a></li><li class="ft-extra"><a href="class-schemaplaceofworship.html" title="schema:PlaceOfWorship: 'PlaceOfWorship' - Place of worship, such as a church, synagogue, or mosque.">schema:PlaceOfWorship</a></li><li class="ft-extra"><a href="class-schemaplayground.html" title="schema:Playground: 'Playground' - A playground.">schema:Playground</a></li><li class="ft-extra"><a href="class-schemapolicestation.html" title="schema:PoliceStation: 'PoliceStation' - A police station.">schema:PoliceStation</a></li><li class="ft-extra"><a href="class-schemapublictoilet.html" title="schema:PublicToilet: 'PublicToilet' - A public toilet is a room or small building containing one or more toilets (and possibly also urinals) which is..">schema:PublicToilet</a></li><li class="ft-extra"><a href="class-schemarvpark.html" title="schema:RVPark: 'RVPark' - A place offering space for &#34;Recreational Vehicles&#34;, Caravans, mobile homes and the like.">schema:RVPark</a></li><li class="ft-extra"><a href="class-schemastadiumorarena.html" title="schema:StadiumOrArena: 'StadiumOrArena' - A stadium.">schema:StadiumOrArena</a></li><li class="ft-extra"><a href="class-schemasubwaystation.html" title="schema:SubwayStation: 'SubwayStation' - A subway station.">schema:SubwayStation</a></li><li class="ft-extra"><a href="class-schemataxistand.html" title="schema:TaxiStand: 'TaxiStand' - A taxi stand.">schema:TaxiStand</a></li><li class="ft-extra"><a href="class-schematrainstation.html" title="schema:TrainStation: 'TrainStation' - A train station.">schema:TrainStation</a></li><li class="ft-extra"><a href="class-schemazoo.html" title="schema:Zoo: 'Zoo' - A zoo.">schema:Zoo</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 31</a></li>
+</ul>
+  
+</div>
+
 
 
     
@@ -576,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/CivicStructure</code>
+            <a href="https://schema.org/CivicStructure" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/CivicStructure</code></a>
           </div>
         </div>
       </div>
@@ -728,7 +679,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:57 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

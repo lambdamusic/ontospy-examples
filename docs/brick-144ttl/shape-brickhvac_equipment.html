@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
       
+
+
+
+
 
 
 
@@ -478,108 +494,34 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     <h1>
         brick:HVAC_Equipment
+      
         
     </h1>
     
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-              <a href="shape-brickequipment.html" title="'Equipment' - devices that serve all or part of the building and may include electric power, lighting, transportation, or service water heating,..">brick:Equipment</a>
-                <ul>
-                  <li><a style="font-weight: bold;" title="'HVAC Equipment' - See Heating_Ventilation_Air_Conditioning_System">brick:HVAC_Equipment</a>
-                  
-                    <ul>
-                      
-                        <li><a href="shape-brickahu.html" title="'AHU' - Assembly consisting of sections containing a fan or fans and other necessary equipment to perform one or more of the..">brick:AHU</a></li>
-                      
-                        <li><a href="shape-brickair_handler_unit.html" title="'Air Handler Unit' - Assembly consisting of sections containing a fan or fans and other necessary equipment to perform one or more of the..">brick:Air_Handler_Unit</a></li>
-                      
-                        <li><a href="shape-brickair_handling_unit.html" title="'Air Handling Unit'">brick:Air_Handling_Unit</a></li>
-                      
-                        <li><a href="shape-brickair_plenum.html" title="'Air Plenum' - A component of the HVAC the receives air from the air handling unit or room to distribute or exhaust to..">brick:Air_Plenum</a></li>
-                      
-                        <li><a href="shape-brickboiler.html" title="'Boiler' - A closed, pressure vessel that uses fuel or electricity for heating water or other fluids to supply steam or hot..">brick:Boiler</a></li>
-                      
-                        <li><a href="shape-brickbranch_selector.html" title="'Branch Selector' - A device in VRF systems that regulates the flow of refrigerant to different indoor units or branches, ensuring optimal distribution..">brick:Branch_Selector</a></li>
-                      
-                        <li><a href="shape-brickbypass_valve.html" title="'Bypass Valve' - A type of valve installed in a bypass pipeline">brick:Bypass_Valve</a></li>
-                      
-                        <li><a href="shape-brickcrac.html" title="'CRAC'">brick:CRAC</a></li>
-                      
-                        <li><a href="shape-brickcrah.html" title="'CRAH' - a computer room air handler (CRAH) uses fans, cooling coils and a water-chiller system to remove heat.">brick:CRAH</a></li>
-                      
-                        <li><a href="shape-brickchiller.html" title="'Chiller' - Refrigerating machine used to transfer heat between fluids. Chillers are either direct expansion with a compressor or absorption type.">brick:Chiller</a></li>
-                      
-                        <li><a href="shape-brickcold_deck.html" title="'Cold Deck' - Part of a dual duct air handling unit that supplies cooling to a building">brick:Cold_Deck</a></li>
-                      
-                        <li><a href="shape-brickcompressor.html" title="'Compressor' - (1) device for mechanically increasing the pressure of a gas. (2) often described as being either open, hermetic, or semihermetic..">brick:Compressor</a></li>
-                      
-                        <li><a href="shape-brickcomputer_room_air_conditioning.html" title="'Computer Room Air Conditioning' - A device that monitors and maintains the temperature, air distribution and humidity in a network room or data center.">brick:Computer_Room_Air_Conditioning</a></li>
-                      
-                        <li><a href="shape-brickcomputer_room_air_handler.html" title="'Computer Room Air Handler' - a computer room air handler (CRAH) uses fans, cooling coils and a water-chiller system to remove heat.">brick:Computer_Room_Air_Handler</a></li>
-                      
-                        <li><a href="shape-brickcondensing_unit.html" title="'Condensing Unit' - An outdoor HVAC unit that typically condenses refrigerant from gas to liquid, integral to the refrigeration cycle. It comprises a..">brick:Condensing_Unit</a></li>
-                      
-                        <li><a href="shape-brickcooling_tower.html" title="'Cooling Tower' - A cooling tower is a heat rejection device that rejects waste heat to the atmosphere through the cooling of a..">brick:Cooling_Tower</a></li>
-                      
-                        <li><a href="shape-brickcooling_valve.html" title="'Cooling Valve' - A valve that controls air temperature by modulating the amount of cold water flowing through a cooling coil">brick:Cooling_Valve</a></li>
-                      
-                        <li><a href="shape-brickdamper.html" title="'Damper' - Element inserted into an air-distribution system or element of an air-distribution system permitting modification of the air resistance of the..">brick:Damper</a></li>
-                      
-                        <li><a href="shape-brickdry_cooler.html" title="'Dry Cooler' - A dry cooler is a fluid cooler that uses air, a relatively dry, non-liquid fluid to accomplish process cooling. (https://submer.com/submer-academy/library/dry-cooler/)">brick:Dry_Cooler</a></li>
-                      
-                        <li><a href="shape-brickeconomizer.html" title="'Economizer' - Device that, on proper variable sensing, initiates control signals or actions to conserve energy. A control system that reduces the..">brick:Economizer</a></li>
-                      
-                        <li><a href="shape-brickfan.html" title="'Fan' - Any device with two or more blades or vanes attached to a rotating shaft used to produce an airflow for..">brick:Fan</a></li>
-                      
-                        <li><a href="shape-brickfilter.html" title="'Filter' - Device to remove gases from a mixture of gases or to remove solid material from a fluid">brick:Filter</a></li>
-                      
-                        <li><a href="shape-brickhvac_valve.html" title="'HVAC Valve'">brick:HVAC_Valve</a></li>
-                      
-                        <li><a href="shape-brickhx.html" title="'HX' - See Heat_Exchanger">brick:HX</a></li>
-                      
-                        <li><a href="shape-brickheat_exchanger.html" title="'Heat Exchanger' - A heat exchanger is a piece of equipment built for efficient heat transfer from one medium to another. The media..">brick:Heat_Exchanger</a></li>
-                      
-                        <li><a href="shape-brickheating_valve.html" title="'Heating Valve' - A valve that controls air temperature by modulating the amount of hot water flowing through a heating coil">brick:Heating_Valve</a></li>
-                      
-                        <li><a href="shape-brickhot_deck.html" title="'Hot Deck' - Part of a dual duct air handling unit that supplies heating to a building">brick:Hot_Deck</a></li>
-                      
-                        <li><a href="shape-brickhumidifier.html" title="'Humidifier' - A device that adds moisture to air or other gases">brick:Humidifier</a></li>
-                      
-                        <li><a href="shape-brickisolation_valve.html" title="'Isolation Valve' - A valve that stops the flow of a fluid, usually for maintenance or safety purposes">brick:Isolation_Valve</a></li>
-                      
-                        <li><a href="shape-brickpackaged_heat_pump.html" title="'Packaged Heat Pump' - A self-contained unit designed to transfer heat energy to or from a designated space, capable of offering both heating and..">brick:Packaged_Heat_Pump</a></li>
-                      
-                        <li><a href="shape-brickpump.html" title="'Pump' - Machine for imparting energy to a fluid, causing it to do work, drawing a fluid into itself through an entrance..">brick:Pump</a></li>
-                      
-                        <li><a href="shape-brickrefrigerant_metering_device.html" title="'Refrigerant Metering Device' - Responsible for regulating refrigerant flow, which includes mechanisms like TXVs, EXVs, and capillary tubes">brick:Refrigerant_Metering_Device</a></li>
-                      
-                        <li><a href="shape-brickspace_heater.html" title="'Space Heater' - A heater used to warm the air in an enclosed area, such as a room or office">brick:Space_Heater</a></li>
-                      
-                        <li><a href="shape-bricksteam_valve.html" title="'Steam Valve'">brick:Steam_Valve</a></li>
-                      
-                        <li><a href="shape-brickterminal_unit.html" title="'Terminal Unit' - A device that regulates the volumetric flow rate and/or the temperature of the controlled medium.">brick:Terminal_Unit</a></li>
-                      
-                        <li><a href="shape-brickthermostat.html" title="'Thermostat' - An automatic control device used to maintain temperature at a fixed or adjustable setpoint.">brick:Thermostat</a></li>
-                      
-                        <li><a href="shape-brickwall_air_conditioner.html" title="'Wall Air Conditioner' - A wall air conditioner, also known as a window air conditioner when installed in a window frame, is a self-contained..">brick:Wall_Air_Conditioner</a></li>
-                      
-                    </ul>
-                  
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-brickequipment.html" title="brick:Equipment: 'Equipment' - devices that serve all or part of the building and may include electric power, lighting, transportation, or service water heating,..">brick:Equipment</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:HVAC_Equipment: 'HVAC Equipment' - See Heating_Ventilation_Air_Conditioning_System">brick:HVAC_Equipment</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickahu.html" title="brick:AHU: 'AHU' - Assembly consisting of sections containing a fan or fans and other necessary equipment to perform one or more of the..">brick:AHU</a></li><li><a href="class-brickair_handler_unit.html" title="brick:Air_Handler_Unit: 'Air Handler Unit' - Assembly consisting of sections containing a fan or fans and other necessary equipment to perform one or more of the..">brick:Air_Handler_Unit</a></li><li><a href="class-brickair_handling_unit.html" title="brick:Air_Handling_Unit: 'Air Handling Unit'">brick:Air_Handling_Unit</a></li><li><a href="class-brickair_plenum.html" title="brick:Air_Plenum: 'Air Plenum' - A component of the HVAC the receives air from the air handling unit or room to distribute or exhaust to..">brick:Air_Plenum</a></li><li><a href="class-brickboiler.html" title="brick:Boiler: 'Boiler' - A closed, pressure vessel that uses fuel or electricity for heating water or other fluids to supply steam or hot..">brick:Boiler</a></li><li><a href="class-brickbranch_selector.html" title="brick:Branch_Selector: 'Branch Selector' - A device in VRF systems that regulates the flow of refrigerant to different indoor units or branches, ensuring optimal distribution..">brick:Branch_Selector</a></li><li><a href="class-brickbypass_valve.html" title="brick:Bypass_Valve: 'Bypass Valve' - A type of valve installed in a bypass pipeline">brick:Bypass_Valve</a></li><li><a href="class-brickcrac.html" title="brick:CRAC: 'CRAC'">brick:CRAC</a></li><li><a href="class-brickcrah.html" title="brick:CRAH: 'CRAH' - a computer room air handler (CRAH) uses fans, cooling coils and a water-chiller system to remove heat.">brick:CRAH</a></li><li><a href="class-brickchiller.html" title="brick:Chiller: 'Chiller' - Refrigerating machine used to transfer heat between fluids. Chillers are either direct expansion with a compressor or absorption type.">brick:Chiller</a></li><li><a href="class-brickcold_deck.html" title="brick:Cold_Deck: 'Cold Deck' - Part of a dual duct air handling unit that supplies cooling to a building">brick:Cold_Deck</a></li><li><a href="class-brickcompressor.html" title="brick:Compressor: 'Compressor' - (1) device for mechanically increasing the pressure of a gas. (2) often described as being either open, hermetic, or semihermetic..">brick:Compressor</a></li><li><a href="class-brickcomputer_room_air_conditioning.html" title="brick:Computer_Room_Air_Conditioning: 'Computer Room Air Conditioning' - A device that monitors and maintains the temperature, air distribution and humidity in a network room or data center.">brick:Computer_Room_Air_Conditioning</a></li><li><a href="class-brickcomputer_room_air_handler.html" title="brick:Computer_Room_Air_Handler: 'Computer Room Air Handler' - a computer room air handler (CRAH) uses fans, cooling coils and a water-chiller system to remove heat.">brick:Computer_Room_Air_Handler</a></li><li><a href="class-brickcondensing_unit.html" title="brick:Condensing_Unit: 'Condensing Unit' - An outdoor HVAC unit that typically condenses refrigerant from gas to liquid, integral to the refrigeration cycle. It comprises a..">brick:Condensing_Unit</a></li><li><a href="class-brickcooling_tower.html" title="brick:Cooling_Tower: 'Cooling Tower' - A cooling tower is a heat rejection device that rejects waste heat to the atmosphere through the cooling of a..">brick:Cooling_Tower</a></li><li><a href="class-brickcooling_valve.html" title="brick:Cooling_Valve: 'Cooling Valve' - A valve that controls air temperature by modulating the amount of cold water flowing through a cooling coil">brick:Cooling_Valve</a></li><li><a href="class-brickdamper.html" title="brick:Damper: 'Damper' - Element inserted into an air-distribution system or element of an air-distribution system permitting modification of the air resistance of the..">brick:Damper</a></li><li><a href="class-brickdry_cooler.html" title="brick:Dry_Cooler: 'Dry Cooler' - A dry cooler is a fluid cooler that uses air, a relatively dry, non-liquid fluid to accomplish process cooling. (https://submer.com/submer-academy/library/dry-cooler/)">brick:Dry_Cooler</a></li><li><a href="class-brickeconomizer.html" title="brick:Economizer: 'Economizer' - Device that, on proper variable sensing, initiates control signals or actions to conserve energy. A control system that reduces the..">brick:Economizer</a></li><li class="ft-extra"><a href="class-brickfan.html" title="brick:Fan: 'Fan' - Any device with two or more blades or vanes attached to a rotating shaft used to produce an airflow for..">brick:Fan</a></li><li class="ft-extra"><a href="class-brickfilter.html" title="brick:Filter: 'Filter' - Device to remove gases from a mixture of gases or to remove solid material from a fluid">brick:Filter</a></li><li class="ft-extra"><a href="class-brickhvac_valve.html" title="brick:HVAC_Valve: 'HVAC Valve'">brick:HVAC_Valve</a></li><li class="ft-extra"><a href="class-brickhx.html" title="brick:HX: 'HX' - See Heat_Exchanger">brick:HX</a></li><li class="ft-extra"><a href="class-brickheat_exchanger.html" title="brick:Heat_Exchanger: 'Heat Exchanger' - A heat exchanger is a piece of equipment built for efficient heat transfer from one medium to another. The media..">brick:Heat_Exchanger</a></li><li class="ft-extra"><a href="class-brickheating_valve.html" title="brick:Heating_Valve: 'Heating Valve' - A valve that controls air temperature by modulating the amount of hot water flowing through a heating coil">brick:Heating_Valve</a></li><li class="ft-extra"><a href="class-brickhot_deck.html" title="brick:Hot_Deck: 'Hot Deck' - Part of a dual duct air handling unit that supplies heating to a building">brick:Hot_Deck</a></li><li class="ft-extra"><a href="class-brickhumidifier.html" title="brick:Humidifier: 'Humidifier' - A device that adds moisture to air or other gases">brick:Humidifier</a></li><li class="ft-extra"><a href="class-brickisolation_valve.html" title="brick:Isolation_Valve: 'Isolation Valve' - A valve that stops the flow of a fluid, usually for maintenance or safety purposes">brick:Isolation_Valve</a></li><li class="ft-extra"><a href="class-brickpackaged_heat_pump.html" title="brick:Packaged_Heat_Pump: 'Packaged Heat Pump' - A self-contained unit designed to transfer heat energy to or from a designated space, capable of offering both heating and..">brick:Packaged_Heat_Pump</a></li><li class="ft-extra"><a href="class-brickpump.html" title="brick:Pump: 'Pump' - Machine for imparting energy to a fluid, causing it to do work, drawing a fluid into itself through an entrance..">brick:Pump</a></li><li class="ft-extra"><a href="class-brickrefrigerant_metering_device.html" title="brick:Refrigerant_Metering_Device: 'Refrigerant Metering Device' - Responsible for regulating refrigerant flow, which includes mechanisms like TXVs, EXVs, and capillary tubes">brick:Refrigerant_Metering_Device</a></li><li class="ft-extra"><a href="class-brickspace_heater.html" title="brick:Space_Heater: 'Space Heater' - A heater used to warm the air in an enclosed area, such as a room or office">brick:Space_Heater</a></li><li class="ft-extra"><a href="class-bricksteam_valve.html" title="brick:Steam_Valve: 'Steam Valve'">brick:Steam_Valve</a></li><li class="ft-extra"><a href="class-brickterminal_unit.html" title="brick:Terminal_Unit: 'Terminal Unit' - A device that regulates the volumetric flow rate and/or the temperature of the controlled medium.">brick:Terminal_Unit</a></li><li class="ft-extra"><a href="class-brickthermostat.html" title="brick:Thermostat: 'Thermostat' - An automatic control device used to maintain temperature at a fixed or adjustable setpoint.">brick:Thermostat</a></li><li class="ft-extra"><a href="class-brickwall_air_conditioner.html" title="brick:Wall_Air_Conditioner: 'Wall Air Conditioner' - A wall air conditioner, also known as a window air conditioner when installed in a window frame, is a self-contained..">brick:Wall_Air_Conditioner</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 37</a></li>
+</ul>
+  
+</div>
+
 
 
 
@@ -591,7 +533,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#HVAC_Equipment</code>
+            <a href="https://brickschema.org/schema/Brick#HVAC_Equipment" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#HVAC_Equipment</code></a>
           </div>
         </div>
       </div>
@@ -822,7 +764,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:42 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:33 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

@@ -19,7 +19,7 @@
     <link rel="icon" href="../static/custom/favicon.ico">
 
 	
-		<title>Ontospy > /Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</title>
+		<title>Ontospy > schemaorg-30.1.ttl</title>
 	
 
     <!-- Bootstrap core CSS -->
@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -278,7 +284,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     </div>
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
-        <li ><a href="index.html"><code style="font-size: 115%;">/Users/michele.pasin/dev/ontospy-examples/rdf/schemaorg-30.1.ttl</code></a></li>
+        <li ><a href="index.html"><code style="font-size: 115%;">schemaorg-30.1.ttl</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -290,14 +298,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -339,6 +343,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -347,12 +353,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -362,8 +371,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -383,7 +393,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -392,6 +401,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -477,53 +490,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       schema:TransferAction
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-schemaaction.html" title="'Action' - An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with..">schema:Action</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'TransferAction' - The act of transferring/moving (abstract or concrete) animate or inanimate objects from one place to another.">schema:TransferAction</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-schemaborrowaction.html" title="'BorrowAction' - The act of obtaining an object under an agreement to return it at a later date. Reciprocal of LendAction.\n\nRelated actions:\n\n*..">schema:BorrowAction</a></li>
-                      
-                        <li><a href="class-schemadonateaction.html" title="'DonateAction' - The act of providing goods, services, or money without compensation, often for philanthropic reasons.">schema:DonateAction</a></li>
-                      
-                        <li><a href="class-schemadownloadaction.html" title="'DownloadAction' - The act of downloading an object.">schema:DownloadAction</a></li>
-                      
-                        <li><a href="class-schemagiveaction.html" title="'GiveAction' - The act of transferring ownership of an object to a destination. Reciprocal of TakeAction.\n\nRelated actions:\n\n* [[TakeAction]]: Reciprocal of GiveAction.\n* [[SendAction]]:..">schema:GiveAction</a></li>
-                      
-                        <li><a href="class-schemalendaction.html" title="'LendAction' - The act of providing an object under an agreement that it will be returned at a later date. Reciprocal of..">schema:LendAction</a></li>
-                      
-                        <li><a href="class-schemamoneytransfer.html" title="'MoneyTransfer' - The act of transferring money from one place to another place. This may occur electronically or physically.">schema:MoneyTransfer</a></li>
-                      
-                        <li><a href="class-schemareceiveaction.html" title="'ReceiveAction' - The act of physically/electronically taking delivery of an object that has been transferred from an origin to a destination. Reciprocal..">schema:ReceiveAction</a></li>
-                      
-                        <li><a href="class-schemareturnaction.html" title="'ReturnAction' - The act of returning to the origin that which was previously received (concrete objects) or taken (ownership).">schema:ReturnAction</a></li>
-                      
-                        <li><a href="class-schemasendaction.html" title="'SendAction' - The act of physically/electronically dispatching an object for transfer from an origin to a destination. Related actions:\n\n* [[ReceiveAction]]: The reciprocal..">schema:SendAction</a></li>
-                      
-                        <li><a href="class-schematakeaction.html" title="'TakeAction' - The act of gaining ownership of an object from an origin. Reciprocal of GiveAction.\n\nRelated actions:\n\n* [[GiveAction]]: The reciprocal of TakeAction.\n*..">schema:TakeAction</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-schemaaction.html" title="schema:Action: 'Action' - An action performed by a direct agent and indirect participants upon a direct object. Optionally happens at a location with..">schema:Action</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="schema:TransferAction: 'TransferAction' - The act of transferring/moving (abstract or concrete) animate or inanimate objects from one place to another.">schema:TransferAction</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-schemaborrowaction.html" title="schema:BorrowAction: 'BorrowAction' - The act of obtaining an object under an agreement to return it at a later date. Reciprocal of LendAction.\n\nRelated actions:\n\n*..">schema:BorrowAction</a></li><li><a href="class-schemadonateaction.html" title="schema:DonateAction: 'DonateAction' - The act of providing goods, services, or money without compensation, often for philanthropic reasons.">schema:DonateAction</a></li><li><a href="class-schemadownloadaction.html" title="schema:DownloadAction: 'DownloadAction' - The act of downloading an object.">schema:DownloadAction</a></li><li><a href="class-schemagiveaction.html" title="schema:GiveAction: 'GiveAction' - The act of transferring ownership of an object to a destination. Reciprocal of TakeAction.\n\nRelated actions:\n\n* [[TakeAction]]: Reciprocal of GiveAction.\n* [[SendAction]]:..">schema:GiveAction</a></li><li><a href="class-schemalendaction.html" title="schema:LendAction: 'LendAction' - The act of providing an object under an agreement that it will be returned at a later date. Reciprocal of..">schema:LendAction</a></li><li><a href="class-schemamoneytransfer.html" title="schema:MoneyTransfer: 'MoneyTransfer' - The act of transferring money from one place to another place. This may occur electronically or physically.">schema:MoneyTransfer</a></li><li><a href="class-schemareceiveaction.html" title="schema:ReceiveAction: 'ReceiveAction' - The act of physically/electronically taking delivery of an object that has been transferred from an origin to a destination. Reciprocal..">schema:ReceiveAction</a></li><li><a href="class-schemareturnaction.html" title="schema:ReturnAction: 'ReturnAction' - The act of returning to the origin that which was previously received (concrete objects) or taken (ownership).">schema:ReturnAction</a></li><li><a href="class-schemasendaction.html" title="schema:SendAction: 'SendAction' - The act of physically/electronically dispatching an object for transfer from an origin to a destination. Related actions:\n\n* [[ReceiveAction]]: The reciprocal..">schema:SendAction</a></li><li><a href="class-schematakeaction.html" title="schema:TakeAction: 'TakeAction' - The act of gaining ownership of an object from an origin. Reciprocal of GiveAction.\n\nRelated actions:\n\n* [[GiveAction]]: The reciprocal of TakeAction.\n*..">schema:TakeAction</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -534,7 +527,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://schema.org/TransferAction</code>
+            <a href="https://schema.org/TransferAction" class="code-link" target="_blank" rel="noopener"><code>https://schema.org/TransferAction</code></a>
           </div>
         </div>
       </div>
@@ -686,7 +679,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:58 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:48 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

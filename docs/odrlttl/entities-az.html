@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -201,6 +207,8 @@
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://www.w3.org/ns/odrl/2/</code></a></li>
+        
+        
 
         <li class="active" ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -210,18 +218,14 @@
         <li ><a href="entities-tree-properties.html">Properties</a></li>
         
         
-        <li ><a href="entities-tree-concepts.html">SKOS</a></li>
+        <li ><a href="entities-tree-concepts.html">Concepts</a></li>
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -269,6 +273,8 @@
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -277,12 +283,15 @@
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -292,8 +301,9 @@
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -314,9 +324,12 @@
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
+
+
+
+
 
 
 
@@ -451,7 +464,7 @@
               </dd>
 
               
-              <dt><a href="class-odrlassetscope.html">odrl:AssetScope</a></dt>
+              <dt><a href="class-odrlassetscope.html" class="deprecated" title="deprecated">odrl:AssetScope</a></dt>
               <dd>
                 
               </dd>
@@ -511,7 +524,7 @@
               </dd>
 
               
-              <dt><a href="class-odrlpartyscope.html">odrl:PartyScope</a></dt>
+              <dt><a href="class-odrlpartyscope.html" class="deprecated" title="deprecated">odrl:PartyScope</a></dt>
               <dd>
                 
               </dd>
@@ -571,7 +584,7 @@
               </dd>
 
               
-              <dt><a href="class-odrlundefinedterm.html">odrl:UndefinedTerm</a></dt>
+              <dt><a href="class-odrlundefinedterm.html" class="deprecated" title="deprecated">odrl:UndefinedTerm</a></dt>
               <dd>
                 
               </dd>
@@ -688,25 +701,25 @@
               </dd>
 
               
-              <dt><a href="concept-odrlall.html">odrl:All</a></dt>
+              <dt><a href="concept-odrlall.html" class="deprecated" title="deprecated">odrl:All</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlall2ndconnections.html">odrl:All2ndConnections</a></dt>
+              <dt><a href="concept-odrlall2ndconnections.html" class="deprecated" title="deprecated">odrl:All2ndConnections</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlallconnections.html">odrl:AllConnections</a></dt>
+              <dt><a href="concept-odrlallconnections.html" class="deprecated" title="deprecated">odrl:AllConnections</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlallgroups.html">odrl:AllGroups</a></dt>
+              <dt><a href="concept-odrlallgroups.html" class="deprecated" title="deprecated">odrl:AllGroups</a></dt>
               <dd>
                 
               </dd>
@@ -730,7 +743,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlassetscope.html">odrl:AssetScope</a></dt>
+              <dt><a href="concept-odrlassetscope.html" class="deprecated" title="deprecated">odrl:AssetScope</a></dt>
               <dd>
                 
               </dd>
@@ -754,13 +767,13 @@
               </dd>
 
               
-              <dt><a href="concept-odrlgroup.html">odrl:Group</a></dt>
+              <dt><a href="concept-odrlgroup.html" class="deprecated" title="deprecated">odrl:Group</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlindividual.html">odrl:Individual</a></dt>
+              <dt><a href="concept-odrlindividual.html" class="deprecated" title="deprecated">odrl:Individual</a></dt>
               <dd>
                 
               </dd>
@@ -802,7 +815,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlpartyscope.html">odrl:PartyScope</a></dt>
+              <dt><a href="concept-odrlpartyscope.html" class="deprecated" title="deprecated">odrl:PartyScope</a></dt>
               <dd>
                 
               </dd>
@@ -862,7 +875,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlundefinedterm.html">odrl:UndefinedTerm</a></dt>
+              <dt><a href="concept-odrlundefinedterm.html" class="deprecated" title="deprecated">odrl:UndefinedTerm</a></dt>
               <dd>
                 
               </dd>
@@ -898,7 +911,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrladhocshare.html">odrl:adHocShare</a></dt>
+              <dt><a href="concept-odrladhocshare.html" class="deprecated" title="deprecated">odrl:adHocShare</a></dt>
               <dd>
                 
               </dd>
@@ -934,13 +947,13 @@
               </dd>
 
               
-              <dt><a href="concept-odrlappend.html">odrl:append</a></dt>
+              <dt><a href="concept-odrlappend.html" class="deprecated" title="deprecated">odrl:append</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlappendto.html">odrl:appendTo</a></dt>
+              <dt><a href="concept-odrlappendto.html" class="deprecated" title="deprecated">odrl:appendTo</a></dt>
               <dd>
                 
               </dd>
@@ -976,13 +989,13 @@
               </dd>
 
               
-              <dt><a href="concept-odrlattachpolicy.html">odrl:attachPolicy</a></dt>
+              <dt><a href="concept-odrlattachpolicy.html" class="deprecated" title="deprecated">odrl:attachPolicy</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlattachsource.html">odrl:attachSource</a></dt>
+              <dt><a href="concept-odrlattachsource.html" class="deprecated" title="deprecated">odrl:attachSource</a></dt>
               <dd>
                 
               </dd>
@@ -1006,7 +1019,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlcommercialize.html">odrl:commercialize</a></dt>
+              <dt><a href="concept-odrlcommercialize.html" class="deprecated" title="deprecated">odrl:commercialize</a></dt>
               <dd>
                 
               </dd>
@@ -1072,7 +1085,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlcopy.html">odrl:copy</a></dt>
+              <dt><a href="concept-odrlcopy.html" class="deprecated" title="deprecated">odrl:copy</a></dt>
               <dd>
                 
               </dd>
@@ -1126,7 +1139,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrldevice.html">odrl:device</a></dt>
+              <dt><a href="concept-odrldevice.html" class="deprecated" title="deprecated">odrl:device</a></dt>
               <dd>
                 
               </dd>
@@ -1180,7 +1193,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlexport.html">odrl:export</a></dt>
+              <dt><a href="concept-odrlexport.html" class="deprecated" title="deprecated">odrl:export</a></dt>
               <dd>
                 
               </dd>
@@ -1192,19 +1205,19 @@
               </dd>
 
               
-              <dt><a href="concept-odrlextractchar.html">odrl:extractChar</a></dt>
+              <dt><a href="concept-odrlextractchar.html" class="deprecated" title="deprecated">odrl:extractChar</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlextractpage.html">odrl:extractPage</a></dt>
+              <dt><a href="concept-odrlextractpage.html" class="deprecated" title="deprecated">odrl:extractPage</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlextractword.html">odrl:extractWord</a></dt>
+              <dt><a href="concept-odrlextractword.html" class="deprecated" title="deprecated">odrl:extractWord</a></dt>
               <dd>
                 
               </dd>
@@ -1264,7 +1277,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlignore.html">odrl:ignore</a></dt>
+              <dt><a href="concept-odrlignore.html" class="deprecated" title="deprecated">odrl:ignore</a></dt>
               <dd>
                 
               </dd>
@@ -1318,7 +1331,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlinheritallowed.html">odrl:inheritAllowed</a></dt>
+              <dt><a href="concept-odrlinheritallowed.html" class="deprecated" title="deprecated">odrl:inheritAllowed</a></dt>
               <dd>
                 
               </dd>
@@ -1330,7 +1343,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlinheritrelation.html">odrl:inheritRelation</a></dt>
+              <dt><a href="concept-odrlinheritrelation.html" class="deprecated" title="deprecated">odrl:inheritRelation</a></dt>
               <dd>
                 
               </dd>
@@ -1384,19 +1397,19 @@
               </dd>
 
               
-              <dt><a href="concept-odrllease.html">odrl:lease</a></dt>
+              <dt><a href="concept-odrllease.html" class="deprecated" title="deprecated">odrl:lease</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrllend.html">odrl:lend</a></dt>
+              <dt><a href="concept-odrllend.html" class="deprecated" title="deprecated">odrl:lend</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrllicense.html">odrl:license</a></dt>
+              <dt><a href="concept-odrllicense.html" class="deprecated" title="deprecated">odrl:license</a></dt>
               <dd>
                 
               </dd>
@@ -1486,7 +1499,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlpay.html">odrl:pay</a></dt>
+              <dt><a href="concept-odrlpay.html" class="deprecated" title="deprecated">odrl:pay</a></dt>
               <dd>
                 
               </dd>
@@ -1498,7 +1511,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlpayeeparty.html">odrl:payeeParty</a></dt>
+              <dt><a href="concept-odrlpayeeparty.html" class="deprecated" title="deprecated">odrl:payeeParty</a></dt>
               <dd>
                 
               </dd>
@@ -1534,7 +1547,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlpreview.html">odrl:preview</a></dt>
+              <dt><a href="concept-odrlpreview.html" class="deprecated" title="deprecated">odrl:preview</a></dt>
               <dd>
                 
               </dd>
@@ -1564,7 +1577,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlproximity.html">odrl:proximity</a></dt>
+              <dt><a href="concept-odrlproximity.html" class="deprecated" title="deprecated">odrl:proximity</a></dt>
               <dd>
                 
               </dd>
@@ -1654,13 +1667,13 @@
               </dd>
 
               
-              <dt><a href="concept-odrlscope.html">odrl:scope</a></dt>
+              <dt><a href="concept-odrlscope.html" class="deprecated" title="deprecated">odrl:scope</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlsecondaryuse.html">odrl:secondaryUse</a></dt>
+              <dt><a href="concept-odrlsecondaryuse.html" class="deprecated" title="deprecated">odrl:secondaryUse</a></dt>
               <dd>
                 
               </dd>
@@ -1672,13 +1685,13 @@
               </dd>
 
               
-              <dt><a href="concept-odrlshare.html">odrl:share</a></dt>
+              <dt><a href="concept-odrlshare.html" class="deprecated" title="deprecated">odrl:share</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlsharealike.html">odrl:shareAlike</a></dt>
+              <dt><a href="concept-odrlsharealike.html" class="deprecated" title="deprecated">odrl:shareAlike</a></dt>
               <dd>
                 
               </dd>
@@ -1714,7 +1727,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlsupport.html">odrl:support</a></dt>
+              <dt><a href="concept-odrlsupport.html" class="deprecated" title="deprecated">odrl:support</a></dt>
               <dd>
                 
               </dd>
@@ -1726,7 +1739,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlsystem.html">odrl:system</a></dt>
+              <dt><a href="concept-odrlsystem.html" class="deprecated" title="deprecated">odrl:system</a></dt>
               <dd>
                 
               </dd>
@@ -1756,7 +1769,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrltimedcount.html">odrl:timedCount</a></dt>
+              <dt><a href="concept-odrltimedcount.html" class="deprecated" title="deprecated">odrl:timedCount</a></dt>
               <dd>
                 
               </dd>
@@ -1798,7 +1811,7 @@
               </dd>
 
               
-              <dt><a href="concept-odrlundefined.html">odrl:undefined</a></dt>
+              <dt><a href="concept-odrlundefined.html" class="deprecated" title="deprecated">odrl:undefined</a></dt>
               <dd>
                 
               </dd>
@@ -1840,13 +1853,13 @@
               </dd>
 
               
-              <dt><a href="concept-odrlwrite.html">odrl:write</a></dt>
+              <dt><a href="concept-odrlwrite.html" class="deprecated" title="deprecated">odrl:write</a></dt>
               <dd>
                 
               </dd>
 
               
-              <dt><a href="concept-odrlwriteto.html">odrl:writeTo</a></dt>
+              <dt><a href="concept-odrlwriteto.html" class="deprecated" title="deprecated">odrl:writeTo</a></dt>
               <dd>
                 
               </dd>
@@ -2101,7 +2114,7 @@
               </dd>
 
               
-              <dt><a href="prop-odrlinheritallowed.html">odrl:inheritAllowed</a></dt>
+              <dt><a href="prop-odrlinheritallowed.html" class="deprecated" title="deprecated">odrl:inheritAllowed</a></dt>
               <dd>
                 
               </dd>
@@ -2113,7 +2126,7 @@
               </dd>
 
               
-              <dt><a href="prop-odrlinheritrelation.html">odrl:inheritRelation</a></dt>
+              <dt><a href="prop-odrlinheritrelation.html" class="deprecated" title="deprecated">odrl:inheritRelation</a></dt>
               <dd>
                 
               </dd>
@@ -2161,7 +2174,7 @@
               </dd>
 
               
-              <dt><a href="prop-odrlpayeeparty.html">odrl:payeeParty</a></dt>
+              <dt><a href="prop-odrlpayeeparty.html" class="deprecated" title="deprecated">odrl:payeeParty</a></dt>
               <dd>
                 
               </dd>
@@ -2185,7 +2198,7 @@
               </dd>
 
               
-              <dt><a href="prop-odrlproximity.html">odrl:proximity</a></dt>
+              <dt><a href="prop-odrlproximity.html" class="deprecated" title="deprecated">odrl:proximity</a></dt>
               <dd>
                 
               </dd>
@@ -2221,7 +2234,7 @@
               </dd>
 
               
-              <dt><a href="prop-odrlscope.html">odrl:scope</a></dt>
+              <dt><a href="prop-odrlscope.html" class="deprecated" title="deprecated">odrl:scope</a></dt>
               <dd>
                 
               </dd>
@@ -2245,7 +2258,7 @@
               </dd>
 
               
-              <dt><a href="prop-odrltimedcount.html">odrl:timedCount</a></dt>
+              <dt><a href="prop-odrltimedcount.html" class="deprecated" title="deprecated">odrl:timedCount</a></dt>
               <dd>
                 
               </dd>
@@ -2269,7 +2282,7 @@
               </dd>
 
               
-              <dt><a href="prop-odrlundefined.html">odrl:undefined</a></dt>
+              <dt><a href="prop-odrlundefined.html" class="deprecated" title="deprecated">odrl:undefined</a></dt>
               <dd>
                 
               </dd>
@@ -2378,7 +2391,7 @@
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:53 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:44 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

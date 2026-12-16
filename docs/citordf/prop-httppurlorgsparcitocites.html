@@ -40,7 +40,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -274,6 +280,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">http://purl.org/spar/cito</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -285,14 +293,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -336,6 +340,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
 
+        
+
         <li style="height: 140px;"></li>
 
     </ul>
@@ -344,12 +350,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -359,8 +368,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -381,7 +391,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -393,6 +402,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
         
             
+
+
+
+
 
 
 
@@ -479,6 +492,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h1>
 
                 http://purl.org/spar/cito/cites
+      
                 
 
             </h1>
@@ -487,31 +501,23 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 
 
 
-            <div class="tree-container">
-            <div class="tree">
-                <ul>
-                    
+            
+<div class="family-tree">
+  
+    <ul class="ft-row ft-parents"><li><a href="entities-tree-properties.html">owl:ObjectProperty</a></li></ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="http://purl.org/spar/cito/cites: 'cites' - A relation according to which a citing entity cites a cited entity, either directly and explicitly (as in the reference..">http://purl.org/spar/cito/cites</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="prop-httppurlorgsparcitoagreeswith.html" title="http://purl.org/spar/cito/agreesWith: 'agrees with' - A relation according to which the citing entity agrees with statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/agreesWith</a></li><li><a href="prop-httppurlorgsparcitocitesasauthority.html" title="http://purl.org/spar/cito/citesAsAuthority: 'cites as authority' - A relation according to which the citing entity cites the cited entity as one that provides an authoritative description or..">http://purl.org/spar/cito/citesAsAuthority</a></li><li><a href="prop-httppurlorgsparcitocitesasdatasource.html" title="http://purl.org/spar/cito/citesAsDataSource: 'cites as data source' - A relation according to which the citing entity cites the cited entity as source of data.">http://purl.org/spar/cito/citesAsDataSource</a></li><li><a href="prop-httppurlorgsparcitocitesasevidence.html" title="http://purl.org/spar/cito/citesAsEvidence: 'cites as evidence' - A relation according to which the citing entity cites the cited entity as source of factual evidence for statements it..">http://purl.org/spar/cito/citesAsEvidence</a></li><li><a href="prop-httppurlorgsparcitocitesasmetadatadocument.html" title="http://purl.org/spar/cito/citesAsMetadataDocument: 'cites as metadata document' - A relation according to which the citing entity cites the cited entity as being the container of metadata describing the..">http://purl.org/spar/cito/citesAsMetadataDocument</a></li><li><a href="prop-httppurlorgsparcitocitesaspotentialsolution.html" title="http://purl.org/spar/cito/citesAsPotentialSolution: 'cites as potential solution' - A relation according to which the citing entity cites the cited entity as providing or containing a possible solution to..">http://purl.org/spar/cito/citesAsPotentialSolution</a></li><li><a href="prop-httppurlorgsparcitocitesasrecommendedreading.html" title="http://purl.org/spar/cito/citesAsRecommendedReading: 'cites as recommended reading' - A relation according to which the citing entity cites the cited entity as an item of recommended reading.">http://purl.org/spar/cito/citesAsRecommendedReading</a></li><li><a href="prop-httppurlorgsparcitocitesasrelated.html" title="http://purl.org/spar/cito/citesAsRelated: 'cites as related' - A relation according to which the citing entity cites the cited entity as one that is related.">http://purl.org/spar/cito/citesAsRelated</a></li><li><a href="prop-httppurlorgsparcitocitesassourcedocument.html" title="http://purl.org/spar/cito/citesAsSourceDocument: 'cites as source document' - A relation according to which the citing entity cites the cited entity as being the entity from which the citing..">http://purl.org/spar/cito/citesAsSourceDocument</a></li><li><a href="prop-httppurlorgsparcitocitesforinformation.html" title="http://purl.org/spar/cito/citesForInformation: 'cites for information' - A relation according to which the citing entity cites the cited entity as a source of information on the subject..">http://purl.org/spar/cito/citesForInformation</a></li><li><a href="prop-httppurlorgsparcitocompiles.html" title="http://purl.org/spar/cito/compiles: 'compiles' - A relation according to which the citing entity is used to create or compile the cited entity.">http://purl.org/spar/cito/compiles</a></li><li><a href="prop-httppurlorgsparcitoconfirms.html" title="http://purl.org/spar/cito/confirms: 'confirms' - A relation according to which the citing entity confirms facts, ideas or statements presented in the cited entity.">http://purl.org/spar/cito/confirms</a></li><li><a href="prop-httppurlorgsparcitocontainsassertionfrom.html" title="http://purl.org/spar/cito/containsAssertionFrom: 'contains assertion from' - A relation according to which the citing entity contains a statement of fact or a logical assertion (or a collection..">http://purl.org/spar/cito/containsAssertionFrom</a></li><li><a href="prop-httppurlorgsparcitocorrects.html" title="http://purl.org/spar/cito/corrects: 'corrects' - A relation according to which the citing entity corrects statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/corrects</a></li><li><a href="prop-httppurlorgsparcitocredits.html" title="http://purl.org/spar/cito/credits: 'credits' - A relation according to which the citing entity acknowledges contributions made by the cited entity.">http://purl.org/spar/cito/credits</a></li><li><a href="prop-httppurlorgsparcitocritiques.html" title="http://purl.org/spar/cito/critiques: 'critiques' - A relation according to which the citing entity critiques statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/critiques</a></li><li><a href="prop-httppurlorgsparcitoderides.html" title="http://purl.org/spar/cito/derides: 'derides' - A relation according to which the citing entity express derision for the cited entity, or for ideas or conclusions contained..">http://purl.org/spar/cito/derides</a></li><li><a href="prop-httppurlorgsparcitodescribes.html" title="http://purl.org/spar/cito/describes: 'describes' - A relation according to which the citing entity describes the cited entity.">http://purl.org/spar/cito/describes</a></li><li><a href="prop-httppurlorgsparcitodisagreeswith.html" title="http://purl.org/spar/cito/disagreesWith: 'disagrees with' - A relation according to which the citing entity disagrees with statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/disagreesWith</a></li><li><a href="prop-httppurlorgsparcitodiscusses.html" title="http://purl.org/spar/cito/discusses: 'discusses' - A relation according to which the citing entity discusses statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/discusses</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitodisputes.html" title="http://purl.org/spar/cito/disputes: 'disputes' - A relation according to which the citing entity disputes statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/disputes</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitodocuments.html" title="http://purl.org/spar/cito/documents: 'documents' - A relation according to which the citing entity documents information about the cited entity.">http://purl.org/spar/cito/documents</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoextends.html" title="http://purl.org/spar/cito/extends: 'extends' - A relation according to which the citing entity extends facts, ideas or understandings presented in the cited entity.">http://purl.org/spar/cito/extends</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoincludesexcerptfrom.html" title="http://purl.org/spar/cito/includesExcerptFrom: 'includes excerpt from' - A relation according to which the citing entity includes one or more excerpts from the cited entity.">http://purl.org/spar/cito/includesExcerptFrom</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoincludesquotationfrom.html" title="http://purl.org/spar/cito/includesQuotationFrom: 'includes quotation from' - A relation according to which the citing entity includes one or more quotations from the cited entity.">http://purl.org/spar/cito/includesQuotationFrom</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitolinksto.html" title="http://purl.org/spar/cito/linksTo: 'links to' - A relation according to which the citing entity provides a link, in the form of an HTTP Uniform Resource Locator..">http://purl.org/spar/cito/linksTo</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoobtainsbackgroundfrom.html" title="http://purl.org/spar/cito/obtainsBackgroundFrom: 'obtains background from' - A relation according to which the citing entity obtains background information from the cited entity.">http://purl.org/spar/cito/obtainsBackgroundFrom</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoobtainssupportfrom.html" title="http://purl.org/spar/cito/obtainsSupportFrom: 'obtains support from' - A relation according to which the citing entity obtains intellectual or factual support from the cited entity.">http://purl.org/spar/cito/obtainsSupportFrom</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoparodies.html" title="http://purl.org/spar/cito/parodies: 'parodies' - A relation according to which the citing entity imitates the characteristic style or content of the cited entity for comic..">http://purl.org/spar/cito/parodies</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoplagiarizes.html" title="http://purl.org/spar/cito/plagiarizes: 'plagiarizes' - A property indicating that the author of the citing entity plagiarizes the cited entity, by including textual or other elements..">http://purl.org/spar/cito/plagiarizes</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoqualifies.html" title="http://purl.org/spar/cito/qualifies: 'qualifies' - A relation according to which the citing entity qualifies or places conditions or restrictions upon statements, ideas or conclusions presented..">http://purl.org/spar/cito/qualifies</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitorefutes.html" title="http://purl.org/spar/cito/refutes: 'refutes' - A relation according to which the citing entity refutes statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/refutes</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitorepliesto.html" title="http://purl.org/spar/cito/repliesTo: 'replies to' - A relation according to which the citing entity replies to statements, ideas or criticisms presented in the cited entity.">http://purl.org/spar/cito/repliesTo</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoretracts.html" title="http://purl.org/spar/cito/retracts: 'retracts' - A relation according to which the citing entity constitutes a formal retraction of the cited entity.">http://purl.org/spar/cito/retracts</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoreviews.html" title="http://purl.org/spar/cito/reviews: 'reviews' - A relation according to which the citing entity reviews statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/reviews</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoridicules.html" title="http://purl.org/spar/cito/ridicules: 'ridicules' - A relation according to which the citing entity ridicules the cited entity or aspects of its contents.">http://purl.org/spar/cito/ridicules</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitospeculateson.html" title="http://purl.org/spar/cito/speculatesOn: 'speculates on' - A relation according to which the citing entity speculates on something within or related to the cited entity, without firm..">http://purl.org/spar/cito/speculatesOn</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitosupports.html" title="http://purl.org/spar/cito/supports: 'supports' - A relation according to which the citing entity provides intellectual or factual support for statements, ideas or conclusions presented in..">http://purl.org/spar/cito/supports</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitoupdates.html" title="http://purl.org/spar/cito/updates: 'updates' - A relation according to which the citing entity updates statements, ideas, hypotheses or understanding presented in the cited entity.">http://purl.org/spar/cito/updates</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitousesconclusionsfrom.html" title="http://purl.org/spar/cito/usesConclusionsFrom: 'uses conclusions from' - A relation according to which the citing entity describes work that uses conclusions presented in the cited entity.">http://purl.org/spar/cito/usesConclusionsFrom</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitousesdatafrom.html" title="http://purl.org/spar/cito/usesDataFrom: 'uses data from' - A relation according to which the citing entity describes work that uses data presented in the cited entity.">http://purl.org/spar/cito/usesDataFrom</a></li><li class="ft-extra"><a href="prop-httppurlorgsparcitousesmethodin.html" title="http://purl.org/spar/cito/usesMethodIn: 'uses method in' - A relation according to which the citing entity describes work that uses a method detailed in the cited entity.">http://purl.org/spar/cito/usesMethodIn</a></li><li class="ft-extra"><a href="prop-schema1citation.html" title="schema1:citation: 'citation' - A citation or reference to another creative work, such as another publication, web page, scholarly article, etc.">schema1:citation</a></li>
+  <li class="ft-more"><a href="#" onclick="this.closest('ul').classList.add('ft-open'); return false;">Show all 43</a></li>
+</ul>
+  
+</div>
 
-                        <li><a href="entities-tree-properties.html">owl:ObjectProperty</a>
-
-                          <ul>
-                            <li><a style="font-weight: bold;" title="'cites' - A relation according to which a citing entity cites a cited entity, either directly and explicitly (as in the reference..">http://purl.org/spar/cito/cites</a>
-
-                            
-                                <ul>
-                                  <li><a href="prop-httppurlorgsparcitoagreeswith.html" title="'agrees with' - A relation according to which the citing entity agrees with statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/agreesWith</a></li><li><a href="prop-httppurlorgsparcitocitesasauthority.html" title="'cites as authority' - A relation according to which the citing entity cites the cited entity as one that provides an authoritative description or..">http://purl.org/spar/cito/citesAsAuthority</a></li><li><a href="prop-httppurlorgsparcitocitesasdatasource.html" title="'cites as data source' - A relation according to which the citing entity cites the cited entity as source of data.">http://purl.org/spar/cito/citesAsDataSource</a></li><li><a href="prop-httppurlorgsparcitocitesasevidence.html" title="'cites as evidence' - A relation according to which the citing entity cites the cited entity as source of factual evidence for statements it..">http://purl.org/spar/cito/citesAsEvidence</a></li><li><a href="prop-httppurlorgsparcitocitesasmetadatadocument.html" title="'cites as metadata document' - A relation according to which the citing entity cites the cited entity as being the container of metadata describing the..">http://purl.org/spar/cito/citesAsMetadataDocument</a></li><li><a href="prop-httppurlorgsparcitocitesaspotentialsolution.html" title="'cites as potential solution' - A relation according to which the citing entity cites the cited entity as providing or containing a possible solution to..">http://purl.org/spar/cito/citesAsPotentialSolution</a></li><li><a href="prop-httppurlorgsparcitocitesasrecommendedreading.html" title="'cites as recommended reading' - A relation according to which the citing entity cites the cited entity as an item of recommended reading.">http://purl.org/spar/cito/citesAsRecommendedReading</a></li><li><a href="prop-httppurlorgsparcitocitesasrelated.html" title="'cites as related' - A relation according to which the citing entity cites the cited entity as one that is related.">http://purl.org/spar/cito/citesAsRelated</a></li><li><a href="prop-httppurlorgsparcitocitesassourcedocument.html" title="'cites as source document' - A relation according to which the citing entity cites the cited entity as being the entity from which the citing..">http://purl.org/spar/cito/citesAsSourceDocument</a></li><li><a href="prop-httppurlorgsparcitocitesforinformation.html" title="'cites for information' - A relation according to which the citing entity cites the cited entity as a source of information on the subject..">http://purl.org/spar/cito/citesForInformation</a></li><li><a href="prop-httppurlorgsparcitocompiles.html" title="'compiles' - A relation according to which the citing entity is used to create or compile the cited entity.">http://purl.org/spar/cito/compiles</a></li><li><a href="prop-httppurlorgsparcitoconfirms.html" title="'confirms' - A relation according to which the citing entity confirms facts, ideas or statements presented in the cited entity.">http://purl.org/spar/cito/confirms</a></li><li><a href="prop-httppurlorgsparcitocontainsassertionfrom.html" title="'contains assertion from' - A relation according to which the citing entity contains a statement of fact or a logical assertion (or a collection..">http://purl.org/spar/cito/containsAssertionFrom</a></li><li><a href="prop-httppurlorgsparcitocorrects.html" title="'corrects' - A relation according to which the citing entity corrects statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/corrects</a></li><li><a href="prop-httppurlorgsparcitocredits.html" title="'credits' - A relation according to which the citing entity acknowledges contributions made by the cited entity.">http://purl.org/spar/cito/credits</a></li><li><a href="prop-httppurlorgsparcitocritiques.html" title="'critiques' - A relation according to which the citing entity critiques statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/critiques</a></li><li><a href="prop-httppurlorgsparcitoderides.html" title="'derides' - A relation according to which the citing entity express derision for the cited entity, or for ideas or conclusions contained..">http://purl.org/spar/cito/derides</a></li><li><a href="prop-httppurlorgsparcitodescribes.html" title="'describes' - A relation according to which the citing entity describes the cited entity.">http://purl.org/spar/cito/describes</a></li><li><a href="prop-httppurlorgsparcitodisagreeswith.html" title="'disagrees with' - A relation according to which the citing entity disagrees with statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/disagreesWith</a></li><li><a href="prop-httppurlorgsparcitodiscusses.html" title="'discusses' - A relation according to which the citing entity discusses statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/discusses</a></li><li><a href="prop-httppurlorgsparcitodisputes.html" title="'disputes' - A relation according to which the citing entity disputes statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/disputes</a></li><li><a href="prop-httppurlorgsparcitodocuments.html" title="'documents' - A relation according to which the citing entity documents information about the cited entity.">http://purl.org/spar/cito/documents</a></li><li><a href="prop-httppurlorgsparcitoextends.html" title="'extends' - A relation according to which the citing entity extends facts, ideas or understandings presented in the cited entity.">http://purl.org/spar/cito/extends</a></li><li><a href="prop-httppurlorgsparcitoincludesexcerptfrom.html" title="'includes excerpt from' - A relation according to which the citing entity includes one or more excerpts from the cited entity.">http://purl.org/spar/cito/includesExcerptFrom</a></li><li><a href="prop-httppurlorgsparcitoincludesquotationfrom.html" title="'includes quotation from' - A relation according to which the citing entity includes one or more quotations from the cited entity.">http://purl.org/spar/cito/includesQuotationFrom</a></li><li><a href="prop-httppurlorgsparcitolinksto.html" title="'links to' - A relation according to which the citing entity provides a link, in the form of an HTTP Uniform Resource Locator..">http://purl.org/spar/cito/linksTo</a></li><li><a href="prop-httppurlorgsparcitoobtainsbackgroundfrom.html" title="'obtains background from' - A relation according to which the citing entity obtains background information from the cited entity.">http://purl.org/spar/cito/obtainsBackgroundFrom</a></li><li><a href="prop-httppurlorgsparcitoobtainssupportfrom.html" title="'obtains support from' - A relation according to which the citing entity obtains intellectual or factual support from the cited entity.">http://purl.org/spar/cito/obtainsSupportFrom</a></li><li><a href="prop-httppurlorgsparcitoparodies.html" title="'parodies' - A relation according to which the citing entity imitates the characteristic style or content of the cited entity for comic..">http://purl.org/spar/cito/parodies</a></li><li><a href="prop-httppurlorgsparcitoplagiarizes.html" title="'plagiarizes' - A property indicating that the author of the citing entity plagiarizes the cited entity, by including textual or other elements..">http://purl.org/spar/cito/plagiarizes</a></li><li><a href="prop-httppurlorgsparcitoqualifies.html" title="'qualifies' - A relation according to which the citing entity qualifies or places conditions or restrictions upon statements, ideas or conclusions presented..">http://purl.org/spar/cito/qualifies</a></li><li><a href="prop-httppurlorgsparcitorefutes.html" title="'refutes' - A relation according to which the citing entity refutes statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/refutes</a></li><li><a href="prop-httppurlorgsparcitorepliesto.html" title="'replies to' - A relation according to which the citing entity replies to statements, ideas or criticisms presented in the cited entity.">http://purl.org/spar/cito/repliesTo</a></li><li><a href="prop-httppurlorgsparcitoretracts.html" title="'retracts' - A relation according to which the citing entity constitutes a formal retraction of the cited entity.">http://purl.org/spar/cito/retracts</a></li><li><a href="prop-httppurlorgsparcitoreviews.html" title="'reviews' - A relation according to which the citing entity reviews statements, ideas or conclusions presented in the cited entity.">http://purl.org/spar/cito/reviews</a></li><li><a href="prop-httppurlorgsparcitoridicules.html" title="'ridicules' - A relation according to which the citing entity ridicules the cited entity or aspects of its contents.">http://purl.org/spar/cito/ridicules</a></li><li><a href="prop-httppurlorgsparcitospeculateson.html" title="'speculates on' - A relation according to which the citing entity speculates on something within or related to the cited entity, without firm..">http://purl.org/spar/cito/speculatesOn</a></li><li><a href="prop-httppurlorgsparcitosupports.html" title="'supports' - A relation according to which the citing entity provides intellectual or factual support for statements, ideas or conclusions presented in..">http://purl.org/spar/cito/supports</a></li><li><a href="prop-httppurlorgsparcitoupdates.html" title="'updates' - A relation according to which the citing entity updates statements, ideas, hypotheses or understanding presented in the cited entity.">http://purl.org/spar/cito/updates</a></li><li><a href="prop-httppurlorgsparcitousesconclusionsfrom.html" title="'uses conclusions from' - A relation according to which the citing entity describes work that uses conclusions presented in the cited entity.">http://purl.org/spar/cito/usesConclusionsFrom</a></li><li><a href="prop-httppurlorgsparcitousesdatafrom.html" title="'uses data from' - A relation according to which the citing entity describes work that uses data presented in the cited entity.">http://purl.org/spar/cito/usesDataFrom</a></li><li><a href="prop-httppurlorgsparcitousesmethodin.html" title="'uses method in' - A relation according to which the citing entity describes work that uses a method detailed in the cited entity.">http://purl.org/spar/cito/usesMethodIn</a></li><li><a href="prop-schema1citation.html" title="'citation' - A citation or reference to another creative work, such as another publication, web page, scholarly article, etc.">schema1:citation</a></li>
-                                </ul>
-                            
-                              </li>
-
-                          </ul>
-
-                        </li>
-                    
-
-                </ul>
-            </div>
-            </div>
 
 
 
@@ -523,7 +529,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
              </div>
              <div class="panel-body">
 
-                 <code>http://purl.org/spar/cito/cites</code>
+                 <a href="http://purl.org/spar/cito/cites" class="code-link" target="_blank" rel="noopener"><code>http://purl.org/spar/cito/cites</code></a>
              </div>
            </div>
             </div></div>
@@ -701,7 +707,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:46 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:37 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

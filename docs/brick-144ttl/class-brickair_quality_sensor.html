@@ -46,7 +46,13 @@
 <style type="text/css">
 
   .lead-plus {font-size: 26.5px;}
+  /* a URI in code style, linked to its address: underlined on hover */
+  .code-link, .code-link:hover, .code-link:focus {text-decoration: none;}
+  .code-link:hover code, .code-link:focus code {text-decoration: underline;}
   .label-xs {font-size: 10px;}
+  /* entities marked owl:deprecated true (backlog #61) */
+  /* !important: the tree and sidebar links set their own text-decoration */
+  .deprecated {text-decoration: line-through !important; opacity: 0.6;}
   .label-dark {background: #2c3e50; color: white; padding: 1px;}
   .margin50 {margin-top: 50px; margin-bottom: 50px;}
 
@@ -279,6 +285,8 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <div id="navbar" class="collapse navbar-collapse">
       <ul class="nav navbar-nav">
         <li ><a href="index.html"><code style="font-size: 115%;">https://brickschema.org/schema/1.4/Brick</code></a></li>
+        
+        
 
         <li  ><a href="entities-az.html">Entities A-Z</a></li>
         
@@ -292,14 +300,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         <li ><a href="entities-tree-shapes.html">Shapes</a></li>
         
         
-        <li  ><a href="statistics.html">Statistics</a></li>
-
-
-
+        <li ><a href="statistics.html">Statistics</a></li>
 
 
       </ul>
-      
     </div><!--/.nav-collapse -->
 
   </div>
@@ -340,6 +344,11 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
         
 
         
+          <li class="-second-level sidebar-section" id="sd_shapes" data-section="shapes"><a href="entities-tree-shapes.html">Shapes (2219)</a>
+          </li>
+        
+
+        
 
         <li style="height: 140px;"></li>
 
@@ -349,12 +358,15 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <script src="sidebar.js"></script>
 <script type="text/javascript">
   // build the entries of each section from SIDEBAR (sidebar.js): [id, title, page, qname],
-  // the qname left out when it is the title; the entry of this page is highlighted
+  // the qname left out when it is the title; the entry of this page is highlighted, and
+  // deprecated entities (SIDEBAR.deprecated, their ids) are struck through
   (function() {
     var data = window.SIDEBAR;
     var list = document.getElementById("sidebar-list");
     if (!data || !list) return;
     var thispage = list.getAttribute("data-thispage");
+    var deprecated = {};
+    (data.deprecated || []).forEach(function(id) { deprecated[id] = true; });
     var escape = function(s) {
       return String(s).replace(/[&<>"']/g, function(c) {
         return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c];
@@ -364,8 +376,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
       var items = data[header.getAttribute("data-section")] || [];
       var html = items.map(function(e) {
         var active = (e[3] || e[1]) === thispage;
+        var cls = (active ? "active " : "") + (deprecated[e[0]] ? "deprecated" : "");
         return '<li class="second-level" style="line-height: 20px;" id="sd_' + e[0] + '">' +
-          '<a ' + (active ? 'class="active" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
+          '<a ' + (cls.trim() ? 'class="' + cls.trim() + '" ' : '') + 'href="' + e[2] + '.html">' + escape(e[1]) + '</a></li>';
       }).join("");
       header.insertAdjacentHTML("afterend", html);
     });
@@ -385,7 +398,6 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <!-- Begin page content -->
     <div class="container" id="page-content-wrapper">
 
-      
 
 	
 
@@ -394,6 +406,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     
     
         
+
+
+
+
 
 
 
@@ -479,51 +495,33 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
     <h1>
       brick:Air_Quality_Sensor
       
+      
     </h1>
 
     <hr>  
 
     
-    <div class="tree-container">
-      <div class="tree">
-        <ul>
-          
-            
-              <li>
-                <a href="class-bricksensor.html" title="'Sensor' - A Sensor is an input point that represents the value of a device or instrument designed to detect and measure..">brick:Sensor</a>
-                  <ul>
-                    <li><a style="font-weight: bold;" title="'Air Quality Sensor' - A sensor which provides a measure of air quality">brick:Air_Quality_Sensor</a>
-                    
-                      <ul>
-                      
-                        <li><a href="class-brickammonia_sensor.html" title="'Ammonia Sensor'">brick:Ammonia_Sensor</a></li>
-                      
-                        <li><a href="class-brickco2_sensor.html" title="'CO2 Sensor' - Measures properties of CO2 in air">brick:CO2_Sensor</a></li>
-                      
-                        <li><a href="class-brickco_sensor.html" title="'CO Sensor' - Measures properties of CO">brick:CO_Sensor</a></li>
-                      
-                        <li><a href="class-brickformaldehyde_level_sensor.html" title="'Formaldehyde Level Sensor' - Measures the concentration of formaldehyde in air">brick:Formaldehyde_Level_Sensor</a></li>
-                      
-                        <li><a href="class-brickmethane_level_sensor.html" title="'Methane Level Sensor' - Measures the concentration of methane in air">brick:Methane_Level_Sensor</a></li>
-                      
-                        <li><a href="class-brickno2_level_sensor.html" title="'NO2 Level Sensor' - Measures the concentration of NO2 in air">brick:NO2_Level_Sensor</a></li>
-                      
-                        <li><a href="class-brickozone_level_sensor.html" title="'Ozone Level Sensor' - Measures the concentration of ozone in air">brick:Ozone_Level_Sensor</a></li>
-                      
-                        <li><a href="class-brickparticulate_matter_sensor.html" title="'Particulate Matter Sensor' - Detects pollutants in the ambient air">brick:Particulate_Matter_Sensor</a></li>
-                      
-                        <li><a href="class-brickradon_concentration_sensor.html" title="'Radon Concentration Sensor' - Measures the concentration of radioactivity due to radon">brick:Radon_Concentration_Sensor</a></li>
-                      
-                      </ul>
-                    
-                  </li>
-                </ul>
-              </li>
-            
-          
-        </ul>
-      </div>
-    </div>
+    
+<div class="family-tree">
+  
+    
+<ul class="ft-row ft-parents">
+  <li><a href="class-bricksensor.html" title="brick:Sensor: 'Sensor' - A Sensor is an input point that represents the value of a device or instrument designed to detect and measure..">brick:Sensor</a></li>
+  
+</ul>
+  
+  <div class="ft-stem"></div>
+  <div class="ft-row ft-self"><a class="ft-this" title="brick:Air_Quality_Sensor: 'Air Quality Sensor' - A sensor which provides a measure of air quality">brick:Air_Quality_Sensor</a></div>
+  
+    <div class="ft-stem"></div>
+    
+<ul class="ft-row ft-children ft-several">
+  <li><a href="class-brickammonia_sensor.html" title="brick:Ammonia_Sensor: 'Ammonia Sensor'">brick:Ammonia_Sensor</a></li><li><a href="class-brickco2_sensor.html" title="brick:CO2_Sensor: 'CO2 Sensor' - Measures properties of CO2 in air">brick:CO2_Sensor</a></li><li><a href="class-brickco_sensor.html" title="brick:CO_Sensor: 'CO Sensor' - Measures properties of CO">brick:CO_Sensor</a></li><li><a href="class-brickformaldehyde_level_sensor.html" title="brick:Formaldehyde_Level_Sensor: 'Formaldehyde Level Sensor' - Measures the concentration of formaldehyde in air">brick:Formaldehyde_Level_Sensor</a></li><li><a href="class-brickmethane_level_sensor.html" title="brick:Methane_Level_Sensor: 'Methane Level Sensor' - Measures the concentration of methane in air">brick:Methane_Level_Sensor</a></li><li><a href="class-brickno2_level_sensor.html" title="brick:NO2_Level_Sensor: 'NO2 Level Sensor' - Measures the concentration of NO2 in air">brick:NO2_Level_Sensor</a></li><li><a href="class-brickozone_level_sensor.html" title="brick:Ozone_Level_Sensor: 'Ozone Level Sensor' - Measures the concentration of ozone in air">brick:Ozone_Level_Sensor</a></li><li><a href="class-brickparticulate_matter_sensor.html" title="brick:Particulate_Matter_Sensor: 'Particulate Matter Sensor' - Detects pollutants in the ambient air">brick:Particulate_Matter_Sensor</a></li><li><a href="class-brickradon_concentration_sensor.html" title="brick:Radon_Concentration_Sensor: 'Radon Concentration Sensor' - Measures the concentration of radioactivity due to radon">brick:Radon_Concentration_Sensor</a></li>
+  
+</ul>
+  
+</div>
+
 
 
     
@@ -534,7 +532,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
             <h3 class="panel-title">URI</h3>
           </div>
           <div class="panel-body">
-            <code>https://brickschema.org/schema/Brick#Air_Quality_Sensor</code>
+            <a href="https://brickschema.org/schema/Brick#Air_Quality_Sensor" class="code-link" target="_blank" rel="noopener"><code>https://brickschema.org/schema/Brick#Air_Quality_Sensor</code></a>
           </div>
         </div>
       </div>
@@ -849,10 +847,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <td></td>
           <td>
     <div class="shacl-constraint"><small><b>sh:or</b></small>
-    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> )
     </div>
     <div class="shacl-constraint"><small><b>sh:or</b></small>
-    ( <code>brick:Equipment</code> | <code>brick:Location</code> )
+    ( <code>brick:Equipment</code> | <code>brick:Location</code> | <code>rec:Space</code> )
     </div></td>
           
             <td><i>--</i></td>
@@ -962,7 +960,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
           <td>Subject is physically located in the location given by the object</td>
           <td>0</td>
           <td>*</td>
-          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass">brick:Location</a></td>
+          <td><a title="https://brickschema.org/schema/Brick#Location" href="class-bricklocation.html" class="rdfclass deprecated">brick:Location</a></td>
           <td></td>
           
             <td><i>--</i></td>
@@ -1132,7 +1130,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
   <footer class="footer">
     <div class="container">
     
-      <p class="text-muted">Documentation automatically generated on Tue, 15 Dec 2026 12:45:36 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.8)</p>
+      <p class="text-muted">Documentation automatically generated on Wed, 16 Dec 2026 18:35:28 with <a href="http://lambdamusic.github.io/Ontospy/">Ontospy</a> (v2.9)</p>
 
     
     </div>

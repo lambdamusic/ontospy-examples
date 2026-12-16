@@ -1,1 +1,1 @@
-var USAGE = {"groups": {}, "props": {}};
+var USAGE = {"groups": {}, "props": {}, "deprecated": []};
